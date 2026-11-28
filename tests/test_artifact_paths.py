@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from uuid import uuid4
 
 import numpy as np
 import pandas as pd
@@ -67,7 +68,10 @@ def copied_artifacts(tmp_path):
     folder=local/'results'/'evaluation';folder.mkdir(parents=True)
     checkpoint=local/'results'/'train'/'checkpoint.pt';checkpoint.parent.mkdir()
     checkpoint.write_bytes(b'checkpoint-content-identity-for-path-audit-fixture')
-    old='/root/autodl-tmp/audit-path-mapping-fixture'
+    # Keep a foreign POSIX absolute source on every host, without traversing
+    # /root (which unprivileged Linux CI cannot stat). Never create this path.
+    old=f'/rememtree-missing-artifact-{uuid4().hex}'
+    assert not Path(old).exists()
     cfg={'dataset':'unit','seed':17,'horizon':2,'lookback':32,'data_root':old+'/data'}
     prediction=np.zeros((T,p));truth=segment.raw[2:]
     origins=np.arange(T)+segment.global_start
