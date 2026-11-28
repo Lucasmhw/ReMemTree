@@ -1,0 +1,55 @@
+dataset,horizon,model,recorded_seed_labels,independent_training_replicates,deterministic_reference,zero_shot,sd_definition,mse_mean,mse_sd,mae_mean,mae_sd
+etth1,4,DatasetRefined/full_retain,3,3,False,False,sample SD across three training seeds,0.2984564706268191,0.001943093390468812,0.36650730327243003,0.0016689691945140674
+etth1,4,DatasetRefined/base,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.2990588558603825,,0.36591174990264547,
+etth1,4,DatasetRefined/persistence_raw,3,0,True,False,not estimated; deterministic reference or single pretrained run,1.0525338470751808,,0.6595443578258035,
+etth1,4,DLinear,3,3,False,False,sample SD across three training seeds,0.3527435565910843,0.002114375073662918,0.3984577081070823,0.0014954848545830832
+etth1,4,PatchTST,3,3,False,False,sample SD across three training seeds,0.32497838041427807,0.0002566158238257877,0.3756964396749338,0.0016494196861837529
+etth1,4,iTransformer,3,3,False,False,sample SD across three training seeds,0.32637843778569064,0.00814120895745411,0.3817294992008719,0.007427490040451258
+etth1,4,TSMixer,3,3,False,False,sample SD across three training seeds,0.3430054994937766,0.007148862445057568,0.3971387361152134,0.005636109867107681
+etth1,4,TimeMixer,3,3,False,False,sample SD across three training seeds,0.33486520857276475,0.004228738745928109,0.38487401693246154,0.0030078309620197364
+etth1,4,Chronos2ZS_native_raw512,1,0,False,True,not estimated; deterministic reference or single pretrained run,0.23795235092925635,,0.29459800846198425,
+exchange_rate,4,DatasetRefined/full_retain,3,3,False,False,sample SD across three training seeds,0.01030846475057044,0.0003942365268134595,0.06457561676513895,0.0020660896678774392
+exchange_rate,4,DatasetRefined/base,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.010095166219590532,,0.06337262862123545,
+exchange_rate,4,DatasetRefined/persistence_raw,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.009243677343989586,,0.05880135415380839,
+exchange_rate,4,DLinear,3,3,False,False,sample SD across three training seeds,0.019864959909778407,0.001283538009099645,0.08302384429465558,0.0020091358257731144
+exchange_rate,4,PatchTST,3,3,False,False,sample SD across three training seeds,0.01817215078739846,0.00011464988760172895,0.07970950388838167,0.00012341290290489898
+exchange_rate,4,iTransformer,3,3,False,False,sample SD across three training seeds,0.018358404459644716,0.00024575022530122097,0.08087527558249526,0.000805430299363834
+exchange_rate,4,TSMixer,3,3,False,False,sample SD across three training seeds,0.060219101254000595,0.010372760648272925,0.17308903287067454,0.02374556452275449
+exchange_rate,4,TimeMixer,3,3,False,False,sample SD across three training seeds,0.017963267074413227,0.00023367887436837574,0.08033374313298718,0.000790489911815379
+exchange_rate,4,Chronos2ZS_native_raw512,1,0,False,True,not estimated; deterministic reference or single pretrained run,0.008928125007764702,,0.06016373776470364,
+illness,4,DatasetRefined/full_retain,3,3,False,False,sample SD across three training seeds,1.75881680216023,0.009558255456123247,0.7941054939253757,0.002959357492340621
+illness,4,DatasetRefined/base,3,0,True,False,not estimated; deterministic reference or single pretrained run,1.7638843996605031,,0.7982288946962232,
+illness,4,DatasetRefined/persistence_raw,3,0,True,False,not estimated; deterministic reference or single pretrained run,1.5545830816544723,,0.7284882626145729,
+illness,4,DLinear,3,3,False,False,sample SD across three training seeds,2.0643319142787946,0.02546100841723214,0.8632517916029196,0.007645002944708379
+illness,4,PatchTST,3,3,False,False,sample SD across three training seeds,1.4611277528721998,0.1181827705653777,0.6945389915278551,0.016256725947004218
+illness,4,iTransformer,3,3,False,False,sample SD across three training seeds,1.5281338401613545,0.1546409673694705,0.7256110555940941,0.043095662966115555
+illness,4,TSMixer,3,3,False,False,sample SD across three training seeds,2.5197281022604594,0.08913580495247468,0.9861884553132012,0.0178734090199679
+illness,4,TimeMixer,3,3,False,False,sample SD across three training seeds,1.334986443145537,0.04766360772501611,0.6818278499833393,0.024783802013369684
+illness,4,Chronos2ZS_native_raw512,1,0,False,True,not estimated; deterministic reference or single pretrained run,1.0546842587434093,,0.5531407972449031,
+ecb_fx8,4,DatasetRefined/full_retain,3,3,False,False,sample SD across three training seeds,0.012833064813957374,8.81509157589524e-05,0.079202645347957,0.0006504074122246064
+ecb_fx8,4,DatasetRefined/base,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.012732526897950411,,0.07868755938913087,
+ecb_fx8,4,DatasetRefined/persistence_raw,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.012120007126298751,,0.0753324724025099,
+ecb_fx8,4,DLinear,3,3,False,False,sample SD across three training seeds,0.5124601318155385,0.007812643982483158,0.3165244979992157,0.004572551571305889
+ecb_fx8,4,PatchTST,3,3,False,False,sample SD across three training seeds,0.5048918848962489,0.0009062301346342489,0.31220490450362215,0.0006304583531742474
+ecb_fx8,4,iTransformer,3,3,False,False,sample SD across three training seeds,0.5057038324127978,0.0005784927660534786,0.31319089159007,0.0004177918139974152
+ecb_fx8,4,TSMixer,3,3,False,False,sample SD across three training seeds,0.5136758340644992,0.052705151694332486,0.3852094795283974,0.007557595432038232
+ecb_fx8,4,TimeMixer,3,3,False,False,sample SD across three training seeds,0.5034038585270496,0.000299444586834491,0.31179797225748646,0.00016514851518611724
+ecb_fx8,4,Chronos2ZS_native_raw512,1,0,False,True,not estimated; deterministic reference or single pretrained run,0.012724068538984678,,0.07732809075400854,
+weather_clean,4,DatasetRefined/full_retain,3,3,False,False,sample SD across three training seeds,0.07611629523365833,0.0005178629920031428,0.11682349766986254,0.001956754425570781
+weather_clean,4,DatasetRefined/base,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.07555063569818589,,0.11456149123000552,
+weather_clean,4,DatasetRefined/persistence_raw,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.0955988153002496,,0.10152941108800917,
+weather_clean,4,DLinear,3,3,False,False,sample SD across three training seeds,0.08274384382961365,0.0004131246393005768,0.12437744900990311,0.0018735546133912197
+weather_clean,4,PatchTST,3,3,False,False,sample SD across three training seeds,0.07883382830005964,0.00048274027417489725,0.10124655404308451,0.0005682057535182724
+weather_clean,4,iTransformer,3,3,False,False,sample SD across three training seeds,0.07944324628860754,0.00023000274547149095,0.10190121660236945,0.0001459084976098373
+weather_clean,4,TSMixer,3,3,False,False,sample SD across three training seeds,0.08208375667374933,0.0015658163545574858,0.12705616557061325,0.0047449502318990975
+weather_clean,4,TimeMixer,3,3,False,False,sample SD across three training seeds,0.07900485714937037,0.0005772861454018145,0.10173781148491368,0.0009278433864209678
+weather_clean,4,Chronos2ZS_native_raw512,1,0,False,True,not estimated; deterministic reference or single pretrained run,0.08456294108679062,,0.08859849170535881,
+etth2,4,DatasetRefined/full_retain,3,3,False,False,sample SD across three training seeds,0.08315526237619798,0.0008904053690951579,0.198290461656765,0.0015413139178249982
+etth2,4,DatasetRefined/base,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.0832631901048379,,0.19885168603942358,
+etth2,4,DatasetRefined/persistence_raw,3,0,True,False,not estimated; deterministic reference or single pretrained run,0.1388192280122674,,0.2572448451261614,
+etth2,4,DLinear,3,3,False,False,sample SD across three training seeds,0.08983336095182248,0.00031897588876800444,0.2056953430234423,0.00018467858066280142
+etth2,4,PatchTST,3,3,False,False,sample SD across three training seeds,0.08516868867883186,0.0002110091356180698,0.19784709479310617,0.00048484118917941737
+etth2,4,iTransformer,3,3,False,False,sample SD across three training seeds,0.0879091105152423,0.0015476567893252635,0.20225749050362804,0.0020197749941248885
+etth2,4,TSMixer,3,3,False,False,sample SD across three training seeds,0.08997246251509905,0.001422994091990615,0.2065526667108175,0.002417827585091864
+etth2,4,TimeMixer,3,3,False,False,sample SD across three training seeds,0.08668978641700364,0.0008204829382828982,0.20027547939511273,0.0005096409900752466
+etth2,4,Chronos2ZS_native_raw512,1,0,False,True,not estimated; deterministic reference or single pretrained run,0.07364855427680947,,0.17466620189570714,

@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "figure_types": 4,
+  "artifact_hashes_verified": 8,
+  "pngs_decoded": 4,
+  "pdfs_rendered": 4,
+  "pdf_renderer": "Poppler pdftoppm at 90 dpi",
+  "records": [
+    {
+      "id": "S01",
+      "manual_original_png_review": true,
+      "manual_pdf_render_review": true,
+      "issues": [],
+      "png_sha256": "7ddd326eaee368f5f078312ed0b621b818e9a03f327db3a03a12c3365a41050d",
+      "pdf_sha256": "d7eda3fe826f312c9e30baa3dc2986f71ae9bd0f3caeac6c5291818613521dd4",
+      "png_dimensions": [
+        2541,
+        1491
+      ],
+      "pdf_render_dimensions": [
+        1271,
+        746
+      ]
+    },
+    {
+      "id": "S02",
+      "manual_original_png_review": true,
+      "manual_pdf_render_review": true,
+      "issues": [],
+      "png_sha256": "790924589b6421b01b7f4aeb55f228362f2bfdca2ea1130cb5f88ad8ad86255b",
+      "pdf_sha256": "188bde6b8ab5e578502bf8932117b3bf43a9526153313b9dc0428affcd87c861",
+      "png_dimensions": [
+        3800,
+        1460
+      ],
+      "pdf_render_dimensions": [
+        1901,
+        731
+      ]
+    },
+    {
+      "id": "S03",
+      "manual_original_png_review": true,
+      "manual_pdf_render_review": true,
+      "issues": [],
+      "png_sha256": "ee14a0ee0ac5f0190e2272e2d30f92518f3677cc98be7f8e24749f3102257d97",
+      "pdf_sha256": "344efab63c987db2f3ea974752446c855a3a9c079b073d07c526dc92789434ed",
+      "png_dimensions": [
+        3800,
+        1370
+      ],
+      "pdf_render_dimensions": [
+        1901,
+        686
+      ]
+    },
+    {
+      "id": "S04",
+      "manual_original_png_review": true,
+      "manual_pdf_render_review": true,
+      "issues": [],
+      "png_sha256": "0913bbc788220cae8312414d8697e4dd3afb720492a8d3597954acc595ce1561",
+      "pdf_sha256": "44106e9cefc4d4aa7f2ae54bd166703f546ca97c7bdd095893c89a425b9a8391",
+      "png_dimensions": [
+        2720,
+        1509
+      ],
+      "pdf_render_dimensions": [
+        1361,
+        755
+      ]
+    }
+  ],
+  "review": "All original PNGs and rendered PDFs inspected. No clipped titles, unreadable labels, missing glyphs or truncated panels observed. Every candidate/seed remains visible; small point overlap in S01 reflects near-identical candidate ratios. SD labels explicitly exclude confidence-interval interpretation."
+}

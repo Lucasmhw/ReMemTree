@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "files_verified": 1367,
-  "archive_sha256": "c5b0b0dd5952831dc9a099b96588bcfb27cda2828bc807d624d39ce2e3797a0b",
-  "local_root": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-next",
+  "files_verified": 1098,
+  "archive_sha256": "fa0d758ae0d3ffce681b08b444e8c9a49349f52d7eb08b03582977df8646d219",
+  "local_root": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-dataset",
   "scope": "All archived files verified; additional preexisting local debug artifacts retained."
 }

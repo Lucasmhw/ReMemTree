@@ -1,0 +1,7 @@
+dataset,best_supervised_mse_method,best_supervised_mae_method,best_supervised_mse,best_supervised_mae,new_mse_improvement_percent,new_mae_improvement_percent,scope
+etth1,PatchTST,PatchTST,0.32497838041427807,0.3756964396749338,8.161130520020798,2.445893927143561,Descriptive metric-wise lower envelope of five fixed baselines; methods may differ; not a deployable test-selected model
+exchange_rate,TimeMixer,PatchTST,0.017963267074413227,0.07970950388838167,42.61364200695007,18.986301990330933,Descriptive metric-wise lower envelope of five fixed baselines; methods may differ; not a deployable test-selected model
+illness,TimeMixer,TimeMixer,1.334986443145537,0.6818278499833393,-31.747914833955203,-16.467154274320105,Descriptive metric-wise lower envelope of five fixed baselines; methods may differ; not a deployable test-selected model
+ecb_fx8,TimeMixer,TimeMixer,0.5034038585270496,0.31179797225748646,97.45074166663986,74.59808837930784,Descriptive metric-wise lower envelope of five fixed baselines; methods may differ; not a deployable test-selected model
+weather_clean,PatchTST,PatchTST,0.07883382830005964,0.10124655404308451,3.44716617853158,-15.385159301470551,Descriptive metric-wise lower envelope of five fixed baselines; methods may differ; not a deployable test-selected model
+etth2,PatchTST,PatchTST,0.08516868867883186,0.19784709479310617,2.364045207067156,-0.22409571599850686,Descriptive metric-wise lower envelope of five fixed baselines; methods may differ; not a deployable test-selected model
