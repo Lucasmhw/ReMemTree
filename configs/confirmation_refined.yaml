@@ -1,0 +1,62 @@
+name: etth2_confirmation_refined_v1
+method_prefix: Refined/
+datasets:
+- etth2
+horizons:
+- 4
+seeds:
+- 20261127
+- 20261128
+- 20261129
+models:
+- ReMemTree
+training_candidates:
+- lr: 0.0001
+- lr: 0.0003
+- lr: 0.001
+- lr: 0.003
+defaults:
+  data_root: data
+  split: ratio
+  basis: complete
+  encoder_init: unit_norm
+  readout_mode: directional
+  zero_readout_init: true
+  lookback: 64
+  feature_dim: 16
+  state_dim: 32
+  clip: 6.0
+  r_b: 6.0
+  r_c: 2.0
+  ridge: 1.0
+  selection_metric: standardized_unclipped_mse
+  burn_in: 32
+  score_length: 16
+  batch_size: 16
+  steps: 1000
+  validate_every: 50
+  l2: 1.0e-05
+  device: cpu
+  debug: true
+  threads: 1
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 128
+  eta: 0.01
+  epsilon: 0.1
+  lambda_M: 1.0e-06
+  lambda_C: 1.0e-08
+variants:
+- full_retain
+- adaptive
+- uniform_4
+- uniform_16
+- base
+- persistence_raw
+sensitivity: {}
+mechanism_selection:
+  global_selection_file: results/representation_study/global_selection.json
+  global_selection_sha256: 403399ba4ef9f2e419f7445ff1521307d4ca94ad8c0e23936a52694fdbf85cd0
+  template_sha256: 3cd4472ba8362097a2aec7d393f25f3861ae4fd0bfc184367b4f3db217125a12
+  criterion: Prespecified equal mean of five validation MSE ratios; no test selection

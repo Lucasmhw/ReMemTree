@@ -27,6 +27,40 @@ TRACE_FIELDS=['origin','target_index','block','loss','standardized_loss','baseli
     'resource_cost','process_rss_bytes','time_partition_depth']
 
 
+def _readout_accounting(cfg):
+    """Additional copies and reusable scratch for the SERIAL one-node readout.
+
+    The model's readout_units count arithmetic, including the directional
+    multiply/reduction. Advanced indexing additionally copies v[node] (ds),
+    a_f[node] (df) and beta_h[node] (one) scalars; price each copied scalar once.
+    Shared parameter arrays and their initialization are billed elsewhere.
+
+    At the API-visible NumPy-array level, successive directional expression
+    peaks, excluding already billed state/feature inputs, are: v gather plus
+    product (2*ds); preceding scalar plus a_f gather plus dot output (df+2);
+    preceding scalar plus two node codes plus dot output (4). One int64 node
+    ID remains live throughout. Validation and final scalar ufunc temporaries
+    fit these bounds. Shared readout needs at most five words by the same
+    calculation. The state update has returned before readout, so the existing
+    5*ds shared scratch reserve is reusable; charge only a possible excess.
+
+    This is a declared serial array-payload bound, not RSS, native BLAS scratch,
+    allocator/Python overhead, or the offline batched validation/reload memory.
+    """
+    ds,df=cfg.state_dim,cfg.feature_dim
+    directional=cfg.readout_mode=='directional'
+    temporary_words=max(2*ds,df+2,4)+1 if directional else 5
+    shared_scratch_words=5*ds
+    return {
+        'billed_readout_gather_units':ds+df+1 if directional else 0,
+        'readout_temporary_words_upper':temporary_words,
+        'existing_reusable_shared_scratch_words':shared_scratch_words,
+        'additional_readout_workspace_words':max(0,temporary_words-shared_scratch_words),
+        'readout_copy_unit_definition':'one unit per additionally gathered scalar; arithmetic outputs already in readout_units',
+        'readout_workspace_scope':'serial one-node API-visible array payload including node ID; reusable after update; not native allocator/BLAS/Python RSS',
+    }
+
+
 def _metrics(pred,segment,scaler):
     truth=segment.y[segment.horizon:]
     raw_truth=segment.raw[segment.horizon:]
@@ -173,13 +207,15 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         shared_init_ops=6*p if variant=='persistence' else 4*p
     # Additional explicitly priced bookkeeping/copy units; not measured hardware FLOPs.
     cF=int(cost['state_update_units'])+8*frozen.cfg.state_dim+32
-    ch=int(cost['readout_units'])+10
+    readout_accounting=_readout_accounting(frozen.cfg)
+    ch=int(cost['readout_units'])+10+readout_accounting['billed_readout_gather_units']
     bs=frozen.cfg.state_dim+4
     common_ops=(int(cost['encoder_units'])+int(cost['base_units'])+2*int(cost['haar_transform_units_upper'])
                 +frozen.cfg.input_dim+frozen.cfg.feature_dim+8*frozen.cfg.state_dim+4*p+32)
     shared_bytes=(int(cost['shared_weight_bytes'])+int(cost['tree_metadata_bytes'])
         +frozen.rho.nbytes
-        +8*(frozen.cfg.input_dim+5*frozen.cfg.state_dim+4*p+frozen.cfg.feature_dim))
+        +8*(frozen.cfg.input_dim+5*frozen.cfg.state_dim+4*p+frozen.cfg.feature_dim
+            +readout_accounting['additional_readout_workspace_words']))
     B=frozen.amplitude
     R=frozen.cfg.r_y+frozen.cfg.r_b
     G=B*B+2*B*R+lm*bs+lc*(cF*(W+1)+ch)
@@ -437,7 +473,7 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         graph_zero_sum=not frozen.tree.has_mean_direction,
         mean_direction_node=frozen.tree.mean_node,basis_node_count=N,
         audit_max_records=0 if control is None else control.q,controller_summary=None if control is None else control.diagnostic_state(),
-        work_unit_model={**cost,'billed_update_units':cF,'billed_readout_units':ch,'G':G})
+        work_unit_model={**cost,**readout_accounting,'billed_update_units':cF,'billed_readout_units':ch,'G':G})
     metrics_files=sum(f.stat().st_size for f in output.iterdir() if f.is_file())
     metric['evaluation_artifact_bytes_before_metrics']=metrics_files
     save_json(output/'metrics.json',metric)
