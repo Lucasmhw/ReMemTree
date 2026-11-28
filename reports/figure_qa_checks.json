@@ -1,0 +1,1696 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "021b29fe57d375a7a33f1ac4bec66a213204ac1d73afe663ddab34751459b187",
+  "gallery_sha256": "2db3507cd987b288e5fa86994df3b4d2793dc2647834251de15e80b4a07eb241",
+  "index_sha256": "61a0617bd8f3776d6c6b3cb152dc97e11ca364030431268e4ff37ccb5e2cf47e",
+  "manifest_counts": {
+    "generated": 50,
+    "skipped": 0,
+    "error": 0
+  },
+  "source_run_count": 455,
+  "retained_run_count": 417,
+  "dataset_exclusion": {
+    "names": [
+      "weather"
+    ],
+    "count": 38,
+    "reason": "User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results."
+  },
+  "figure_records": [
+    {
+      "id": "F01",
+      "status": "generated",
+      "title": "Forecast error across tasks",
+      "png_name": "F01_metric_heatmap.png",
+      "png_dimensions": [
+        3073,
+        844
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "13958d0385ea85cee0e9f09d7315cca746f43b58b49db3ee27a3b0b483d9cc46",
+      "pdf_name": "F01_metric_heatmap.pdf",
+      "pdf_sha256": "b17f46a738d31d71168c6d6fd7dd700bf8ad2c8c3d509c48c3861044fd0d8e4f",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          1301.5866282808,
+          357.59952
+        ]
+      ],
+      "pdf_text_characters": 582,
+      "pdf_replacement_characters": 0,
+      "source_records": 326,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "forecast_task comparison: same scored forecast task may use different lookback, clip, basis, or external pretraining. This is predictive performance, not an architecture-only causal comparison. Inspect each run's config/protocol and the separately verified summary evidence_manifest for exact target/scaler matching.",
+        "persistence_raw and FullBasis/persistence_raw are source-checkpoint labels for the same unclipped last-observation rule, not independent forecasting methods. Fixed-rule checkpoint seed labels are not independent training repetitions. Values and execution-label ranks are retained unchanged.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F02",
+      "status": "generated",
+      "title": "Skill relative to the saved reference",
+      "png_name": "F02_reference_skill.png",
+      "png_dimensions": [
+        2310,
+        844
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "74a4c6fe8c558782b02064f39d6d9dacc7cab1e9a2ee177761394122dcb17a58",
+      "pdf_name": "F02_reference_skill.pdf",
+      "pdf_sha256": "32d0167950d4ae8ed748e08db21e1fde6d3bd9bebdbeb579e14dc55c1fec78af",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          978.4110557032,
+          357.59952
+        ]
+      ],
+      "pdf_text_characters": 414,
+      "pdf_replacement_characters": 0,
+      "source_records": 326,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F03",
+      "status": "generated",
+      "title": "Matched-task rank map",
+      "png_name": "F03_rank_map.png",
+      "png_dimensions": [
+        3074,
+        691
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "8b2c8f073413a0e352a937cebb0f9a6f09234fb0ef1f3eb66165521803d0f656",
+      "pdf_name": "F03_rank_map.pdf",
+      "pdf_sha256": "ee79ce9795488f86fc382cac1f5d2af6a3853683c1a09f08f467fba6b17a8f5e",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          1301.5717745308,
+          292.79952
+        ]
+      ],
+      "pdf_text_characters": 555,
+      "pdf_replacement_characters": 0,
+      "source_records": 326,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "forecast_task comparison: ranks match dataset/horizon coverage, not input context or training budget. Lookback/clip/basis/zero-shot differences remain disclosed in configs/protocols and the summary report; exact target/scaler alignment must be verified by summarize_results --comparison-scope forecast_task.",
+        "persistence_raw and FullBasis/persistence_raw are source-checkpoint labels for the same unclipped last-observation rule, not independent forecasting methods. Fixed-rule checkpoint seed labels are not independent training repetitions. Values and execution-label ranks are retained unchanged.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F04",
+      "status": "generated",
+      "title": "Seed sensitivity",
+      "png_name": "F04_seed_distribution.png",
+      "png_dimensions": [
+        2059,
+        869
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "bf606e9356954f6209e042981303a2b0806ee9845303dd8edff316dcb62aefd8",
+      "pdf_name": "F04_seed_distribution.pdf",
+      "pdf_sha256": "5ca13240cf60d3df3201677188464fde7bd8c93043aa5e7aa87798a6e03a949a",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          872.3990477744,
+          368.39952
+        ]
+      ],
+      "pdf_text_characters": 620,
+      "pdf_replacement_characters": 0,
+      "source_records": 326,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "Many tasks: first eligible task ('ecb_fx8', 4) displayed, chosen lexicographically, with all its methods/seeds.",
+        "persistence_raw and FullBasis/persistence_raw are source-checkpoint labels for the same unclipped last-observation rule, not independent forecasting methods. Fixed-rule checkpoint seed labels are not independent training repetitions. Values and execution-label ranks are retained unchanged.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F05",
+      "status": "generated",
+      "title": "Horizon response",
+      "png_name": "F05_horizon_response.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "a606310cf1ef24e941a3c1ec83ce04f08b102aee99be577cc4eae145962345e6",
+      "pdf_name": "F05_horizon_response.pdf",
+      "pdf_sha256": "8a2485abdbc78ab7085f9562be57c616baf943fbe81d5ae02a8ab36da28d18cc",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 244,
+      "pdf_replacement_characters": 0,
+      "source_records": 326,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "Only dataset/model groups with at least two executed leads are displayed; seed counts may differ by lead and are not confidence intervals.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F06",
+      "status": "generated",
+      "title": "Error-cost tradeoff",
+      "png_name": "F06_pareto_error_cost.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "228d4c989594a105f829ac37539ca06cfc9f1b15d164712b47082c79a9778fab",
+      "pdf_name": "F06_pareto_error_cost.pdf",
+      "pdf_sha256": "b295a11561762281dd7510c720ddd7354c651e21c6d2645b9ed819715be527f6",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 447,
+      "pdf_replacement_characters": 0,
+      "source_records": 326,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "Methods without a calibrated complete-cost kernel are omitted, not assigned zero cost: Chronos2ZS_matched32, Chronos2ZS_native_raw512, DLinear, PatchTST, TSMixer, TimeMixer, iTransformer",
+        "Task selected lexicographically: ('ecb_fx8', 4); costs must use the same prices and units.",
+        "persistence_raw and FullBasis/persistence_raw are source-checkpoint labels for the same unclipped last-observation rule, not independent forecasting methods. Fixed-rule checkpoint seed labels are not independent training repetitions. Values and execution-label ranks are retained unchanged.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F07",
+      "status": "generated",
+      "title": "Training and validation trajectories",
+      "png_name": "F07_learning_curves.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "c015c7b931327336a5532ed60fd855005e89ac86e1ba2097e05c53fd09b7e173",
+      "pdf_name": "F07_learning_curves.pdf",
+      "pdf_sha256": "dbdca60e0e3212236d1145a1275d8200c3ec16e0d417635225ba4543c7f5ec1f",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 206,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Separate y axes: training objective and coordinate MSE need not have the same units.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F08",
+      "status": "generated",
+      "title": "Optimization-validation phase portrait",
+      "png_name": "F08_optimization_phase.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "3111616e643eadbe5d6ea4a187a540fb6200417a49786809fa0558df66a14f6e",
+      "pdf_name": "F08_optimization_phase.pdf",
+      "pdf_sha256": "8593f14c617182c9dab6bce17f8f82f3c9fa2e511bcca2a0169c60bacd8fd730",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5304351106,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 159,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F09",
+      "status": "generated",
+      "title": "Gradient norm trace",
+      "png_name": "F09_gradient_trace.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "3efbc5bea5bc8a185b5fee1ed2816b63a35b598bda732c184d879281d33156a4",
+      "pdf_name": "F09_gradient_trace.pdf",
+      "pdf_sha256": "835088bc9edb981ecd800398b9fa974684a51cd2ae72bbd670c563d9caae6b87",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 98,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F10",
+      "status": "generated",
+      "title": "Learning-rate schedule",
+      "png_name": "F10_learning_rate_trace.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "0bbb0393c3661bb67e06e38ccd3f99812b6bf721ceb2aa2dd84b64e3160f7ceb",
+      "pdf_name": "F10_learning_rate_trace.pdf",
+      "pdf_sha256": "e1f64edc7b354d8636913c02d8efd4fb7e5d6e3874002d75c495a900dea8de09",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 126,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F11",
+      "status": "generated",
+      "title": "Prediction and truth overlay",
+      "png_name": "F11_prediction_overlay.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "174c8942b365bb0ef9d2c9c06483453f3a7783674928410acade8f5fd6d56dbf",
+      "pdf_name": "F11_prediction_overlay.pdf",
+      "pdf_sha256": "1f27fc863ce6d4b98d4c05a58eeed7e0dcf90f742b9cd841820be35d4d987f07",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 226,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "First 240 origins and first variable chosen before looking at errors; not a best-case selection.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F12",
+      "status": "generated",
+      "title": "Signed residual timeline",
+      "png_name": "F12_residual_timeline.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "2e7608235b70039b6a9601c393bac13bd7c96948552cf3a9d8432b2c34b5076d",
+      "pdf_name": "F12_residual_timeline.pdf",
+      "pdf_sha256": "43073add900272440284382b01c348797823ea866a70ae4379cc34665510f0d2",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 178,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Shading is across-variable dispersion, not a predictive confidence interval.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F13",
+      "status": "generated",
+      "title": "Residual distribution",
+      "png_name": "F13_residual_distribution.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "200a8d00ce0aced7567d0685740ec85b568c0628614c9183a0f1549ba91134a1",
+      "pdf_name": "F13_residual_distribution.pdf",
+      "pdf_sha256": "1710891ae89530ccf3c5a326536f347c0e516720e6381c6d5d259e9c166e7041",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 118,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F14",
+      "status": "generated",
+      "title": "Prediction-truth joint density",
+      "png_name": "F14_prediction_truth_density.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "23f23da8f0d907fe8202585e6582e125e8ab8a4b33fe0bb4a70e278ec1ac10a0",
+      "pdf_name": "F14_prediction_truth_density.pdf",
+      "pdf_sha256": "3beaf2a75f5074df1225c9b23f9503f0e75c852168f94bef47946d74f8deb100",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5566069856,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 121,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F15",
+      "status": "generated",
+      "title": "Binned regression reliability",
+      "png_name": "F15_regression_reliability.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "7b1543c3a8d664a2e976059c4be4bcbf1b945ea640247d7794e552db692f6c9c",
+      "pdf_name": "F15_regression_reliability.pdf",
+      "pdf_sha256": "9e20a33f7f0a1785c1453077e3027d17eee349b61addc963cd8e8e7a7f8ea520",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 168,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Descriptive point regression plot; not probabilistic interval coverage. Labels are bin counts.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F16",
+      "status": "generated",
+      "title": "Per-variable error",
+      "png_name": "F16_per_variable_error.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "67bf6f9fd809d5e122dec6b403f5a2953a7a12b0b7c964bab3baacde1d236461",
+      "pdf_name": "F16_per_variable_error.pdf",
+      "pdf_sha256": "95d50695e0a77855d118dea5abf3a85a425b7125c73711c6e45cdb7c33e2b26c",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 134,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F17",
+      "status": "generated",
+      "title": "Residual dependence map",
+      "png_name": "F17_residual_correlation.png",
+      "png_dimensions": [
+        1241,
+        920
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "a66943d5f9e1d21eeaf41f745980739f363dfe50862e18f0e278717a7bf9e947",
+      "pdf_name": "F17_residual_correlation.pdf",
+      "pdf_sha256": "7eec6fe337c92efbb8b30b4d78283f85e5636783b51380796c482add6abd1c24",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          525.7151699372,
+          389.99952
+        ]
+      ],
+      "pdf_text_characters": 524,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F18",
+      "status": "generated",
+      "title": "Residual autocorrelation",
+      "png_name": "F18_residual_autocorrelation.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "92434ba03a85cb24b8ed7fbf9aad490122c485501798f32392f37997d2386bbc",
+      "pdf_name": "F18_residual_autocorrelation.pdf",
+      "pdf_sha256": "3047df4f87689f4ee134ff35165b0b598466c0fbf75c8a2962eee42004540473",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 164,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "No iid significance bands are drawn for dependent time series.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F19",
+      "status": "generated",
+      "title": "Residual frequency spectrum",
+      "png_name": "F19_residual_spectrum.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "6fee294df06ce27c2258c1aa0a0de732407f4ff0b61ad593db57077303ab85f4",
+      "pdf_name": "F19_residual_spectrum.pdf",
+      "pdf_sha256": "b693926cce6e4c079dc6a003e07872ae6a7600058dafe3cd8b94d92c809ed2c9",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 131,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Frequency assumes equally spaced saved prediction origins; inspect origin gaps before interpretation.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F20",
+      "status": "generated",
+      "title": "Absolute-error ECDF",
+      "png_name": "F20_absolute_error_ecdf.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "62c977a7106ad40062c10fe29c2aac4c4ffb752fd80520fd34f72a1608a36716",
+      "pdf_name": "F20_absolute_error_ecdf.pdf",
+      "pdf_sha256": "192c6e5f91554f0f41a34330d1bd035e08bef42d0ebeb88f3b86f8420fdf0f65",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 151,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F21",
+      "status": "generated",
+      "title": "Cumulative gain ledger",
+      "png_name": "F21_cumulative_gain.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "203d5e5bd7220f9e12fe0a19415ad2910de0619450689746915ce4c8481508de",
+      "pdf_name": "F21_cumulative_gain.pdf",
+      "pdf_sha256": "847836e7309d9d25358ebb965b9df7e32f482e51c5c55b4a67447eb7762eb5ae",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 163,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Empirical cumulative difference versus this saved reference; not a proven regret bound.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F22",
+      "status": "generated",
+      "title": "Rolling prediction error",
+      "png_name": "F22_rolling_error.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "d1a66fb644823b777a9b0f1f4dabb30f87d06368dcc99a6cec661c57ce019ad8",
+      "pdf_name": "F22_rolling_error.pdf",
+      "pdf_sha256": "91acc1f80709728bbbe3f579ef985b855fee3276c42faa396d891e2f2a1743da",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 149,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Trailing windows use only positions through the displayed origin; this is post-hoc evaluation.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F23",
+      "status": "generated",
+      "title": "Error by target-change magnitude",
+      "png_name": "F23_error_conditioned_on_change.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "d5ea3677797c88365811a74202e2649f2545906c33913393f481648c0e05afeb",
+      "pdf_name": "F23_error_conditioned_on_change.pdf",
+      "pdf_sha256": "8d24d7b9154e1862987f64c35066cca6a24785ccc63dc28d912ad9f20715a518",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.7995073889,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 203,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Realized future changes are used only for retrospective diagnosis, never as controller inputs.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F24",
+      "status": "generated",
+      "title": "Latency tail distribution",
+      "png_name": "F24_latency_ecdf.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "6acebea56ce27da80f99f6eab0be00bdf7a0e476fd86f3720c56b15af34d3760",
+      "pdf_name": "F24_latency_ecdf.pdf",
+      "pdf_sha256": "6007f9ef9af0dfe93ea7ae1becf8466fd44e1ea8c2e8cda2a34aac20c868e09e",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 145,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Runtime depends on hardware, instrumentation, warm-up, and synchronization protocol.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F25",
+      "status": "generated",
+      "title": "Latency versus actual updates",
+      "png_name": "F25_latency_vs_updates.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "85605e7818312cbef8f78ad75dd00dfa09b0aadc90f87fc8a50d78063cf27128",
+      "pdf_name": "F25_latency_vs_updates.pdf",
+      "pdf_sha256": "3d01bd338031429936e1435cfe0789672b0a4b16fd5e894f54326a4f4f1911f5",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5304351106,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 165,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F26",
+      "status": "generated",
+      "title": "Memory component ledger",
+      "png_name": "F26_memory_components.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "f3d63912e9fbbb25b32a22db4a59bcaf2a5796713ce24839cd7585ac2573aa4e",
+      "pdf_name": "F26_memory_components.pdf",
+      "pdf_sha256": "00da37c6bb1c7f1c83f79afde12cbc19d71018b222867425d2c23d7fd66bea08",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 182,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Components are drawn separately because total may include them; no double-counting stack.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F27",
+      "status": "generated",
+      "title": "Controller overhead share",
+      "png_name": "F27_controller_overhead.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "20f962f3833e0c60655453f83225b10585d5255cf970c0ca9099d965116752ff",
+      "pdf_name": "F27_controller_overhead.pdf",
+      "pdf_sha256": "7d49582f1f7c70b510378fbe6ba4b782927e52747596196be6bacf7ad82862ad",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 114,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Assumes wall_ms includes controller time. Values above 100% indicate timing-schema inconsistency.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F28",
+      "status": "generated",
+      "title": "Active versus resident nodes",
+      "png_name": "F28_active_resident_timeline.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "fe6bab3c703d78d97806dc6cb3ad0ffcac9f7df7219032fd0fcb5adb6c127065",
+      "pdf_name": "F28_active_resident_timeline.pdf",
+      "pdf_sha256": "796a133f307ce40f35fe1c4e87ea259d47e45aef6b406491eeb4ab474105eb90",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 135,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F29",
+      "status": "generated",
+      "title": "Replay work ledger",
+      "png_name": "F29_replay_work.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "fcb21adb3592bb63696ec1a0fa4f7bc249ab5854b8be309f95d8c506ea0377ac",
+      "pdf_name": "F29_replay_work.pdf",
+      "pdf_sha256": "ce6d557991d6d4ede7ec2cc0491ea7d667dd02fbbbeae4b38856b920bd9ca474",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 165,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F30",
+      "status": "generated",
+      "title": "Selected-node activity raster",
+      "png_name": "F30_node_activity_raster.png",
+      "png_dimensions": [
+        3072,
+        844
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "59a824f9717ad310396298f81c83bc8eb6dd7b85d524a7d149d2fd0bb9c1fd89",
+      "pdf_name": "F30_node_activity_raster.pdf",
+      "pdf_sha256": "e702dc4b2a931e7b9390e81bdb139009afac0c141e2cf5f67576ce9f1d831336",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          1301.3622073531,
+          357.59952
+        ]
+      ],
+      "pdf_text_characters": 167,
+      "pdf_replacement_characters": 0,
+      "source_records": 2,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Absence means not selected only if selected.csv logs every selected node in each evaluated block.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F31",
+      "status": "generated",
+      "title": "Replay precision map",
+      "png_name": "F31_replay_length_map.png",
+      "png_dimensions": [
+        3072,
+        844
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "5013400675731b35ce31d5864aea6e99b36542613c4d99e0ef027c1abd44a926",
+      "pdf_name": "F31_replay_length_map.pdf",
+      "pdf_sha256": "203174e92439d638e9ad5d7ffefa4bfddc27f96488468eb13287ffd7a34e40e4",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          1301.3542386031,
+          357.59952
+        ]
+      ],
+      "pdf_text_characters": 154,
+      "pdf_replacement_characters": 0,
+      "source_records": 2,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F32",
+      "status": "generated",
+      "title": "Selection-probability distribution",
+      "png_name": "F32_probability_distribution.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "47e4f7141d21632103f3f7c7498af67af7b9c5eee7b3e5d036f62739c8d5e6b3",
+      "pdf_name": "F32_probability_distribution.pdf",
+      "pdf_sha256": "fb5a0a77dfe88d6064503f79913848b29ca443946d981761c4b4396a637831c7",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 154,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Selection-conditioned histogram, not the full policy distribution over all unselected modes.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F33",
+      "status": "generated",
+      "title": "Correction-coefficient raster",
+      "png_name": "F33_coefficient_raster.png",
+      "png_dimensions": [
+        3072,
+        844
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "1e8eac8d1c5986125a02c7ece1132e5d922bc0af9f81a79dd728c6f8b212f551",
+      "pdf_name": "F33_coefficient_raster.pdf",
+      "pdf_sha256": "afeaa18657eda4230b5901eb0d1f1e344ec7ad2ef1ba9854e70964750bb368fd",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          1301.3821151938,
+          357.59952
+        ]
+      ],
+      "pdf_text_characters": 243,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F34",
+      "status": "generated",
+      "title": "Node duty-cycle profile",
+      "png_name": "F34_node_duty_cycle.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "96ccf585c93fae5e2194ec5e73f1dd466c73e49cbff0f30a7c92546df9b96232",
+      "pdf_name": "F34_node_duty_cycle.pdf",
+      "pdf_sha256": "206b0cba3c339957429f7033adac5e390682cd40a7e8a160ec8caa520416a0e8",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 117,
+      "pdf_replacement_characters": 0,
+      "source_records": 2,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F35",
+      "status": "generated",
+      "title": "Resident/replay mode composition",
+      "png_name": "F35_mode_composition.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "ac3a73666a328d37912f077f1d308f40db1e4731115938d79e638723f49315e2",
+      "pdf_name": "F35_mode_composition.pdf",
+      "pdf_sha256": "c90925821c277d4d493bd18e050fdd91a48a2fdc1931a0319d4dd1535d07a9d4",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 104,
+      "pdf_replacement_characters": 0,
+      "source_records": 2,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F36",
+      "status": "generated",
+      "title": "Memory-age distribution",
+      "png_name": "F36_memory_age_ecdf.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "968875eb261cc3d58ac6da8447dfac1c241a6af314af693c0290f882f5cfb242",
+      "pdf_name": "F36_memory_age_ecdf.pdf",
+      "pdf_sha256": "02dd7ffbe701af4dd420c89f0b6cd1dce55d1ddcf20457cc0332a63e811aaee2",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 140,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F37",
+      "status": "generated",
+      "title": "Recovery certificate audit",
+      "png_name": "F37_recovery_certificate.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "d88a97a99c78cc421f8b3b99c8d7554b9f4394b82d8dd84ebf5ffc85d5c27050",
+      "pdf_name": "F37_recovery_certificate.pdf",
+      "pdf_sha256": "9bda8baccbe3551fd0f4012168644f03be92a1757e7e018754a442561e6be0fb",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5224663606,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 175,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Observed violations at tolerance 1e-10: 0. Numerical checks do not replace proof or provide interval-certified floating-point bounds.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F38",
+      "status": "generated",
+      "title": "Recovery-length response",
+      "png_name": "F38_recovery_length_response.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "69a942936a97e123f8e0616560cc40e225a615c275ba17211f4e2c9228feab39",
+      "pdf_name": "F38_recovery_length_response.pdf",
+      "pdf_sha256": "6f6ed106d7296b1e77ddc24d96d88f823cca6a89d686c19644178784e9f59e7f",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 157,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F39",
+      "status": "generated",
+      "title": "Prediction sensitivity audit",
+      "png_name": "F39_coefficient_certificate.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "b0a3baa7b7462792888cab64ae895391713fa60b166af046c58f7a9ba1c79b39",
+      "pdf_name": "F39_coefficient_certificate.pdf",
+      "pdf_sha256": "62d25f51f5c715c090c39b472ab18336718d196653ba15306822eb8201258eea",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5224663606,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 186,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F40",
+      "status": "generated",
+      "title": "Paired temporal bootstrap gain",
+      "png_name": "F40_paired_bootstrap_gain.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "019b160f1c440f8c6fd4d45fe699c2f1f36653d7b150863855547208c57be928",
+      "pdf_name": "F40_paired_bootstrap_gain.pdf",
+      "pdf_sha256": "6e0caa03acf487132f3ebea2701f7bf00e5f5af8490cc77195037a0c3f329ce5",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 182,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Circular blocks, length=11, draws=1200, seed=731. Fixed trained model; not uncertainty over model retraining. Nonstationary coverage is not guaranteed.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F41",
+      "status": "generated",
+      "title": "Worst-error event profile",
+      "png_name": "F41_worst_error_profile.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "9efe878e250271cbfd28fb3dd6448736287091b24e9df54c5f025495fd7adcd2",
+      "pdf_name": "F41_worst_error_profile.pdf",
+      "pdf_sha256": "6f5c0147c3e5aa1a50a73e60ce68037a714df2109261d6ee742a6034dd9ea021",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 239,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Worst-event selection is deliberate failure analysis, never checkpoint tuning or best-case presentation.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F42",
+      "status": "generated",
+      "title": "Configuration sensitivity",
+      "png_name": "F42_configuration_sensitivity.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "bc25e31f7bded38277e01cf45f26b2c7aa342420c5cb9f2de07beb90a76f0793",
+      "pdf_name": "F42_configuration_sensitivity.pdf",
+      "pdf_sha256": "8929fe53d934d1fad121954bc0b547d58ea7fce8df11a37f48b8e61fe0424880",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 112,
+      "pdf_replacement_characters": 0,
+      "source_records": 417,
+      "notes": [
+        "Sensitivity figure uses sensitivity trials plus their benchmark anchors.",
+        "Held constant among recorded execution/capacity parameters: cfg_W, cfg_kappa, cfg_H, cfg_lookback, cfg_feature_dim, cfg_state_dim, cfg_lambda_M, cfg_lambda_C, cfg_eta, cfg_epsilon",
+        "Band is observed min-max across available runs, not a confidence interval. Check other hyperparameters before attributing causality.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F43",
+      "status": "generated",
+      "title": "Paired execution ablation",
+      "png_name": "F43_ablation_contrast.png",
+      "png_dimensions": [
+        1855,
+        903
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "48439e8120646fc5ee019bfab44efa64d5a93f8c51b801b105484ae3b02a8da4",
+      "pdf_name": "F43_ablation_contrast.pdf",
+      "pdf_sha256": "9e0b3c4c6c40e664a9851d30e564aade9a7ad7686d490571e8abf0aa1836b3a7",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          785.99952,
+          382.79952
+        ]
+      ],
+      "pdf_text_characters": 286,
+      "pdf_replacement_characters": 0,
+      "source_records": 417,
+      "notes": [
+        "Ablation figure uses only suite_role=ablation trials.",
+        "Excluded 10 unlabelled ablation records before task/seed/checkpoint matching. Retrained structural ablations are not same-checkpoint execution variants.",
+        "Paired common seeds: [20261127]; same checkpoint and data hash verified within each seed. Thin lines link seeds, not confidence intervals.",
+        "No unexecuted ablation is displayed. Variants changing assumptions cannot inherit the original theorem automatically.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F44",
+      "status": "generated",
+      "title": "Artifact evidence coverage",
+      "png_name": "F44_evidence_coverage.png",
+      "png_dimensions": [
+        1316,
+        2399
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "a286ed54b3dec52bd955f0dadd4f7f2f6c8035c90c02eb8ea30066c7f1697ab8",
+      "pdf_name": "F44_evidence_coverage.pdf",
+      "pdf_sha256": "a332629d88a5458321fd5665e527dc2b6c1cc13bc4ca55d74647995d3370ef55",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          556.4,
+          1016.39952
+        ]
+      ],
+      "pdf_text_characters": 1228,
+      "pdf_replacement_characters": 0,
+      "source_records": 417,
+      "notes": [
+        "Many runs: display artifact availability fraction by suite role and model; every run's presence vector remains in manifest.evidence_records. No missing artifact is imputed.",
+        "Some artifacts intentionally do not apply to external baselines; presence is not validation. Training and test reload reports have different file identities.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F45",
+      "status": "generated",
+      "title": "Train-validation MSE gap",
+      "png_name": "F45_train_validation_gap.png",
+      "png_dimensions": [
+        1413,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "6aa0e84a9405ad21d780852a469abf6cbbf36af0d2e6a14a4130310bf16acefd",
+      "pdf_name": "F45_train_validation_gap.pdf",
+      "pdf_sha256": "fa0c02f2840d3053a0a12d6e19a089816cb9cd4a3df6e58451cf73e6b9c7ea13",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          598.79952,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 179,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F46",
+      "status": "generated",
+      "title": "Node mode-switch transitions",
+      "png_name": "F46_node_mode_transitions.png",
+      "png_dimensions": [
+        1207,
+        614
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "1fb790ab87c23d43d41fe2746549117ae306d3c2117d95e08721ed5bf1f5a052",
+      "pdf_name": "F46_node_mode_transitions.pdf",
+      "pdf_sha256": "e8fd75d84a63ef7e78d30b6683d55d47c000eb9d97c3f3ce8c8687f00d345b89",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          511.3092670858,
+          260.39952
+        ]
+      ],
+      "pdf_text_characters": 110,
+      "pdf_replacement_characters": 0,
+      "source_records": 2,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F47",
+      "status": "generated",
+      "title": "One-step contraction audit",
+      "png_name": "F47_contraction_audit.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "38a0ca93327af7780d6c0ba18aaac56c1d89863e7833a71a44a6e2533dd23e81",
+      "pdf_name": "F47_contraction_audit.pdf",
+      "pdf_sha256": "732c7a8fd5e2b39ccd100e9deaf60c6ca9c8abb56b7ecbac827e4f34969294bf",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5065679231,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 208,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Frozen parameters and identical new input are essential; finite floating-point checks are not proof.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F48",
+      "status": "generated",
+      "title": "Recovery-to-loss bound audit",
+      "png_name": "F48_loss_bound_audit.png",
+      "png_dimensions": [
+        1410,
+        818
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "2a80b633f8785ca0c9cefc35e1d926317a057c32fc68af1566bfd7e73c6a499d",
+      "pdf_name": "F48_loss_bound_audit.pdf",
+      "pdf_sha256": "23e9d664d6296c15c540b635cf856a329d428639e390930154fee1dfc6e23cc0",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          597.5542632356,
+          346.79952
+        ]
+      ],
+      "pdf_text_characters": 209,
+      "pdf_replacement_characters": 0,
+      "source_records": 1,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Each row changes one node while other coefficients remain full-history; bounded model-scale SSE, not standardized unclipped MSE. Diagnostic shadow computation is excluded from deployment cost and reported separately.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F49",
+      "status": "generated",
+      "title": "Uncorrectable common-direction floor",
+      "png_name": "F49_common_direction_floor.png",
+      "png_dimensions": [
+        1719,
+        1209
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "5bdfd10c187180027c957361d05fe11a0b8c27613fe5c730234c5d3e6540b15d",
+      "pdf_name": "F49_common_direction_floor.pdf",
+      "pdf_sha256": "dfef14f0e1fc3546bad69b290cc848fc10ecee24b1915ba276ad0db8f98dc2eb",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          728.39952,
+          512.39952
+        ]
+      ],
+      "pdf_text_characters": 313,
+      "pdf_replacement_characters": 0,
+      "source_records": 2,
+      "notes": [
+        "Representative role: benchmark; chosen by role/method/path, never test score.",
+        "Algebraic architecture floor: mean(prediction-baseline)=0 implies per-origin MSE >= mean(truth-baseline)^2. This holds for the saved unclipped standardized target; it is not a Bayes noise floor or a success guarantee.",
+        "Only graph_zero_sum=True runs are eligible. Full bases including a common-mean direction are outside this claim; exclusion is not a model failure.",
+        "Checked all 1374 origins: max absolute correction sum=1.77636e-15, zero-sum tolerance=4.35187e-12; minimum MSE-minus-floor=0.00353364, loss tolerance=1.5295e-13. These are finite floating-point checks, not interval certificates.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    },
+    {
+      "id": "F50",
+      "status": "generated",
+      "title": "Frozen-trajectory break-even regions",
+      "png_name": "F50_frozen_trajectory_break_even.png",
+      "png_dimensions": [
+        2059,
+        937
+      ],
+      "png_mode": "RGBA",
+      "png_sha256": "d691ff291b1990ce7438b10df6f7d540e1acd92a15a8e09e8e848a23899cd478",
+      "pdf_name": "F50_frozen_trajectory_break_even.pdf",
+      "pdf_sha256": "e12b8d38f97563396170a588d07d16301fec0a93e38da56dcfe7a82e37946500",
+      "pdf_pages": 1,
+      "pdf_page_size_points": [
+        [
+          872.399514924,
+          397.19952
+        ]
+      ],
+      "pdf_text_characters": 750,
+      "pdf_replacement_characters": 0,
+      "source_records": 9,
+      "notes": [
+        "Primary comparison includes only suite_role=benchmark; other and unmarked runs excluded.",
+        "Task and seed selected lexicographically before reading scores: ('ecb_fx8', 4, 20261127). No substitution of a later favorable task when matching evidence is absent.",
+        "Complete recorded ledger checked: M=sum(trace.memory_bytes/8)+cleanup_retained_payload_word_steps; C=total_operation_units (including declared initialization/tail work); original resource_cost=lambda_M*M+lambda_C*C. Checkpoint/data hashes, prediction origins, target indices, target arrays, and original prices match.",
+        "Ledger and bounded loss equality checks use numpy.isclose with rtol=5e-9 and atol=5e-9; recorded differences remain in the manifest.",
+        "This is algebraic repricing of already realized trajectories: delta bounded model-scale SSE + lambda_M*delta M + lambda_C*delta C. A different price would generally change adaptive choices; this figure is not an experiment rerunning the controller at those prices and not a system-wide superiority theorem. Unpriced disk I/O and physical RAM/FLOPs remain outside the declared numeric proxy.",
+        "Positive price grid is fixed to six orders of magnitude centered on the original prices; a zero original price uses the documented display anchor 1e-6 (storage) or 1e-8 (work), not a score-selected interval.",
+        "Explicit presentation exclusion ['weather']: User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified."
+      ]
+    }
+  ],
+  "gallery_check": {
+    "articles": 50,
+    "images": 50,
+    "hrefs": 152,
+    "unique_local_targets": 102,
+    "missing_links": [],
+    "duplicate_persistence_warning_present": true,
+    "display_counts_match": true
+  },
+  "index_check": {
+    "links": 50,
+    "missing_links": []
+  },
+  "scientific_scope": "File/rendering/link QA only; this does not independently revalidate raw prediction sources or prove a theorem.",
+  "original_files_modified": false,
+  "pdf_render_check": {
+    "renderer": "bundled Poppler pdftoppm",
+    "rendered_ids": [
+      "F01",
+      "F03",
+      "F04",
+      "F06",
+      "F43",
+      "F44",
+      "F49",
+      "F50"
+    ],
+    "renders": [
+      {
+        "pdf": "F01_metric_heatmap.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F01_metric_heatmap.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F03_rank_map.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F03_rank_map.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F04_seed_distribution.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F04_seed_distribution.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F06_pareto_error_cost.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F06_pareto_error_cost.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F43_ablation_contrast.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F43_ablation_contrast.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F44_evidence_coverage.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F44_evidence_coverage.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F49_common_direction_floor.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F49_common_direction_floor.png",
+        "stderr": ""
+      },
+      {
+        "pdf": "F50_frozen_trajectory_break_even.pdf",
+        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F50_frozen_trajectory_break_even.png",
+        "stderr": ""
+      }
+    ]
+  },
+  "checked_utc": "2026-11-28T15:03:12.781114+00:00",
+  "qa_scope": {
+    "all_pngs_visually_inspected": true,
+    "png_ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "F17",
+      "F18",
+      "F19",
+      "F20",
+      "F21",
+      "F22",
+      "F23",
+      "F24",
+      "F25",
+      "F26",
+      "F27",
+      "F28",
+      "F29",
+      "F30",
+      "F31",
+      "F32",
+      "F33",
+      "F34",
+      "F35",
+      "F36",
+      "F37",
+      "F38",
+      "F39",
+      "F40",
+      "F41",
+      "F42",
+      "F43",
+      "F44",
+      "F45",
+      "F46",
+      "F47",
+      "F48",
+      "F49",
+      "F50"
+    ],
+    "contact_sheets": 7,
+    "selected_pdf_renders_visually_inspected": true,
+    "pdf_full_resolution_focus": [
+      "F01",
+      "F03",
+      "F04",
+      "F06",
+      "F43",
+      "F44",
+      "F49",
+      "F50"
+    ],
+    "all_pdf_files_structurally_parsed": true,
+    "live_browser_interactions_tested": false,
+    "gallery_validation": "Static HTML parsed; every href/src resolved locally; search JavaScript not exercised in a live browser.",
+    "raw_experiment_identity_reaudited": false,
+    "selection": "All figures inspected; enlarged figures selected for layout complexity, not score direction.",
+    "source_code_modified_during_visual_qa": false,
+    "figure_files_or_manifest_modified": false
+  },
+  "outcome": "pass_with_nonblocking_readability_notes",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "id": "V01",
+      "figures": [
+        "F05",
+        "F06"
+      ],
+      "severity": "readability",
+      "finding": "More displayed methods than the six-color cycle; some distinct methods reuse colors. Text legends and underlying records remain correct, but color alone does not uniquely identify all traces/points.",
+      "recommendation": "For manuscript panels use distinct markers or panels; do not alter numerical values/rankings."
+    },
+    {
+      "id": "V02",
+      "figures": [
+        "F01",
+        "F03",
+        "F04",
+        "F44"
+      ],
+      "severity": "presentation",
+      "finding": "Dense model/provenance labels remain legible in original PNG/PDF but not at gallery thumbnail scale. F44 is a tall grouped coverage chart.",
+      "recommendation": "Use full-resolution/PDF view or allocate a full page; do not compress into a small paper panel."
+    },
+    {
+      "id": "V03",
+      "figures": [
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F45",
+        "F46",
+        "F47",
+        "F48"
+      ],
+      "severity": "provenance",
+      "finding": "Many representative titles contain the local run name adaptive rather than full dataset/seed/horizon identity. Complete provenance remains in figure_manifest.",
+      "recommendation": "When exporting an isolated figure into a manuscript, include dataset/seed/D and scope caveats in its caption."
+    }
+  ],
+  "skip_resolution": {
+    "final_skipped": 0,
+    "figure": "F43",
+    "status": "generated",
+    "reason_for_earlier_skip": "Unlabelled retrained structural-ablation rows were incorrectly included in execution-checkpoint matching.",
+    "resolution": "Unlabelled records are excluded before matching; labelled variants still require identical checkpoint and data hashes.",
+    "actual_manifest_excluded_unlabelled_records": 10,
+    "displayed_execution_variants": 5,
+    "paired_seeds": [
+      20261127
+    ],
+    "not_an_extra_training_seed_or_confidence_interval": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format_version": 1,
+  "base_config": {
+    "dataset": "etth1",
+    "data_root": "/root/autodl-tmp/ReMemTree/data",
+    "split": "ratio",
+    "horizon": 4,
+    "lookback": 32,
+    "feature_dim": 8,
+    "state_dim": 32,
+    "clip": 3.0,
+    "r_b": 3.0,
+    "r_c": 1.0,
+    "ridge": 0.1,
+    "lr": 0.001,
+    "basis": "complete",
+    "zero_readout_init": true,
+    "selection_metric": "standardized_unclipped_mse",
+    "seed": 20261127,
+    "burn_in": 32,
+    "score_length": 16,
+    "batch_size": 16,
+    "steps": 20,
+    "validate_every": 25,
+    "l2": 1e-05,
+    "threads": 1,
+    "K": 6,
+    "W": 16,
+    "H": 64,
+    "epoch_blocks": 128,
+    "eta": 0.01,
+    "epsilon": 0.1,
+    "lambda_M": 1e-06,
+    "lambda_C": 1e-08,
+    "suite_role": "hardware_debug"
+  },
+  "repeats": 3,
+  "conditions": [
+    {
+      "device": "cpu",
+      "debug": true
+    },
+    {
+      "device": "cuda",
+      "debug": true
+    },
+    {
+      "device": "cpu",
+      "debug": false
+    },
+    {
+      "device": "cuda",
+      "debug": false
+    }
+  ],
+  "cuda_probe": {
+    "available": true,
+    "torch_version": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "name": "NVIDIA GeForce RTX 4090",
+    "device_count": 1
+  },
+  "source_sha256": {
+    "src/rememtree/__init__.py": "5ce5405bf29e6e61cbfff4d9fc69a3fd7001c6da16b6c6932d9d829b3a0e3f36",
+    "src/rememtree/artifact_paths.py": "7f8d45f53b6a9df6083c981e4f9d9f9ab2daba0975d846648197b193141c7dbf",
+    "src/rememtree/baselines.py": "a1f30a86f684145c94aeaf0b9409acc3e9caec2fc10ae49e0f3eadfd73714413",
+    "src/rememtree/controller.py": "c609f73506d6738b0fb5c4a25a474a2c711a5e074747fd5dc5224dc9b73f8ef5",
+    "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+    "src/rememtree/diagnostics.py": "014b7083fcf56ed9ae11b32c77ecf7c73f8df718005961867a58fbe3eae655bd",
+    "src/rememtree/evaluate.py": "5997ef2d8cbb2a1919b37161bb67186c0f619273ed8a2646ce7d18b7f3fc74e9",
+    "src/rememtree/evaluate_baseline.py": "f52a1f488bdd8cfe63873c818e87b7f590b592134ad8480613de3277bd212085",
+    "src/rememtree/evaluate_foundation.py": "d44e17fc7e232ac8cb1596ed980c29f95e61e2d0a6f2acedf7f7814d0c677236",
+    "src/rememtree/executor.py": "86d79d6bf2e510375531a5b4d3598cefe772f1142b7966ef91dab5a53d73a0d6",
+    "src/rememtree/foundation.py": "03538fce1066cb87df11e4b0f36b9d75b74e6ca5c87a5811ea88981cf690121e",
+    "src/rememtree/model.py": "0fc85da1e50e3d31a054ac9d9da241f3f2a6fda24b127269ef3331889c5050e2",
+    "src/rememtree/plots.py": "f86a691ae999ffdf3ed656febc0342766240abc2d2d597dd3124c9d2bc87ac43",
+    "src/rememtree/train.py": "47d0e7e73c65ab066b977429bfdcf91e2fe18def45fc3f2c870448f57d2eb3fd",
+    "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+    "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d",
+    "scripts/profile_training_device.py": "d44490a6ac0e7740105e8da1cce3b92e2deba98b7e35ea3df24630db09681aec",
+    "scripts/run_suite.py": "479233e2e10b3b22dc46da0f7095eb3643a923f91345e89990e97d2138bb940c"
+  },
+  "dataset_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "initial_idle_snapshot": {
+    "utc": "2026-11-28T14:56:53.837900+00:00",
+    "experiment_processes": [],
+    "unreadable_process_count": 0,
+    "gpu_compute_query": {
+      "available": true,
+      "processes": [],
+      "reason": null
+    },
+    "coverage": "Known repository experiment entry points and all NVIDIA compute processes at job boundaries; ordinary OS load and activity between snapshots are not excluded."
+  },
+  "host": {
+    "platform": "Linux-5.15.0-97-generic-x86_64-with-glibc2.35",
+    "logical_cpus": 128,
+    "physical_cpus": 64,
+    "ram_bytes": 1081820200960
+  },
+  "order": "For repeat r rotate the four-condition list left by r mod 4; all child jobs are strictly sequential.",
+  "same_seed_every_repeat": true,
+  "primary_metric": "Full fresh-process wall seconds, not kernel throughput",
+  "debug_meaning": "debug changes autograd anomaly detection and CUDA_LAUNCH_BLOCKING. Deterministic algorithms, cuDNN determinism and CUBLAS workspace policy stay enabled in both modes.",
+  "test_policy": "Existing loader reads the complete CSV and constructs/checks split masks; no test forward pass, test loss, test checkpoint selection or test scoring is called.",
+  "scope": "One ETTh1 FullBasis candidate0 configuration only. Not a comparison with TimeMixer, all datasets, all sizes, or the NumPy CPU online executor."
+}
