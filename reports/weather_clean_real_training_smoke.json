@@ -1,0 +1,9 @@
+{
+  "dataset_hash": "76d3d74b2ab2c213681b078182d8699cb5cb0dc44ddf13760496dc86bc4f9731",
+  "missing_training_target_coordinates": 81,
+  "validation_reload_identical": true,
+  "sampled_missing_target_coordinates": 2,
+  "steps": 20,
+  "role": "debug",
+  "no_test_predictions": true
+}

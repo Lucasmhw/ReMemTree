@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import csv
+import hashlib
 import itertools
 import json
 import math
@@ -23,6 +24,47 @@ from verify_artifacts import verify_evaluation
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def evaluation_scope(spec,exclude_datasets=(),models=None,seeds=None):
+    """Explicit dataset-only restriction, preserving every remaining task axis.
+
+    None is the legacy complete scope and adds no fields or design files.
+    This helper never validates or filters a checkpoint registry: callers must
+    validate the original complete registry before selecting execution entries.
+    """
+    if isinstance(exclude_datasets,str):
+        raise ValueError('Excluded datasets must be a sequence of dataset names, not a string')
+    excluded=list(exclude_datasets)
+    if not excluded:
+        return None
+    if any(not isinstance(name,str) for name in excluded) or len(excluded)!=len(set(excluded)):
+        raise ValueError('Excluded dataset names must be unique strings')
+    unknown=set(excluded)-set(spec['datasets'])
+    if unknown:
+        raise ValueError(f'Unknown excluded datasets: {sorted(unknown)}')
+    included=[name for name in spec['datasets'] if name not in excluded]
+    if not included:
+        raise ValueError('Evaluation scope excludes all datasets')
+    return {'included_datasets':included,
+            'excluded_datasets':[name for name in spec['datasets'] if name in excluded],
+            'requested_scope':{'datasets':included,'horizons':list(spec['horizons']),
+                'models':list(spec['models'] if models is None else models),
+                'seeds':list(spec['seeds'] if seeds is None else seeds)},
+            'scope_rule':'Explicit dataset exclusions only; retain all declared tasks on the remaining axes',
+            'original_full_suite_completion_claimed':False}
+
+
+def save_scope_design(output,stem,scope,provenance):
+    """Supplement immutable original designs without changing their hashes."""
+    scope_id=hashlib.sha256(json.dumps(scope,sort_keys=True,separators=(',',':')).encode()).hexdigest()[:12]
+    path=Path(output)/f'{stem}_scope_{scope_id}.json'
+    design={'format_version':1,**scope,**provenance}
+    if path.exists() and read_json(path)!=design:
+        raise ValueError('Saved evaluation scope/provenance changed; use a new output directory')
+    if not path.exists():
+        save_json(path,design)
+    return path,scope_id
 
 
 def selection_score(summary):
@@ -280,7 +322,7 @@ def train_suite(spec,root):
     return registry
 
 
-def evaluate_suite(spec,root):
+def evaluate_suite(spec,root,exclude_datasets=()):
     from rememtree.evaluate import evaluate
     from rememtree.evaluate_baseline import evaluate_baseline
     root=Path(root)
@@ -290,6 +332,19 @@ def evaluate_suite(spec,root):
         raise ValueError('Training completion marker does not match the validated registry')
     if marker.get('registry_sha256',sha256(root/'checkpoint_registry.json'))!=sha256(root/'checkpoint_registry.json'):
         raise ValueError('Training completion registry hash mismatch')
+    scope=evaluation_scope(spec,exclude_datasets)
+    selected=registry if scope is None else [entry for entry in registry if entry['dataset'] in scope['included_datasets']]
+    scope_fields={}
+    completion_path=root/'suite_complete.json'
+    if scope is not None:
+        scope_path,scope_id=save_scope_design(root,'suite_evaluation',scope,
+            {'registry_sha256':sha256(root/'checkpoint_registry.json'),
+             'suite_spec_sha256':hashlib.sha256(json.dumps(spec,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+             'full_validated_training_checkpoint_count':len(registry),
+             'included_checkpoints':selected})
+        scope_fields={**scope,'scope_design_sha256':sha256(scope_path),
+                      'included_trained_checkpoint_count':len(selected)}
+        completion_path=root/f'suite_complete_scope_{scope_id}.json'
     evaluated=[]
     def evaluation_job(entry,folder,variant,role,overrides,function):
         expected={key:entry[key] for key in ('dataset','seed','horizon','checkpoint_sha256')}
@@ -297,7 +352,7 @@ def evaluate_suite(spec,root):
         validator=lambda:verify_evaluation(folder,expected,entry['checkpoint'],allow_running=True)
         completed_job(folder,'metrics.json',function,validator=validator)
         evaluated.append({'path':str(folder),'role':role,**validator()})
-    for entry in registry:
+    for entry in selected:
         checkpoint=entry['checkpoint']
         if sha256(checkpoint)!=entry['checkpoint_sha256']: raise ValueError('Checkpoint registry hash mismatch')
         prefix=f"{entry['dataset']}_D{entry['horizon']}_s{entry['seed']}"
@@ -329,12 +384,13 @@ def evaluate_suite(spec,root):
             folder=root/'benchmark'/prefix/entry['model']
             evaluation_job(entry,folder,entry['model'],'benchmark',{'suite_role':'benchmark'},
                 lambda:evaluate_baseline(checkpoint,folder,'test',{'suite_role':'benchmark'}))
-    save_json(root/'suite_complete.json',{'status':'complete','trained_checkpoint_count':len(registry),
+    save_json(completion_path,{'status':'complete' if scope is None else 'complete_requested_scope',
+        'trained_checkpoint_count':len(registry),
         'evaluation_count':sum(row['role']=='benchmark' for row in evaluated),
         'sensitivity_evaluation_count':sum(row['role']=='sensitivity' for row in evaluated),
         'heldout_predictions_checked':sum(row['predictions_checked'] for row in evaluated),
         'evaluations':evaluated,
-        'protocol':'fixed suite; training candidates selected exclusively on validation'})
+        'protocol':'fixed suite; training candidates selected exclusively on validation',**scope_fields})
 
 
 def main():
@@ -342,8 +398,13 @@ def main():
     parser.add_argument('--config',default='configs/suite.yaml')
     parser.add_argument('--output',default='results')
     parser.add_argument('--stage',choices=['all','train','evaluate'],default='all')
+    parser.add_argument('--exclude-evaluation-datasets',nargs='+',default=[],
+                        help='Explicit dataset exclusions for evaluation only; never filters training')
     args=parser.parse_args()
+    if args.stage=='train' and args.exclude_evaluation_datasets:
+        parser.error('--exclude-evaluation-datasets is not allowed with --stage train')
     spec=yaml.safe_load(Path(args.config).read_text(encoding='utf-8'))
+    evaluation_scope(spec,args.exclude_evaluation_datasets)
     root=Path(args.output);root.mkdir(parents=True,exist_ok=True)
     existing=root/'suite_config.json'
     if existing.exists() and json.loads(existing.read_text())!=spec:
@@ -353,6 +414,6 @@ def main():
     if not (root/'suite_environment.json').exists(): save_json(root/'suite_environment.json',environment())
     save_json(root/'suite_last_invocation_environment.json',environment())
     if args.stage in {'all','train'}: train_suite(spec,root)
-    if args.stage in {'all','evaluate'}: evaluate_suite(spec,root)
+    if args.stage in {'all','evaluate'}: evaluate_suite(spec,root,args.exclude_evaluation_datasets)
 
 if __name__=='__main__': main()

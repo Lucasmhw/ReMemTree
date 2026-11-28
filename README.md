@@ -122,6 +122,43 @@ python -m rememtree.data --datasets fred_fx8 --root data
 
 `illness` 是群体公共卫生监测数据，不是患者级医疗验证。患者级 PhysioNet 的扩展方案写在实验方案中，尚未执行的扩展不会被冒充为已完成实验。`electricity` 如果通过 `max_channels: 16` 使用子集，结果必须明确标成 16 通道子集，并保留实际列清单。
 
+五份原始快照的只读检查见 [数据质量审计](reports/data_quality_audit.json)。它们原文件均无空缺数值或无穷值；Weather 训练段有 81 个精确的 `-9999` 值、一个重复时间戳和一个 100 分钟间隔，验证与测试段没有这些记录。可核验的原气象站说明尚未明确当前快照中 `-9999` 的含义，因此报告保留其官方语义未知的记录。原主套件的 `weather` 已完整评估并保留，但对最终主报告已被用户指定的 `weather_clean` 协议替代；原结果只作为原始快照历史档案另存。这些值影响过其训练尺度，不能将旧成绩冒充清洗结果，也不能删除旧结果来隐藏差异。
+
+### 3.1 用户指定的 Weather 清洗扩展
+
+根据用户明确要求，新增独立 `weather_clean`：只把精确的 `-9999` 作为缺失观测处理，不删任何时间行，不覆盖原数据。当前派生文件保留全部 52,696 行，81 个缺失坐标全在训练段。尺度只由训练段真实有效值拟合；输入按时间向前填补，监督使用原始观测掩码，填补值不作为真实标签。验证/测试原单位真值不变且必须完整可见。具体损失归一化、整批无标签时的优化器行为、文件哈希和理论边界见 [WEATHER_CLEAN_PROTOCOL.md](docs/WEATHER_CLEAN_PROTOCOL.md)。
+
+```bash
+python -m rememtree.data --datasets weather_clean --root data
+python scripts/run_suite.py --config configs/weather_clean_suite.yaml --output results/weather_clean/main
+python scripts/run_suite.py --config configs/weather_clean_baselines_suite.yaml --output results/weather_clean/baselines
+python scripts/run_suite.py --config configs/weather_clean_full_basis_suite.yaml --output results/weather_clean/full_basis
+python scripts/run_foundation_suite.py --config configs/weather_clean_foundation_suite.yaml --output results/weather_clean/foundation --dependency-root third_party/foundation-deps-linux
+```
+
+清洗套件完整训练与选模验收后，控制器选择、同 checkpoint 执行消融和配对结构消融也使用清洗来源，分别保存在独立目录：
+
+```bash
+python scripts/run_control_selection.py --suite results/weather_clean/main --output results/weather_clean/control_main
+python scripts/run_control_selection.py --suite results/weather_clean/full_basis --output results/weather_clean/control_full_basis
+python scripts/run_ablations.py --suite results/weather_clean/main --output results/weather_clean/ablations
+python scripts/run_matched_basis.py --suite results/weather_clean/full_basis --output results/weather_clean/matched_basis
+```
+
+原 ReMemTree 清洗套件用 CPU，五个监督基线用 GPU；各方法仍是两个首种子学习率候选、三个训练种子、每次 300 步，合计 24 次训练。FullBasis 清洗套件仍使用原 CPU 四候选方案；Chronos 在 GPU 上执行两个固定零样本协议。它们分别保存结果，不覆写旧 Weather，命令存在也不表示这些新实验已经完成。设备拆分依据此前 debug 吞吐检查，不改变搜索规则；旧原版 Weather 用 GPU、新原版清洗用 CPU 的差异应保留披露。
+
+清洗会改变训练均值/标准差，因此新旧标准化 MSE 不可直接求改善百分比，不能混在同一排名或当作两份独立领域证据。清洗版主表比较清洗协议内部的方法；原快照另存历史记录。只有在核对相同日期、目标索引、列顺序和原单位真值后，才能另作旧新 `raw_mse` 对照，而且它反映的是清洗、重新拟合尺度、重训、重新选模及设备设置合在一起的变化，不是单独隔离清洗作用的因果实验。
+
+如果最终报告根目录同时包含旧 `weather` 与新 `weather_clean`，性能汇总、资源报告和主图应显式使用 `--exclude-datasets weather`。该过滤只决定展示范围，保留源路径、排除数量和用户指定清洗原因，不改写任何指标，也不按测试分数自动挑选数据版本：
+
+```bash
+python scripts/summarize_results.py --results results --output reports/final --comparison-scope forecast_task --exclude-datasets weather
+python scripts/compare_execution_costs.py --results results --output reports/final_execution_costs --exclude-datasets weather
+python -m rememtree.plots --results results --output figures/final --exclude-datasets weather --strict
+```
+
+默认排除名单为空，保留旧调用行为；未知数据集名会报错，防止拼写错误静默漏报。`--exclusion-reason` 可记录更具体的明确协议理由。验证与资源汇总仍审计被排除的 benchmark，独立 `verify_artifacts.py` 也继续全量核验旧档案；旧原快照的独立报告另存。如果输入根目录本来只含 `weather_clean`，无需也不应传入不存在的 `weather` 排除名。
+
 ## 4. 从一次 debug 训练到保存、重载、测试
 
 先查看 [configs/debug.yaml](configs/debug.yaml)。它只训练少量步数，目的在于检查完整路径。`debug: true` 打开异常梯度检测、有限数检查、确定性算法及同步 CUDA 调试；完整基准同样可以保留 debug 设置，耗时相应增加。`device: cuda` 要求可用的 CUDA PyTorch；没有 GPU 时先改为 `cpu`。
@@ -173,9 +210,11 @@ python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.p
 
 ## 5. 运行固定方案的真实数据套件
 
+原始套件的配置和档案身份保留如下；其中 `weather` 仅用于复现原始快照历史结果。最终主比较采用第 3.1 节的 `weather_clean` 独立训练，不能修改原套件的配置后复用旧注册表。
+
 ```bash
-python scripts/run_suite.py --config configs/suite.yaml --output results
-python scripts/run_suite.py --config configs/ecb_suite.yaml --output results_ecb
+python scripts/run_suite.py --config configs/suite.yaml --output results/main
+python scripts/run_suite.py --config configs/ecb_suite.yaml --output results/ecb
 ```
 
 该命令的工作清单由 [configs/suite.yaml](configs/suite.yaml) 给出，具体训练步数、种子、提前量、控制配置和比较方法均应先阅读配置。套件的真实完成情况以日志和 `metrics.json` 为准；命令存在不代表其中所有任务已经完成。结果汇总见 [RESULTS.md](RESULTS.md)。
@@ -185,8 +224,8 @@ python scripts/run_suite.py --config configs/ecb_suite.yaml --output results_ecb
 完成运行后可生成经产物审计的 CSV 和中文结果表。默认 `matched_inputs` 要求共同任务的输入窗口、实际上下文和裁剪一致；若将 FullBasis 的不同裁剪设置或 Chronos 的原始 512 步上下文放入同一性能表，必须显式使用 `forecast_task`。下面的目录应替换为实际套件输出目录；第二个命令的根目录应包含待比较的完整套件：
 
 ```bash
-python scripts/summarize_results.py --results results/main --output reports/main
-python scripts/summarize_results.py --results results --output reports/all --comparison-scope forecast_task
+python scripts/summarize_results.py --results results/main --output reports/raw_snapshot_main
+python scripts/summarize_results.py --results results --output reports/final --comparison-scope forecast_task --exclude-datasets weather
 ```
 
 两种模式都核验相同数据哈希、变量顺序、划分边界、训练均值/标准差、未裁剪的原始与标准化真值、预测起点、目标索引及目标日期。`forecast_task` 只放宽输入协议；报告逐项披露窗口、实际上下文、输入/标签裁剪、结构基与零样本预训练状态，因此是**预测任务性能比较，不是单独隔离架构影响的因果结论**。不同 clip 的有界 `total_objective` 只保留单运行审计值，不进入该模式的跨模型汇总；费用比只允许原 adaptive 与同 checkpoint、同配置、完整种子配对的执行对照。
@@ -194,18 +233,20 @@ python scripts/summarize_results.py --results results --output reports/all --com
 原版与 FullBasis 的 `adaptive/adaptive_tuned` 完整资源对照另用专门报告，分别配对各自同 checkpoint 的 `full_retain/uniform_4/uniform_16`：
 
 ```bash
-python scripts/compare_execution_costs.py --results results --output reports/execution_costs
+python scripts/compare_execution_costs.py --results results --output reports/final_execution_costs --exclude-datasets weather
 ```
 
 默认要求完整种子集合 `20261127 20261128 20261129`；其他预声明集合用 `--expected-seeds` 显式给出。程序逐文件核验真实预测、身份与账单，导出 `execution_cost_pairs.csv`、`execution_cost_report.json` 和 `EXECUTION_COSTS.md`。缺少任一种子或成本证据时保留原因，整组不做部分种子均值；不同 clip 不合并。控制器周期、学习率等执行策略设置允许不同，数据/标签、checkpoint、价格和计费定义必须相同。账单是完整声明范围内的数值代理，仍不是整机硬件成本。
 
 当前主套件的选择规则是：每个数据/提前量/方法仅在首个种子上比较两个学习率，以有界模型尺度验证 MSE 选胜者；首种子直接复用胜者 checkpoint，其他种子用选定学习率独立训练。这不是每个种子重新独立调参。选择报告保存全部候选和胜者；测试分数不参与选择。
 
-可另执行预先声明的控制器验证选择和执行消融。以下 `--suite` 指向上面实际采用的套件输出目录（若使用 `results/main` 则替换该参数）：
+可另执行预先声明的控制器验证选择和执行消融。以下 `--suite` 指向原主套件的注册表；原始 Weather 已有完整历史评估，后续执行范围显式排除它，并在独立清洗套件上补充对应实验。该排除只跳过指定数据集的执行，不修改原训练注册表、候选选择或已有产物：
 
 ```bash
-python scripts/run_control_selection.py --suite results --output results/controller_selection
-python scripts/run_ablations.py --suite results --output results/ablations
+python scripts/run_control_selection.py --suite results/main --output results/control_main --exclude-datasets weather
+python scripts/run_control_selection.py --suite results/ecb --output results/control_ecb
+python scripts/run_control_selection.py --suite results/full_basis_cpu --output results/control_full_basis --exclude-datasets weather
+python scripts/run_ablations.py --suite results/main --output results/ablations --exclude-datasets weather
 python scripts/run_suite.py --config configs/horizon_suite.yaml --output results/horizons
 ```
 
@@ -213,7 +254,7 @@ python scripts/run_suite.py --config configs/horizon_suite.yaml --output results
 
 消融共享同一 checkpoint，比较自适应、固定祖先闭合驻留子树、全驻留、统一回放和无修正参考；这是执行机制消融，不是每个变体重新训练。补充提前量配置对 ETTh1 的 `D=1/12` 采用预声明方法与种子，实际是否完成仍看结果档案。
 
-FullBasis 的四组搭配搜索与 TimeMixer 的两个学习率搜索并不等预算；窗口、clip、初始化、容量、验证尺度和控制器设置也可能不同。各自每次训练 300 步不能证明相同总算力。准确的预算表、三个种子的统计限制和允许结论见 [实验公平性审查](docs/EXPERIMENT_PLAN.md)。五个数据集实际覆盖四类广义领域，监督模型逐数据集重新训练，不是同一模型跨域零样本迁移。
+FullBasis 的四组搭配搜索与 TimeMixer 的两个学习率搜索并不等预算；窗口、clip、初始化、容量、验证尺度和控制器设置也可能不同。各自每次训练 300 步不能证明相同总算力。准确的预算表、三个种子的统计限制和允许结论见 [实验公平性审查](docs/EXPERIMENT_PLAN.md)。最终五个任务为 ETTh1、Exchange Rate、ILI、weather_clean 和 ECB FX8，实际覆盖四类广义领域；原 Weather 不额外计为第六个任务。监督模型逐数据集重新训练，不是同一模型跨域零样本迁移。
 
 FullBasis 正式运行现采用 [configs/full_basis_cpu_suite.yaml](configs/full_basis_cpu_suite.yaml)，独立从头输出到 `results/full_basis_cpu`。它与原 GPU 配置保持相同四候选、300 步和验证选择规则，仅改变执行设备与行政名称：
 
@@ -229,7 +270,7 @@ python scripts/run_suite.py --config configs/full_basis_cpu_suite.yaml --output 
 python scripts/run_matched_basis.py --suite results/full_basis_cpu --output results/matched_basis
 ```
 
-来源必须先通过完整训练与选模产物验收，但不要求先查看来源测试成绩。节点数、深度和幅度归一化会随基改变，因此这也不是孤立一个均值参数的实验；具体限制和配对字段见 [MATCHED_BASIS_ABLATION.md](docs/MATCHED_BASIS_ABLATION.md)。
+该命令是原五任务 CPU 套件的结构消融，若含原 `weather`，该部分也只归档而不进入最终主比较。清洗版本应另以 `--suite results/weather_clean/full_basis --output results/weather_clean/matched_basis` 运行，不能借用旧 Weather 的选模记录。来源必须先通过完整训练与选模产物验收，但不要求先查看来源测试成绩。节点数、深度和幅度归一化会随基改变，因此这也不是孤立一个均值参数的实验；具体限制和配对字段见 [MATCHED_BASIS_ABLATION.md](docs/MATCHED_BASIS_ABLATION.md)。
 
 正式论文建议每任务至少三个、优选五个独立种子，在相同时间索引上做成对比较。当前完成种子数、参数搜索量和数据覆盖由结果报告明确列出，不预先声称完成大规模验证。需要追加实验时另存配置版本，并保留旧结果身份和日志。
 
@@ -255,21 +296,23 @@ python -m pytest tests/test_timemixer.py -q
 python scripts/run_suite.py --config configs/timemixer_suite.yaml --output results/timemixer
 ```
 
-该追加套件覆盖 ETTh1、Exchange Rate、ILI、Weather、ECB FX8，每任务三个种子、两个首种子学习率候选、每次训练 300 步。以验证集选择学习率，之后沿用选定值训练其余种子；保留原套件配置与结果。前后向、不同批次起点隔离和 checkpoint 重载的单元检查使用明确标注的合成测试数据，**不代表真实数据的 TimeMixer 成绩已经完成**；实际训练与测试完成状态以套件日志、重载证据和 [RESULTS.md](RESULTS.md) 为准。
+该原始追加套件覆盖 ETTh1、Exchange Rate、ILI、原 Weather、ECB FX8，每任务三个种子、两个首种子学习率候选、每次训练 300 步。最终气象比较采用 `configs/weather_clean_baselines_suite.yaml` 内的 TimeMixer 独立训练；原 Weather 记录仅归档，不能与清洗结果混合。以验证集选择学习率，之后沿用选定值训练其余种子；保留原套件配置与结果。前后向、不同批次起点隔离和 checkpoint 重载的单元检查使用明确标注的合成测试数据，**不代表真实数据的 TimeMixer 成绩已经完成**；实际训练与测试完成状态以套件日志、重载证据和 [RESULTS.md](RESULTS.md) 为准。
 
 PADRE、AURA 等位于 [完整文献比较计划](docs/RELATED_BASELINES.md)，不在当前已支持入口里的方法不能当成已运行。最近邻适配需要独立验证，普通 SGD 不能冒充这些方法。
 
 官方 Chronos-2 另设固定权重的零样本比较，分别保留 `Chronos2ZS_matched32` 与 `Chronos2ZS_native_raw512` 两个名称。后者拥有更长、未经外部裁剪的原始上下文；两个协议都固定用中位数点预测，并不声称这是 MSE 最优的条件均值。外部预训练预算不等同于本任务 300 步训练，逐序列数据污染尚未排除。独立依赖、资产校验、单次入口及新增套件编排以 [FOUNDATION.md](docs/FOUNDATION.md) 为准；运行入口存在不表示两个协议的真实成绩已完成。
 
-在该文档所述的 Linux 隔离依赖已安装后，正式编排入口如下；它固定执行五数据集 × 两协议共十项推理任务，仅使用一个推理种子，不生成虚构训练重复：
+在该文档所述的 Linux 隔离依赖已安装后，当前编排将四个非气象任务与独立清洗任务分开保存。下面执行四数据集 × 两协议；第 3.1 节的清洗配置再执行两个协议，合计仍为五任务、十项推理。仅用一个推理种子，不生成虚构训练重复：
 
 ```bash
-python scripts/run_foundation_suite.py --config configs/foundation_suite.yaml --output results/foundation --dependency-root third_party/foundation-deps-linux
+python scripts/run_foundation_suite.py --config configs/foundation_nonweather_suite.yaml --output results/foundation_nonweather --dependency-root third_party/foundation-deps-linux
 ```
+
+原 `configs/foundation_suite.yaml` 的五任务设计保留用于追溯，其中原 Weather 已被清洗协议替代；不能把同一非气象任务的重复评估当成额外随机种子，也不要将不同配置指向已绑定另一配置的输出注册表。
 
 ## 7. 训练损失、评估尺度和资源账本
 
-`p` 是目标变量数，`y` 是标准化、裁剪后再除以 `sqrt(p)` 的训练标签，`ŷ` 是同尺度的预测，`θ` 是参与正则化的自由网络参数。训练最小化
+以下公式适用于目标坐标全部实际观测到的训练样本；`weather_clean` 的缺失坐标不参与监督，其有效坐标归一化与整批无标签规则见第 3.1 节和 [清洗协议](docs/WEATHER_CLEAN_PROTOCOL.md)。`p` 是目标变量数，`y` 是标准化、裁剪后再除以 `sqrt(p)` 的训练标签，`ŷ` 是同尺度的预测，`θ` 是参与正则化的自由网络参数。完整目标时训练最小化
 
 \[
 \mathcal L_{\mathrm{train}}=\operatorname{mean}_{\mathrm{batch,time}}\!\left[\sum_{j=1}^{p}(\hat y_j-y_j)^2\right]+\lambda_2\|\theta\|_2^2.
@@ -310,8 +353,8 @@ python scripts/run_foundation_suite.py --config configs/foundation_suite.yaml --
 
 ```bash
 python -m rememtree.diagnostics --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_adaptive --split test --sample-origins 12
-python -m rememtree.plots --results results --output figures --strict
-python -m rememtree.plots --results results --output figures_selected --only F11 F26 F37 F47 F48 F49 F50 --strict
+python -m rememtree.plots --results results --output figures --exclude-datasets weather --strict
+python -m rememtree.plots --results results --output figures_selected --only F11 F26 F37 F47 F48 F49 F50 --exclude-datasets weather --strict
 ```
 
 诊断输出 `theory_checks.csv`、`contraction_checks.csv`、`basis_checks.json` 和 `diagnostics_summary.json`。检查包括：固定方向的正交性与零和性、共同输入下的一步收缩、后缀恢复的状态误差、读出误差和改变单个节点时损失变化的数学上界。检查点按时间均匀选取，不按结果挑选。数学界基于实数算术，浮点检查使用明确容差；当前未做区间算术的计算机认证。

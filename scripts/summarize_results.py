@@ -86,15 +86,34 @@ def comparison_identity(path, metric, audit):
     return task_signature, input_signature, disclosure
 
 
-def summarize(results,output,comparison_scope='matched_inputs'):
+def summarize(results,output,comparison_scope='matched_inputs',exclude_datasets=(),exclusion_reason=''):
     if comparison_scope not in COMPARISON_SCOPES:
         raise ValueError(f'Unknown comparison scope: {comparison_scope}')
     rows=[];evidence=[];originals={};task_signatures={};original_protocols={}
     input_signatures={}
-    for path in sorted(Path(results).rglob('metrics.json')):
-        metric=json.loads(path.read_text(encoding='utf-8'))
+    records=[(path,json.loads(path.read_text(encoding='utf-8')))
+             for path in sorted(Path(results).rglob('metrics.json'))]
+    excluded=set((exclude_datasets,) if isinstance(exclude_datasets,str) else exclude_datasets)
+    available={metric.get('dataset') for _,metric in records}
+    if excluded-available:
+        raise ValueError(f'Unknown excluded dataset names: {sorted(excluded-available)}')
+    reason=exclusion_reason or (
+        'Explicit user-requested Weather cleaning protocol: retain original archives, present weather_clean; no score-based selection.'
+        if excluded=={'weather'} else 'Explicit caller-selected presentation scope; no automatic score-based selection.')
+    excluded_records=[{'dataset':metric['dataset'],'metrics':str(path.resolve()),
+        'metrics_sha256':sha256(path),'suite_role':metric.get('suite_role')}
+        for path,metric in records if metric.get('dataset') in excluded]
+    exclusion={'datasets':sorted(excluded),'reason':reason if excluded else '',
+        'run_count':len(excluded_records),'runs':excluded_records,
+        'benchmark_run_count':sum(row['suite_role']=='benchmark' for row in excluded_records),
+        'scope':'presentation only; original artifacts unchanged; benchmark artifacts still verified'}
+    excluded_audits=[]
+    for path,metric in records:
         if metric.get('suite_role')!='benchmark': continue
         audit=verify_evaluation(path)
+        if metric['dataset'] in excluded:
+            excluded_audits.append(audit)
+            continue
         task=(metric['dataset'],metric['horizon'])
         signature,inputs,disclosure=comparison_identity(path,metric,audit)
         if task in task_signatures and task_signatures[task]!=signature:
@@ -211,10 +230,22 @@ def summarize(results,output,comparison_scope='matched_inputs'):
                     'mean_paired_objective_ratio':value,'seeds':len(pair),'strictly_better_mean':value<1})
             else:vals.append('—')
         lines.append(f'| {dataset} (D={horizon}) | '+' | '.join(vals)+' |')
-    diagnostics=[]
+    if excluded:
+        lines[2:2]=[f"展示排除：{sorted(excluded)}；共 {len(excluded_records)} 个运行目录，其中 {len(excluded_audits)} 个 benchmark 仍完成审计。理由：{reason}",
+                    '这只是最终展示范围，未修改或删除原指标。完整排除源路径与哈希见 evidence_manifest.json。','']
+    diagnostics=[];excluded_diagnostics=[]
+    excluded_folders={Path(row['metrics']).parent for row in excluded_records}
     for path in sorted(Path(results).rglob('diagnostics_summary.json')):
+        data_manifest=path.parent/'data_manifest.json'
+        if (path.parent.resolve() in excluded_folders or
+            (excluded and data_manifest.is_file() and json.loads(data_manifest.read_text(encoding='utf-8')).get('dataset') in excluded)):
+            excluded_diagnostics.append(str(path.resolve()))
+            continue
         diagnostics.append({'path':str(path),'summary':json.loads(path.read_text())})
     save_json(output/'evidence_manifest.json',{'comparison_scope':comparison_scope,
+        'dataset_exclusion':exclusion,'excluded_benchmark_evaluations':excluded_audits,
+        'excluded_diagnostics':excluded_diagnostics,
+        'verified_benchmark_count_including_excluded':len(evidence)+len(excluded_audits),
         'primary_metric_scale':PRIMARY_SCALE,'evaluations':evidence,'paired_objective_comparisons':ratios,
         'unpaired_objective_comparisons':unpaired,
         'heldout_predictions_checked':sum(row['predictions_checked'] for row in evidence),
@@ -233,4 +264,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--results',default='results');p.add_argument('--output',default='reports')
     p.add_argument('--comparison-scope',choices=COMPARISON_SCOPES,default='matched_inputs',
                    help='forecast_task explicitly permits different input protocols after exact target/scaler matching')
-    a=p.parse_args();summarize(a.results,a.output,a.comparison_scope)
+    p.add_argument('--exclude-datasets',nargs='*',default=[],
+                   help='Explicit presentation-only scope, e.g. weather after user-requested weather_clean correction; originals still verified')
+    p.add_argument('--exclusion-reason',default='',help='Record the explicit protocol/user reason; never choose exclusions from scores')
+    a=p.parse_args();summarize(a.results,a.output,a.comparison_scope,a.exclude_datasets,a.exclusion_reason)

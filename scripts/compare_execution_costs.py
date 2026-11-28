@@ -232,17 +232,35 @@ def pair_row(dataset, horizon, family, model, reference, seed, first, second):
     return row, evidence
 
 
-def compare(results, output, expected_seeds=DEFAULT_SEEDS):
+def compare(results, output, expected_seeds=DEFAULT_SEEDS, exclude_datasets=(), exclusion_reason=''):
     seeds = tuple(int(seed) for seed in expected_seeds)
     if not seeds or len(set(seeds)) != len(seeds):
         raise ValueError('Expected seeds must be an explicit nonempty unique list')
     runs, audits = {}, []
+    records = [(path,read(path)) for path in sorted(Path(results).rglob('metrics.json'))]
+    excluded = set((exclude_datasets,) if isinstance(exclude_datasets,str) else exclude_datasets)
+    available = {metric.get('dataset') for _,metric in records}
+    if excluded-available:
+        raise ValueError(f'Unknown excluded dataset names: {sorted(excluded-available)}')
+    reason = exclusion_reason or (
+        'Explicit user-requested Weather cleaning protocol: retain original archives, present weather_clean; no score-based selection.'
+        if excluded=={'weather'} else 'Explicit caller-selected presentation scope; no automatic score-based selection.')
+    excluded_records = [{'dataset':metric['dataset'],'metrics':str(path.resolve()),
+        'metrics_sha256':sha256(path),'suite_role':metric.get('suite_role')}
+        for path,metric in records if metric.get('dataset') in excluded]
+    exclusion = {'datasets':sorted(excluded),'reason':reason if excluded else '',
+        'run_count':len(excluded_records),'runs':excluded_records,
+        'benchmark_run_count':sum(row['suite_role']=='benchmark' for row in excluded_records),
+        'scope':'presentation only; original artifacts unchanged; benchmark artifacts still verified'}
+    excluded_audits=[]
     known_models = {prefix + name for prefix in FAMILIES.values() for name in (*ADAPTIVE, *REFERENCES)}
-    for path in sorted(Path(results).rglob('metrics.json')):
-        metric = read(path)
+    for path,metric in records:
         if metric.get('suite_role') != 'benchmark':
             continue
         audit = verify_evaluation(path)
+        if metric['dataset'] in excluded:
+            excluded_audits.append(audit)
+            continue
         run = Run(path.parent, metric, audit, read(path.parent / 'data_manifest.json'))
         for key, value in [('lookback', run.manifest['lookback']), ('clip', run.manifest['scaler']['clip'])]:
             if key in metric['config'] and metric['config'][key] != value:
@@ -316,6 +334,8 @@ def compare(results, output, expected_seeds=DEFAULT_SEEDS):
     report = {
         'schema_version': 1, 'results_root': str(Path(results).resolve()),
         'expected_seeds': list(seeds), 'evaluations_verified': len(audits),
+        'dataset_exclusion':exclusion,'excluded_benchmark_evaluations':excluded_audits,
+        'evaluations_verified_including_excluded':len(audits)+len(excluded_audits),
         'noncomparison_models_verified': sorted({key[2] for key in runs if key[2] not in known_models}),
         'pair_rows': len(rows), 'matched_pair_rows': sum(row['status'] == 'paired' for row in rows),
         'complete_groups': sum(group['complete'] for group in groups), 'groups': groups,
@@ -344,6 +364,9 @@ def compare(results, output, expected_seeds=DEFAULT_SEEDS):
     ]
     def fmt(value):
         return '—' if value is None else f'{value:.6g}'
+    if excluded:
+        lines[2:2]=[f"展示排除：{sorted(excluded)}；{len(excluded_records)} 个运行目录，含 {len(excluded_audits)} 个仍已核验的 benchmark。理由：{reason}",
+                    '原数据与指标不修改；完整排除路径和哈希保留在 execution_cost_report.json。','']
     for group in groups:
         stat = group['aggregation'] or {}
         columns = [f"{group['dataset']} / {group['horizon']}", group['model'], group['reference'],
@@ -364,5 +387,8 @@ if __name__ == '__main__':
     parser.add_argument('--results', default='results')
     parser.add_argument('--output', default='reports/execution_costs')
     parser.add_argument('--expected-seeds', nargs='+', type=int, default=list(DEFAULT_SEEDS))
+    parser.add_argument('--exclude-datasets',nargs='*',default=[],
+                        help='Explicit presentation-only dataset exclusions; old benchmark artifacts remain verified')
+    parser.add_argument('--exclusion-reason',default='',help='Record the user/protocol reason; no automatic score-based selection')
     args = parser.parse_args()
-    compare(args.results, args.output, args.expected_seeds)
+    compare(args.results, args.output, args.expected_seeds, args.exclude_datasets, args.exclusion_reason)

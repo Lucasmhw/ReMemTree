@@ -1,0 +1,23 @@
+# Same frozen foundation protocols; Weather is separately rerun as weather_clean.
+name: chronos2_zero_shot_nonweather_v1
+datasets: [etth1, exchange_rate, illness, ecb_fx8]
+horizon: 4
+seed: 20261127
+protocols: [matched32, native_raw512]
+pins:
+  source_commit: 1224fafa91e1ecd6674f5204066b159e40b5e4a1
+  model_revision: 29ec3766d36d6f73f0696f85560a422f50e8498c
+  weights_sha256: ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42
+defaults:
+  data_root: data
+  split: ratio
+  lookback: 32
+  clip: 3.0
+  suite_role: benchmark
+  device: cuda
+  debug: true
+  threads: 1
+  foundation_dtype: float32
+  foundation_batch_origins: 8
+  foundation_max_batch_series: 128
+  foundation_dependency_root: third_party/foundation-deps-linux

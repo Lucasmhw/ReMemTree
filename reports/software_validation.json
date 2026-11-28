@@ -1,18 +1,85 @@
 {
   "date": "2026-11-28",
-  "source_commit": "0e810f4a9fd4c707a6643a48d11e476359ff8a2a",
-  "local_tests": {
-    "passed": 88,
-    "official_model_subtests_passed": 5
+  "implementation_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
+  "full_suite_source_commit": "30274bad401bcb4643ed910b8b43ddb03760d134",
+  "local_full_suite": {
+    "passed": 175,
+    "skipped": 1,
+    "subtests_passed": 24,
+    "seconds": 88.46,
+    "log": "reports/pytest_local.txt",
+    "skip_reason": "Windows host cannot create the directory symlink used by one path-security test"
   },
-  "server_tests": {
-    "passed": 88,
-    "official_model_subtests_passed": 5
+  "server_full_suite": {
+    "passed": 174,
+    "skipped": 2,
+    "subtests_passed": 24,
+    "seconds": 27.08,
+    "log": "reports/pytest_server.txt",
+    "skip_reason": "Two optional checks require separately generated local ILI debug artifacts that were not copied into server results; real official-weight tests ran on the server"
+  },
+  "fixture_only_followup": {
+    "passed": 7,
+    "skipped": 1,
+    "file": "tests/test_artifact_paths.py",
+    "reason": "Make nonexistent source path independent of /root access; predictor/auditor semantics unchanged"
   },
   "github_actions": {
-    "run_id": 46141066784,
+    "run_id": 46146337964,
     "conclusion": "success",
-    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46141066784"
+    "source_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
+    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46146337964"
   },
-  "note": "This snapshot verifies software behavior; real experiment completion is recorded separately."
+  "prior_failed_ci": {
+    "run_id": 46145819701,
+    "reason": "Two test fixtures attempted to stat an inaccessible /root directory as an unprivileged Linux runner; fixed by changing only the fictitious missing-path fixture"
+  },
+  "pretest_local_server_source_match": {
+    "files_checked": 61,
+    "identical": true,
+    "scope": "Before the CI-only fixture path change; both hosts then received that same test-only fix."
+  },
+  "real_portability_smoke": "reports/local_checkpoint_portability.json",
+  "real_foundation_cuda_smoke": "reports/foundation_gpu_smoke.json",
+  "initial_snapshot": {
+    "date": "2026-11-28",
+    "source_commit": "0e810f4a9fd4c707a6643a48d11e476359ff8a2a",
+    "local_tests": {
+      "passed": 88,
+      "official_model_subtests_passed": 5
+    },
+    "server_tests": {
+      "passed": 88,
+      "official_model_subtests_passed": 5
+    },
+    "github_actions": {
+      "run_id": 46141066784,
+      "conclusion": "success",
+      "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46141066784"
+    },
+    "note": "This snapshot verifies software behavior; real experiment completion is recorded separately."
+  },
+  "note": "Software verification and exact reload checks are separate from benchmark completion, forecasting superiority, and formal proofs.",
+  "weather_clean_validation": {
+    "source_identity": "see final reports/source_manifest.json for exact file hashes",
+    "local_full_suite": {
+      "passed": 221,
+      "skipped": 1,
+      "subtests_passed": 24,
+      "seconds": 108.45,
+      "log": "reports/pytest_local_weather_clean_final.txt",
+      "skip_reason": "Windows directory symlink permission"
+    },
+    "real_smoke": "reports/weather_clean_real_training_smoke.json",
+    "data_audit": "reports/weather_clean_data_verification.json",
+    "scope": "Missing-training-label handling and explicit raw-Weather exclusion; does not assert benchmark superiority",
+    "server_full_suite": {
+      "passed": 220,
+      "skipped": 2,
+      "subtests_passed": 24,
+      "seconds": 30.83,
+      "log": "reports/pytest_server_weather_clean_final.txt",
+      "skip_reason": "Two optional tests depend on local ILI debug artifacts absent on server; real-weight checks ran"
+    }
+  }
 }

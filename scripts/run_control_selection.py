@@ -9,7 +9,7 @@ from pathlib import Path
 
 from rememtree.evaluate import evaluate
 from rememtree.utils import save_json, sha256
-from run_suite import completed_job, read_json, validate_registry
+from run_suite import completed_job, read_json, validate_registry, evaluation_scope, save_scope_design
 from verify_artifacts import verify_evaluation
 
 
@@ -17,17 +17,19 @@ CANDIDATES = [{'epoch_blocks':epoch, 'eta':eta, 'epsilon':.1}
               for epoch in (8,128) for eta in (.01,.05)]
 
 
-def run(suite, output):
+def run(suite, output, exclude_datasets=()):
     suite, output = Path(suite), Path(output)
     spec = read_json(suite/'suite_config.json')
     method_name=spec.get('method_prefix','')+'adaptive_tuned'
     registry = validate_registry(spec, read_json(suite/'checkpoint_registry.json'), suite)
-    selected = [entry for entry in registry if entry['model']=='ReMemTree']
-    if not selected:
+    original_selected = [entry for entry in registry if entry['model']=='ReMemTree']
+    if not original_selected:
         raise ValueError('No preregistered ReMemTree checkpoints for controller selection')
+    scope=evaluation_scope(spec,exclude_datasets,models=['ReMemTree'])
+    selected=original_selected if scope is None else [entry for entry in original_selected if entry['dataset'] in scope['included_datasets']]
     design = {
         'format_version':1, 'candidates':CANDIDATES, 'base_controller':spec.get('controller',{}),
-        'checkpoints':selected, 'suite_config_sha256':sha256(suite/'suite_config.json'),
+        'checkpoints':original_selected, 'suite_config_sha256':sha256(suite/'suite_config.json'),
         'registry_sha256':sha256(suite/'checkpoint_registry.json'),
         'metric':'validation bounded sum-squared loss plus declared complete numeric-payload/work proxy cost',
         'seed_policy':'select using first preregistered seed; apply identical chosen controls to every seed',
@@ -38,6 +40,14 @@ def run(suite, output):
     if design_path.exists() and read_json(design_path) != design:
         raise ValueError('Controller-selection design changed; use a new output directory')
     if not design_path.exists(): save_json(design_path,design)
+    scope_fields={}
+    completion_path=output/'controller_selection_complete.json'
+    if scope is not None:
+        scope_path,scope_id=save_scope_design(output,'controller_selection_design',scope,
+            {'original_design_sha256':sha256(design_path),'included_checkpoints':selected,
+             'full_validated_training_checkpoint_count':len(registry)})
+        scope_fields={**scope,'scope_design_sha256':sha256(scope_path)}
+        completion_path=output/f'controller_selection_complete_scope_{scope_id}.json'
     tasks = sorted({(entry['dataset'],entry['horizon']) for entry in selected})
     validations, tests = [], []
     for dataset, horizon in tasks:
@@ -91,11 +101,11 @@ def run(suite, output):
             validator = lambda:verify_evaluation(folder,expected,entry['checkpoint'],allow_running=True)
             completed_job(folder,'metrics.json',evaluate_selected,validator=validator)
             tests.append(validator())
-    report = {'status':'complete','design_sha256':sha256(design_path),
+    report = {'status':'complete' if scope is None else 'complete_requested_scope','design_sha256':sha256(design_path),
               'validation_evaluation_count':len(validations),'test_evaluation_count':len(tests),
               'heldout_predictions_checked':sum(row['predictions_checked'] for row in [*validations,*tests]),
-              'validation_evaluations':validations,'test_evaluations':tests}
-    save_json(output/'controller_selection_complete.json',report)
+              'validation_evaluations':validations,'test_evaluations':tests,**scope_fields}
+    save_json(completion_path,report)
     return report
 
 
@@ -103,5 +113,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--suite',default='results/main')
     parser.add_argument('--output',default='results/controller_selection')
+    parser.add_argument('--exclude-datasets',nargs='+',default=[],help='Explicit evaluation-only dataset exclusions')
     args = parser.parse_args()
-    run(args.suite,args.output)
+    run(args.suite,args.output,args.exclude_datasets)

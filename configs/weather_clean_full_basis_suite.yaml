@@ -1,0 +1,38 @@
+# Same four FullBasis CPU candidates; only a distinct cleaned dataset/suite identity.
+name: weather_clean_full_basis_cpu_v1
+method_prefix: FullBasis/
+datasets: [weather_clean]
+horizons: [4]
+seeds: [20261127, 20261128, 20261129]
+models: [ReMemTree]
+training_candidates:
+  - {lookback: 32, feature_dim: 8, state_dim: 32, clip: 3.0, r_b: 3.0, r_c: 1.0, ridge: 0.1, lr: 0.001}
+  - {lookback: 64, feature_dim: 16, state_dim: 32, clip: 6.0, r_b: 6.0, r_c: 2.0, ridge: 1.0, lr: 0.001}
+  - {lookback: 64, feature_dim: 16, state_dim: 64, clip: 6.0, r_b: 6.0, r_c: 2.0, ridge: 1.0, lr: 0.0003}
+  - {lookback: 96, feature_dim: 16, state_dim: 64, clip: 6.0, r_b: 6.0, r_c: 1.0, ridge: 10.0, lr: 0.001}
+
+defaults:
+  data_root: data
+  split: ratio
+  basis: complete
+  zero_readout_init: true
+  selection_metric: standardized_unclipped_mse
+  burn_in: 32
+  score_length: 16
+  batch_size: 16
+  steps: 300
+  validate_every: 25
+  l2: 0.00001
+  device: cpu
+  debug: true
+  threads: 1
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 128
+  eta: 0.01
+  epsilon: 0.1
+  lambda_M: 0.000001
+  lambda_C: 0.00000001
+variants: [adaptive, full_retain, uniform_4, uniform_16, base, persistence_raw]
+sensitivity: {}

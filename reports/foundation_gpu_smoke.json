@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "real_dataset": "illness",
+  "debug_only": true,
+  "origins_checked": 4,
+  "all_quantiles_identical": true,
+  "point_shape": [
+    4,
+    7
+  ],
+  "quantile_shape": [
+    4,
+    7,
+    21
+  ],
+  "weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+}

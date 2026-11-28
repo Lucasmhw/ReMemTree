@@ -27,6 +27,7 @@ import torch
 from torch import nn
 
 from .data import load_dataset
+from .train import training_label_mask, require_observed_heldout
 from .utils import seed_everything, save_json, sha256, environment, CSVLogger
 
 
@@ -306,6 +307,24 @@ def predict_baseline(model: TSLibBaseline, segment, batchsize: int = 128) -> np.
     return result
 
 
+def baseline_supervised_mse(prediction, target, label_mask=None):
+    """Mean error over observed coordinates; missing targets are never truth.
+
+    Empty batches contribute differentiable zero, with any explicit L2 kept
+    separate by train_baseline. The all-observed reduction is unchanged.
+    """
+    if prediction.shape!=target.shape:
+        raise ValueError('Prediction and target shapes differ')
+    if label_mask is not None:
+        if label_mask.shape!=target.shape or label_mask.dtype!=torch.bool:
+            raise ValueError('Training label_mask must be boolean and match targets')
+        if not bool(label_mask.all()):
+            if not bool(label_mask.any()):
+                return prediction.reshape(-1)[:0].sum()
+            return (prediction[label_mask]-target[label_mask]).square().mean()
+    return (prediction-target).square().mean()
+
+
 def train_baseline(config: dict, output) -> Path:
     """Train on train only, select on validation, save and independently reload.
 
@@ -327,11 +346,24 @@ def train_baseline(config: dict, output) -> Path:
         config.get("split", "ratio"),
     )
     train_segment, validation_segment = segments["train"], segments["val"]
+    require_observed_heldout(validation_segment)
+    require_observed_heldout(segments['test'])
     model = build_baseline(config, data_info["p"])
     device = config.get("device", "cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
     x = torch.as_tensor(segment_sequences(train_segment), device=device)
     y = torch.as_tensor(train_segment.y[train_segment.horizon:], dtype=torch.float32, device=device)
+    label_mask=training_label_mask(train_segment)
+    target_mask=None if label_mask is None else torch.as_tensor(label_mask,dtype=torch.bool,device=device)
+    missing_info={} if label_mask is None else {'missing_label_training':{
+        'mask_alignment':'actual observation at origin + horizon; input imputation is not a label',
+        'missing_target_coordinates':int((~label_mask).sum()),
+        'all_missing_target_vectors':int((~label_mask.any(-1)).sum()),
+        'loss_normalization':'mean squared error over all observed target coordinates in the batch',
+        'all_missing_batch':'differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters'}}
+    sampled_empty_vectors=0
+    sampled_empty_batches=0
+    sampled_missing_coordinates=0
     batchsize = int(config.get("baseline_batch_size", config.get("batch_size", 64)))
     steps, check_every = int(config.get("steps", 400)), int(config.get("validate_every", 50))
     if steps < 1 or check_every < 1 or batchsize < 1:
@@ -362,7 +394,13 @@ def train_baseline(config: dict, output) -> Path:
             optimizer.zero_grad(set_to_none=True)
             with torch.autograd.set_detect_anomaly(bool(config.get("debug", True))):
                 prediction = model(x[indices])
-                mse = (prediction - y[indices]).square().mean()
+                scored_mask=None if target_mask is None else target_mask[indices]
+                mse = baseline_supervised_mse(prediction,y[indices],scored_mask)
+                if scored_mask is not None:
+                    nonempty=scored_mask.any(-1)
+                    sampled_missing_coordinates+=int((~scored_mask).sum().item())
+                    sampled_empty_vectors+=int((~nonempty).sum().item())
+                    sampled_empty_batches+=int(not bool(nonempty.any()))
                 loss = mse
                 if baseline_l2:
                     loss = loss + baseline_l2 * sum(parameter.square().sum() for parameter in model.parameters())
@@ -397,7 +435,7 @@ def train_baseline(config: dict, output) -> Path:
                         "rng_torch": torch.random.get_rng_state(),
                         "rng_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
                         "rng_window_json": json.dumps(rngs[1].bit_generator.state),
-                        "environment": environment(),
+                        "environment": environment(),**missing_info,
                     }
                     torch.save(payload, checkpoint)
             logger.write(row)
@@ -423,10 +461,14 @@ def train_baseline(config: dict, output) -> Path:
         "checkpoint_sha256": sha256(checkpoint), "parameters": sum(p.numel() for p in model.parameters()),
         "training_examples_presented": steps * batchsize,
         "training_input_values_presented": steps * batchsize * model.lookback * model.p,
-        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "criterion": ("observed-coordinate MSE + explicit baseline_l2 * parameter square sum" if label_mask is not None
+                      else "per-coordinate MSE + explicit baseline_l2 * parameter square sum"),
         "baseline_l2": baseline_l2, "upstream_commit": TSLIB_COMMIT,
         "evaluation_batch_size": 1 if model.baseline_name == "TimesNet" else int(config.get("eval_batch_size", 128)),
-        "protocol": PROTOCOL,
+        "protocol": PROTOCOL,**missing_info,
+        **({'sampled_all_missing_target_vectors':sampled_empty_vectors,
+            'sampled_all_missing_batches':sampled_empty_batches,
+            'sampled_missing_target_coordinates':sampled_missing_coordinates} if label_mask is not None else {}),
     })
     return checkpoint
 

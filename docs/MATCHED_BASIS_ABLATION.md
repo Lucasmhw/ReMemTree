@@ -17,8 +17,18 @@
 从仓库根目录运行：
 
 ```powershell
-python scripts/run_matched_basis.py --suite results/full_basis --output results/matched_basis
+python scripts/run_matched_basis.py --suite results/full_basis_cpu --output results/matched_basis
 ```
+
+原五任务的正式来源是 `results/full_basis_cpu`；旧 GPU `results/full_basis` 已由 `suite_superseded.json` 标为被替代的执行试验，不可混入或充当正式来源。请显式给出 `--suite`，不要依赖旧默认值。
+
+清洗气象必须采用独立训练/选模来源：
+
+```powershell
+python scripts/run_matched_basis.py --suite results/weather_clean/full_basis --output results/weather_clean/matched_basis
+```
+
+原 CPU 五任务来源若产生原 `weather` 消融，它也只属于历史档案，不进入最终清洗任务主报告；不能把它改名为 `weather_clean`。该脚本当前按来源注册表处理所有任务，不提供按数据集过滤参数。
 
 来源必须有完整的 `training_complete.json`、registry、全部候选训练证据及选择记录。无需来源已经产生测试分数；脚本不读取来源测试指标，也不据此决定训练或评估配置。输出目录必须与来源分离，不能嵌套在来源目录中，也不能包含来源目录。
 
@@ -43,4 +53,4 @@ python scripts/run_matched_basis.py --suite results/full_basis --output results/
 
 由于每对模型使用同一个 clip 和同一预处理，模型尺度误差与原 total_objective 在对内具有相同目标语义。不同数据集或不同配对设置的成本仍需按声明价格和实现范围解释；该结果不能证明完整硬件成本优势或方法达到 SOTA。
 
-本轮仅执行 `tests/test_matched_basis.py` 的微型 CPU 合成夹具测试，不启动服务器实验任务。测试覆盖真实小规模从头训练、首 seed 限制、配置匹配、来源保持不变、完整重载验收、完成作业复用和哈希/缺失证据拒绝。
+`tests/test_matched_basis.py` 的微型 CPU 合成夹具测试用于软件验证，不是正式真实数据成绩。实际服务器执行与完成状态以独立产物和最终报告为准；本文不预报完成或结果方向。测试覆盖真实小规模从头训练、首 seed 限制、配置匹配、来源保持不变、完整重载验收、完成作业复用和哈希/缺失证据拒绝。

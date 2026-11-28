@@ -1,0 +1,22 @@
+{
+  "records": {
+    "ReMemTree-FullBasis": {
+      "device": "cpu",
+      "steps": 20,
+      "training_seconds_including_validation_and_reload": 3.1803312972187996,
+      "directory": "results/hardware_debug/etth1_cpu20",
+      "role": "debug",
+      "test_predictions_used": false
+    },
+    "TimeMixer": {
+      "device": "cpu",
+      "steps": 20,
+      "training_seconds_including_validation_and_reload": 73.15668933838606,
+      "directory": "results/hardware_debug/timemixer_cpu20",
+      "role": "debug",
+      "test_predictions_used": false
+    }
+  },
+  "decision": "Run the complete independent FullBasis suite on CPU; keep TimeMixer on GPU. No test scores used.",
+  "warning": "Probes ran while other training jobs were active; this is an operational device choice, not a fair published throughput benchmark."
+}

@@ -1,0 +1,50 @@
+# Same prior supervised baseline settings, separated to retain GPU execution.
+name: weather_clean_baselines_gpu_v1
+datasets: [weather_clean]
+horizons: [4]
+seeds: [20261127, 20261128, 20261129]
+models: [DLinear, PatchTST, iTransformer, TSMixer, TimeMixer]
+training_candidates:
+  - {lr: 0.001}
+  - {lr: 0.0003}
+
+defaults:
+  data_root: data
+  split: ratio
+  lookback: 32
+  feature_dim: 8
+  state_dim: 32
+  burn_in: 32
+  score_length: 16
+  batch_size: 16
+  baseline_batch_size: 256
+  steps: 300
+  validate_every: 50
+  l2: 0.00001
+  ridge: 0.001
+  clip: 3.0
+  r_b: 3.0
+  r_c: 6.0
+  device: cuda
+  debug: true
+  threads: 1
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 8
+  lambda_M: 0.000001
+  lambda_C: 0.00000001
+  d_model: 64
+  d_ff: 128
+  e_layers: 2
+  n_heads: 4
+  dropout: 0.1
+  decomp_method: moving_avg
+  moving_avg: 25
+  down_sampling_method: avg
+  down_sampling_layers: 3
+  down_sampling_window: 2
+  channel_independence: 1
+  use_norm: 1
+variants: [adaptive, full_retain, uniform_4, uniform_16, base, persistence, persistence_raw]
+sensitivity: {}

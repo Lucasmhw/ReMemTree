@@ -15,7 +15,7 @@ import time
 import numpy as np
 
 from .data import Scaler, Segment, load_dataset
-from .train import checkpoint_load
+from .train import checkpoint_load, require_observed_heldout
 from .tree import replay_lengths
 from .utils import save_json, sha256
 
@@ -55,10 +55,13 @@ def generate_theory_checks(checkpoint, segment: Segment, output_dir,
     Input ``segment`` must use the same frozen preprocessing as the checkpoint.
     The caller supplies the actual evaluation segment; no datasets are generated
     or substituted by this function. Samples are evenly spaced by time, not
-    selected for favorable errors.
+    selected for favorable errors. Forecast targets must all be genuinely
+    observed: input-only filling cannot serve as truth in loss diagnostics.
+    Missing flags before the first target row do not invalidate state checks.
     """
     if isinstance(sample_origins, bool) or int(sample_origins) != sample_origins or sample_origins < 1:
         raise ValueError("sample_origins must be a positive integer")
+    require_observed_heldout(segment)
     start_time = time.perf_counter()
     checkpoint, output_dir = Path(checkpoint), Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

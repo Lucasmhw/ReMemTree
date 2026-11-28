@@ -13,12 +13,82 @@ from .model import ModelConfig, ReMemTree
 from .utils import seed_everything, save_json, sha256, environment, CSVLogger
 
 
-def fit_ridge(x, y, regularization):
-    """Unprojected SUM squared loss + lambda||weight||_F^2, intercept penalized too."""
+def fit_ridge(x, y, regularization, label_mask=None):
+    """SUM squared loss + lambda||weight||_F^2, with a penalized intercept.
+
+    A missing target is excluded only from its output's regression. Columns
+    with identical observation patterns share one Gram solve. The fully
+    observed branch retains the original operation order bit for bit.
+    """
     design=np.concatenate([x,np.ones((len(x),1))],axis=1)
+    if label_mask is not None:
+        label_mask=np.asarray(label_mask)
+        if label_mask.shape!=y.shape or label_mask.dtype!=np.bool_:
+            raise ValueError('Ridge label_mask must be boolean and match targets')
+        if not label_mask.all():
+            if not label_mask.any(axis=0).all():
+                raise ValueError('Cannot fit ridge output with no observed training labels')
+            groups={}
+            for column in range(y.shape[1]):
+                groups.setdefault(np.packbits(label_mask[:,column]).tobytes(),[]).append(column)
+            weights=np.empty((y.shape[1],design.shape[1]),dtype=np.float64)
+            for columns in groups.values():
+                rows=label_mask[:,columns[0]]
+                observed_design=design[rows]
+                gram=observed_design.T@observed_design
+                gram.flat[::len(gram)+1]+=regularization
+                weights[columns]=np.linalg.solve(gram,observed_design.T@y[np.ix_(rows,columns)]).T
+            return weights
     gram=design.T@design
     gram.flat[::len(gram)+1]+=regularization
     return np.linalg.solve(gram,design.T@y).T
+
+
+def remem_supervised_loss(prediction, target, label_mask=None):
+    """Return (sum-per-vector objective, per-vector coordinate-average MSE).
+
+    For p outputs and n observed targets in a vector, its contribution is
+    (p/n) * observed SSE. Average only vectors with n > 0. An all-missing
+    batch contributes differentiable zero; the caller's L2 remains separate.
+    All-observed calls execute exactly the historical two reductions.
+    """
+    if prediction.shape!=target.shape:
+        raise ValueError('Prediction and target shapes differ')
+    if label_mask is not None:
+        if label_mask.shape!=target.shape or label_mask.dtype!=torch.bool:
+            raise ValueError('Training label_mask must be boolean and match targets')
+        if not bool(label_mask.all()):
+            counts=label_mask.sum(-1)
+            nonempty=counts>0
+            if not bool(nonempty.any()):
+                zero=prediction.reshape(-1)[:0].sum()
+                return zero,zero
+            # Mask BEFORE squaring: even a NaN/Inf missing placeholder must
+            # contribute neither a numerical value nor a gradient.
+            error=torch.where(label_mask,prediction-target,torch.zeros_like(prediction))
+            supervised=(error.square().sum(-1)[nonempty]*(prediction.shape[-1]/counts[nonempty])).mean()
+            return supervised,supervised/prediction.shape[-1]
+    mse=(prediction-target).square().mean()
+    supervised=(prediction-target).square().sum(-1).mean()
+    return supervised,mse
+
+
+def training_label_mask(segment):
+    """Align actual-observation flags to forecast labels at origin + horizon."""
+    observed=getattr(segment,'label_mask',None)
+    if observed is None:
+        return None
+    observed=np.asarray(observed)
+    if observed.dtype!=np.bool_ or observed.shape!=segment.y.shape:
+        raise ValueError('Segment label_mask must be boolean and match y')
+    targets=observed[segment.horizon:]
+    return None if targets.all() else targets
+
+
+def require_observed_heldout(segment):
+    """Filled input values must never silently stand in for held-out truth."""
+    if training_label_mask(segment) is not None:
+        raise ValueError(f'{segment.name} contains missing held-out labels; masked evaluation is unsupported')
 
 
 def dense_predict(model, segment):
@@ -54,6 +124,8 @@ def train(config, output):
         config.get('lookback',32),config['horizon'],config.get('clip',3.0),config.get('max_channels'),
         config.get('split','ratio'))
     train_seg,val_seg=segments['train'],segments['val']
+    require_observed_heldout(val_seg)
+    require_observed_heldout(segments['test'])
     model_cfg=ModelConfig(p=data_info['p'],lookback=config.get('lookback',32),
         feature_dim=config.get('feature_dim',8),state_dim=config.get('state_dim',32),
         kappa=config.get('kappa',0.5),alpha_min=config.get('alpha_min',.05),
@@ -69,9 +141,21 @@ def train(config, output):
         model.zero_readout()
     x=train_seg.inputs()[:train_seg.n_origins]
     y=train_seg.y[train_seg.horizon:]
-    model.set_base(fit_ridge(x,y,config.get('ridge',1e-3)))
+    label_mask=training_label_mask(train_seg)
+    model.set_base(fit_ridge(x,y,config.get('ridge',1e-3),label_mask))
     tx=torch.as_tensor(x,dtype=torch.float32,device=device)
     ty=torch.as_tensor(y,dtype=torch.float32,device=device)
+    target_mask=None if label_mask is None else torch.as_tensor(label_mask,dtype=torch.bool,device=device)
+    missing_info={} if label_mask is None else {'missing_label_training':{
+        'mask_alignment':'actual observation at origin + horizon; input imputation is not a label',
+        'missing_target_coordinates':int((~label_mask).sum()),
+        'all_missing_target_vectors':int((~label_mask.any(-1)).sum()),
+        'ridge_normalization':'per output: sum of observed squared errors + ridge * penalized weights including intercept',
+        'loss_normalization':'mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p',
+        'all_missing_batch':'differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters'}}
+    sampled_empty_vectors=0
+    sampled_empty_batches=0
+    sampled_missing_coordinates=0
     burn=int(config.get('burn_in',64))
     score=int(config.get('score_length',32))
     length=burn+score
@@ -100,8 +184,13 @@ def train(config, output):
         with torch.autograd.set_detect_anomaly(bool(config.get('debug',True))):
             prediction=model.forward_window(tx[indices],burn)
             target=ty[indices[:,burn:]]
-            mse=(prediction-target).square().mean()
-            supervised=(prediction-target).square().sum(-1).mean()
+            scored_mask=None if target_mask is None else target_mask[indices[:,burn:]]
+            supervised,mse=remem_supervised_loss(prediction,target,scored_mask)
+            if scored_mask is not None:
+                nonempty=scored_mask.any(-1)
+                sampled_missing_coordinates+=int((~scored_mask).sum().item())
+                sampled_empty_vectors+=int((~nonempty).sum().item())
+                sampled_empty_batches+=int(not bool(nonempty.any()))
             loss=supervised+config.get('l2',1e-5)*model.free_parameter_penalty()
             if not torch.isfinite(loss): raise FloatingPointError('Nonfinite training loss')
             loss.backward()
@@ -139,7 +228,7 @@ def train(config, output):
                          'zero_readout_init':zero_readout_init,
                          'optimizer_state_dict':optimizer.state_dict(),
                          'rng_torch':torch.random.get_rng_state(), 'rng_window_json':json.dumps(rngs[1].bit_generator.state),
-                         'environment':environment()}
+                         'environment':environment(),**missing_info}
                 torch.save(payload,output/'checkpoint.pt.tmp')
                 (output/'checkpoint.pt.tmp').replace(output/'checkpoint.pt')
         logger.write(row)
@@ -159,7 +248,10 @@ def train(config, output):
         'predictor_name':model_cfg.model_name,'basis':model_cfg.basis,
         'total_steps':iterations,'training_seconds':time.perf_counter()-start,'checkpoint_sha256':sha256(output/'checkpoint.pt'),
         'parameters':sum(p.numel() for p in model.parameters()),'seed_stream_states':
-        [json.dumps(r.bit_generator.state) for r in rngs]})
+        [json.dumps(r.bit_generator.state) for r in rngs],**missing_info,
+        **({'sampled_all_missing_target_vectors':sampled_empty_vectors,
+            'sampled_all_missing_batches':sampled_empty_batches,
+            'sampled_missing_target_coordinates':sampled_missing_coordinates} if label_mask is not None else {})})
     return output/'checkpoint.pt'
 
 

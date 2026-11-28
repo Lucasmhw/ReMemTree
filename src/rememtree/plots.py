@@ -1019,7 +1019,7 @@ def frozen_trajectory_break_even(ctx):
     return fig
 
 
-def generate_all(results_root, output_root, only=None, strict=False):
+def generate_all(results_root, output_root, only=None, strict=False, exclude_datasets=(), exclusion_reason=''):
     """Export PNG/PDF pairs and a provenance manifest; return the manifest.
 
     ``strict`` makes unexpected plotting/data errors fail the CLI. Missing optional
@@ -1033,9 +1033,27 @@ def generate_all(results_root, output_root, only=None, strict=False):
                          "axes.prop_cycle":plt.cycler(color=["#126D8A","#CE713C","#527F52","#85609B","#BD4256","#8B7E4D"])})
     output=Path(output_root);output.mkdir(parents=True,exist_ok=True)
     runs=load_runs(results_root)
+    excluded=set((exclude_datasets,) if isinstance(exclude_datasets,str) else exclude_datasets)
+    available={run.dataset for run in runs}
+    if excluded-available:
+        raise ValueError(f"Unknown excluded dataset names: {sorted(excluded-available)}")
+    reason=exclusion_reason or (
+        "Explicit user-requested Weather cleaning protocol: retain original archives, present weather_clean; no score-based selection."
+        if excluded=={"weather"} else "Explicit caller-selected presentation scope; no automatic score-based selection.")
+    excluded_records=[{"dataset":run.dataset,"metrics":str((run.path/"metrics.json").resolve()),
+        "metrics_sha256":hashlib.sha256((run.path/"metrics.json").read_bytes()).hexdigest(),
+        "suite_role":run.metrics.get("suite_role")} for run in runs if run.dataset in excluded]
+    source_run_count=len(runs)
+    runs=[run for run in runs if run.dataset not in excluded]
+    if excluded and not runs:raise ValueError("No runs retained after explicit dataset exclusion")
+    exclusion={"datasets":sorted(excluded),"reason":reason if excluded else "",
+        "run_count":len(excluded_records),"runs":excluded_records,
+        "benchmark_run_count":sum(row["suite_role"]=="benchmark" for row in excluded_records),
+        "scope":"presentation only; source artifacts unchanged; run verify_artifacts on the full archive separately"}
     manifest={"schema_version":1,"results_root":str(Path(results_root).resolve()),
               "selection_rule":"Prefer benchmark role, then ReMemTree, then lexicographic path; no test-score-based representative selection. Primary aggregates use benchmark role when present.",
               "interpretation":"Descriptive empirical evidence, not proof or clinical validation",
+              "source_run_count":source_run_count,"dataset_exclusion":exclusion,
               "run_count":len(runs),"figures":[]}
     for spec in FIGURES:
         if only and spec["id"] not in only:continue
@@ -1058,11 +1076,15 @@ def generate_all(results_root, output_root, only=None, strict=False):
         record["sources"]=[{"path":str(p.resolve()),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]
         record["representative_runs"]=ctx.selected_runs
         record["notes"]=ctx.notes
+        if excluded:record["notes"].append(f"Explicit presentation exclusion {sorted(excluded)}: {reason}; see top-level dataset_exclusion for source paths/counts. Original archives are not deleted or modified.")
         if ctx.evidence_records:record["evidence_records"]=ctx.evidence_records
         manifest["figures"].append(record)
     manifest["counts"]={s:sum(r["status"]==s for r in manifest["figures"]) for s in ("generated","skipped","error")}
     (output/"figure_manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf-8")
     lines=["# ReMemTree evidence figures", "", "Each figure links to saved experimental evidence. A skipped figure is not an experimental result.", "", "| Figure | Status | Question |", "|---|---|---|"]
+    if excluded:
+        lines[2:2]=[f"Presentation excludes datasets {sorted(excluded)} ({len(excluded_records)} run directories). Reason: {reason}",
+                    "Full source paths/hashes are preserved in figure_manifest.json; source archives remain unchanged.",""]
     for r in manifest["figures"]:
         title=r["title"]
         if r["status"]=="generated":title=f"[{title}]({Path(r['outputs'][0]).name})"
@@ -1078,8 +1100,10 @@ def main():
     parser.add_argument("--output",default="figures")
     parser.add_argument("--only",nargs="*",help="Optional IDs such as F11 F37")
     parser.add_argument("--strict",action="store_true",help="Return failure for unexpected data or rendering errors")
+    parser.add_argument("--exclude-datasets",nargs="*",default=[],help="Explicit presentation-only scope, e.g. weather after user-requested cleaning")
+    parser.add_argument("--exclusion-reason",default="",help="Record the user/protocol reason; never select exclusions from scores")
     args=parser.parse_args()
-    result=generate_all(args.results,args.output,set(args.only) if args.only else None,args.strict)
+    result=generate_all(args.results,args.output,set(args.only) if args.only else None,args.strict,args.exclude_datasets,args.exclusion_reason)
     print(json.dumps(result["counts"],sort_keys=True))
 
 
