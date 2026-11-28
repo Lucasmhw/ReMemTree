@@ -1,0 +1,777 @@
+{
+  "scope": "Five phase-1 selected FullBasis checkpoints; seed 20261127, horizon 4. Train/val rows only; no test prediction or score.",
+  "phase1_root": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree",
+  "diagnostic_script_sha256": "ba5c1751aa9ff199fbd61524c274a2001b5c721204f35c6cd7beeb82d8b798cf",
+  "identity_policy": "Full CSV bytes are hashed, including test-period bytes, solely to verify identity. Only nrows=validation_end rows are parsed.",
+  "implementation_repository": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-next",
+  "imported_model_source": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-next\\src\\rememtree\\model.py",
+  "readout_ablations": "Frozen trained weights/states with a term zeroed; not retrained models or independent benchmark candidates.",
+  "missing_label_diagnostic": "Correlation/SVD use fully observed target vectors only; actual training uses per-coordinate mask.",
+  "bounds": "Finite probes are diagnostic observations, not theorem verification or evidence of future improvement.",
+  "records": [
+    {
+      "dataset": "etth1",
+      "checkpoint_relative_path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/trial1_seed20261127/checkpoint.pt",
+      "source_evidence": {
+        "dataset_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+        "source_metadata_sha256": "fcc682af4dc99223f8f4ab78349f1bfe93c103f140b79297641c58403f0d4800",
+        "csv_relative_path": "data/etth1.csv",
+        "parsed_nrows": 13936,
+        "train_end": 12194,
+        "column_order": [
+          "HUFL",
+          "HULL",
+          "MUFL",
+          "MULL",
+          "LUFL",
+          "LULL",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "registry_relative_path": "results/full_basis_cpu/checkpoint_registry.json",
+      "registry_sha256": "021a2f58a45f9661da3270326f650dbb683ff8088296ebabf0b7ecad6461f9c0",
+      "checkpoint_sha256": "81bc27f69dd0a8c512553f578212370a989251a842e654ab59a535fd4cbfe4c7",
+      "model_config": {
+        "p": 7,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete"
+      },
+      "best_step": 275,
+      "training_config": {
+        "seed": 20261127,
+        "steps": 300,
+        "burn_in": 32,
+        "score_length": 16,
+        "batch_size": 16,
+        "l2": 1e-05
+      },
+      "initial_probe": {
+        "sample": "first 512 training origins before optimization",
+        "preactivation_temporal_std_mean": 0.027059117301289282,
+        "tanh_relative_distance_from_linear": 0.003840413366368096,
+        "dynamic_drive_temporal_std_mean": 0.02642664819966128,
+        "static_position_drive_rms": 0.690367158412299
+      },
+      "weights": {
+        "v_norm": 0.00703533571390267,
+        "a_f_norm": 0.016667090137825684,
+        "A_s_operator_norm": 0.054163032196581556,
+        "alpha_layer": [
+          0.2753375768661499,
+          0.2750324010848999,
+          0.2746497690677643,
+          0.27435967326164246
+        ],
+        "rho_by_node": [
+          0.862331211566925,
+          0.86248379945755,
+          0.8626751154661179,
+          0.8626751154661179,
+          0.8628201633691788,
+          0.8628201633691788,
+          0.8628201633691788
+        ]
+      },
+      "train": {
+        "n_origins": 12190,
+        "complete_label_vectors": 12190,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.05416241685337464,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.0018130262039658795,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9997656402035675,
+        "coefficient_first_centered_singular_energy_fraction": 0.9997988714540266,
+        "coefficient_target_correlation_median": 0.00038056316765186797,
+        "memory_argument_temporal_std_mean": 0.00020597397980549404,
+        "direct_argument_temporal_std": 0.0022468977015404437
+      },
+      "val": {
+        "n_origins": 1738,
+        "complete_label_vectors": 1738,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.0369953730338094,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.001091867997340848,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9968036823356401,
+        "coefficient_first_centered_singular_energy_fraction": 0.9972639943696929,
+        "coefficient_target_correlation_median": 0.02963450322086673,
+        "memory_argument_temporal_std_mean": 0.00021186719162313286,
+        "direct_argument_temporal_std": 0.0013474536682468508,
+        "frozen_readout_ablation_standardized_unclipped_mse": {
+          "full": 0.2251247847698499,
+          "base": 0.22725679337417637,
+          "no_memory_readout": 0.22628425397543867,
+          "no_direct_readout": 0.22543481350856287,
+          "static_only": 0.2267148766474322
+        },
+        "zero_suffix_coefficient_rmse_on_sampled_origins": {
+          "1": 0.004309290611295963,
+          "4": 0.0016454104712592314,
+          "16": 3.500269705755103e-05,
+          "32": 2.066127265552788e-07
+        },
+        "replay_sampled_origins": 512
+      },
+      "recomputed_validation_selection_mse": 0.2251247847698499,
+      "saved_validation_selection_mse": 0.2251247847698499,
+      "validation_selection_abs_difference": 0.0,
+      "gradient_probe": {
+        "sampling": "16 evenly spaced training windows; actual missing-label mask",
+        "supervised_gradient_l2": {
+          "W_f": 0.0010693958029150963,
+          "b_f": 0.001164308632723987,
+          "W_e": 9.32726907194592e-05,
+          "V_e": 0.0002471359330229461,
+          "b_e": 0.0004190460604149848,
+          "U": 2.6821575374924578e-05,
+          "bar_v": 0.09739581495523453,
+          "a_f": 0.013400492258369923,
+          "a_xi": 0.038932472467422485,
+          "beta_h": 0.06553810089826584,
+          "gamma": 7.101008918652951e-07
+        },
+        "explicit_l2_gradient_l2": {
+          "W_f": 5.624237019219436e-05,
+          "b_f": 5.149516368874174e-07,
+          "W_e": 5.562662408920005e-05,
+          "V_e": 8.979047561297193e-05,
+          "b_e": 6.726751053065527e-06,
+          "U": 3.7219473597360775e-05,
+          "bar_v": 1.4071018483718944e-07,
+          "a_f": 3.3334180216115783e-07,
+          "a_xi": 5.6331611375526336e-08,
+          "beta_h": 1.7159644372100047e-08,
+          "gamma": 1.4307190099316358e-07
+        }
+      }
+    },
+    {
+      "dataset": "exchange_rate",
+      "checkpoint_relative_path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/trial1_seed20261127/checkpoint.pt",
+      "source_evidence": {
+        "dataset_sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+        "source_metadata_sha256": "69503f0891f90c9e04a700596afc31aa559c57151ee71681628e2b575f1344dc",
+        "csv_relative_path": "data/exchange_rate.csv",
+        "parsed_nrows": 6070,
+        "train_end": 5311,
+        "column_order": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "registry_relative_path": "results/full_basis_cpu/checkpoint_registry.json",
+      "registry_sha256": "021a2f58a45f9661da3270326f650dbb683ff8088296ebabf0b7ecad6461f9c0",
+      "checkpoint_sha256": "52d4bca13a66a976961436d72591b2a31dcd8b5a336faf18f9b8c716028d25ad",
+      "model_config": {
+        "p": 8,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete"
+      },
+      "best_step": 125,
+      "training_config": {
+        "seed": 20261127,
+        "steps": 300,
+        "burn_in": 32,
+        "score_length": 16,
+        "batch_size": 16,
+        "l2": 1e-05
+      },
+      "initial_probe": {
+        "sample": "first 512 training origins before optimization",
+        "preactivation_temporal_std_mean": 0.021650865534992136,
+        "tanh_relative_distance_from_linear": 0.002618590855758131,
+        "dynamic_drive_temporal_std_mean": 0.02027090048196193,
+        "static_position_drive_rms": 0.6623376564064024
+      },
+      "weights": {
+        "v_norm": 0.005347705793938373,
+        "a_f_norm": 0.008770406321172366,
+        "A_s_operator_norm": 0.059592038455129934,
+        "alpha_layer": [
+          0.2749722898006439,
+          0.2750256061553955,
+          0.27498602867126465,
+          0.27511802315711975
+        ],
+        "rho_by_node": [
+          0.862513855099678,
+          0.8624871969223022,
+          0.8625069856643677,
+          0.8625069856643677,
+          0.8624409884214401,
+          0.8624409884214401,
+          0.8624409884214401,
+          0.8624409884214401
+        ]
+      },
+      "train": {
+        "n_origins": 5307,
+        "complete_label_vectors": 5307,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.020883845070943298,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.00036406909439118813,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9874552868654265,
+        "coefficient_first_centered_singular_energy_fraction": 0.988797825397973,
+        "coefficient_target_correlation_median": 0.013093292703983165,
+        "memory_argument_temporal_std_mean": 9.80460801959909e-05,
+        "direct_argument_temporal_std": 0.0004588840368208296
+      },
+      "val": {
+        "n_origins": 755,
+        "complete_label_vectors": 755,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.01453116821916805,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.000139108863603816,
+        "coefficient_crossnode_absolute_correlation_mean": 0.6213068428356224,
+        "coefficient_first_centered_singular_energy_fraction": 0.6895406137582457,
+        "coefficient_target_correlation_median": -0.09582320673379538,
+        "memory_argument_temporal_std_mean": 0.00015014129371101922,
+        "direct_argument_temporal_std": 0.000124643269919272,
+        "frozen_readout_ablation_standardized_unclipped_mse": {
+          "full": 0.02823115638586967,
+          "base": 0.02835055527924044,
+          "no_memory_readout": 0.028275041600449524,
+          "no_direct_readout": 0.028276762979009034,
+          "static_only": 0.028307013771501254
+        },
+        "zero_suffix_coefficient_rmse_on_sampled_origins": {
+          "1": 0.0023072544413640346,
+          "4": 0.000882149045038458,
+          "16": 1.8865032074608374e-05,
+          "32": 1.1219341857841127e-07
+        },
+        "replay_sampled_origins": 512
+      },
+      "recomputed_validation_selection_mse": 0.02823115638586967,
+      "saved_validation_selection_mse": 0.02823115638586967,
+      "validation_selection_abs_difference": 0.0,
+      "gradient_probe": {
+        "sampling": "16 evenly spaced training windows; actual missing-label mask",
+        "supervised_gradient_l2": {
+          "W_f": 0.00014258429291658103,
+          "b_f": 0.00023414677707478404,
+          "W_e": 7.591525900352281e-06,
+          "V_e": 8.793513552518561e-05,
+          "b_e": 9.442057489650324e-05,
+          "U": 7.4844238042715006e-06,
+          "bar_v": 0.05645406246185303,
+          "a_f": 0.0016874147113412619,
+          "a_xi": 0.022542806342244148,
+          "beta_h": 0.024543197825551033,
+          "gamma": 4.6331440017866043e-08
+        },
+        "explicit_l2_gradient_l2": {
+          "W_f": 3.853120870189741e-05,
+          "b_f": 5.992690148559632e-07,
+          "W_e": 7.958834612509236e-05,
+          "V_e": 9.926562051987275e-05,
+          "b_e": 4.382566203275928e-06,
+          "U": 6.11911018495448e-05,
+          "bar_v": 1.0695563901208516e-07,
+          "a_f": 1.7540811825256242e-07,
+          "a_xi": 1.2293239315397386e-08,
+          "beta_h": 1.4512495205565301e-08,
+          "gamma": 2.216747319039314e-08
+        }
+      }
+    },
+    {
+      "dataset": "illness",
+      "checkpoint_relative_path": "results/full_basis_cpu/training/illness_D4/ReMemTree/trial0_seed20261127/checkpoint.pt",
+      "source_evidence": {
+        "dataset_sha256": "93601f64d2566dc796ca4305adad8b8560c2db1a1ff04543c3bd813a7263570a",
+        "source_metadata_sha256": "14d9ef3787104dd2578c3adbbb6100d3c2342bd3b9d0325ba9d43a18c806af87",
+        "csv_relative_path": "data/illness.csv",
+        "parsed_nrows": 772,
+        "train_end": 676,
+        "column_order": [
+          "% WEIGHTED ILI",
+          "%UNWEIGHTED ILI",
+          "AGE 0-4",
+          "AGE 5-24",
+          "ILITOTAL",
+          "NUM. OF PROVIDERS",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "registry_relative_path": "results/full_basis_cpu/checkpoint_registry.json",
+      "registry_sha256": "021a2f58a45f9661da3270326f650dbb683ff8088296ebabf0b7ecad6461f9c0",
+      "checkpoint_sha256": "ea9e5a9ca6cb8ee8771c457d7fd589d2f9b48dffa498d222e5de3a364273f55d",
+      "model_config": {
+        "p": 7,
+        "lookback": 32,
+        "feature_dim": 8,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 3.0,
+        "r_b": 3.0,
+        "r_c": 1.0,
+        "basis": "complete"
+      },
+      "best_step": 125,
+      "training_config": {
+        "seed": 20261127,
+        "steps": 300,
+        "burn_in": 32,
+        "score_length": 16,
+        "batch_size": 16,
+        "l2": 1e-05
+      },
+      "initial_probe": {
+        "sample": "first 512 training origins before optimization",
+        "preactivation_temporal_std_mean": 0.06422653038492418,
+        "tanh_relative_distance_from_linear": 0.00638842709258284,
+        "dynamic_drive_temporal_std_mean": 0.06508163854509794,
+        "static_position_drive_rms": 0.6921506106418762
+      },
+      "weights": {
+        "v_norm": 0.015773051557119448,
+        "a_f_norm": 0.03134692306241788,
+        "A_s_operator_norm": 0.04888108465578188,
+        "alpha_layer": [
+          0.2711414396762848,
+          0.2737506926059723,
+          0.2723787724971771,
+          0.2727741599082947
+        ],
+        "rho_by_node": [
+          0.8644292801618576,
+          0.8631246536970139,
+          0.8638106137514114,
+          0.8638106137514114,
+          0.8636129200458527,
+          0.8636129200458527,
+          0.8636129200458527
+        ]
+      },
+      "train": {
+        "n_origins": 672,
+        "complete_label_vectors": 672,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.057031906196411394,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.0015603321165076497,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9982585356706914,
+        "coefficient_first_centered_singular_energy_fraction": 0.9985390613199167,
+        "coefficient_target_correlation_median": 0.00880470509398341,
+        "memory_argument_temporal_std_mean": 0.0010941258962742892,
+        "direct_argument_temporal_std": 0.003410769293356535
+      },
+      "val": {
+        "n_origins": 92,
+        "complete_label_vectors": 92,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.03544953108097455,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.0009931524262962233,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9723284387467294,
+        "coefficient_first_centered_singular_energy_fraction": 0.9765870578474146,
+        "coefficient_target_correlation_median": 0.13919251284383874,
+        "memory_argument_temporal_std_mean": 0.0012074776723456292,
+        "direct_argument_temporal_std": 0.0020041571186014376,
+        "frozen_readout_ablation_standardized_unclipped_mse": {
+          "full": 0.14146134378748793,
+          "base": 0.14184651135030538,
+          "no_memory_readout": 0.14170536035120618,
+          "no_direct_readout": 0.14163208965843344,
+          "static_only": 0.14183432677559343
+        },
+        "zero_suffix_coefficient_rmse_on_sampled_origins": {
+          "1": 0.002490412075303112,
+          "4": 0.0009543622289654086,
+          "16": 2.072061848494815e-05,
+          "32": 1.207564707061189e-07
+        },
+        "replay_sampled_origins": 92
+      },
+      "recomputed_validation_selection_mse": 0.14146134378748793,
+      "saved_validation_selection_mse": 0.14146134378748793,
+      "validation_selection_abs_difference": 0.0,
+      "gradient_probe": {
+        "sampling": "16 evenly spaced training windows; actual missing-label mask",
+        "supervised_gradient_l2": {
+          "W_f": 0.00045416297507472336,
+          "b_f": 0.0005419310764409602,
+          "W_e": 2.9421771614579484e-05,
+          "V_e": 0.00012583231728058308,
+          "b_e": 0.0002229788078693673,
+          "U": 1.2283676369406749e-05,
+          "bar_v": 0.025001486763358116,
+          "a_f": 0.0024620394688099623,
+          "a_xi": 0.008329540491104126,
+          "beta_h": 0.014769608154892921,
+          "gamma": 1.0251609410261153e-06
+        },
+        "explicit_l2_gradient_l2": {
+          "W_f": 4.430311673786491e-05,
+          "b_f": 6.219372608029516e-07,
+          "W_e": 9.469850192544982e-05,
+          "V_e": 0.00010097373160533607,
+          "b_e": 2.5830809136095922e-06,
+          "U": 6.287208088906482e-05,
+          "bar_v": 3.1550030143989716e-07,
+          "a_f": 6.269384584811633e-07,
+          "a_xi": 6.06679080306094e-08,
+          "beta_h": 2.4045427871044467e-09,
+          "gamma": 9.453771667722322e-07
+        }
+      }
+    },
+    {
+      "dataset": "ecb_fx8",
+      "checkpoint_relative_path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/trial2_seed20261127/checkpoint.pt",
+      "source_evidence": {
+        "dataset_sha256": "e725dd2a0d520e370a43687a7f5b7e3e2f46014c9dac00e015441f64e9fc91a6",
+        "source_metadata_sha256": "22882a8177107035d13cfb9a9dce97aad7d0febebbfe6d8877e8c4522c14d784",
+        "csv_relative_path": "data/ecb_fx8.csv",
+        "parsed_nrows": 5509,
+        "train_end": 4820,
+        "column_order": [
+          "USD",
+          "JPY",
+          "GBP",
+          "CHF",
+          "CAD",
+          "AUD",
+          "SEK",
+          "NOK"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "registry_relative_path": "results/full_basis_cpu/checkpoint_registry.json",
+      "registry_sha256": "021a2f58a45f9661da3270326f650dbb683ff8088296ebabf0b7ecad6461f9c0",
+      "checkpoint_sha256": "c7a775169cc7c7b2e9f1159de03d907047796886f6316d6bb6950d0e2c51476c",
+      "model_config": {
+        "p": 8,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 64,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete"
+      },
+      "best_step": 25,
+      "training_config": {
+        "seed": 20261127,
+        "steps": 300,
+        "burn_in": 32,
+        "score_length": 16,
+        "batch_size": 16,
+        "l2": 1e-05
+      },
+      "initial_probe": {
+        "sample": "first 512 training origins before optimization",
+        "preactivation_temporal_std_mean": 0.02154978861655298,
+        "tanh_relative_distance_from_linear": 0.005092609804242384,
+        "dynamic_drive_temporal_std_mean": 0.022865793981865022,
+        "static_position_drive_rms": 0.5901824741545587
+      },
+      "weights": {
+        "v_norm": 0.002854243606619586,
+        "a_f_norm": 0.005412275295710942,
+        "A_s_operator_norm": 0.03068334249002234,
+        "alpha_layer": [
+          0.275046706199646,
+          0.27495792508125305,
+          0.27494949102401733,
+          0.27510762214660645
+        ],
+        "rho_by_node": [
+          0.862476646900177,
+          0.8625210374593735,
+          0.8625252544879913,
+          0.8625252544879913,
+          0.8624461889266968,
+          0.8624461889266968,
+          0.8624461889266968,
+          0.8624461889266968
+        ]
+      },
+      "train": {
+        "n_origins": 4816,
+        "complete_label_vectors": 4816,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.043997315214554286,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.0004744112272786949,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9960938291143695,
+        "coefficient_first_centered_singular_energy_fraction": 0.9965397088022583,
+        "coefficient_target_correlation_median": 0.00013003151708478657,
+        "memory_argument_temporal_std_mean": 0.0001869126413417183,
+        "direct_argument_temporal_std": 0.0005176577223489836
+      },
+      "val": {
+        "n_origins": 685,
+        "complete_label_vectors": 685,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.019477805878087277,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.00019843572459740292,
+        "coefficient_crossnode_absolute_correlation_mean": 0.8909598349037812,
+        "coefficient_first_centered_singular_energy_fraction": 0.9787410445483444,
+        "coefficient_target_correlation_median": -0.12527813964815482,
+        "memory_argument_temporal_std_mean": 0.00023104614300523978,
+        "direct_argument_temporal_std": 8.820285610416715e-05,
+        "frozen_readout_ablation_standardized_unclipped_mse": {
+          "full": 0.0297689753653582,
+          "base": 0.030116476549245673,
+          "no_memory_readout": 0.03006297165111798,
+          "no_direct_readout": 0.029764140020783102,
+          "static_only": 0.030072147060955717
+        },
+        "zero_suffix_coefficient_rmse_on_sampled_origins": {
+          "1": 0.003149595776053564,
+          "4": 0.0012025405897945329,
+          "16": 2.5560560208613564e-05,
+          "32": 1.506208800128744e-07
+        },
+        "replay_sampled_origins": 512
+      },
+      "recomputed_validation_selection_mse": 0.0297689753653582,
+      "saved_validation_selection_mse": 0.0297689753653582,
+      "validation_selection_abs_difference": 0.0,
+      "gradient_probe": {
+        "sampling": "16 evenly spaced training windows; actual missing-label mask",
+        "supervised_gradient_l2": {
+          "W_f": 0.00017511314945295453,
+          "b_f": 0.0003249922883696854,
+          "W_e": 1.1213632205908652e-05,
+          "V_e": 0.00017638079589232802,
+          "b_e": 0.00011192360398126766,
+          "U": 7.451601504726568e-06,
+          "bar_v": 0.27719926834106445,
+          "a_f": 0.004472657106816769,
+          "a_xi": 0.07478847354650497,
+          "beta_h": 0.04898177459836006,
+          "gamma": 1.9407529805448576e-08
+        },
+        "explicit_l2_gradient_l2": {
+          "W_f": 7.400717731798068e-05,
+          "b_f": 1.263550615249187e-07,
+          "W_e": 0.00015911238733679056,
+          "V_e": 0.0001305840560235083,
+          "b_e": 5.879983859813365e-07,
+          "U": 0.00015188266115728766,
+          "bar_v": 5.7085099314235777e-08,
+          "a_f": 1.0824550855659254e-07,
+          "a_xi": 4.84549689261371e-09,
+          "beta_h": 1.1240362418618588e-08,
+          "gamma": 2.3910583735187174e-08
+        }
+      }
+    },
+    {
+      "dataset": "weather_clean",
+      "checkpoint_relative_path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial1_seed20261127/checkpoint.pt",
+      "source_evidence": {
+        "dataset_sha256": "76d3d74b2ab2c213681b078182d8699cb5cb0dc44ddf13760496dc86bc4f9731",
+        "source_metadata_sha256": "db127964be23eed258ec674ca7906f41021d4940c73512d46eb653722e663106",
+        "csv_relative_path": "data/weather_clean.csv",
+        "parsed_nrows": 42156,
+        "train_end": 36887,
+        "column_order": [
+          "p (mbar)",
+          "T (degC)",
+          "Tpot (K)",
+          "Tdew (degC)",
+          "rh (%)",
+          "VPmax (mbar)",
+          "VPact (mbar)",
+          "VPdef (mbar)",
+          "sh (g/kg)",
+          "H2OC (mmol/mol)",
+          "rho (g/m**3)",
+          "wv (m/s)",
+          "max. wv (m/s)",
+          "wd (deg)",
+          "rain (mm)",
+          "raining (s)",
+          "SWDR (W/m�)",
+          "PAR (�mol/m�/s)",
+          "max. PAR (�mol/m�/s)",
+          "Tlog (degC)",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "registry_relative_path": "results/weather_clean/full_basis/checkpoint_registry.json",
+      "registry_sha256": "55b25afe4691cc1b4dbe95f119300629c3b01ae165f791647a1d3103d7d0408d",
+      "checkpoint_sha256": "4f984b77d62c22647047ecf893ba335db205a2d9c7f12919eff0156f5d742a7d",
+      "model_config": {
+        "p": 21,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete"
+      },
+      "best_step": 250,
+      "training_config": {
+        "seed": 20261127,
+        "steps": 300,
+        "burn_in": 32,
+        "score_length": 16,
+        "batch_size": 16,
+        "l2": 1e-05
+      },
+      "initial_probe": {
+        "sample": "first 512 training origins before optimization",
+        "preactivation_temporal_std_mean": 0.013992741978540875,
+        "tanh_relative_distance_from_linear": 0.0012074175599497924,
+        "dynamic_drive_temporal_std_mean": 0.01414647289131703,
+        "static_position_drive_rms": 0.81780532234237
+      },
+      "weights": {
+        "v_norm": 0.0040825658144429304,
+        "a_f_norm": 0.011314462879441566,
+        "A_s_operator_norm": 0.06283022155141328,
+        "alpha_layer": [
+          0.2750799059867859,
+          0.27493253350257874,
+          0.27506765723228455,
+          0.2750173509120941,
+          0.27483683824539185,
+          0.2751435935497284
+        ],
+        "rho_by_node": [
+          0.8624600470066071,
+          0.8625337332487106,
+          0.8624661713838577,
+          0.8624661713838577,
+          0.8624913245439529,
+          0.8624913245439529,
+          0.8624913245439529,
+          0.8624913245439529,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8625815808773041,
+          0.8624282032251358,
+          0.8624282032251358,
+          0.8624282032251358,
+          0.8624282032251358,
+          0.8624282032251358
+        ]
+      },
+      "train": {
+        "n_origins": 36883,
+        "complete_label_vectors": 36803,
+        "excluded_incomplete_vectors": 80,
+        "preactivation_temporal_std_mean": 0.048374633230578605,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.0008815319380682281,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9999189967022006,
+        "coefficient_first_centered_singular_energy_fraction": 0.9999228437153285,
+        "coefficient_target_correlation_median": 0.00022157022980955076,
+        "memory_argument_temporal_std_mean": 0.00011785762961042632,
+        "direct_argument_temporal_std": 0.002117331991433346
+      },
+      "val": {
+        "n_origins": 5265,
+        "complete_label_vectors": 5265,
+        "excluded_incomplete_vectors": 0,
+        "preactivation_temporal_std_mean": 0.038250402568326985,
+        "preactivation_abs_above_2_fraction": 0.0,
+        "coefficient_temporal_std_mean": 0.0006969765490569969,
+        "coefficient_crossnode_absolute_correlation_mean": 0.9993156444759479,
+        "coefficient_first_centered_singular_energy_fraction": 0.9993458459390624,
+        "coefficient_target_correlation_median": 0.027479784404338153,
+        "memory_argument_temporal_std_mean": 0.00010447205756610314,
+        "direct_argument_temporal_std": 0.0016506258366657319,
+        "frozen_readout_ablation_standardized_unclipped_mse": {
+          "full": 0.21157145348967177,
+          "base": 0.21170222749151266,
+          "no_memory_readout": 0.21164246724565092,
+          "no_direct_readout": 0.21158943854289877,
+          "static_only": 0.2116659656455495
+        },
+        "zero_suffix_coefficient_rmse_on_sampled_origins": {
+          "1": 0.0016863269557075955,
+          "4": 0.00064388890063535,
+          "16": 1.368243602746064e-05,
+          "32": 8.05742394919433e-08
+        },
+        "replay_sampled_origins": 512
+      },
+      "recomputed_validation_selection_mse": 0.21157145348967177,
+      "saved_validation_selection_mse": 0.21157145348967177,
+      "validation_selection_abs_difference": 0.0,
+      "gradient_probe": {
+        "sampling": "16 evenly spaced training windows; actual missing-label mask",
+        "supervised_gradient_l2": {
+          "W_f": 0.000798532331828028,
+          "b_f": 0.0008898788364604115,
+          "W_e": 9.58213786361739e-05,
+          "V_e": 0.00025427568471059203,
+          "b_e": 0.00026696640998125076,
+          "U": 1.843941572587937e-05,
+          "bar_v": 0.1962786614894867,
+          "a_f": 0.027960551902651787,
+          "a_xi": 0.08057373762130737,
+          "beta_h": 0.08327917754650116,
+          "gamma": 1.7487121795056737e-07
+        },
+        "explicit_l2_gradient_l2": {
+          "W_f": 1.4436057426792104e-05,
+          "b_f": 9.900694522002595e-07,
+          "W_e": 5.5240590882021934e-05,
+          "V_e": 0.0001135028142016381,
+          "b_e": 7.387785899481969e-06,
+          "U": 4.040866042487323e-05,
+          "bar_v": 8.165199716358984e-08,
+          "a_f": 2.262892593307697e-07,
+          "a_xi": 1.9505886683646168e-08,
+          "beta_h": 1.4184093899416439e-08,
+          "gamma": 4.464368075218772e-08
+        }
+      }
+    }
+  ]
+}

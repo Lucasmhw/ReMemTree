@@ -1,0 +1,17 @@
+# Prespecified supplementary reference, outside matched supervised budget.
+# Native context is at most 512 raw observations; lookback is common target construction only.
+dataset: etth2
+horizon: 4
+seed: 20261127
+data_root: data
+split: ratio
+lookback: 64
+clip: 6.0
+suite_role: benchmark
+device: cuda
+debug: true
+threads: 1
+foundation_dtype: float32
+foundation_batch_origins: 8
+foundation_max_batch_series: 128
+foundation_dependency_root: third_party/foundation-deps-linux
