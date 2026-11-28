@@ -52,7 +52,7 @@ python scripts/build_gallery.py --figures figures
 python scripts/source_snapshot.py --output reports/source_manifest.json
 ```
 
-这些汇总与作图命令假定完整根目录确实含原 `weather` 档案，并显式将它移出最终主表/主图，以 `weather_clean` 替代；排除数量、源路径/摘要和原因会写入报告。未知排除名会报错；仅清洗根目录不应使用该排除项。`verify_artifacts.py` 的完整性检查不排除旧 Weather，保留其原有证据；迁移到本地时使用 [ARTIFACT_MIGRATION.md](ARTIFACT_MIGRATION.md) 的路径映射，不改写原 JSON。原始快照单独报告可用 `python scripts/summarize_results.py --results results/main --output reports/raw_snapshot_main`。
+这些汇总与作图命令假定完整根目录确实含原 `weather` 档案，并显式将它移出最终主表/主图，以 `weather_clean` 替代；排除数量、源路径/摘要和原因会写入报告。未知排除名会报错；仅清洗根目录不应使用该排除项。`verify_artifacts.py` 的完整性检查不排除旧 Weather，保留其原有证据；迁移到本地时使用 [ARTIFACT_MIGRATION.md](ARTIFACT_MIGRATION.md) 的路径映射，不改写原 JSON。原始快照单独报告可用 `python scripts/summarize_results.py --results results/main --output reports/raw_snapshot_main --comparison-scope forecast_task`。原套件含只读当前 1 个观测的持久预测和未裁剪原单位参考，与神经模型实际输入不同，默认 `matched_inputs` 会正确拒绝；显式模式仍严格核验相同目标、日期及训练尺度。
 
 `figures/gallery.html` 可直接在浏览器离线打开；没有服务器程序或第三方脚本。每张图保留 PNG、矢量 PDF 和证据清单。汇总表不把不同任务、不同配置或调参记录混成随机种子重复。
 
@@ -62,7 +62,7 @@ python scripts/source_snapshot.py --output reports/source_manifest.json
 
 调试实验开启数值断言、确定性算法、梯度异常检测及 CUDA 同步调试。训练可能由多个套件并行使用同一 GPU，训练日志时间因此不是模型间公平吞吐排名。正式推理阶段应在训练结束后顺序执行；真实调度信息以交付报告为准。
 
-正式 FullBasis、TimeMixer 的原任务配置分别位于 `configs/full_basis_cpu_suite.yaml`、`configs/timemixer_suite.yaml`。Chronos 当前使用 `configs/foundation_nonweather_suite.yaml` 加独立清洗配置，原 `configs/foundation_suite.yaml` 仅保留原五任务设计身份；清洗版各方法的独立配置见上面的命令。FullBasis 的旧 GPU 探索保留在 `results/full_basis` 并标记 superseded；CPU 正式套件从头训练，保存在 `results/full_basis_cpu`。必须保留独立输出目录与方法名，不能覆盖原版结果。完整比较使用上面的 `forecast_task` 显式模式；原版单独比较仍可用默认严格输入模式。
+正式 FullBasis、TimeMixer 的原任务配置分别位于 `configs/full_basis_cpu_suite.yaml`、`configs/timemixer_suite.yaml`。Chronos 当前使用 `configs/foundation_nonweather_suite.yaml` 加独立清洗配置，原 `configs/foundation_suite.yaml` 仅保留原五任务设计身份；清洗版各方法的独立配置见上面的命令。FullBasis 的旧 GPU 探索保留在 `results/full_basis` 并标记 superseded；CPU 正式套件从头训练，保存在 `results/full_basis_cpu`。必须保留独立输出目录与方法名，不能覆盖原版结果。完整比较使用上面的 `forecast_task` 显式模式；只有实际输入及原有审计协议均匹配的子集才可用默认严格输入模式；含持久预测的原版完整套件仍用 `forecast_task`。
 
 本地与服务器之间复制 checkpoint 后，可直接使用 `python -m rememtree.evaluate --checkpoint <本地checkpoint路径> --output <新的本地输出目录> --variant full_retain` 在 Windows CPU 上推理；先进入本地仓库根目录，保持同哈希数据。GPU训练的权重无需重新训练即可按CPU入口加载。这里检验的是每台主机内部的独立重载一致性，不保证两台主机预测逐位相同。已有完整运行的来源路径和哈希记录不应为了迁移而被静默改写；新推理另存新的目录。
 

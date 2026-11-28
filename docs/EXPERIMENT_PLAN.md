@@ -108,7 +108,7 @@ PADRE、AURA、PROCEED 等应在第二阶段开展经复核的官方实现适配
 
 ### E. 相同预测任务与相同输入不是同一概念
 
-默认 `scripts/summarize_results.py` 使用 `matched_inputs`：在真实目标和标准化核验之外，还要求输入窗口、实际上下文、裁剪及预处理相同。追加 FullBasis/Chronos 的合并性能表必须显式使用 `--comparison-scope forecast_task`。后者仅放宽输入协议，仍逐运行重算误差并核验同数据 SHA256、列序、分段边界、训练均值/标准差、未裁剪原始与标准化真值、预测起点、目标索引和日期完全一致。
+默认 `scripts/summarize_results.py` 使用 `matched_inputs`：在真实目标和标准化核验之外，还要求输入窗口、实际上下文、裁剪及预处理相同。追加 FullBasis/Chronos 的合并性能表必须显式使用 `--comparison-scope forecast_task`。原套件若含 `persistence`/`persistence_raw`，也使用此显式模式：固定规则实际只读当前 1 个观测，后者不裁剪，不能用来源 checkpoint 的 lookback/clip 冒充其实际输入或神经选模过程。`persistence_raw` 与 `FullBasis/persistence_raw` 是相同固定规则的来源标签，不是两份独立方法证据。后者仅放宽输入协议，仍逐运行重算误差并核验同数据 SHA256、列序、分段边界、训练均值/标准差、未裁剪原始与标准化真值、预测起点、目标索引和日期完全一致。
 
 逐运行 CSV 与 Markdown 披露 `lookback/context_length/clip/input_clip/basis/zero_shot/selection_metric`。`forecast_task` 中不能用不同 clip 的 `model_mse` 或 `total_objective` 宣称跨模型优势，因为其有界目标本身已改变；跨协议主表只使用共同未裁剪标准化目标。完整有界费用比仍限于同 checkpoint、相同目标/价格/工作量定义、完整种子配对的执行对照。外部神经基线没有已校准的共同费用核，空值不是零费用。
 

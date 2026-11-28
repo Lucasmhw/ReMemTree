@@ -224,11 +224,11 @@ python scripts/run_suite.py --config configs/ecb_suite.yaml --output results/ecb
 完成运行后可生成经产物审计的 CSV 和中文结果表。默认 `matched_inputs` 要求共同任务的输入窗口、实际上下文和裁剪一致；若将 FullBasis 的不同裁剪设置或 Chronos 的原始 512 步上下文放入同一性能表，必须显式使用 `forecast_task`。下面的目录应替换为实际套件输出目录；第二个命令的根目录应包含待比较的完整套件：
 
 ```bash
-python scripts/summarize_results.py --results results/main --output reports/raw_snapshot_main
+python scripts/summarize_results.py --results results/main --output reports/raw_snapshot_main --comparison-scope forecast_task
 python scripts/summarize_results.py --results results --output reports/final --comparison-scope forecast_task --exclude-datasets weather
 ```
 
-两种模式都核验相同数据哈希、变量顺序、划分边界、训练均值/标准差、未裁剪的原始与标准化真值、预测起点、目标索引及目标日期。`forecast_task` 只放宽输入协议；报告逐项披露窗口、实际上下文、输入/标签裁剪、结构基与零样本预训练状态，因此是**预测任务性能比较，不是单独隔离架构影响的因果结论**。不同 clip 的有界 `total_objective` 只保留单运行审计值，不进入该模式的跨模型汇总；费用比只允许原 adaptive 与同 checkpoint、同配置、完整种子配对的执行对照。
+原主套件也含实际上下文为 1 的固定持久预测及未裁剪原单位参考，因此即使没有 FullBasis/Chronos，整套历史报告仍显式使用 `forecast_task`；默认 `matched_inputs` 严格拒绝其与多步有界神经输入的混合。两种模式都核验相同数据哈希、变量顺序、划分边界、训练均值/标准差、未裁剪的原始与标准化真值、预测起点、目标索引及目标日期。`forecast_task` 只放宽输入协议；报告逐项披露窗口、实际上下文、输入/标签裁剪、结构基与零样本预训练状态，因此是**预测任务性能比较，不是单独隔离架构影响的因果结论**。不同 clip 的有界 `total_objective` 只保留单运行审计值，不进入该模式的跨模型汇总；费用比只允许原 adaptive 与同 checkpoint、同配置、完整种子配对的执行对照。
 
 原版与 FullBasis 的 `adaptive/adaptive_tuned` 完整资源对照另用专门报告，分别配对各自同 checkpoint 的 `full_retain/uniform_4/uniform_16`：
 
@@ -334,7 +334,7 @@ python scripts/run_foundation_suite.py --config configs/foundation_nonweather_su
 | `trace.loss` | 控制账本使用的有界向量平方误差和 |
 | `trace.standardized_loss` | 主指标尺度的逐起点坐标均方误差 |
 
-`persistence` 沿用有界预处理后的最后观测，`persistence_raw` 使用不裁剪的原始最后观测。金融比较尤其应同时报告两者。`clipping_fraction` 给出数据被裁剪的比例；不能只报告裁剪标签上的有利误差。未裁剪的外部对照不自动继承有界模型的理论假设。
+`persistence` 沿用有界预处理后的最后观测，`persistence_raw` 使用不裁剪的原始最后观测。两者实际都只读当前 1 个观测，无需 checkpoint 记录的 32/64 步训练窗口；报告分别披露来源 `lookback` 与实际 `context_length=1`，原单位版本 `input_clip=None`，固定规则的选择指标为 `none_fixed_rule`。`persistence_raw` 与 `FullBasis/persistence_raw` 是同一固定规则的两种来源档案标签，不是两个独立方法，也不因 checkpoint 种子不同而形成独立训练重复。金融比较尤其应同时报告两者。`clipping_fraction` 给出数据被裁剪的比例；不能只报告裁剪标签上的有利误差。未裁剪的外部对照不自动继承有界模型的理论假设。
 
 资源目标中，`M_t` 表示时刻 `t` 的已计费数值载荷，以一个 8 字节单位计；`C_t` 表示该时刻声明的标量运算代理数量。两者不是测得的整机 RAM 或真实硬件 FLOPs。总目标为
 

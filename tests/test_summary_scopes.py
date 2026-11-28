@@ -187,3 +187,75 @@ def test_mismatched_primary_metric_scale_is_not_authorized_by_forecast_scope(tmp
 def test_unknown_scope_cannot_accidentally_weaken_checks(tmp_path):
     with pytest.raises(ValueError, match='Unknown comparison scope'):
         summarize(tmp_path, tmp_path / 'report', comparison_scope='anything')
+
+
+@pytest.mark.parametrize('label,raw',[
+    ('persistence',False),('persistence_raw',True),
+    ('FullBasis/persistence',False),('FullBasis/persistence_raw',True),
+])
+def test_fixed_persistence_discloses_actual_one_observation_input(tmp_path,label,raw):
+    folder=evaluation_fixture(tmp_path,label)
+    rewrite_consistent(folder,lookback=64,clip=6.)
+    metric=read(folder/'metrics.json')
+    metric['config']['selection_metric']='standardized_unclipped_mse'
+    save_json(folder/'metrics.json',metric)
+    frame=summarize(tmp_path,tmp_path/'report',comparison_scope='forecast_task')
+    row=frame.iloc[0]
+    assert row.context_length==1 and row.lookback==row.checkpoint_lookback==64
+    assert row.input_scale==('raw' if raw else 'bounded')
+    assert pd.isna(row.input_clip) if raw else row.input_clip==6.
+    assert row['clip']==6.  # Bounded audit label metadata remains unchanged.
+    assert row.input_padding=='none_current_observation'
+    assert row.fixed_rule and not row.zero_shot
+    assert row.selection_metric=='none_fixed_rule'
+    assert row.checkpoint_selection_metric=='standardized_unclipped_mse'
+    assert row.basis=='not_applicable_fixed_rule' and row.checkpoint_basis=='complete'
+    text=(tmp_path/'report'/'RESULTS.md').read_text(encoding='utf-8')
+    assert '不是两个独立预测方法' in text
+    assert 'none_fixed_rule' in text and '来源 lookback' in text
+
+
+def test_fixed_reference_and_neural_window_require_explicit_forecast_scope(tmp_path):
+    evaluation_fixture(tmp_path,'adaptive')
+    evaluation_fixture(tmp_path,'persistence_raw')
+    with pytest.raises(ValueError,match='matched_inputs'):
+        summarize(tmp_path,tmp_path/'strict')
+    result=summarize(tmp_path,tmp_path/'forecast',comparison_scope='forecast_task')
+    assert set(result.context_length)=={1,2}
+    assert result.loc[result.model=='persistence_raw','prediction_rule'].iloc[0]=='last_raw_observation'
+
+
+@pytest.mark.parametrize('label',[
+    'MyModel/persistence_raw','persistence_raw_variant','FancyFullBasis/persistence',
+])
+def test_arbitrary_names_are_not_classified_by_suffix(tmp_path,label):
+    evaluation_fixture(tmp_path,label)
+    frame=summarize(tmp_path,tmp_path/'report')
+    row=frame.iloc[0]
+    assert not row.fixed_rule and row.context_length==2
+    assert row.input_clip==3. and row.selection_metric=='model_scale'
+
+
+def test_explicit_execution_variant_overrides_custom_display_label(tmp_path):
+    folder=evaluation_fixture(tmp_path,'CustomReportingLabel')
+    metric=read(folder/'metrics.json');metric['execution_variant']='persistence_raw'
+    save_json(folder/'metrics.json',metric)
+    frame=summarize(tmp_path,tmp_path/'report')
+    assert frame.iloc[0].fixed_rule and frame.iloc[0].context_length==1
+    assert pd.isna(frame.iloc[0].input_clip)
+
+
+def test_explicit_nonfixed_variant_cannot_be_overridden_by_legacy_label(tmp_path):
+    folder=evaluation_fixture(tmp_path,'persistence_raw')
+    metric=read(folder/'metrics.json');metric['execution_variant']='adaptive'
+    save_json(folder/'metrics.json',metric)
+    frame=summarize(tmp_path,tmp_path/'report')
+    assert not frame.iloc[0].fixed_rule and frame.iloc[0].context_length==2
+
+
+def test_forecast_scope_with_fixed_rule_still_rejects_different_truth(tmp_path):
+    evaluation_fixture(tmp_path,'adaptive')
+    folder=evaluation_fixture(tmp_path,'persistence_raw')
+    rewrite_consistent(folder,raw_delta=.25)
+    with pytest.raises(ValueError,match='forecast target/data/normalization'):
+        summarize(tmp_path,tmp_path/'report',comparison_scope='forecast_task')

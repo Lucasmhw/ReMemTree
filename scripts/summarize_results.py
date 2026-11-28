@@ -21,6 +21,26 @@ def _array_hash(array, dtype):
     return hashlib.sha256(str(value.shape).encode() + value.tobytes()).hexdigest()
 
 
+def fixed_prediction_rule(metric):
+    """Identify actual evaluator behavior without matching arbitrary name suffixes.
+
+    A recorded execution variant overrides display labels. Exact legacy labels
+    are accepted only when that field is absent; custom labels are not guessed.
+    """
+    variants = {'persistence', 'persistence_raw'}
+    if metric.get('execution_variant') is not None:
+        variant = metric['execution_variant']
+        return variant if isinstance(variant, str) and variant in variants else None
+    if metric.get('model_family') in {'TSLib', 'Foundation'}:
+        return None
+    exact_legacy_labels = {
+        'persistence': 'persistence', 'persistence_raw': 'persistence_raw',
+        'FullBasis/persistence': 'persistence',
+        'FullBasis/persistence_raw': 'persistence_raw',
+    }
+    return exact_legacy_labels.get(metric.get('model'))
+
+
 def comparison_identity(path, metric, audit):
     """Separate the scored task from the information supplied to a predictor.
 
@@ -55,25 +75,35 @@ def comparison_identity(path, metric, audit):
     }
     # Native Chronos context is selected inside build_contexts, independently of
     # the manifest's lookback used for common split/target construction.
-    input_scale = protocol.get('input_scale', 'bounded')
+    rule = fixed_prediction_rule(metric)
+    input_scale = ('raw' if rule == 'persistence_raw' else 'bounded') if rule else protocol.get('input_scale', 'bounded')
     if input_scale not in {'bounded', 'raw'}:
         raise ValueError(f'Unknown declared input scale: {folder}')
-    context_length = int(protocol.get('context_length', manifest['lookback']))
+    context_length = 1 if rule else int(protocol.get('context_length', manifest['lookback']))
     if context_length < 1:
         raise ValueError(f'Invalid effective context length: {folder}')
-    zero_shot = metric.get('task_specific_training') is False
+    zero_shot = not rule and metric.get('task_specific_training') is False
     if metric.get('model_family') == 'Foundation' and not zero_shot:
         raise ValueError(f'Foundation artifact must explicitly disclose task-specific training: {folder}')
     basis = metric.get('basis', config.get('basis'))
     if basis is None:
         basis = 'contrast' if metric.get('graph_zero_sum') is True else 'not_applicable_or_unrecorded'
+    checkpoint_basis = basis
+    checkpoint_selection = 'none_zero_shot' if zero_shot else config.get('selection_metric', 'model_scale')
     disclosure = {
-        'lookback': manifest['lookback'], 'context_length': context_length,
+        'lookback': manifest['lookback'], 'checkpoint_lookback': manifest['lookback'],
+        'context_length': context_length,
         'clip': scale['clip'], 'input_clip': None if input_scale == 'raw' else scale['clip'],
         'input_scale': input_scale,
-        'input_padding': 'observed_only_no_padding' if input_scale == 'raw' else 'left_zero_padding',
-        'basis': basis, 'zero_shot': zero_shot,
-        'selection_metric': 'none_zero_shot' if zero_shot else config.get('selection_metric', 'model_scale'),
+        'input_padding': ('none_current_observation' if rule else
+                          'observed_only_no_padding' if input_scale == 'raw' else 'left_zero_padding'),
+        'basis': 'not_applicable_fixed_rule' if rule else basis,
+        'checkpoint_basis': checkpoint_basis, 'zero_shot': zero_shot,
+        'fixed_rule': rule is not None,
+        'prediction_rule': ('last_raw_observation' if rule == 'persistence_raw' else
+                            'last_bounded_observation' if rule == 'persistence' else 'not_fixed_rule'),
+        'selection_metric': 'none_fixed_rule' if rule else checkpoint_selection,
+        'checkpoint_selection_metric': checkpoint_selection,
         'metric_scale': PRIMARY_SCALE,
         'pretrained_budget_matched': metric.get('pretrained_budget_comparable_to_supervised'),
         'pretrained_data_overlap': metric.get('pretrained_data_overlap', 'not_reported'),
@@ -152,7 +182,7 @@ def summarize(results,output,comparison_scope='matched_inputs',exclude_datasets=
     grouped.to_csv(output/'aggregate_metrics.csv')
     lines=['# 已完成运行结果（不代表整个预设套件已经完成）','',
         '本表自动读取真实运行产物。MSE/MAE 对训练集尺度标准化、但未裁剪的测试真值计算。',
-        '监督模型的 ± 是训练随机种子的样本标准差，不是时间点独立假设下的置信区间。监督模型按数据集分别训练；零样本模型不进行本任务训练。',
+        '监督模型的 ± 是训练随机种子的样本标准差，不是时间点独立假设下的置信区间。监督模型按数据集分别训练；零样本模型不进行本任务训练。持久预测是固定规则，其 checkpoint 种子标签不构成固定规则的独立重新训练。',
         '监督套件在验证集选择预声明候选，再按既定种子训练；具体选择尺度列在下面的协议表，不能把所有套件都说成有界 MSE 选模。零样本方法使用外部预训练权重，不进行本任务训练，其预训练预算和数据重叠风险另列。一次预测评分 t+D 的一个向量。训练步数与候选范围较小，不能据此宣称完整论文基线复现或 SOTA。',
         f'比较范围：`{comparison_scope}`。同一任务已核验数据哈希、列顺序、划分边界、训练 mean/std、未裁剪标准化/原始真值及全部起点、目标索引和目标日期一致。',
         ('`forecast_task` 允许不同历史窗口、裁剪、结构基和外部预训练。这是同一预测任务的性能比较，不是隔离架构影响的因果实验；不得从此表声称输入信息或总训练预算相等。'
@@ -164,20 +194,21 @@ def summarize(results,output,comparison_scope='matched_inputs',exclude_datasets=
         deviation='—' if pd.isna(r.mse_sd) else f'{r.mse_sd:.5f}'
         lines.append(f'| {dataset} | {horizon} | {model} | {int(r.seeds)} | {r.mse_mean:.5f} ± {deviation} | {r.mae_mean:.5f} |')
     lines += ['','## 各运行的输入、结构与训练协议','',
-        '`lookback` 是数据构造记录，实际最长上下文单独列出；例如 native_raw512 可与 lookback=32 的共同标签构造并存。clip 是有界标签的阈值；raw 输入无输入裁剪，不能把该标签阈值误称为输入裁剪。',
+        '`lookback`/`checkpoint_lookback` 是数据构造与来源 checkpoint 的窗口记录，实际上下文单独列出；例如 native_raw512 可与 lookback=32 并存。持久预测只读当前一个观测，实际上下文为 1，无历史补齐。clip 是有界审计标签的阈值；原单位持久预测的 input_clip 为无，不能把来源标签阈值误称为输入裁剪。',
+        '`persistence_raw` 与 `FullBasis/persistence_raw` 是同一个未裁剪最后值规则，两个标签仅保留不同来源 checkpoint 的归档身份，不是两个独立预测方法；basis 对固定规则不适用，来源基另列。none_fixed_rule 表示固定规则没有神经参数选模；来源 checkpoint 的选择尺度保留在逐运行 CSV 中，不能移植成该规则的训练过程。',
         '同一行列出的种子共享所披露协议；原始逐运行记录全部保留在 run_metrics.csv。zero-shot=true 表示本任务无训练，不表示从未预训练或已排除数据污染。重复零样本种子不是独立重新训练。','',
-        '| 数据集 / D | 模型 | 种子 | lookback | 实际最长上下文 | 标签 clip / 输入 clip | 输入尺度 / 补齐 | basis | zero-shot | 验证选择尺度 |',
-        '|---|---|---|---:|---:|---|---|---|---|---|']
+        '| 数据集 / D | 模型 | 种子 | 来源 lookback | 实际上下文 | 审计标签 clip / 输入 clip | 输入尺度 / 补齐 | 实际 basis / 来源 basis | 固定规则 | zero-shot | 预测器选择尺度 |',
+        '|---|---|---|---:|---:|---|---|---|---|---|---|']
     disclosure_columns=['dataset','horizon','model','lookback','context_length','clip','input_clip',
-                        'input_scale','input_padding','basis','zero_shot','selection_metric']
+                        'input_scale','input_padding','basis','checkpoint_basis','fixed_rule','prediction_rule','zero_shot','selection_metric']
     for values,g in frame.groupby(disclosure_columns,sort=True,dropna=False):
         item=dict(zip(disclosure_columns,values))
         input_clip='无' if pd.isna(item['input_clip']) else f"{item['input_clip']:g}"
         seeds=', '.join(str(int(seed)) for seed in sorted(g.seed.unique()))
         lines.append(f"| {item['dataset']} / {item['horizon']} | {item['model']} | {seeds} | "
             f"{item['lookback']} | {item['context_length']} | {item['clip']:g} / {input_clip} | "
-            f"{item['input_scale']} / {item['input_padding']} | {item['basis']} | "
-            f"{str(bool(item['zero_shot'])).lower()} | {item['selection_metric']} |")
+            f"{item['input_scale']} / {item['input_padding']} | {item['basis']} / {item['checkpoint_basis']} | "
+            f"{item['prediction_rule']} | {str(bool(item['zero_shot'])).lower()} | {item['selection_metric']} |")
     if frame.zero_shot.any():
         lines += ['', '零样本预训练披露：']
         for model,g in frame.loc[frame.zero_shot].groupby('model',sort=True):
