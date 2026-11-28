@@ -1,0 +1,225 @@
+\chapter{一个可以直接实现的非线性预测记忆}
+\section{共享编码、状态写入与有界读出}
+本章把前文抽象的 \(F_\nu\) 具体化。所有节点共享网络矩阵，节点差异来自位置编码、所在深度的更新步长以及各自的状态。\textbf{共享参数}意味着不会为每个节点复制一套大网络；但是每个节点的运行状态仍然独立，必须按是否驻留真实记账。
+
+令 \(W_f\in\R^{d_f\times d_x}\)、\(b_f\in\R^{d_f}\) 是特征编码参数，得到
+\begin{equation}
+f_t=\tanh(W_f x_t+b_f).
+\label{eq:feature}
+\end{equation}
+\begin{explain}
+\(f_t\) 是所有节点共享的当前观测编码；\(\tanh\) 对每个坐标单独作用。共同回放缓冲保存最近 \(W\) 个 \(f_t\)，不是所有候选节点的历史状态。\(d_f\) 可以小于状态维数 \(d_s\)，否则历史缓冲可能吞掉状态删除带来的存储节约。编码器参数在整个部署分析区间冻结，所以重放历史特征具有一致含义。
+\end{explain}
+
+令 \(U\in\R^{d_s\times d_s}\) 是离线可学习矩阵，\(0<\kappa<1\) 是固定常数。定义循环矩阵
+\begin{equation}
+A_s=\frac{\kappa UU^\tr}{1+\norm U_F^2}.
+\label{eq:psd}
+\end{equation}
+\begin{explain}
+\(A_s\) 作用于旧状态。它对称且半正定，意为 \(x^\tr A_sx\ge0\) 对任何向量 \(x\) 成立。其最大放大倍数严格小于 \(\kappa\)：因为 \(\norm{UU^\tr}_{\mathrm{op}}\le\norm U_F^2\)。这一参数化提供可证明的稳定性，不依靠训练后猜测网络是否稳定。部署时只保存已经计算好的 \(A_s\)，不必同时保留用于训练的 \(U\)。该约束会限制表达能力，是理论与灵活性之间的真实选择。
+\end{explain}
+
+令 \(\alpha_{\min},\alpha_{\max}\) 是固定界，满足 \(0<\alpha_{\min}<\alpha_{\max}\le1\)；令 \(\gamma_\ell\) 是第 \(\ell\) 层的可学习实参数。定义
+\begin{equation}
+\alpha_\ell=\alpha_{\min}+(\alpha_{\max}-\alpha_{\min})\sigmoid(\gamma_\ell),
+\qquad \rho_\nu=1-\alpha_\ell(1-\kappa).
+\label{eq:alpha}
+\end{equation}
+\begin{explain}
+\(\alpha_\ell\) 控制一次新观测改变状态的幅度，越小越保留旧状态；\(\rho_\nu\) 是该节点的收缩上界，越接近一，初始历史影响衰减越慢。不同层可以有不同记忆时标，但空间上的粗细不等于时间上的高低频。允许训练改变这些时标，不把“粗层必然慢、细层必然快”当作现实定律。
+\end{explain}
+
+令 \(W_e\in\R^{d_s\times d_f}\)、\(V_e\in\R^{d_s\times2}\)、\(b_e\in\R^{d_s}\) 为共享写入参数。当前驱动向量记为 \(a_{\nu,t}^{\rm mem}=W_ef_t+V_e\xi_\nu+b_e\)。从零状态 \(s_{\nu,0}^\star=0\) 开始，定义理想记忆：
+\begin{equation}
+\boxed{
+s_{\nu,t}^\star=F_\nu(s_{\nu,t-1}^\star,f_t)
+=(1-\alpha_\ell)s_{\nu,t-1}^\star
++\alpha_\ell\tanh(A_s s_{\nu,t-1}^\star+a_{\nu,t}^{\rm mem}).}
+\label{eq:state}
+\end{equation}
+\begin{explain}
+右侧第一项是旧状态保留，第二项是由旧状态与当前观测共同计算的候选新状态。两项是权重非负、和为一的凸组合，因此状态始终位于盒子 \([-1,1]^{d_s}\)。一次更新不是把全部历史重新训练，也不是立即解出当前最优状态。数学参考状态 \(s^\star\) 用来定义比较器；部署时只对选中的记忆运行更新，未驻留节点并不在后台免费计算。
+\end{explain}
+
+读出使用共享参数 \(\bar v\in\R^{d_s}\)、\(a_f\in\R^{d_f}\)、\(a_\xi\in\R^2\) 和标量 \(\beta_h\)。令 \(V_{\max}>0\) 为固定范数上界，\(R_c>0\) 为修正向量幅度预算，且 \(R_c\le R\)。定义
+\begin{equation}
+v=\frac{V_{\max}\bar v}{\sqrt{1+\norm{\bar v}_2^2}},\qquad
+B_\nu=\frac{R_c}{\sqrt N},\qquad
+m_{\nu,t}(s)=B_\nu\tanh\left(v^\tr s+a_f^\tr f_t+a_\xi^\tr\xi_\nu+\beta_h\right).
+\label{eq:readout}
+\end{equation}
+\begin{explain}
+\(v\) 把记忆状态压成一个标量；\(a_f\) 允许当前观测直接影响读出；\(a_\xi\) 区分节点位置。\(\bar v\) 可以任意训练，但实际使用的 \(v\) 长度不超过 \(V_{\max}\)。外层 \(\tanh\) 使读出绝对值不超过 \(B_\nu\)。等幅度预算只是本版的固定选择；如果让预算也可学习，应保持所有 \(B_\nu^2\) 的和不超过 \(R_c^2\)。这里不在读出之外增加任意 MoE 混合矩阵，否则正交损失分解可能失效。
+\end{explain}
+
+若实际配置为 \(A_j\)，其中起点 \(t\) 属于块 \(j\)，则
+\begin{equation}
+r_t=\sum_{(\nu,m)\in A_j}\widetilde m_{\nu,t}c_\nu,
+\qquad \widetilde m_{\nu,t}=m_{\nu,t}(\widetilde s_{\nu,t}).
+\label{eq:output}
+\end{equation}
+\begin{explain}
+\(m\) 在求和集合里是模式编号，不是读出。一个节点在配置中至多出现一次。各方向正交且读出有界，所以 \(\norm{r_t}_2^2=\sum_{(\nu,m)\in A_j}\widetilde m_{\nu,t}^2\le R_c^2\)。这个结论对每次抽到的硬配置成立。等幅预算还意味着更紧的 \(\norm{r_t}_2\le R_c\sqrt{K/N}\)：预算很小时，稀疏模型只能使用全部修正幅度的一部分。这可能削弱表达能力，并造成密集训练与稀疏部署之间的差异；不能把它当成毫无代价的约束。
+\end{explain}
+
+\section{为什么这个写入规则有内层优化意义}
+为了避免把任意递归网络都称为“在线优化”，下面明确给出本实例的内层目标。定义标量函数 \(\psi:(-1,1)\to\R\)：
+\begin{equation}
+\psi(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)].
+\label{eq:entropy-potential}
+\end{equation}
+\begin{explain}
+\(x\) 在这里是状态的单个坐标，不是公共输入 \(x_t\)。该函数是凸的，其导数为 \(\operatorname{artanh}(x)=\tfrac12\log((1+x)/(1-x))\)，二阶导数为 \(1/(1-x^2)\ge1\)。\(\operatorname{artanh}\) 是 \(\tanh\) 的反函数。这些性质保证下面能量函数具有唯一最优解。
+\end{explain}
+
+对于固定节点和固定当前输入，定义内层能量
+\begin{equation}
+\mathcal E_{\nu,t}(s)=
+\sum_{a=1}^{d_s}\psi(s_a)
+-\tfrac12s^\tr A_ss
+-(a_{\nu,t}^{\rm mem})^\tr s.
+\label{eq:energy}
+\end{equation}
+\begin{explain}
+这里 \(s\) 是要优化的候选状态，\(s_a\) 是其第 \(a\) 个坐标。第一项提供凸曲率，且靠近边界时导数发散，但函数值本身的边界极限有限；它不是无穷高的势垒。第二项鼓励共享矩阵规定的状态协同，第三项把新观测写入状态。\(\mathcal E\) 是用于解释更新的数学目标，并不是物理能量，单位也不是焦耳。
+\end{explain}
+其 Hessian 矩阵（即二阶偏导组成的矩阵）为
+\begin{equation}
+\nabla^2\mathcal E_{\nu,t}(s)
+=\diag\left(\frac1{1-s_a^2}\right)-A_s
+\succeq(1-\kappa)I_{d_s}.
+\label{eq:strong-convex}
+\end{equation}
+\begin{explain}
+\(\diag\) 把给定数放到对角线上，\(\succeq\) 表示两个对称矩阵之差半正定。式子意味着目标是 \((1-\kappa)\)-强凸的，即任何方向都有正的曲率下界。存在性还需补一步：映射 \(s\mapsto\tanh(A_ss+a_{\nu,t}^{\rm mem})\) 将闭盒映入自身，且为 \(\kappa\)-收缩。Banach 不动点定理（完备空间上的收缩映射存在唯一不动点）保证其唯一不动点；有限输入使该点位于开盒内并满足能量梯度为零。结合强凸性，它就是唯一全局最小点。这个性质属于记忆模块，不是假设现实数据平稳。
+\end{explain}
+
+给定旧状态 \(s\)，把二次项在旧状态处展开，得到上界目标。用 \(z\) 表示这个内层问题的候选变量：
+\begin{equation}
+\begin{aligned}
+\mathcal Q_{\nu,t}(z\mid s)
+&=\sum_a\psi(z_a)-(a_{\nu,t}^{\rm mem})^\tr z
+-s^\tr A_s z+\tfrac12s^\tr A_s s,\\
+\mathcal Q_{\nu,t}(z\mid s)-\mathcal E_{\nu,t}(z)
+&=\tfrac12(z-s)^\tr A_s(z-s)\ge0.
+\end{aligned}
+\label{eq:mm}
+\end{equation}
+\begin{explain}
+这里 \(z\) 是临时的内层候选向量，与目标残差 \(z_t\) 不同。\(\mathcal Q\) 在旧状态处与 \(\mathcal E\) 相等，在其他位置不小于 \(\mathcal E\)。最小化这样一个上界再更新，称为 majorization-minimization，简称 MM，即上界最小化方法。该术语描述优化步骤，不表示有新的物理假设。
+\end{explain}
+逐坐标令导数为零，得到 \(\operatorname{artanh}(z)=A_ss+a_{\nu,t}^{\rm mem}\)，所以唯一最小点为 \(z^+=\tanh(A_ss+a_{\nu,t}^{\rm mem})\)。因此
+\begin{equation}
+\mathcal E_{\nu,t}(z^+)\le\mathcal Q_{\nu,t}(z^+\mid s)
+\le\mathcal Q_{\nu,t}(s\mid s)=\mathcal E_{\nu,t}(s),
+\quad
+\mathcal E_{\nu,t}((1-\alpha_\ell)s+\alpha_\ell z^+)
+\le\mathcal E_{\nu,t}(s).
+\label{eq:energy-descent}
+\end{equation}
+\begin{explain}
+第二个不等式使用 \(\mathcal E\) 的凸性和 \(0<\alpha_\ell\le1\)。它证明式 \eqref{eq:state} 是对\emph{当前输入能量}作一步带阻尼的 MM 更新。阻尼就是只走向新状态一部分，保留旧历史。它不是欧氏梯度下降，也没有一次就求到最优点。下一时刻输入改变后能量函数也改变，所以不能宣称跨时刻的能量总是单调下降。
+\end{explain}
+
+\section{收缩性为什么成立}
+\(\tanh\) 的导数绝对值不超过一，所以给定同一个 \(f_t\)，对任意两个合法旧状态 \(s,s'\)，
+\begin{equation}
+\begin{aligned}
+\norm{F_\nu(s,f_t)-F_\nu(s',f_t)}_2
+&\le(1-\alpha_\ell)\norm{s-s'}_2
++\alpha_\ell\norm{A_s(s-s')}_2\\
+&\le[1-\alpha_\ell(1-\kappa)]\norm{s-s'}_2
+=\rho_\nu\norm{s-s'}_2.
+\end{aligned}
+\label{eq:contraction-proof}
+\end{equation}
+\begin{explain}
+\(s'\) 是另一份旧状态。由于 \(\rho_\nu<1\)，相同后续输入会使两条状态轨迹逐步接近。误差衰减来自更新规则本身，即使输入快速变化也成立；但这不意味着预测误差自动小，因为两条轨迹可能一起预测错误。状态范数上界 \(Q_s=\sqrt{d_s}\)，状态空间直径 \(S_s=2\sqrt{d_s}\)，二者不得混用。
+\end{explain}
+
+同样，由读出式 \eqref{eq:readout} 可得
+\begin{equation}
+|m_{\nu,t}(s)-m_{\nu,t}(s')|
+\le B_\nu\norm v_2\norm{s-s'}_2,
+\qquad L_\nu:=B_\nu\norm v_2\le B_\nu V_{\max}.
+\label{eq:readout-lipschitz}
+\end{equation}
+\begin{explain}
+\(L_\nu\) 把状态重建误差换算成真正影响输出的误差。保存状态的价值不只由状态本身大小决定，也取决于它通过读出被放大多少。离线训练结束后可用实际 \(\norm v_2\) 计算更紧的证书；使用固定上界 \(B_\nu V_{\max}\) 总是较保守。
+\end{explain}
+
+\section{离线训练：明确优化什么、何时冻结}
+先在训练集所有合法配对上拟合参考预测器。令 \(n_b\) 为训练配对数，\(X_b\in\R^{(d_x+1)\times n_b}\) 的各列为 \(\bar x_t\)，\(Y_b\in\R^{p\times n_b}\) 的各列为对应 \(y_{t+D}\)。给定固定岭系数 \(\lambda_b>0\)，定义
+\begin{equation}
+\Theta_b=Y_bX_b^\tr(X_bX_b^\tr+\lambda_b I_{d_x+1})^{-1}.
+\label{eq:ridge}
+\end{equation}
+\begin{explain}
+这是最小化未投影线性输出的训练平方误差加 \(\lambda_b\norm{\Theta_b}_F^2\) 的唯一解，不是投影后训练误差的闭式最优解。实现使用线性方程求解或奇异值分解，不显式求逆；数学式写逆只是表示解。所有配对的目标必须仍落在训练集内。基线拟合后冻结，再训练记忆修正。
+\end{explain}
+
+离线参数集合定义为
+\begin{equation}
+\Theta=\{W_f,b_f,W_e,V_e,b_e,U,\bar v,a_f,a_\xi,\beta_h,
+\gamma_0,\ldots,\gamma_{\ell_{\max}-1}\}.
+\label{eq:parameters}
+\end{equation}
+\begin{explain}
+集合中的每个对象都通过训练数据学习。\(A_s,v,\alpha_\ell\) 是这些参数的受约束变换，不能绕开变换把它们当成独立的无界参数更新。树结构、预算、延迟、幅度界和资源价格不属于 \(\Theta\)。
+\end{explain}
+
+训练用连续窗口。令 \(B_{\rm burn}\) 为只读入、不评分的预热长度，\(L_{\rm train}\) 为每个窗口评分起点数，\(t_0\) 为一个训练窗口的首起点。窗口状态记为 \(s^{\rm win}_{\nu,t;t_0}\)，在 \(t_0-1\) 清零，再按式 \eqref{eq:state} 更新；其读出为 \(m^{\rm win}_{\nu,t;t_0}\)。它不与全历史参考星号混用。令 \(\mathcal S_b\) 为批次的评分二元组 \((t_0,t)\) 的多重集合；允许不同窗口覆盖同一时刻。定义密集教师预测 \(\widehat Y_{t;t_0}^{\rm dense}=b_t+\sum_{\nu=1}^N m_{\nu,t;t_0}^{\rm win}c_\nu\)。训练目标为
+\begin{equation}
+\mathcal L_{\rm train}(\Theta)
+=\frac1{|\mathcal S_b|}\sum_{(t_0,t)\in\mathcal S_b}
+\norm{\widehat Y_{t;t_0}^{\rm dense}-Y_t}_2^2
++\lambda_\Theta\norm{\Theta}_{\rm vec}^2.
+\label{eq:training-loss}
+\end{equation}
+\begin{explain}
+\(|\mathcal S_b|\) 是批次评分数；\(\lambda_\Theta\ge0\) 是固定正则强度；\(\norm{\Theta}_{\rm vec}^2\) 表示集合中各自由参数元素平方的总和。预热段不出现在平方误差求和中，但其状态影响后续评分。通过时间反向传播 BPTT，就是把窗口内递归更新展开后按链式法则求这个明确目标的梯度。它是训练算法，不是系统保证的来源。不能把跨窗口携带由旧参数生成的状态却不重算的近似，默认为此目标的精确梯度。
+\end{explain}
+
+参考训练优化器取 Adam。设第 \(a\) 次训练迭代的梯度为 \(g_a^{\rm tr}\)，一阶、二阶滑动统计为 \(m_a^{\rm opt},v_a^{\rm opt}\)，初值都为零；固定超参数为学习率 \(\eta_{\rm tr}\)、衰减率 \(\beta_1,\beta_2\in(0,1)\) 和小正数 \(\varepsilon_{\rm opt}\)。其更新是
+\begin{equation}
+\begin{aligned}
+m_a^{\rm opt}&=\beta_1m_{a-1}^{\rm opt}+(1-\beta_1)g_a^{\rm tr},\\
+v_a^{\rm opt}&=\beta_2v_{a-1}^{\rm opt}+(1-\beta_2)(g_a^{\rm tr})^{\odot2},\\
+\widehat m_a^{\rm opt}&=m_a^{\rm opt}/(1-\beta_1^a),\qquad
+\widehat v_a^{\rm opt}=v_a^{\rm opt}/(1-\beta_2^a),\\
+\Theta_{a+1}&=\Theta_a-\eta_{\rm tr}\,
+\widehat m_a^{\rm opt}\oslash(\sqrt{\widehat v_a^{\rm opt}}+\varepsilon_{\rm opt}).
+\end{aligned}
+\label{eq:adam}
+\end{equation}
+\begin{explain}
+\(\odot2\) 表示逐元素平方，\(\oslash\) 表示逐元素相除，平方根也逐元素计算；带帽统计修正零初始化导致的早期偏小。这里的 \(a\) 是训练迭代索引，与之前坐标索引仅为局部用法。为避免代码混淆，实现中命名为 \texttt{train\_step}。训练结束后不把 Adam 的优化器状态部署到在线控制器中。
+\end{explain}
+
+\begin{procedure}{离线训练与冻结协议}
+\item 按时间划分训练、验证、测试；先划分，再计算训练均值、尺度与阈值。
+\item 固定变量顺序、Haar 树、预测跨度和公共输入窗口；只用训练配对拟合 \(\Theta_b\)。
+\item 初始化 \(\Theta\)，建立连续训练窗口。每个窗口完整地从零状态跑预热与评分段；优化期间维护所有节点。
+\item 对式 \eqref{eq:training-loss} 反向传播并作一次 Adam 更新；检查约束变换、无非有限值和训练/验证边界。
+\item 用验证集确定保存哪个训练检查点。测试集不参与窗口长度、树顺序或资源价格调优。
+\item 冻结全部 \(\Theta,\Theta_b\)，计算有效矩阵、读出范数与 \(\rho_\nu\)，保存配置清单。
+\item 主版部署从 \(t=1\) 开始，参考轨迹与所有真实状态在 \(t=0\) 清零，不作额外测试前状态预热。若扩展为部署前预热，必须同步改写全历史起点、缓冲时间戳和精确前缀判据，不能只改初始化代码。
+\end{procedure}
+
+\section{哪些在学，哪些不在学}
+\begin{longtable}{p{.26\textwidth}p{.20\textwidth}p{.43\textwidth}}
+\toprule 对象 & 改变时机 & 含义与限制\\\midrule\endhead
+\(\Theta_b\) & 离线拟合 & 参考预测器权重；部署冻结。\\
+\(\Theta\) 与派生 \(A_s,v,\alpha\) & 离线梯度训练 & 学习如何编码、写入和读出；部署冻结。\\
+节点状态 \(\widetilde s\) & 每个观测或回放步骤 & 快速记忆，按固定映射更新；不是在线反向传播修改网络参数。\\
+控制累计统计 \(G_{I,i}\) & 审计反馈允许使用时 & 学习哪些结构、驻留方式和回放精度更划算。\\
+配置 \(A_j\) & 每块开始 & 随机采样的决策；不是一个永久训练权重。\\
+树、\(K,W,H,E\)、\(\lambda_M,\lambda_C\) & 部署前固定 & 结构先验、资源合同与响应时间选择；不使用未来变化次数。\\
+\(\kappa,\alpha_{\min},\alpha_{\max},V_{\max}\) & 部署前固定 & 对可学习参数施加稳定性与幅度约束。\\
+\(\mu_a,\sigma_a,c_y,R_b,R_c\) & 训练阶段确定后固定 & 数据尺度及有界性协议；测试中不重新估计。\\
+随机种子 & 运行前固定并记录 & 分离训练、配置探索、树采样、审计等随机流，便于重现。\\
+\bottomrule
+\end{longtable}
+
+这形成三个更新层次：离线监督优化学写入与读出；每个观测对当前内层能量作一步状态更新；延迟审计到达后调整资源选择统计。它体现 Nested Learning 所强调的不同更新时钟与记忆层次，但不是对原论文全部架构的逐字实现。本手册的收缩记忆与 MM 目标是一个可验证基础实例，不作为本文单独首创的主张。

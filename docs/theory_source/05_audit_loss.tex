@@ -1,0 +1,137 @@
+\chapter{真实预测损失怎样驱动结构选择}
+\section{先把平方误差拆成可计费的节点贡献}
+令 \(A_j\in\Trees\) 表示第 \(j\) 块实际选择的配置。配置中每个激活节点恰有一个模式，且所有祖先也必须激活。记 \(i=(\nu,m)\) 为一个节点模式，\(\widetilde m_{t,i}\) 为该模式在真实执行协议下产生的标量读出。虽然模式也用字母 \(m\)，\(\widetilde m_{t,i}\) 始终是读出数值。由正交性可得
+\begin{equation}
+\begin{aligned}
+\norm{Y_t-b_t-r_t}_2^2
+&=\norm{z_t}_2^2+\sum_{i\in A_j}g_{t,i},\\
+g_{t,i}&=\widetilde m_{t,i}^{2}-2\widetilde m_{t,i}c_\nu^\tr z_t.
+\end{aligned}
+\label{eq:additive-loss}
+\end{equation}
+\begin{explain}
+\(z_t=Y_t-b_t\) 是预测结束后才知道的残差。第一项与本块结构选择无关；\(g_{t,i}\) 是加入一个节点后平方误差的净变化，可以为负。交叉项消失是因为不同节点的 \(c_\nu\) 相互正交，而不是因为各个金融资产、传感器或病人生理指标相互独立。读出在同一输入下可以高度相关，等式仍成立。
+\end{explain}
+例如真实残差在某方向上的投影为 \(0.8\)，节点预测为 \(0.6\)，则 \(g=0.6^2-2\times0.6\times0.8=-0.60\)。关闭节点的方向误差是 \(0.8^2=0.64\)，加入后是 \((0.8-0.6)^2=0.04\)，确实减少 \(0.60\)。因此不能先把每个负增量截成零；这样会抹去激活记忆的收益。
+
+\section{净成本：预测改善必须支付资源费用}
+令 \(r_{j,i}\) 为块 \(j\) 中节点模式的实际资源费用；定义每起点平均净成本
+\begin{equation}
+v_{j,i}=\frac1H\sum_{t=a_j}^{a_j+H-1}g_{t,i}+\frac{r_{j,i}}H.
+\label{eq:node-net}
+\end{equation}
+\begin{explain}
+一个模式可以降低误差却增加净成本，也可以略损失精度但节省大量计算。控制器优化的是二者的明确加权和。\(r_{j,i}\) 必须用真实发生的更新数、读出数和驻留时间计算；只有建立统一界时才替换成最坏上界。节点关闭时两部分均为零。
+\end{explain}
+
+在数学分析中，未选择模式的 \(v_{j,i}\) 也有定义：给定块首真实缓存，假如选择该模式，就按相同协议运行该块。算法并不实际执行这些反事实状态。由于节点状态更新不依赖其他节点的选择，同一节点模式的反事实结果不因它与哪些其他节点同时激活而改变；这是可加控制成立的必要条件。
+
+\begin{caution}[一个不能随意添加的模块]
+如果增加依赖整组专家输出的 softmax 门控，或者先把整个修正向量再做全局归一化，节点贡献就通常不再可加。届时本章的控制算法和后续定理需要重做。本文采用“选择哪些正交分量及其精度”的离散门控；可学习的时间步长则控制状态更新快慢。
+\end{caution}
+
+\section{为何每个块只审计一个预测起点}
+\textbf{审计}指保留某次已经发出的预测的少量信息，等其目标到达后计算精确损失。它不表示重新预测过去。在块开始时，独立抽取
+\begin{equation}
+U_j\sim\operatorname{Unif}\{1,\ldots,H\},\qquad
+t_j^{\rm aud}=a_j+U_j-1.
+\label{eq:audit-sample}
+\end{equation}
+\begin{explain}
+\(\operatorname{Unif}\) 表示每个整数位置的概率都是 \(1/H\)。同一块所有激活节点共享这个位置，因此只需一份目标时间戳。随机位置独立于该块配置抽样与未来数据；状态执行过程不能因为“今天被审计”而改变。其余起点仍正常预测和更新状态，只是不为控制器保存监督配对档案。
+\end{explain}
+
+在审计起点，为每个激活节点记录实际发出的读出 \(\widetilde m_{t_j^{\rm aud},i}\)、参考预测方向投影 \(c_\nu^\tr b_{t_j^{\rm aud}}\) 和当时使用的选择概率 \(\pi_{j,i}\)。当 \(y_{t_j^{\rm aud}+D}\) 到达时，以原记录计算
+\begin{equation}
+\widetilde v_{j,i}=g_{t_j^{\rm aud},i}+r_{j,i}/H,
+\qquad \E_{U_j}[\widetilde v_{j,i}]=v_{j,i}.
+\label{eq:audit-unbiased}
+\end{equation}
+\begin{explain}
+\(\widetilde v\) 是一份随机审计净成本。只对预测增量做单点抽样；资源费用来自整块精确计数，不应也随审计位置抽样。等式在固定块首历史、固定配置下成立：对 \(H\) 个位置取平均，恰好恢复块平均损失。若标签提前到达，可以先计算目标投影，但应等块结束、资源账目完成后再提交此反馈。
+\end{explain}
+
+\section{怎样把延迟变成两个顺序学习通道}
+\textbf{通道}是一份独立的控制器统计量，不是另一套神经网络参数。设
+\begin{equation}
+q=1+\lceil D/H\rceil,
+\qquad \operatorname{lane}(j)=1+((j-1)\bmod q).
+\label{eq:lanes}
+\end{equation}
+\begin{explain}
+\(\bmod\) 是整数除法的余数。因为主版 \(H\ge D\ge1\)，实际 \(q=2\)。奇数块交给第一份控制器，偶数块交给第二份。下一次使用同一控制器之前，前次块的最晚标签已经成熟：块 \(j\) 的最晚反馈不晚于 \(a_j+H-1+D\)，而块 \(j+q\) 从 \(a_j+qH\) 开始，前者严格更早。这避免把尚未知道的损失用于抽样。
+\end{explain}
+
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=.75cm,every node/.style={font=\small},>=Stealth]
+\draw[->,thick] (0,0)--(5,0) node[right]{时间};
+\foreach \a/\b in {0/1,1/2,2/3,3/4}{\draw[fill=paperblue] (\a,.25) rectangle +(1,.65);\node at (\a+.5,.58){块 \b};}
+\node at (.5,1.45){通道 1};\node at (1.5,1.45){通道 2};\node at (2.5,1.45){通道 1};\node at (3.5,1.45){通道 2};
+\draw[->,accent,thick] (.9,-.3) to[bend right=25] (2,-.3);
+\node at (1.45,-1){块 1 反馈在块 3 前成熟};
+\end{tikzpicture}
+\end{center}
+通道交错只影响结构控制器。真实缓存依然只有一份，随着全局块顺序驻留和删除；不能误实现成每条通道各养一套节点状态。
+
+\section{范围归一化和空槽：保证选择数量不偏置}
+令 \(B_{\max}=\max_\nu B_\nu\)。定义一个部署前可计算的单节点模式界
+\begin{equation}
+G=B_{\max}^2+2B_{\max}R+\lambda_M b_s
++\lambda_C\{c_F(W+1)+c_h\}>0.
+\label{eq:G-bound}
+\end{equation}
+\begin{explain}
+由 \(|c_\nu^\tr z_t|\le R\) 得预测增量绝对值至多 \(B_{\max}^2+2B_{\max}R\)；后两项覆盖两种模式的每起点资源上界。因此 \(v_{j,i}\) 和 \(\widetilde v_{j,i}\) 都位于 \([-G,G]\)。这是\emph{单节点模式}的界，不是整棵配置的界。若所有项恰为零，可直接关闭记忆；主分析取非退化的 \(G>0\)。
+\end{explain}
+
+定义归一化真成本 \(h_{j,i}=(v_{j,i}+G)/(2G)\)、审计值 \(\widetilde h_{j,i}=(\widetilde v_{j,i}+G)/(2G)\)。两者在零与一之间。为了让选一个节点与选多个节点公平比较，把配置补足到 \(K\) 个槽，每个未占用槽的固定成本为 \(1/2\)：
+\begin{equation}
+L_j(A)=\sum_{i\in A}h_{j,i}+\frac{K-|A|}{2}
+=\frac K2+\frac1{2G}\sum_{i\in A}v_{j,i}.
+\label{eq:dummy}
+\end{equation}
+\begin{explain}
+\(L_j(A)\) 是配置的归一化块成本，范围是 \([0,K]\)，并非 \([0,1]\)。补空槽使常数项总是 \(K/2\)，不会因为平移增加一个节点就额外罚半个单位。这是实现中很容易遗漏的校正。
+\end{explain}
+
+\section{探索覆盖与重要性加权}
+记 \(Q_j\) 为当前树控制器给出的配置分布，\(Q_0\) 为固定探索分布。采用
+\begin{equation}
+P_j=(1-\epsilon)Q_j+\epsilon Q_0,\qquad 0<\epsilon<1.
+\label{eq:mix-policy}
+\end{equation}
+\begin{explain}
+\(P_j\) 是实际抽样的分布；\(\epsilon\) 是部署前设定的探索概率。为构造 \(Q_0\)，先从全部 \(d=NM\) 个节点模式均匀抽一个，激活其祖先链，祖先一律使用默认 \(P_1\) 模式，所抽节点使用抽到的模式。要求 \(K\ge\ell_{\max}\)，保证最长祖先链放得下。于是每个模式至少以 \(1/d\) 的概率被覆盖。若预算更小，须先删除不可达节点，重新定义候选数与幅度预算，不能继续套用原 \(d\)。
+\end{explain}
+
+令 \(q_{j,i}=\Pr_{A\sim Q_j}(i\in A)\)、\(q_{0,i}=\Pr_{A\sim Q_0}(i\in A)\)；两者是包含模式 \(i\) 的边际概率。若 \(n_\nu^{\rm tree}\) 表示含自身在内的子树节点数，探索边际可直接计算为
+\begin{equation}
+q_{0,(\nu,m)}=
+\begin{cases}
+1/d,&m\ne P_1,\\
+[1+M(n_\nu^{\rm tree}-1)]/d,&m=P_1.
+\end{cases}
+\label{eq:cover-marginal}
+\end{equation}
+\begin{explain}
+非默认模式只在恰好抽到自身时出现；默认模式还会随每个严格后代的任一模式一起出现。因此需要加上严格后代数乘模式数，不能把所有探索边际都误写成均匀概率。
+\end{explain}
+实际边际和估计为
+\begin{equation}
+\pi_{j,i}=(1-\epsilon)q_{j,i}+\epsilon q_{0,i}\ge\epsilon/d,
+\quad
+\widehat h_{j,i}=\frac{\1\{i\in A_j\}\widetilde h_{j,i}}{\pi_{j,i}}.
+\label{eq:importance}
+\end{equation}
+\begin{explain}
+未选模式的估计为零；被选模式除以其被看到的概率，从而补偿选择偏差。概率必须是在本块发出配置前计算并归档的值，不能使用标签到达时已经变化的概率。\(\widehat h\) 可能大于一，但仍非负，不能再次裁剪，否则无偏性与后续证明改变。多个节点共用一个审计位置不影响一阶无偏性，二阶界也不需要节点之间独立。
+\end{explain}
+
+\section{延迟档案到底保存什么}
+每个未结算块保留：块号、通道号、周期号、审计起点和目标时间；激活的节点模式标识；各自的原始读出、参考方向投影、原选择边际；整块费用计数。采用先结算释放、再为同通道新块分配记录的顺序，最多有 \(q\) 份这类记录，每份与 \(K\) 成正比。节点编号等整数也占存储；长期保存的诊断日志另计。
+
+目标到达后，对 \(y_{t_j^{\rm aud}+D}\) 做一次快速 Haar 变换，取出档案中所需方向，减去已保存的参考方向投影即可计算增量。无需保存原起点的整个 \(p\) 维预测向量，也无需重新计算旧参考预测。若为了报告每个起点的完整测试指标而额外保存全部预测，那是另一份通常随 \(D p\) 增长的评测队列，必须单独计费，不能与这里的单点控制档案混淆。
+
+\begin{idea}[这一章的核心因果链]
+正交输出使预测误差可以逐节点计账；单点审计使延迟监督档案不随延迟长度线性保存整段预测；交错通道恢复可分析的更新顺序；重要性加权保证只看到被选节点也能学习结构。四步缺一不可，也各有明确适用条件。
+\end{idea}

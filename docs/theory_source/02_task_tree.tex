@@ -1,0 +1,113 @@
+\chapter{预测任务、时间线与空间树}
+\section{到底在预测什么}
+设原始数据是按时间排序的向量序列。维数 \(p\) 是同时预测的变量数；例如八个资产的收益、八个交通区的流量。时间索引 \(t\) 表示第 \(t\) 次预测起点，而不是任意打乱后的样本编号。主版本使用固定间隔、完整观测、固定预测跨度 \(D\ge1\)：
+\begin{equation}
+Y_t:=y_{t+D},\qquad \widehat Y_t=b_t+r_t,\qquad
+\ell_t=\norm{\widehat Y_t-Y_t}_2^2.
+\label{eq:task}
+\end{equation}
+\begin{explain}
+\(y_t\) 是时刻 \(t\) 已知的预处理观测，\(Y_t\) 是该起点的未来目标，\(\widehat Y_t\) 是实际发出的预测，\(b_t\) 是参考预测，\(r_t\) 是记忆提供的修正，\(\ell_t\) 是这个起点的平方误差。预测 \(Y_t\) 时可以使用 \(y_t\) 及更早观测，不能使用 \(y_{t+1},\ldots,y_{t+D}\)。在时刻 \(t+D\)，目标才可用于评价该预测。该式没有假设未来价格、温度或病人状态由某个确定物理方程生成。
+\end{explain}
+
+\section{固定预处理及目标有界性的来源}
+令 \(\mu_a\) 和 \(\sigma_a>0\) 分别是第 \(a\) 个变量在训练集上的均值和尺度；\(a\in\{1,\ldots,p\}\) 是坐标索引。尺度可取训练标准差与一个预先固定的小正数的最大值。令 \(c_y>0\) 是固定截断阈值。参考实现定义
+\begin{equation}
+y_{t,a}=\frac1{\sqrt p}
+\clip\left(\frac{y_{t,a}^{\rm raw}-\mu_a}{\sigma_a},-c_y,c_y\right),
+\qquad R_y:=c_y.
+\label{eq:normalize}
+\end{equation}
+\begin{explain}
+\(y^{\rm raw}\) 是原始数据，\(y\) 是模型实际训练与证明所用的数值。除以 \(\sqrt p\) 保证整条向量的欧氏长度不超过 \(R_y\)，而不只是每个坐标有界。\(\mu_a,\sigma_a,c_y\) 在部署前固定。使用测试集统计量重新标准化会改变协议并产生信息泄漏。
+\end{explain}
+截断意味着理论保证覆盖这个变换后的预测任务。若业务同时报告原始尺度的未截断误差，必须另作分析；不能把这里的确定性有界结论直接用于厚尾的原始收益或极端医疗事件。也可以不用截断而直接假设原任务有已知界，但该假设必须真实成立。
+
+给定因果窗口长度 \(L_x\)，构造长度 \(d_x=pL_x\) 的输入向量：
+\begin{equation}
+x_t=\frac1{\sqrt{L_x}}
+\begin{bmatrix}y_t^\tr&y_{t-1}^\tr&\cdots&y_{t-L_x+1}^\tr\end{bmatrix}^{\tr}.
+\label{eq:input}
+\end{equation}
+\begin{explain}
+方括号先把最近 \(L_x\) 条观测拼接，再转成列向量。\(x_t\) 只含当前与过去信息，且 \(\norm{x_t}_2\le R_y\)。最开始不足窗口的部分用零填充；主版从第一个起点开始计费和评分，不暗中排除启动开销。若额外报告去掉初始段的业务指标，必须另行标注。该窗口用于公共编码器，不等同于后文的回放窗口 \(W\)：前者决定当前特征看多远，后者决定被删除状态能重算多远。
+\end{explain}
+
+\section{参考预测器的确定规格}
+令 \(\bar x_t=[x_t^\tr,1]^\tr\) 是追加常数一的输入，\(\Theta_b\in\R^{p\times(d_x+1)}\) 是参考线性预测器的矩阵。先计算 \(a_t^{\rm base}=\Theta_b\bar x_t\)，再使用半径 \(R_b>0\) 的球投影：
+\begin{equation}
+b_t=\Pi_{R_b}(a_t^{\rm base}),\qquad
+\Pi_{R_b}(a)=\frac{a}{\max\{1,\norm a_2/R_b\}}.
+\label{eq:baseline}
+\end{equation}
+\begin{explain}
+\(a_t^{\rm base}\) 是尚未限制幅度的线性输出，\(\Pi_{R_b}\) 在向量长度超标时按比例缩短，方向不变。于是 \(\norm{b_t}_2\le R_b\)。这是参考预测器内部的固定操作；后文\emph{不}再对全部树修正作整体投影，因为那样会破坏节点损失的可加性。\(\Theta_b\) 的训练方法在下一章给出，部署期间不改变。
+\end{explain}
+
+定义目标残差 \(z_t=Y_t-b_t\)，并定义统一半径 \(R:=R_y+R_b\)。三角不等式立即给出 \(\norm{z_t}_2\le R\)。这里残差在目标返回之后才可用于评分；它不被提前输入节点更新器。
+
+\section{Haar 树为什么用在输出上}
+\textbf{Haar 对比}是对一组变量的左半部分与右半部分作等权差，再进行长度归一化。主例取 \(p=2^{\ell_{\max}}\)，其中 \(\ell_{\max}\ge1\)，故 \(p\ge2\)、候选数 \(N=p-1\ge1\)。变量顺序在训练前固定。节点 \(\nu=2^\ell+k\) 位于深度 \(\ell\in\{0,\ldots,\ell_{\max}-1\}\)、位置 \(k\in\{0,\ldots,2^\ell-1\}\)。根编号为一，左右孩子为 \(2\nu\) 和 \(2\nu+1\)。
+
+令 \(n_\nu=p/2^\ell\) 为该节点覆盖的坐标数，\(I_\nu^L,I_\nu^R\) 为其左右等长坐标集合。定义
+\begin{equation}
+(c_\nu)_a=
+\begin{cases}
+1/\sqrt{n_\nu},&a\in I_\nu^L,\\
+-1/\sqrt{n_\nu},&a\in I_\nu^R,\\
+0,&a\notin I_\nu^L\cup I_\nu^R.
+\end{cases}
+\label{eq:haar}
+\end{equation}
+\begin{explain}
+\((c_\nu)_a\) 是第 \(a\) 个坐标上的权重。左右权重相反，所以方向只表达组间差异、不改变该组的共同均值；除以 \(\sqrt{n_\nu}\) 使向量长度为一。共同均值主要由参考预测器承担。本模型不是一个包含均值方向的任意完整残差基，所以不能声称能够无约束表示所有残差向量。
+\end{explain}
+
+不同节点要么支撑不相交，要么一个支撑包含另一个。支撑不相交时内积为零；包含时，祖先在后代支撑上是常数，而后代权重和为零。因此
+\begin{equation}
+c_\nu^\tr c_\mu=\1\{\nu=\mu\},\qquad
+C^\tr C=I_N,\quad C=[c_1,\ldots,c_N].
+\label{eq:orthogonal}
+\end{equation}
+\begin{explain}
+\(\mu\) 在本式是另一个节点索引，\(C\) 是将全部对比方向作为列的矩阵，\(I_N\) 是 \(N\) 阶单位矩阵。实际实现不保存稠密 \(p\times N\) 矩阵，利用树结构执行快速 Haar 变换；其存储和计算按 \(O(p)\) 计入公共开销。正交性来自基向量的构造，不来自数据独立性或高斯假设。
+\end{explain}
+
+\begin{center}
+\begin{tikzpicture}[node distance=13mm, every node/.style={font=\small}, box/.style={draw=accent,rounded corners,fill=paperblue,minimum width=30mm,minimum height=10mm},>=Stealth]
+\node[box] (root) {根：1--4 对比};
+\node[box,below left=13mm and 16mm of root] (left) {左：1 与 2};
+\node[box,below right=13mm and 16mm of root] (right) {右：3 与 4};
+\draw[->] (root)--(left);\draw[->] (root)--(right);
+\node[below=8mm of left,align=center] {$c_2=(1,-1,0,0)/\sqrt2$};
+\node[below=8mm of right,align=center] {$c_3=(0,0,1,-1)/\sqrt2$};
+\node[above=6mm of root] {$c_1=(1,1,-1,-1)/2$};
+\end{tikzpicture}
+\end{center}
+当 \(p=4\) 时有三个节点。只使用根，表示只修正前两维相对后两维的差异；再激活左孩子，允许前两维内部产生不同修正；右孩子同理。\textbf{拆分}在这里指增加一个更细对比方向的预测自由度。它不表示已经发现了真实物理系统的独立子系统。
+
+\section{配置、祖先闭合与预算}
+配置 \(A\) 是若干个“节点、模式”二元组的集合，同一节点至多一个模式。若孩子激活则祖先也激活；若节点关闭则其后代关闭。\(K\) 是可同时激活节点数量上限，所有合法配置组成集合 \(\Trees\)。
+\begin{equation}
+\Trees=\left\{A:\ |A|\le K,\ \text{节点模式唯一且激活节点祖先闭合}\right\}.
+\label{eq:actionset}
+\end{equation}
+\begin{explain}
+\(|A|\) 计算激活节点数量。临时回放也消耗一个激活名额，尽管它不持续占用状态；这是为计算峰值提供保守上界。原始问题若允许任意数量临时节点或异质多维容量，不能继续直接使用本手册的复杂度。默认 \(K\ge\ell_{\max}\) 让每个节点至少有一条可行祖先链；若预算更小，必须删除深度加一大于 \(K\) 的候选节点，并同步更改 \(N,d\) 与读出预算。
+\end{explain}
+
+为让共享网络知道当前节点的位置，定义固定二维编码
+\begin{equation}
+\xi_\nu=
+\begin{bmatrix}
+\ell/\max\{1,\ell_{\max}-1\}\\
+(k+1/2)/2^\ell
+\end{bmatrix}.
+\label{eq:nodecode}
+\end{equation}
+\begin{explain}
+第一项表示相对深度，第二项表示节点支撑在整条变量序列中的相对中心位置。它只使用树元数据，没有未来标签，不需要保存一个 \(N\times d_s\) 的可训练节点嵌入表。固定变量顺序会影响归纳偏置；可按训练集已知领域结构排列，但不能使用测试标签挑选顺序。
+\end{explain}
+
+\section{非二次幂维数的合法扩展}
+若 \(p\) 不是二的幂，递归把坐标分为大小尽量接近的左右两组。设组大小为 \(n_L,n_R\)，总大小 \(n=n_L+n_R\)。左权重取 \(\sqrt{n_R/(n_Ln)}\)，右权重取 \(-\sqrt{n_L/(n_Rn)}\)。方向仍单位长度、和为零且两两正交，共 \(p-1\) 个。实现保存真实孩子编号和支撑集合，按实际深度、相对中心编码；下文复杂度仍适用于此平衡树。不能补零后忽略虚拟坐标的损失。

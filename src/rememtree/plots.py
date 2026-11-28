@@ -98,6 +98,7 @@ class Context:
     runs: list[Run]
     notes: list[str] = field(default_factory=list)
     selected_runs: list[str] = field(default_factory=list)
+    evidence_records: list[dict] = field(default_factory=list)
 
     def benchmark_runs(self):
         """Do not turn debugging/sensitivity trials into extra benchmark seeds."""
@@ -120,7 +121,7 @@ class Context:
         # Prefer the method being examined, then lexicographic paths. Never select
         # the best test score or the prettiest segment.
         role_order={"benchmark":0,"ablation":1,"sensitivity":2,"debug":4}
-        ordered = sorted(self.runs, key=lambda r: (role_order.get(r.metrics.get("suite_role"),3),"remem" not in r.model.lower(), str(r.path)))
+        ordered = sorted(self.runs, key=lambda r: (role_order.get(r.metrics.get("suite_role"),3),not ("remem" in r.model.lower() or r.model.lower()=="adaptive"), str(r.path)))
         errors = []
         for run in ordered:
             try:
@@ -200,6 +201,8 @@ def _heatmap(data, title, label, cmap="viridis", center_zero=False):
     yi=np.unique(np.linspace(0,len(data.index)-1,min(40,len(data.index))).astype(int))
     ax.set_xticks(xi, [str(data.columns[x]) for x in xi], rotation=35, ha="right")
     ax.set_yticks(yi, [str(data.index[y]) for y in yi])
+    if data.columns.name:ax.set_xlabel(str(data.columns.name))
+    if data.index.name:ax.set_ylabel(str(data.index.name))
     ax.grid(False)
     if vals.size <= 100:
         for row in range(vals.shape[0]):
@@ -270,7 +273,10 @@ def seed_distribution(ctx):
     df=numeric_frame(ctx.metric_frame(primary=True), ["mse", "seed"])
     groups=[(key,g) for key,g in df.groupby(["dataset","horizon","model"],sort=True) if g.seed.nunique()>=2]
     if not groups: raise MissingEvidence("At least two distinct seeds required")
-    fig,ax=axes("Seed-level variability (all recorded seeds)", ylabel="Test MSE", size=(10,5))
+    if len(groups)>16:
+        task=groups[0][0][:2];groups=[(k,g) for k,g in groups if k[:2]==task]
+        ctx.notes.append(f"Many tasks: first eligible task {task} displayed, chosen lexicographically, with all its methods/seeds.")
+    fig,ax=axes("Seed variability within displayed tasks", ylabel="Test MSE", size=(12,5))
     ax.boxplot([g.mse.to_numpy() for _,g in groups], showfliers=False)
     ax.set_xticks(range(1,len(groups)+1),["/".join(map(str,k)) for k,_ in groups])
     for i,(_,g) in enumerate(groups):
@@ -284,16 +290,27 @@ def horizon_response(ctx):
     df=numeric_frame(ctx.metric_frame(primary=True),["mse","horizon"])
     if df.horizon.nunique()<2: raise MissingEvidence("Multiple forecast horizons required")
     fig,ax=axes("Single-target forecast error versus lead", "Prediction lead D", "Test MSE")
+    displayed=0
     for key,g in df.groupby(["dataset","model"],sort=True):
+        if g.horizon.nunique()<2:continue
         s=g.groupby("horizon").mse.mean().sort_index()
         ax.plot(s.index,s.values,"o-",label=" / ".join(key))
+        displayed+=1
+    if not displayed:raise MissingEvidence("Different horizons exist only across unmatched dataset/model groups")
+    ctx.notes.append("Only dataset/model groups with at least two executed leads are displayed; seed counts may differ by lead and are not confidence intervals.")
     ax.legend(fontsize=7)
     return fig
 
 
 @figure("F06", "Error-cost tradeoff", "Is lower error worth its complete accounted cost?", "metrics.json: resource_cost,mse")
 def pareto_error_cost(ctx):
-    df=numeric_frame(ctx.metric_frame(primary=True),["resource_cost","mse"])
+    df=ctx.metric_frame(primary=True)
+    if "resource_cost" not in df:raise MissingEvidence("No complete resource-cost records")
+    missing=df.resource_cost.isna()
+    if missing.any():
+        ctx.notes.append("Methods without a calibrated complete-cost kernel are omitted, not assigned zero cost: "+", ".join(sorted(df.loc[missing,"model"].unique())))
+    df=numeric_frame(df.loc[~missing],["resource_cost","mse"])
+    if not len(df):raise MissingEvidence("All methods have unavailable complete resource cost")
     tasks=df.groupby(["dataset","horizon"],sort=True)
     key,g=next(iter(tasks))
     for price in ("cfg_lambda_memory","cfg_lambda_compute","cfg_lambda_M","cfg_lambda_C","lambda_memory","lambda_compute"):
@@ -304,7 +321,7 @@ def pareto_error_cost(ctx):
     for model,group in g.groupby("model"):
         ax.scatter(group.resource_cost,group.mse,label=model,s=45)
     pts=g[["resource_cost","mse"]].to_numpy(); front=[]
-    for point in pts[np.argsort(pts[:,0])]:
+    for point in pts[np.lexsort((pts[:,1],pts[:,0]))]:
         if not front or point[1]<front[-1][1]: front.append(point)
     if len(front)>1:
         front=np.array(front);ax.plot(front[:,0],front[:,1],"--",color="gray",label="Observed nondominated envelope")
@@ -318,7 +335,8 @@ def learning_curves(ctx):
     x=t["step"] if "step" in t else np.arange(len(t))
     fig,ax=axes("Training trajectory | "+run.name,"Training step","Training objective (SSE + regularization)")
     ax.plot(x,t.train_loss,label="train objective",color="C0")
-    ax2=ax.twinx();ax2.plot(x,t.val_mse,color="C1",label="validation MSE");ax2.set_ylabel("Validation MSE")
+    valid=t.val_mse.notna()
+    ax2=ax.twinx();ax2.plot(np.asarray(x)[valid],t.loc[valid,"val_mse"],"o-",color="C1",markersize=3,label="validation MSE");ax2.set_ylabel("Validation MSE")
     ax.legend(loc="upper left");ax2.legend(loc="upper right")
     ctx.notes.append("Separate y axes: training objective and coordinate MSE need not have the same units.")
     return fig
@@ -570,20 +588,26 @@ def replay_work(ctx):
     ax.legend();return fig
 
 
-@figure("F30", "Selected-node activity raster", "Which output tasks receive resources over time?", "selected.csv: block,node")
+@figure("F30", "Selected-node activity raster", "Which output tasks receive resources over time?", "selected.csv: block,node; trace.csv: block")
 def node_activity_raster(ctx):
     run,t=ctx.choose("selected.csv",["block","node"])
     t=t[["block","node"]].drop_duplicates();t["active"]=1.
     matrix=t.pivot(index="node",columns="block",values="active").fillna(0)
+    trace=run.table("trace.csv",["block"])
+    nodes=range(len(run.metrics["rho_by_node"])) if run.metrics.get("rho_by_node") else matrix.index
+    matrix=matrix.reindex(index=nodes,columns=sorted(trace.block.unique()),fill_value=0)
     fig=_heatmap(matrix,"Node selection raster | "+run.name,"Selected (1) / not listed (0)","Blues")
     ctx.notes.append("Absence means not selected only if selected.csv logs every selected node in each evaluated block.")
     return fig
 
 
-@figure("F31", "Replay precision map", "Does the controller allocate different recovery lengths?", "selected.csv: block,node,w")
+@figure("F31", "Replay precision map", "Does the controller allocate different recovery lengths?", "selected.csv: block,node,w; trace.csv: block")
 def replay_length_map(ctx):
     run,t=ctx.choose("selected.csv",["block","node","w"])
     matrix=t.pivot_table(index="node",columns="block",values="w",aggfunc="first")
+    trace=run.table("trace.csv",["block"])
+    nodes=range(len(run.metrics["rho_by_node"])) if run.metrics.get("rho_by_node") else matrix.index
+    matrix=matrix.reindex(index=nodes,columns=sorted(trace.block.unique()))
     return _heatmap(matrix,"Selected replay grades | "+run.name,"w; blank = inactive", "magma")
 
 
@@ -606,13 +630,15 @@ def coefficient_raster(ctx):
     return _heatmap(matrix,"Observed correction coefficients | "+run.name,"Coefficient; blank = unrecorded","coolwarm",True)
 
 
-@figure("F34", "Node duty-cycle profile", "Which residual directions are used most often?", "selected.csv: block,node")
+@figure("F34", "Node duty-cycle profile", "Which residual directions are used most often?", "selected.csv: block,node; trace.csv: block")
 def node_duty_cycle(ctx):
     run,t=ctx.choose("selected.csv",["block","node"])
     if (run.path/"trace.csv").exists():
         trace=run.table("trace.csv",["block"]);blocks=trace.block.nunique()
     else:raise MissingEvidence("Need trace block count, including empty configurations")
     counts=t[["node","block"]].drop_duplicates().groupby("node").size()/blocks
+    if run.metrics.get("rho_by_node"):
+        counts=counts.reindex(range(len(run.metrics["rho_by_node"])),fill_value=0)
     fig,ax=axes("Fraction of all blocks selecting each node | "+run.name,"Node identifier","Duty cycle")
     ax.bar(counts.index.astype(str),counts.values);ax.set_ylim(0,1)
     return fig
@@ -715,24 +741,26 @@ def worst_error_profile(ctx):
 def configuration_sensitivity(ctx):
     df=numeric_frame(ctx.metric_frame(),["mse"])
     if "suite_role" in df and (df.suite_role=="sensitivity").any():
-        df=df[df.suite_role=="sensitivity"]
-        ctx.notes.append("Sensitivity figure uses only suite_role=sensitivity trials.")
+        df=df[df.suite_role.isin(["sensitivity","benchmark"])]
+        ctx.notes.append("Sensitivity figure uses sensitivity trials plus their benchmark anchors.")
     match=None
     for param in ("cfg_K","cfg_budget","cfg_W","cfg_buffer_size","cfg_kappa"):
         if param not in df:continue
-        groups=[(k,g) for k,g in df.groupby(["dataset","horizon","model"],sort=True) if g[param].nunique()>1]
+        fixed=[p for p in ("cfg_K","cfg_budget","cfg_W","cfg_buffer_size","cfg_kappa","cfg_H","cfg_lookback","cfg_feature_dim","cfg_state_dim","cfg_lambda_M","cfg_lambda_C","cfg_eta","cfg_epsilon") if p in df and p!=param]
+        groups=[(k,g) for k,g in df.groupby(["dataset","horizon","model"]+fixed,sort=True,dropna=False)
+                if g[param].nunique()>1 and ("suite_role" not in g or not (df.suite_role=="sensitivity").any() or (g.suite_role=="sensitivity").any())]
         if groups:
-            match=(param,*groups[0]);break
+            match=(param,*groups[0]);ctx.notes.append("Held constant among recorded execution/capacity parameters: "+", ".join(fixed));break
     if match is None:raise MissingEvidence("Need actual matched-task/model runs varying K, W, or kappa")
     param,key,group=match
     series=group.groupby(param).mse.agg(["mean","min","max"]).sort_index()
-    fig,ax=axes(f"Observed sensitivity | {key}",param.removeprefix("cfg_"),"Test MSE")
+    fig,ax=axes(f"Observed sensitivity | {key[:3]}",param.removeprefix("cfg_"),"Test MSE")
     ax.plot(series.index,series["mean"],"o-");ax.fill_between(series.index.to_numpy(float),series["min"],series["max"],alpha=.2)
     ctx.notes.append("Band is observed min-max across available runs, not a confidence interval. Check other hyperparameters before attributing causality.")
     return fig
 
 
-@figure("F43", "Recorded ablation contrast", "Which implemented component changes alter performance?", "metrics.json: ablation labels")
+@figure("F43", "Paired execution ablation", "Which implemented execution changes alter performance for the same trained predictor?", "metrics.json: ablation,seed,checkpoint_sha256,data_sha256")
 def ablation_contrast(ctx):
     df=numeric_frame(ctx.metric_frame(),["mse"])
     if "suite_role" in df and (df.suite_role=="ablation").any():
@@ -740,13 +768,30 @@ def ablation_contrast(ctx):
         ctx.notes.append("Ablation figure uses only suite_role=ablation trials.")
     key="ablation" if "ablation" in df else "cfg_ablation"
     if key not in df or df[key].dropna().nunique()<2:raise MissingEvidence("Need at least two recorded ablation labels")
+    if any(c not in df for c in ("seed","checkpoint_sha256","data_sha256")):
+        raise MissingEvidence("Paired execution ablation requires seeds, checkpoint and dataset hashes")
     groups=[(task,g) for task,g in df.groupby(["dataset","horizon"],sort=True) if g[key].dropna().nunique()>=2]
     if not groups:raise MissingEvidence("Need matched-task ablations")
     task,g=groups[0]
+    labels=sorted(g[key].dropna().unique())
+    shared=set.intersection(*[set(g.loc[g[key]==label,"seed"]) for label in labels])
+    if not shared:raise MissingEvidence("No shared seed across ablation variants")
+    g=g[g.seed.isin(shared)]
+    if g.groupby([key,"seed"]).size().max()>1:
+        raise MissingEvidence("Duplicate ablation/seed records; disambiguate configurations")
+    for seed,paired in g.groupby("seed"):
+        if paired.checkpoint_sha256.isna().any() or paired.checkpoint_sha256.nunique()!=1 or paired.data_sha256.isna().any() or paired.data_sha256.nunique()!=1:
+            raise MissingEvidence(f"Seed {seed}: execution ablations must share checkpoint and data hashes")
     s=g.groupby(key).mse.mean()
     if len(s)<2:raise MissingEvidence("Need matched-task ablations")
-    fig,ax=axes(f"Recorded ablations | {task}","Ablation variant","Mean test MSE")
-    ax.bar(s.index.astype(str),s);ax.tick_params(axis="x",rotation=35)
+    import textwrap
+    fig,ax=axes(f"Paired execution ablations | {task}","Ablation variant","Mean test MSE",size=(10.8,5.2))
+    ax.bar(np.arange(len(s)),s)
+    ax.set_xticks(np.arange(len(s)),[textwrap.fill(str(label),22) for label in s.index],fontsize=8)
+    for seed,paired in g.groupby("seed"):
+        values=paired.set_index(key).reindex(s.index).mse.to_numpy()
+        ax.plot(np.arange(len(s)),values,"o-",color="black",alpha=.3,markersize=3,lw=.6)
+    ctx.notes.append(f"Paired common seeds: {sorted(shared)}; same checkpoint and data hash verified within each seed. Thin lines link seeds, not confidence intervals.")
     ctx.notes.append("No unexecuted ablation is displayed. Variants changing assumptions cannot inherit the original theorem automatically.")
     return fig
 
@@ -754,19 +799,33 @@ def ablation_contrast(ctx):
 @figure("F44", "Artifact evidence coverage", "Which claimed experiments have auditable evidence?", "metrics.json run directories")
 def evidence_coverage(ctx):
     if not ctx.runs:raise MissingEvidence("No runs")
-    names=["metrics.json","train_log.csv","predictions.npz","trace.csv","selected.csv","theory_checks.csv","reload_check.json"]
+    names=["metrics.json","train_log.csv","predictions.npz","trace.csv","selected.csv","theory_checks.csv","reload_check.json","evaluation_reload_check.json"]
     rows=[]
-    for run in ctx.runs:rows.append([int((run.path/name).exists()) for name in names])
-    return _heatmap(pd.DataFrame(rows,index=[r.name for r in ctx.runs],columns=names),
-                    "Artifact presence (presence alone does not certify validity)","Present (1) / missing (0)","Greens")
+    for run in ctx.runs:
+        presence={name:int((run.path/name).exists()) for name in names}
+        rows.append({"run":run.name,"model":run.model,"role":run.metrics.get("suite_role","unmarked"),**presence})
+        ctx.evidence_records.append({"run":str(run.path),"dataset":run.dataset,"horizon":run.metrics.get("horizon"),"seed":run.metrics.get("seed"),"model":run.model,"suite_role":run.metrics.get("suite_role","unmarked"),"artifact_presence":presence})
+        run.used.add(run.path/"metrics.json")
+    frame=pd.DataFrame(rows)
+    if len(frame)>32:
+        table=frame.groupby(["role","model"],sort=True)[names].mean()
+        counts=frame.groupby(["role","model"],sort=True).size()
+        table.index=[f"{a}/{b} (n={counts.loc[(a,b)]})" for a,b in table.index]
+        ctx.notes.append("Many runs: display artifact availability fraction by suite role and model; every run's presence vector remains in manifest.evidence_records. No missing artifact is imputed.")
+        label="Fraction of recorded runs with artifact"
+    else:
+        table=frame.set_index("run")[names];label="Present (1) / missing (0)"
+    ctx.notes.append("Some artifacts intentionally do not apply to external baselines; presence is not validation. Training and test reload reports have different file identities.")
+    return _heatmap(table,"Artifact availability (presence is not validity)",label,"Greens")
 
 
 @figure("F45", "Train-validation MSE gap", "Does supervised fitting generalize to the held-out validation period?", "train_log.csv: train_mse,val_mse")
 def train_validation_gap(ctx):
     run,t=ctx.choose("train_log.csv",["train_mse","val_mse"])
     fig,ax=axes("Same-unit train/validation MSE | "+run.name,"Log-record order","Coordinate MSE")
-    ax.plot(t.train_mse,label="training MSE");ax.plot(t.val_mse,label="validation MSE")
-    ax.fill_between(np.arange(len(t)),t.train_mse,t.val_mse,alpha=.13,label="observed gap")
+    x=np.arange(len(t));valid=t[["train_mse","val_mse"]].notna().all(axis=1)
+    ax.plot(x,t.train_mse,label="training MSE");ax.plot(x[valid],t.loc[valid,"val_mse"],"o-",markersize=3,label="validation MSE")
+    ax.fill_between(x[valid],t.loc[valid,"train_mse"],t.loc[valid,"val_mse"],alpha=.13,label="gap at validation checkpoints")
     ax.legend();return fig
 
 
@@ -774,6 +833,8 @@ def train_validation_gap(ctx):
 def node_mode_transitions(ctx):
     run,t=ctx.choose("selected.csv",["block","node","mode"]);tr=run.table("trace.csv",["block"])
     table=t.pivot_table(index="block",columns="node",values="mode",aggfunc="first").reindex(sorted(tr.block.unique())).fillna("off")
+    if run.metrics.get("rho_by_node"):
+        table=table.reindex(columns=range(len(run.metrics["rho_by_node"])),fill_value="off")
     values=sorted(set(table.to_numpy().ravel()));count=pd.DataFrame(0,index=values,columns=values)
     for i in range(1,len(table)):
         for a,b in zip(table.iloc[i-1],table.iloc[i]):count.loc[a,b]+=1
@@ -842,6 +903,7 @@ def generate_all(results_root, output_root, only=None, strict=False):
         record["sources"]=[{"path":str(p.resolve()),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]
         record["representative_runs"]=ctx.selected_runs
         record["notes"]=ctx.notes
+        if ctx.evidence_records:record["evidence_records"]=ctx.evidence_records
         manifest["figures"].append(record)
     manifest["counts"]={s:sum(r["status"]==s for r in manifest["figures"]) for s in ("generated","skipped","error")}
     (output/"figure_manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf-8")

@@ -1,0 +1,280 @@
+\chapter{相关工作、贡献边界与参考文献}
+\label{ch:references}
+
+\section{文献在本手册中承担什么作用}
+本章以 2026 年 11 月 27 日为核验截止日期。优先依据论文原文、会议论文集、作者公开版本及出版社记录，区分正式发表、作者报告的接收状态和预印本。预印本是研究者公开的论文版本，不代表已经通过会议或期刊同行评审；但判断方法是否已有先例时，不能忽略它。检索不到完全相同的标题，也不构成新颖性证明。
+
+本手册使用文献有三个目的：解释已采用技术的来源；识别最接近的研究问题；限定本方案还需要证明和实验验证的具体连接。引用一项工作，不意味着该工作的所有主张都已在这里重新验证，也不意味着可以直接搬用其定理。特别是反馈方式、比较器状态、资源计费与参数冻结条件不同的时候，必须重新建立适用于本算法的推导。
+
+\begin{idea}[应当怎样表述本文的研究位置]
+本文考察有预算的预测记忆执行问题：状态可以真实删除；需要时只能依靠实际保留的共同输入后缀近似恢复；评价时与拥有自身缓存历史的参考策略比较；同时把选择器、审计档案、共同缓冲、回放计算与驻留存储纳入总成本。候选贡献在于这些约束之间的具体连接及其可执行保证，而不是发明 Haar 分解、动态规划、PTW、重要性加权、延迟在线学习或收缩截断。
+\end{idea}
+
+这里的\textbf{新颖性}指与既有公开方法相比增加了实质性的认识、算法能力或可证明保证；\textbf{实用价值}指在明确数据、硬件与资源条件下获得可复现的收益。二者都不能由模型名称、模块数量或定理数量代替。本章没有给出“首次”断言，也没有对 ICML 录用或 Oral Presentation 作保证。
+
+\section{与 Nested Learning 及近期预测研究的关系}
+\subsection{Nested Learning 提供的是学习层次视角}
+Behrouz 等的 Nested Learning 于 NeurIPS 2025 发表。它把模型表示为相互关联的优化问题，每个问题有自己的目标、上下文流和更新频率，并讨论优化器记忆、自修改学习模块及连续层次记忆系统\cite{nl2025}。\textbf{上下文流}指某一学习过程实际接收和压缩的信息；可能是输入、键值对或梯度，并不必然是整个原始训练集。\textbf{更新频率}指状态或参数多经常改变，不是信号的 Fourier 振荡频率。
+
+本手册对应的层次是：离线训练共享参数，观测到来时更新节点状态，成熟审计到来后更新资源选择统计。这个对应关系有助于解释信息在哪里保存、多久改变一次；它本身不能证明精度提高，也不能把缓存删除和恢复的结论归因于 Nested Learning 原论文。本文部署时冻结共享参数，所分析的是固定收缩映射下的执行与控制；不能写成已复现 Hope 的全部自修改机制。
+
+直接把 Nested Learning 用到预测任务也不是空白。NeST-S6 的 2026 年预印本明确把嵌套记忆与时空预测结合，在移动网络流量网格上用预测误差信号指导长期记忆更新\cite{nests6_2026}。这一先例足以排除“首次将 Nested Learning 用于时间序列”的宽泛说法；它不等于已经覆盖本文的真实删除、独立缓存比较与完整费用目标。二者要按具体信息条件和执行规则比较。
+
+\subsection{快慢更新、延迟反馈和门控都已有直接先例}
+DSOF 明确讨论在线预测中的信息泄漏，并采用快慢双流处理尚未完整到达的未来监督\cite{dsof2025}。PROCEED 进一步针对预测跨度引起的反馈滞后，估计旧训练样本与当前预测样本之间的概念变化，并生成主动参数调整\cite{proceed2025}。\textbf{概念变化}在这里指预测关系或相关数据分布随时间改变。本文坚持目标成熟后再评分，是正确实验协议的要求，而不是独占性的创新。
+
+PADRE 的完整题目是 \emph{Beyond Uniform Updates: Drift Pattern Aware Online Time Series Forecasting Under Delayed Feedback}，已列入 IJCAI 2026 主会论文集。它把延迟残差作为漂移证据，结合当前输入、残差轨迹与历史模式，并用连续门控制更新幅度\cite{padre2026}。因此，“根据漂移证据决定是否更新”也已有直接研究。本文控制器决定的是合法树配置以及驻留或回放的执行模式；仅有不同的控制对象，还不足以自动证明贡献显著。
+
+DynaME 于 WWW 2026 发表。它识别当前相关周期，用相应历史样本拟合专家，并结合动态门控与通用专家处理变化；其在线协议也明确尊重完整目标到达的时间\cite{dyname2026}。\textbf{专家}是承担一类预测或适配规则的组件；\textbf{路由}是选择或组合这些组件的决策。本文可以把节点视为细分修正组件，但不应仅凭树选择就重新宣称发明了时序专家路由。
+
+\subsection{表示适配与更新规则聚合也不能重复包装}
+AURA 的完整题目是 \emph{Online Learning via Learned Latent Bayesian Tracking}。所核验的 arXiv 第二版日期为 2026 年 9 月 28 日，页面由作者标注已获 NeurIPS 2026 接收；本章据此记录接收状态，不把尚未核验的会议正式卷页补写进去。该工作学习适配所需的低维参数表示，并在其中进行扩展 Kalman 滤波，再映射回预测器参数\cite{aura2026}。\textbf{扩展 Kalman 滤波}是用局部线性化实施状态预测与观测校正的方法。AURA 还通过在线适配后的损失训练表示，因而“为快速适配学习表示”也不能作为本文的首次主张。
+
+Jun 与 Ohn 的 \emph{Adaptive Bayesian Online Learning via Expert Aggregation} 在 2026 年 7 月公开为预印本，直接把 Bayesian 更新规则作为专家，依据顺序预测损失聚合，并分析相对参考专家的代价\cite{bayesagg2026}。它提醒我们：把不同记忆步长或更新规则放入专家库，再附加指数权重比较界，已有很强的方法来源。最终版本不再以这种组合为核心，而转向真实缓存执行所引入的额外状态依赖和成本。
+
+\section{最接近的问题应该怎样逐项比较}
+下表只列原文直接支持的已有机制及本手册的具体比较点。表中“需要比较”表示实验或证明尚需完成，不表示本文已经优于该工作。
+
+{\small
+\begin{longtable}{p{.18\textwidth}p{.33\textwidth}p{.37\textwidth}}
+\toprule 工作 & 已有机制 & 本文仍需回答的不同问题\\
+\midrule
+\endfirsthead
+\toprule 工作 & 已有机制 & 本文仍需回答的不同问题\\
+\midrule
+\endhead
+Nested Learning\cite{nl2025}
+& 多层学习目标、上下文流与记忆更新时钟。
+& 状态被实际删除后怎样恢复；恢复和控制是否值得其真实资源成本。\\
+PADRE／DynaME\cite{padre2026,dyname2026}
+& 漂移证据门控、历史周期专家以及延迟监督协议。
+& 节点删除后不能继续后台更新；恢复输入必须真实保留，且恢复开销进入比较。\\
+AURA\cite{aura2026}
+& 学习潜在适配表示并执行 Bayesian 跟踪。
+& 本文不竞争一般参数跟踪的表达能力，需检验受限收缩状态是否换来有价值的恢复与计费保证。\\
+Online DP\cite{onlinedp2017}
+& 借动态规划在指数多个组合对象上实现指数加权学习。
+& 树上加权不是创新；要给出合法节点模式、预算递推以及控制成本的准确实例化。\\
+Replay-MAML PTW\cite{ptwmaml2026}
+& 时间分区混合结合可适配初始化，用于持续在线学习。
+& PTW 加学习层次已有先例；这里需解释真实删除、回放与资源比较新增了什么。\\
+容量受限延迟学习\cite{capacity2025}
+& 每块均匀抽一个代表轮次，固定块内动作，只跟踪该点的延迟反馈。
+& 单点审计不是首次；额外工作是将其接入节点半带反馈、恢复证书和完整执行账目。\\
+延迟组合半带反馈\cite{zierahn2025}
+& 用正则化在线学习分析组合决策的部分反馈与延迟代价。
+& 普通损失比较不自动包括不同策略各自的缓存历史；不能直接套定理。\\
+MemPrice\cite{memprice2026}
+& 对不可逆记忆压缩给出独立状态比较下界，采用同状态分配比较器。
+& 本文只在收缩、共享后缀可用等额外条件下比较独立缓存；不能声称推翻该下界。\\
+HiState\cite{histate2026}
+& 分层检查点存储、间隔控制和淘汰，权衡存储与重新计算。
+& 零初态后缀近似恢复与检查点精确续算不同；必须比较实际开销，不能只更换术语。\\
+\bottomrule
+\end{longtable}
+}
+
+尤其要避免两种不公平比较。第一，把本文真实执行的少量状态与对手的全部候选状态作内存比较，却省略本文共同缓冲和控制统计。第二，给本文使用全部历史回放，而要求对手只看最近窗口。所有方法都应先写清允许保留的信息、可执行的更新以及标签返回时间，再讨论优劣。
+
+\section{数学工具的来源：哪些结论不是新发明}
+\subsection{正交分解与空间动态规划}
+Haar 正交方向使平方损失能够逐方向展开，这是线性代数性质。更直接的算法近邻是 Rahmanian 与 Warmuth 的 \emph{Online Dynamic Programming}\cite{onlinedp2017}。DP 是 dynamic programming，即动态规划；该文把 Hedge 等指数加权算法扩展到可由动态规划描述的大型组合对象族，包含树与背包问题。因此，“用 DP 高效学习指数多个结构”已有明确先例。
+
+本文固定 Haar 方向，要求配置祖先闭合，并附加驻留、回放模式与激活预算。按子树和预算合并、计算权重总和并抽样，属于既有思想的具体实例化。可核验的工作是递推是否准确表示当前合法对象、组件损失是否可加、边缘概率是否正确，以及控制计算是否被如实计费；不能把“存在树上 DP”当作主贡献。
+
+还需区分\textbf{可分解性}与\textbf{独立性}：前者表示目标函数可以拆成便于计算的项，后者是随机变量分布的性质。本文用正交性取得前者，没有因此得到金融变量、患者指标或节点预测误差统计独立的结论。
+
+\subsection{时间分段与 PTW}
+PTW 是 Partition Tree Weighting，即分区树加权。Veness 等提出通过递归时间分割，对许多分段模型作高效加权，并分析分区编码代价\cite{ptw2013}。本文用相同类型的时间树先验表达参考配置可能在不同时间段改变，不把 PTW 重新命名成新的漂移发现器。
+
+Koop、Bowling 与 Johanson 的 \emph{Using Partition-Tree Weighting and MAML for Continual and Online Learning} 又将 PTW 与 Replay-MAML 结合\cite{ptwmaml2026}。MAML 是 Model-Agnostic Meta-Learning，即学习便于后续适配的初始化；该文在变化点不预先通知的分段平稳分类中实施在线适配。它直接排除了“PTW 加元学习本身就是新方向”的表述。本文必须把贡献落在所规定的状态删除与恢复执行问题，而不能借更换应用领域声称已有组合首创。
+
+从原压缩或概率预测设置转到本文带探索、部分反馈和实际资源费用的目标，仍需核对每一步证明。不能直接把原论文的对数损失结论当成当前平方预测误差结论。周期重置也是一种明确的工程与先验选择；它可能增加参考路径的编码费用，不能声称消除了所有历史长度代价。
+
+\subsection{单点审计、重要性加权与延迟通道}
+块内均匀选择一个评分起点，用已知抽样概率形成无偏估计，属于经典抽样估计思想。Horvitz--Thompson 估计用入样概率补偿不同样本被观察机会的不均等\cite{horvitz1952}。\textbf{无偏}指对抽样随机性取期望后等于目标量，不意味着某次估计接近真实值，也不意味着估计方差很小。
+
+更直接的先例是 Ryabchenko、Attias 与 Roy 的 COLT 2025 论文\cite{capacity2025}。其第 3 节 Algorithm 1 已在每块均匀抽取一个代表轮次，块内使用相同动作，只追踪代表轮次直到反馈到达，以限制未成熟反馈的容量。因此，本文的单点延迟审计应明确归入已有调度思想，而不是只泛泛引用无偏抽样。本文额外需要核对的是审计档案、被执行节点的损失估计、恢复误差及资源费用怎样共同进入当前定理。
+
+\textbf{半带反馈}指只观察已选组件的损失。Zierahn 等的 JMLR 2025 工作直接研究非随机延迟下的组合半带反馈，并通过 FTRL 稳定性区分部分反馈和延迟带来的代价\cite{zierahn2025}。FTRL 是 Follow the Regularized Leader，即依据累计估计损失加正则项作决策。本文不能把普通组合学习界当成独立缓存保证；也不能事后免费计算所有未执行节点的损失，借此改变观测协议。
+
+Joulani 等系统研究了延迟反馈对在线学习的影响，并给出将无延迟算法转换为延迟算法的框架\cite{delay2013}。本文使用交错通道，是在固定反馈界下安排可用信息的具体做法。通道复制产生的控制统计不能从内存账目中删去；最后目标尚未成熟时的清算规则也必须一致。正确处理延迟首先是可执行性要求，不应夸大为预测性能改进的独立发现。
+
+\subsection{收缩截断与“可恢复”的准确含义}
+稳定递归模型可以用有限历史近似，已有清楚的理论依据。Miller 与 Hardt 研究了稳定循环网络在推断与训练上的有限记忆近似\cite{stable2019}。本文反复应用收缩不等式得到后缀回放误差，并经有界读出换成损失偏差，沿用的是这一类稳定系统思想。
+
+\textbf{截断}指只重新处理可用历史后缀；\textbf{可恢复}在本文指接近同一固定更新规则的全历史状态。它不表示恢复被删除的原始数据，不表示求得当前能量函数的精确最优点，也不表示恢复了过去所有可用于未来的统计信息。收缩越强，旧初态越容易被遗忘；这有助于便宜恢复，也可能限制长期依赖表达能力。该取舍必须在实验中检查。
+
+本文增加驻留携带证书、回放模式以及成本核对，是为了把已有收缩性质接到实际执行接口。仅证明指数衰减还不够：需要说明回放输入在哪里、恢复做多少步、旧状态何时释放，以及数值精度怎样影响证书。这些是系统级论证所必需的约束，不能藏进实现细节后从理论目标中消失。
+
+内层能量也有经典来源。Hopfield 的 1984 年连续响应网络使用对称相互作用及激活函数的逆函数积分构造能量\cite{hopfield1984}。本文的逆双曲正切势函数属于这条能量构造路线。\textbf{能量}在此是分析状态更新的标量函数，不是硬件耗电。本文另加收缩约束，并证明指定离散更新在冻结当前输入时的下降；这既不等于发明新 Hopfield 能量，也不代表输入不断变化时存在跨时间单调下降的同一个能量。
+
+\subsection{独立缓存比较与普通遗憾之间的区别}
+Arora、Dekel 与 Tewari 讨论了在损失依赖行为历史时，普通遗憾与策略遗憾可能表达不同问题\cite{policy2012}。\textbf{策略遗憾}强调参考策略如果真正运行，其历史后果应当怎样评价。本手册的数据流是外生的，没有声称直接复现该文的自适应对手设置；引用它是为说明比较器历史必须明确定义。
+
+在本文中，即使输入完全相同，两条策略选择保留和删除的节点不同，也会拥有不同真实缓存。把参考策略临时放进本算法当前缓存里，只比较下一步损失，会把其原本应有的状态历史换掉。\textbf{独立缓存追赶}正是为此区分：一方面分析配置选择相对名义参考的学习误差，另一方面约束实际恢复轨迹与独立参考缓存之间的额外差异。
+
+已有的切换成本、有限记忆和稳定系统工具都与这个问题有关。本手册只主张给定执行协议下的具体比较，不宣称首次认识到历史依赖，也不把一个普通专家聚合界冒充为已经涵盖独立缓存执行的完整结论。
+
+MemPrice 是更贴近这一边界的 2026 年预印本\cite{memprice2026}。它研究长期智能体的在线记忆分配，其命题 1 表明：不可逆压缩可使算法相对拥有独立记忆轨迹的事后最优策略产生线性最坏情况遗憾。因此它引入\textbf{同状态比较器}，即在算法实际形成的可行记忆状态上评价分配决策。本文的比较并未否定这个信息损失下界；收缩映射、共同输入后缀和有费用回放是额外的可恢复性条件。若这些条件不成立，就不能保留同样的追赶结论。
+
+HiState 则提醒我们，存储与重计算的权衡也已有直接系统研究\cite{histate2026}。该预印本针对混合语言模型服务，把历史循环检查点放到分层存储中，并调节检查点间隔与淘汰规则。\textbf{检查点}是保存的中间状态，可供后续恢复并继续计算。本文采用零初态后缀回放，追求有界近似误差；HiState 依赖实际保留的检查点及其载入成本。两者不是相同执行合同，也不能据此宣布谁普遍优越。若对手获准使用外部检查点存储，本文必须将该能力与费用一并纳入公平比较。
+
+\section{从候选连接到可投稿贡献，还缺哪些证据}
+目前可认真主张的是一份问题明确、机制可执行、证明条件可审查的研究规格。若要把它发展成学术贡献，至少应让以下四类证据形成同一条论证链。
+
+\begin{enumerate}
+\item \textbf{问题确实存在。} 在相同预测器与相同精度条件下，记录候选状态、公共输入缓冲、控制统计与审计档案各自占用；展示“只关闭计算但仍保存全部状态”与真实删除之间的区别。
+\item \textbf{理论项能被观测。} 直接测量截断恢复误差、驻留后的追赶过程、审计估计波动和控制器执行成本；检查主要上界是有解释力，还是过于宽松而不能指导设计。
+\item \textbf{组合有必要性。} 比较固定配置、固定回放长度、始终驻留、每次回放、只学结构但省略恢复计费等版本。消融的目的不是凑齐删模块表，而是判断真实收益究竟来自预测能力、资源节省还是控制方式。
+\item \textbf{失败条件得到报告。} 当长期信息难以由短后缀恢复、控制费用超过节省、反馈过慢或参考修正几乎无价值时，方法应允许收益很小甚至为负。若只能通过不计费用或挑选特定价格消除失败，统一论点就不成立。
+\end{enumerate}
+
+资源价格需要预先说明，并报告其合理范围；某一价格下总目标更小，不意味着所有用户都获得更好预测。比较同一条精度与资源权衡曲线，比宣称一个加权指标绝对最优更有说明力。涉及金融或医疗应用时，还需按任务报告原始尺度误差和极端样本表现，不能用截断后的理论任务替代应用评价。
+
+\begin{caution}[可使用与不应使用的贡献措辞]
+可以写：“我们研究允许真实状态删除与有成本恢复的预测记忆执行问题，并在给定收缩、延迟反馈和预算条件下，将结构学习、独立缓存追赶及完整控制费用接入同一比较结论。”
+
+不应写：“首次融合 Nested Learning、MoE 与时间序列”“PTW 自动识别真实变化机制”“收缩证明了金融预测有效”“理论保证在所有资源预算下优于已有模型”，或“已达到 ICML Oral 水平”。前一句仍是待同行审查和实验验证的具体研究主张，后几句超出了本文证据。
+\end{caution}
+
+\section{引文使用与版本说明}
+以下书目同时保留近期近邻和必要的经典理论。近六年的代表性预测基线适用于实验比较，但数学工具的出处不应人为限制到近六年。年份按所注明的公开状态记录：Nested Learning 的 NeurIPS 2025 版本早于其 2025 年 12 月扩展 arXiv 版本；AURA 的接收信息来自作者页面；MemPrice、HiState 在这里按预印本引用。Replay-MAML PTW 的 PMLR 书目年记为 2026，而所核验作者 PDF 页眉记 CoLLAs 2025，故书目同时披露这一版本差异，不擅自把两个日期合成一个确定的会议年。
+
+本章不是穷尽性系统综述。进一步投稿前，应围绕“真实状态淘汰”“有成本的重新计算”“部分反馈结构选择”“具有独立状态的比较器”继续检索，并检查最新公开版本。若找到覆盖当前连接的工作，应直接缩小或调整贡献范围，而不是仅换术语保留相同主张。
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{参考文献}
+\small
+\setlength{\itemsep}{7pt}
+
+\bibitem{nl2025}
+Ali Behrouz, Meisam Razaviyayn, Peilin Zhong, and Vahab Mirrokni.
+\newblock Nested Learning: The Illusion of Deep Learning Architectures.
+\newblock \emph{NeurIPS}, 2025.
+\newblock 会议原文记录：\url{https://proceedings.neurips.cc/paper_files/paper/2025/hash/4309616aaed8e848009bc4a7ef73b493-Abstract-Conference.html}。
+\newblock 扩展版：\url{https://arxiv.org/abs/2512.24695}。
+
+\bibitem{nests6_2026}
+Zineddine Bettouche, Khalid Ali, Andreas Fischer, and Andreas Kassler.
+\newblock Spatial PDE-aware Selective State-space with Nested Memory for Mobile Traffic Grid Forecasting.
+\newblock arXiv:2603.12353，2026 年 3 月 12 日公开的预印本。
+\newblock \url{https://arxiv.org/abs/2603.12353}。
+
+\bibitem{dsof2025}
+Ying-yee Ava Lau, Zhiwen Shao, and Dit-Yan Yeung.
+\newblock Fast and Slow Streams for Online Time Series Forecasting Without Information Leakage.
+\newblock \emph{ICLR}, 2025.
+\newblock \url{https://openreview.net/forum?id=I0n3EyogMi}。
+
+\bibitem{proceed2025}
+Lifan Zhao and Yanyan Shen.
+\newblock Proactive Model Adaptation Against Concept Drift for Online Time Series Forecasting.
+\newblock \emph{KDD}, 2025；预印本初版为 2024 年。
+\newblock \url{https://arxiv.org/abs/2412.08435}。
+\newblock 作者实现与协议说明：\url{https://github.com/SJTU-DMTai/OnlineTSF}。
+
+\bibitem{padre2026}
+Xingwang Li, Fei Teng, Cong Zhou, and Qiang Duan.
+\newblock Beyond Uniform Updates: Drift Pattern Aware Online Time Series Forecasting Under Delayed Feedback.
+\newblock \emph{IJCAI}, Main Track, pages 4518--4526, 2026.
+\newblock \url{https://ijcai.org/proceedings/2026/503}。
+
+\bibitem{dyname2026}
+Seungha Hong, Sukang Chae, Suyeon Kim, Sanghwan Jang, and Hwanjo Yu.
+\newblock Dynamic Multi-period Experts for Online Time Series Forecasting.
+\newblock \emph{The ACM Web Conference (WWW)}, 2026.
+\newblock DOI: \url{https://doi.org/10.1145/3774904.3792731}。
+\newblock 作者全文：\url{https://arxiv.org/abs/2603.09062}。
+
+\bibitem{aura2026}
+Guy Gerson, Tomer Raviv, Nir Shlezinger, Tirza Routtenberg, and Osvaldo Simeone.
+\newblock Online Learning via Learned Latent Bayesian Tracking.
+\newblock arXiv:2609.31559，第二版日期为 2026 年 9 月 28 日；
+作者在 arXiv 页面标注获 NeurIPS 2026 接收。
+\newblock \url{https://arxiv.org/abs/2609.31559}。
+
+\bibitem{bayesagg2026}
+Jungbin Jun and Ilsang Ohn.
+\newblock Adaptive Bayesian Online Learning via Expert Aggregation.
+\newblock arXiv:2607.20239，2026 年 7 月 22 日公开的预印本。
+\newblock \url{https://arxiv.org/abs/2607.20239}。
+
+\bibitem{onlinedp2017}
+Holakou Rahmanian and Manfred K.\ Warmuth.
+\newblock Online Dynamic Programming.
+\newblock \emph{Advances in Neural Information Processing Systems (NIPS)}, 30, 2017.
+\newblock \url{https://proceedings.neurips.cc/paper/2017/hash/7a6a74cbe87bc60030a4bd041dd47b78-Abstract.html}。
+
+\bibitem{ptw2013}
+Joel Veness, Martha White, Michael Bowling, and Andr\'as Gy\"orgy.
+\newblock Partition Tree Weighting.
+\newblock \emph{Data Compression Conference (DCC)}, pages 321--330, 2013.
+\newblock \url{https://arxiv.org/abs/1211.0587}。
+\newblock 作者书目记录：\url{https://bowlingmh.github.io/publications/b2hd-13dcc-ptw.html}。
+
+\bibitem{ptwmaml2026}
+Anna Koop, Michael Bowling, and Michael Bradley Johanson.
+\newblock Using Partition-Tree Weighting and MAML for Continual and Online Learning.
+\newblock PMLR 330:598--611, 2026，官方书目卷名为 \emph{Proceedings of The 4th Conference on Lifelong Learning Agents}。
+\newblock \url{https://proceedings.mlr.press/v330/koop26a.html}。
+\newblock 版本差异：作者全文页眉记 CoLLAs 2025，作者排列为 Koop、Johanson、Bowling；上列书目信息按 PMLR 条目保存。作者全文：\url{https://johanson.ca/publications/independent/2025-collas-ptwmaml/2025-collas-ptwmaml.pdf}。
+
+\bibitem{horvitz1952}
+D.\ G.\ Horvitz and D.\ J.\ Thompson.
+\newblock A Generalization of Sampling Without Replacement From a Finite Universe.
+\newblock \emph{Journal of the American Statistical Association}, 47(260):663--685, 1952.
+\newblock \url{https://doi.org/10.1080/01621459.1952.10483446}。
+
+\bibitem{capacity2025}
+Alexander Ryabchenko, Idan Attias, and Daniel M.\ Roy.
+\newblock Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs.
+\newblock \emph{COLT}, PMLR 291:4973--5014, 2025.
+\newblock \url{https://proceedings.mlr.press/v291/ryabchenko25a.html}。
+\newblock 单代表轮次算法见作者全文第 3 节 Algorithm 1：\url{https://arxiv.org/html/2503.19856v2}。
+
+\bibitem{zierahn2025}
+Lukas Zierahn, Dirk van der Hoeven, Tal Lancewicki, Aviv Rosenberg, and Nicol\`o Cesa-Bianchi.
+\newblock A Unified Analysis of Nonstochastic Delayed Feedback for Combinatorial Semi-Bandits, Linear Bandits, and MDPs.
+\newblock \emph{Journal of Machine Learning Research}, 26(104):1--60, 2025.
+\newblock \url{https://www.jmlr.org/papers/v26/24-0496.html}。
+
+\bibitem{delay2013}
+Pooria Joulani, Andr\'as Gy\"orgy, and Csaba Szepesv\'ari.
+\newblock Online Learning under Delayed Feedback.
+\newblock \emph{ICML}, PMLR 28(3):1453--1461, 2013.
+\newblock \url{https://proceedings.mlr.press/v28/joulani13.html}。
+
+\bibitem{stable2019}
+John Miller and Moritz Hardt.
+\newblock Stable Recurrent Models.
+\newblock \emph{ICLR}, 2019；预印本初版为 2018 年。
+\newblock \url{https://arxiv.org/abs/1805.10369}。
+
+\bibitem{hopfield1984}
+J.\ J.\ Hopfield.
+\newblock Neurons with graded response have collective computational properties like those of two-state neurons.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 81(10):3088--3092, 1984.
+\newblock \url{https://doi.org/10.1073/pnas.81.10.3088}。
+\newblock 作者机构公开记录：\url{https://authors.library.caltech.edu/records/rhj8z-8dj90}。
+
+\bibitem{policy2012}
+Raman Arora, Ofer Dekel, and Ambuj Tewari.
+\newblock Online Bandit Learning against an Adaptive Adversary: from Regret to Policy Regret.
+\newblock \emph{ICML}, 2012.
+\newblock 会议原文：\url{https://icml.cc/2012/papers/749.pdf}。
+\newblock 作者公开版：\url{https://arxiv.org/abs/1206.6400}。
+
+\bibitem{memprice2026}
+Yiming Zong, Shiyuan Piao, Jiashuo Jiang, and Fugee Tsung.
+\newblock MemPrice: Online Memory Allocation via Adaptive Pricing for Long-Horizon Agents.
+\newblock arXiv:2610.24955，2026 年 10 月 18 日公开的预印本。
+\newblock \url{https://arxiv.org/abs/2610.24955}。
+
+\bibitem{histate2026}
+Zaifeng Pan, Lucas Wang, Xinwei Qiang, Yanbo Zhou, Chang Chen, Zhengding Hu, Yue Guan, and Yufei Ding.
+\newblock HiState: Hierarchical Prefix Cache Management for Hybrid LLM Serving in Agentic Workloads.
+\newblock arXiv:2610.41508，2026 年 10 月 30 日公开的预印本。
+\newblock \url{https://arxiv.org/abs/2610.41508}。
+
+\end{thebibliography}

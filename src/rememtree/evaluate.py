@@ -43,12 +43,84 @@ def _metrics(pred,segment,scaler):
             'metric_definition':'mse/mae: train-standardized UNCLIPPED target; model_mse: clipped/sqrt(p); raw: original raw targets'}
 
 
+def _make_executor(frozen, variant, W, K):
+    if variant == 'adaptive':
+        return FrozenExecutor(frozen, W, K)
+    if variant == 'full_retain':
+        return FrozenExecutor(frozen, 1, frozen.tree.N)
+    if variant == 'fixed_subtree':
+        return FrozenExecutor(frozen, 1, K)
+    if variant.startswith('uniform_'):
+        width = int(variant.split('_')[-1])
+        # A fixed-width reference never needs the adaptive candidate's larger
+        # feature history. Charge/store exactly its own declared width.
+        return FrozenExecutor(frozen, width, frozen.tree.N)
+    if variant in {'base', 'persistence', 'persistence_raw'}:
+        return None
+    raise ValueError(f'Unknown evaluator variant: {variant}')
+
+
+def _reloaded_prediction_check(checkpoint, checkpoint_hash, segment, scaler, x,
+                               expected, variant, configs, H, W, K):
+    """Extra OFFLINE pass: fresh weights, fresh zero states, issued configurations.
+
+    Reuses only the already issued configuration history, not future targets or
+    new controller decisions. It checks model-save/load/test-inference identity.
+    Recomputing a second complete controller history is a separate policy test.
+    """
+    started = time.perf_counter()
+    if sha256(checkpoint) != checkpoint_hash:
+        raise ValueError('Checkpoint changed while the evaluation was running')
+    fresh, _ = checkpoint_load(checkpoint)
+    frozen = fresh.export_numpy()
+    del fresh
+    executor = _make_executor(frozen, variant, W, K)
+    max_difference = 0.0
+    exactly_equal = True
+    update_calls = 0
+    for i in range(len(expected)):
+        if variant == 'persistence_raw':
+            current = (segment.raw[i] - scaler.mean) / scaler.std / math.sqrt(frozen.cfg.p)
+        elif variant == 'persistence':
+            current = segment.y[i]
+        else:
+            current = frozen.base(x[i])
+            if executor is not None:
+                if i % H == 0:
+                    executor.prepare_block(configs[i // H], i + 1)
+                step = executor.step(i + 1, frozen.encode(x[i]))
+                current = current + step.repair
+                update_calls += step.totals['update_calls']
+        exactly_equal = exactly_equal and bool(np.array_equal(current, expected[i]))
+        max_difference = max(max_difference, float(np.max(np.abs(current - expected[i]), initial=0)))
+    report = {'passed': exactly_equal, 'max_abs_diff': max_difference, 'rtol': 0, 'atol': 0,
+              'checkpoint_sha256': checkpoint_hash, 'verified_on': segment.name,
+              'predictions_checked': len(expected),
+              'method': 'independent checkpoint reload; zero-state replay of issued configurations',
+              'cost_excluded_from_production': True,
+              'offline_verification_update_calls': update_calls,
+              'offline_verification_seconds': time.perf_counter() - started}
+    if not exactly_equal:
+        raise AssertionError(f'Loaded-checkpoint predictions are not identical: {report}')
+    return report
+
+
 def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=None):
     output=Path(output)
     output.mkdir(parents=True,exist_ok=True)
     if (output/'metrics.json').exists(): raise FileExistsError(f'Completed evaluation exists: {output}')
+    if split_name not in {'val', 'test'}:
+        raise ValueError('Evaluation split must be val or test')
+    checkpoint_hash = sha256(checkpoint)
+    loading_started=time.perf_counter()
     model,payload=checkpoint_load(checkpoint)
+    checkpoint_loading_seconds=time.perf_counter()-loading_started
     cfg=dict(payload['training_config'])
+    # Resource controls can be selected on validation. Changing the supervised
+    # task or the split of an existing checkpoint is not a resource override.
+    for field in ('dataset', 'horizon', 'lookback', 'max_channels', 'split', 'clip'):
+        if overrides and field in overrides and overrides[field] != cfg.get(field):
+            raise ValueError(f'Override changes the trained data/task protocol: {field}')
     cfg.update(overrides or {})
     data_manifest=payload['data_manifest']
     scaler=Scaler.from_dict(data_manifest['scaler'])
@@ -56,14 +128,21 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         model.cfg.lookback,cfg['horizon'],model.cfg.r_y,cfg.get('max_channels'),cfg.get('split','ratio'),scaler=scaler)
     if current_data['sha256']!=data_manifest['sha256'] or current_data['columns']!=data_manifest['columns']:
         raise ValueError('Checkpoint dataset identity/column order differs from evaluation data')
+    for field in ('boundaries', 'lookback', 'horizon', 'split', 'max_channels', 'scaler'):
+        if field in data_manifest and current_data[field] != data_manifest[field]:
+            raise ValueError(f'Checkpoint data protocol differs: {field}')
     segment=segments[split_name]
+    freezing_started=time.perf_counter()
     frozen=model.export_numpy()
+    shared_freezing_seconds=time.perf_counter()-freezing_started
     del model,payload
     N,p=frozen.tree.N,frozen.cfg.p
     D,H=segment.horizon,max(segment.horizon,int(cfg.get('H',16)))
     W=int(cfg.get('W',16))
     K=min(N,int(cfg.get('K',max(4,frozen.tree.max_depth+1))))
-    if K<frozen.tree.max_depth+1: raise ValueError('K cannot cover every ancestor chain')
+    if not 1 <= K <= N: raise ValueError('K must lie between 1 and the number of tree nodes')
+    if variant == 'adaptive' and K<frozen.tree.max_depth+1:
+        raise ValueError('K cannot cover every ancestor chain')
     T=segment.n_origins
     J=math.ceil(T/H)
     eta=float(cfg.get('eta',1/math.sqrt(J)))
@@ -74,13 +153,19 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     if variant=='adaptive':
         control=TreeController(frozen.tree.children,K,W,H,D,int(cfg.get('epoch_blocks',8)),eta,epsilon,cfg['seed'],True)
         executor=FrozenExecutor(frozen,W,K)
-    elif variant=='full_retain': executor=FrozenExecutor(frozen,1,N)
-    elif variant.startswith('uniform_'):
-        width=int(variant.split('_')[-1])
-        executor=FrozenExecutor(frozen,max(W,width),N)
-    elif variant in {'base','persistence'}: executor=None
-    else: raise ValueError(f'Unknown evaluator variant: {variant}')
+    else: executor=_make_executor(frozen,variant,W,K)
+    effective_buffer_W=0 if executor is None else executor.W
     cost=frozen.cost_model()
+    ds=frozen.cfg.state_dim
+    # A declared arithmetic-and-array-copy proxy, not measured hardware FLOPs.
+    # Loading/deserializing this research checkpoint is reported separately.
+    if executor is not None:
+        shared_init_ops=(2*ds**3+4*ds**2+7*ds+6*len(frozen.alpha)+4*N
+                         +80*p+8*sum(a.size for a in frozen.weights.values()))
+    elif variant=='base':
+        shared_init_ops=4*frozen.base_weight.size+2*p
+    else:
+        shared_init_ops=6*p if variant=='persistence' else 4*p
     # Additional explicitly priced bookkeeping/copy units; not measured hardware FLOPs.
     cF=int(cost['state_update_units'])+8*frozen.cfg.state_dim+32
     ch=int(cost['readout_units'])+10
@@ -88,19 +173,22 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     common_ops=(int(cost['encoder_units'])+int(cost['base_units'])+2*int(cost['haar_transform_units_upper'])
                 +frozen.cfg.input_dim+frozen.cfg.feature_dim+8*frozen.cfg.state_dim+4*p+32)
     shared_bytes=(int(cost['shared_weight_bytes'])+int(cost['tree_metadata_bytes'])
+        +frozen.rho.nbytes
         +8*(frozen.cfg.input_dim+5*frozen.cfg.state_dim+4*p+frozen.cfg.feature_dim))
     B=frozen.amplitude
     R=frozen.cfg.r_y+frozen.cfg.r_b
     G=B*B+2*B*R+lm*bs+lc*(cF*(W+1)+ch)
     if G<=0: raise ValueError('Audit normalization must be positive')
     cfg.update(K=K,W=W,H=H,D=D,eta=eta,epsilon=epsilon,epoch_blocks=int(cfg.get('epoch_blocks',8)),
-        kappa=frozen.cfg.kappa,d_s=frozen.cfg.state_dim,variant=variant)
+        kappa=frozen.cfg.kappa,d_s=frozen.cfg.state_dim,variant=variant,
+        requested_config_W=W,effective_buffer_W=effective_buffer_W)
     save_json(output/'config.json',cfg)
     save_json(output/'data_manifest.json',current_data)
     save_json(output/'environment.json',environment())
     # Heavy offline evaluation arrays below are not online algorithm storage.
     x=segment.inputs()
     pred=np.zeros((T,p)); base=np.zeros((T,p)); records=[]
+    issued_configs=[]  # OFFLINE replay-verification log, not an online archive.
     selected=CSVLogger(output/'selected.csv',['origin','block','node','mode','w','coefficient','pi','age','rho','exact'])
     events=CSVLogger(output/'feedback.csv',['block','audit_origin','label_arrival','settled_at','ghost','selected_count','max_h','max_importance'])
     archives={}
@@ -115,11 +203,12 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     process=psutil.Process()
     peak_rss=process.memory_info().rss
     logging_seconds=0.0
-    dynamic_common_bytes=0
+    audit_operation_units=0
 
     def mature(i):
         """Called ONLY when observed timestamp i has arrived (no access to i+1)."""
-        nonlocal dynamic_common_bytes
+        nonlocal audit_operation_units
+        work=4*len(archives)
         for arc in archives.values():
             if not arc['ghost'] and arc.get('g') is None and arc['target']==i:
                 if arc.get('coefs') is None: raise AssertionError('Label arrived before issued audit record')
@@ -129,9 +218,13 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
                 arc['label_arrival']=i
                 # Release old issuance scalar payload after converting to g, not an ever-growing queue.
                 arc['coefs']=None;arc['base_proj']=None
+                work+=int(cost['haar_transform_units_upper'])+6*len(arc['nodes'])
+        audit_operation_units+=work
+        return work
 
     def settle(block_id,observed_through):
-        nonlocal total_ctl_ops,total_ctl_seconds
+        nonlocal total_ctl_ops,total_ctl_seconds,logging_seconds
+        started=time.perf_counter()
         arc=archives[block_id]
         if not arc['finished'] or arc['g'] is None: raise AssertionError('Feedback not mature')
         if not arc['ghost'] and arc['target']>observed_through: raise AssertionError('Future feedback leakage')
@@ -139,10 +232,15 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         if any(v<0 or v>1 or not np.isfinite(v) for v in h.values()):
             raise AssertionError(f'Audit normalization exceeded bound: {h}')
         stats=control.feedback(block_id,h)
+        # Include runner-side normalization/bookkeeping, not only the DP kernel.
+        stats['operation_count']+=8+6*len(h)
+        stats['elapsed_seconds']=time.perf_counter()-started
         total_ctl_ops+=stats['operation_count'];total_ctl_seconds+=stats['elapsed_seconds']
+        log_started=time.perf_counter()
         events.write({'block':block_id,'audit_origin':arc['audit'],'label_arrival':arc.get('label_arrival',-1),
             'settled_at':observed_through,'ghost':arc['ghost'],'selected_count':len(h),
             'max_h':max(h.values(),default=0),'max_importance':stats['max_importance_estimate']})
+        logging_seconds+=time.perf_counter()-log_started
         del archives[block_id]
         return stats
 
@@ -153,9 +251,9 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
             stats=settle(block-control.q,i-1)
             ctl_ops+=stats['operation_count'];ctl_ms+=stats['elapsed_seconds']*1000
         # Observation i can label an older prediction, but it is not used by the just-settled lane.
-        mature(i)
+        audit_ops=mature(i)
         feature=frozen.encode(x[i]) if executor is not None else None
-        if variant!='persistence': base[i]=frozen.base(x[i])
+        if variant not in {'persistence','persistence_raw'}: base[i]=frozen.base(x[i])
         if offset==0:
             if control is not None:
                 chosen,meta=control.choose(block)
@@ -170,15 +268,24 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
                     'g':{n:0.0 for n in chosen} if ghost else None,'bill':{n:0.0 for n in chosen},
                     'finished':False,'coefs':None,'base_proj':None}
             elif variant=='full_retain': chosen={n:('R',1) for n in range(N)}
+            elif variant=='fixed_subtree':
+                # BFS IDs have parent < child, hence every prefix is closed.
+                chosen={n:('R',1) for n in range(K)}
+                if any(frozen.tree.parent[n] >= 0 and int(frozen.tree.parent[n]) not in chosen
+                       for n in chosen):
+                    raise AssertionError('Fixed subtree must be ancestor-closed')
             elif variant.startswith('uniform_'): chosen={n:('P',int(variant.split('_')[-1])) for n in range(N)}
             else: chosen={}
+            issued_configs.append(dict(chosen))
             if executor is not None: executor.prepare_block(chosen,i+1)
         if executor is not None:
             step=executor.step(i+1,feature)
             pred[i]=base[i]+step.repair
             node_stats=step.node_stats; totals=step.totals
         else:
-            pred[i]=base[i] if variant=='base' else segment.y[i]
+            if variant=='base': pred[i]=base[i]
+            elif variant=='persistence_raw': pred[i]=(segment.raw[i]-scaler.mean)/scaler.std/math.sqrt(p)
+            else: pred[i]=segment.y[i]
             node_stats={};totals={'active_nodes':0,'resident_nodes':0,'update_calls':0,'readout_calls':0,
                 'rebuild':0,'carry':0,'deletes':0,'resident_words':0,'shared_buffer_bytes':0,'buffer_timestamp_bytes':0,'workspace_words':0}
         node_cost=0.0
@@ -193,18 +300,31 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
             arc['base_proj']={n:float(bp[n]) for n in chosen}
         if control is not None and (offset==H-1 or i==T-1): archives[block]['finished']=True
         if control is not None and len(archives)>control.q: raise AssertionError('Delayed archive exceeded q records')
-        controller_bytes=0 if control is None else control.controller_array_bytes+control.spatial.peak_workspace_array_bytes
+        runner_metadata_words=3*len(chosen)
+        if control is not None:
+            # Issued configuration IDs/modes/windows, selected probabilities,
+            # mode indices and temporal mixture metadata retained by this runner.
+            runner_metadata_words+=5*len(chosen)+3*len(meta.get('temporal_weights',[]))+8
+        controller_bytes=8*runner_metadata_words
+        if control is not None:
+            controller_bytes+=max(
+                control.controller_array_bytes+control.spatial.peak_workspace_array_bytes,
+                control.peak_live_array_bytes-control.archive_array_bytes)
         archive_bytes=0 if control is None else control.archive_array_bytes+sum(8*(6*len(a['nodes'])+8) for a in archives.values())
         if executor is not None:
             memory=shared_bytes+totals['resident_words']*8+totals['shared_buffer_bytes']+totals['buffer_timestamp_bytes']+totals['workspace_words']*8
-            operations=common_ops+totals['update_calls']*cF+totals['readout_calls']*ch+totals['deletes']*(frozen.cfg.state_dim+4)
+            # Allocation/copy/release allowance is already in each billed update.
+            # Charge it once, rather than inventing an off-action cost outside
+            # the node losses optimized by the controller.
+            operations=common_ops+totals['update_calls']*cF+totals['readout_calls']*ch
         elif variant=='base':
             memory=frozen.base_weight.nbytes+8*(frozen.cfg.input_dim+3*p)
             operations=int(cost['base_units'])+frozen.cfg.input_dim
         else:
-            memory=8*2*p;operations=2*p
+            memory=8*(4*p if variant=='persistence_raw' else 2*p)
+            operations=4*p if variant=='persistence_raw' else 2*p
         memory+=controller_bytes+archive_bytes
-        operations+=ctl_ops
+        operations+=ctl_ops+audit_ops
         resource=lm*(memory/8)+lc*operations
         peak_rss=max(peak_rss,process.memory_info().rss)
         state_bound=sum(s['state_error_bound_real_arithmetic'] for s in node_stats.values())
@@ -229,17 +349,23 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         records.append(row)
     # Real tail observations provide final labels; no phantom forecasts/state updates.
     tail_start=time.perf_counter()
-    tail_archive_word_steps=0
+    tail_payload_word_steps=0
+    tail_audit_ops=0
     pre_tail_ops=total_ctl_ops
     for i in range(T,len(segment.y)):
-        tail_archive_word_steps+=sum(6*len(a['nodes'])+8 for a in archives.values())
-        mature(i)
+        if control is not None:
+            # This implementation retains its numerical prediction/controller
+            # payload while awaiting the final labels. Charge ALL of it, not
+            # only the audit records. Releasing unused predictor memory early
+            # would be a separately reported optimization.
+            tail_payload_word_steps+=records[-1]['memory_bytes']/8
+        tail_audit_ops+=mature(i)
     if control is not None:
         for block in list(sorted(archives)): settle(block,len(segment.y)-1)
-    cleanup_cost=lm*tail_archive_word_steps+lc*(total_ctl_ops-pre_tail_ops)
+    cleanup_cost=lm*tail_payload_word_steps+lc*(total_ctl_ops-pre_tail_ops+tail_audit_ops)
     cleanup_seconds=time.perf_counter()-tail_start
     selected.close();events.close()
-    if variant=='persistence':
+    if variant in {'persistence','persistence_raw'}:
         # Baseline curve for offline figures only; outside persistence timed online path.
         base[:]=frozen.base(x[:T])
     model_truth=segment.y[D:]
@@ -257,30 +383,52 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         model_y_true=model_truth,model_y_pred=pred,raw_y_true=segment.raw[D:],raw_y_pred=scaler.inverse(pred),
         origin=np.arange(T)+segment.global_start,target_index=np.arange(T)+D+segment.global_start,
         target_date=segment.dates[D:].astype(str))
+    evaluation_end=time.perf_counter()
+    reload_report=_reloaded_prediction_check(checkpoint,checkpoint_hash,segment,scaler,x,pred,
+        variant,issued_configs,H,W,K)
+    save_json(output/'reload_check.json',reload_report)
     metric=_metrics(pred,segment,scaler)
-    init_cost=lc*init_ops
+    shared_init_cost=lc*shared_init_ops
+    init_cost=lc*init_ops+shared_init_cost
     resources=sum(r['resource_cost'] for r in records)+init_cost+cleanup_cost
-    elapsed=time.perf_counter()-start
+    elapsed=evaluation_end-start
     metric.update(dataset=cfg['dataset'],model=variant,seed=cfg['seed'],horizon=D,split=split_name,
-        config=cfg,n_origins=T,resource_cost=resources,node_resource_cost=sum(r['node_resource_cost'] for r in records),
+        config=cfg,suite_role=cfg.get('suite_role','unspecified'),n_origins=T,resource_cost=resources,node_resource_cost=sum(r['node_resource_cost'] for r in records),
+        requested_config_W=W,effective_buffer_W=effective_buffer_W,
         total_objective=metric['model_sse_sum']+resources,
         wall_seconds=elapsed,controller_seconds=total_ctl_seconds,initialization_seconds=init_seconds,
         initialization_cost=init_cost,cleanup_cost=cleanup_cost,cleanup_seconds=cleanup_seconds,
+        shared_initialization_cost=shared_init_cost,shared_initialization_operation_units=shared_init_ops,
+        controller_initialization_operation_units=init_ops,
+        shared_initialization_seconds=checkpoint_loading_seconds+shared_freezing_seconds,
+        shared_freezing_seconds=shared_freezing_seconds,checkpoint_loading_seconds=checkpoint_loading_seconds,
+        checkpoint_io_bytes=Path(checkpoint).stat().st_size,checkpoint_io_words=math.ceil(Path(checkpoint).stat().st_size/8),
+        checkpoint_io_priced=False,
+        initialization_caveat='Resource objective includes declared minimal-deployment shared initialization arithmetic/copy units plus controller initialization. This research harness loads/freezes the entire checkpoint even for base/persistence; its loader I/O, framework deserialization, filesystem time and Python object overhead are measured/reported but not priced. This is not a complete physical cost_T_all.',
+        cleanup_retained_payload_word_steps=tail_payload_word_steps,cleanup_audit_operation_units=tail_audit_ops,
         evaluation_logging_seconds= logging_seconds,peak_process_rss_bytes=peak_rss,
         peak_algorithm_payload_bytes=max(r['memory_bytes'] for r in records),
         total_update_calls=sum(r['update_calls'] for r in records),
-        total_operation_units=sum(r['operation_units'] for r in records)+init_ops+(total_ctl_ops-pre_tail_ops),
-        checkpoint_sha256=sha256(checkpoint),checkpoint_path=str(checkpoint),training_run=str(Path(checkpoint).parent),
+        total_operation_units=sum(r['operation_units'] for r in records)+init_ops+shared_init_ops+(total_ctl_ops-pre_tail_ops)+tail_audit_ops,
+        checkpoint_sha256=checkpoint_hash,checkpoint_path=str(checkpoint),training_run=str(Path(checkpoint).parent),
         data_sha256=data_manifest['sha256'],column_order=data_manifest['columns'],
         clipping_fraction=current_data['clipped_fraction_by_split'][split_name],
         cost_caveat='Numeric payload+declared scalar work proxy; not total physical RAM/FLOPs. Evaluation data, arrays and logs excluded from online payload and reported separately.',
+        checkpoint_reload_test=reload_report,
+        unbounded_persistence_baseline=variant=='persistence_raw',
+        bounded_model_theory_applies_to_variant=variant!='persistence_raw',
+        recovery_bound_applicable=executor is not None,
+        adaptive_controller_bound_applicable=variant=='adaptive',
+        fixed_subtree_node_ids=list(range(K)) if variant=='fixed_subtree' else None,
+        offline_primary_array_bytes=x.nbytes+pred.nbytes+base.nbytes,
+        state_deletion_allowance_in_update_units=True,
         rho_by_node=frozen.rho.tolist(),amplitude=frozen.amplitude,graph_zero_sum=True,
         audit_max_records=0 if control is None else control.q,controller_summary=None if control is None else control.diagnostic_state(),
         work_unit_model={**cost,'billed_update_units':cF,'billed_readout_units':ch,'G':G})
     metrics_files=sum(f.stat().st_size for f in output.iterdir() if f.is_file())
     metric['evaluation_artifact_bytes_before_metrics']=metrics_files
     save_json(output/'metrics.json',metric)
-    for filename in ['train_log.csv','reload_check.json']:
+    for filename in ['train_log.csv']:
         source=Path(checkpoint).parent/filename
         if source.exists(): shutil.copy2(source,output/filename)
     print(json.dumps({'dataset':cfg['dataset'],'variant':variant,'mse':metric['mse'],

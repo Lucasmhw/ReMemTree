@@ -43,10 +43,13 @@
 | Electricity | 电力需求 | 小时多用户负荷预测，增加维度/资源压力 | 若只用前 16 个通道，必须命名 `electricity16` 并记通道清单；不能当全量结果 |
 | Traffic | 道路占用率 | 高维跨传感器预测、控制器规模测量 | 全量运行与任何通道子集分开报告 |
 | `fred_fx8` | 近期外汇官方快照 | 截止固定日期的 8 条 FRED 日度外汇序列 | `retrieved_utc`、截止日期、来源 URL、SHA256 必须保存；快照不等于历史实时可见版本 |
+| `ecb_fx8` | 近期外汇官方快照 | 8 种货币相对 1 欧元的日度参考汇率 | 已取得 2000-01-03 至 2026-11-27 的 6,887 个观测日；这是价格水平、不是收益；不补周末 |
 
 ETT 原作者仓库明确给出历史时段和变量来源：[ETDataset](https://github.com/zhouhaoyi/ETDataset)。Exchange Rate、Electricity、Traffic、Solar 等经典数据的作者维护仓库：[LSTNet 数据](https://github.com/laiguokun/multivariate-time-series-data)。多模型常用数据及脚本：[TSLib](https://github.com/thuml/Time-Series-Library)。代码下载如使用固定 Hugging Face revision 镜像，应同时保留镜像版本和原始来源说明。
 
 CDC 的 ILINet 监测流感样症状门诊情况，不能把这些指标等同于实验室确诊或个体患者结果：[CDC 监测说明](https://www.cdc.gov/fluview/overview/)。近期 FRED 快照属于新增实验，不是旧 Exchange Rate 数据集的最新版本；FRED 对宏观数据库的修订与 vintage 提供单独入口：[FRED-MD / FRED-QD](https://www.stlouisfed.org/research/economists/mccracken/fred-databases)。
+
+ECB 扩展使用[欧洲中央银行官方参考汇率](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)的历史 ZIP，保存原 ZIP、成员 CSV 和派生表的摘要。八个变量共同采用 EUR 基准，相关性受共同计价货币影响；不能把它误述为八份独立资产收益。该扩展用独立 `ecb_suite.yaml`，不在主套件开始后偷偷改动其配置。下载完成与训练/测试完成分开报告。
 
 ### 3.2 完整论文的外部扩展
 
@@ -105,6 +108,8 @@ PADRE、AURA、PROCEED 等应在第二阶段开展经复核的官方实现适配
 多提前量须反映数据频率：小时数据可用 `D={1,4,24,96}`，周度 ILI 用 `{1,2,4,8}`，日度汇率用 `{1,5,20}`。这些是协议选择，不应称作现有长序列 benchmark 的官方 horizon 表。记录每个段的合法起点数量和数据摘要。
 
 测试只执行选定配置；若发现程序错误，修复后明确标记旧结果无效并重跑所有受影响方法。不得靠测试误差调参后把同一测试集继续称为独立最终评估。
+
+结果顶层记录 `suite_role`：`debug/benchmark/sensitivity/ablation`。主比较只使用 `benchmark`；敏感性和消融分开绘制。不能把不同资源配置的试验平均成额外随机种子；相同任务、方法、种子出现多条主结果时，先明确配置身份再汇总。
 
 ## 6. 指标、置信区间与统计比较
 

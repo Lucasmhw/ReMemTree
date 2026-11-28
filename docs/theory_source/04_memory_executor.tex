@@ -1,0 +1,145 @@
+\chapter{驻留、删除与恢复：真实缓存怎样运行}
+\section{理想历史、真实状态和当前最优点的区别}
+全文的 \(s_{\nu,t}^\star\) 始终表示“从零开始，每个已观察输入恰执行一次式 \eqref{eq:state}”的全历史轨迹。星号\textbf{不表示}当前能量 \(\mathcal E_{\nu,t}\) 的精确最小点。前者包含更新滞后与历史，后者假设针对当前输入充分迭代；二者一般不相等。恢复定理只比较同一固定更新规则的全历史轨迹。
+
+公共环形缓冲是一块固定容量的数组：新特征写入时覆盖最旧特征，并保留时间戳校验。它保存最近 \(W\) 个 \(f_t\)，成本为 \(Wd_f\) 个数值，不能把这部分当作外部免费历史。环形缓冲不会保存任意旧检查点；删除状态后，允许恢复的范围由仍实际存在的后缀决定。
+
+\section{回放长度网格与三种状态模式}
+设 \(W\ge1\) 是固定最大回放长度，定义
+\begin{equation}
+\Windows=\{2^a: a=0,1,\ldots,\lfloor\log_2W\rfloor\}\cup\{W\},
+\quad \Modes=\{R_w,P_w:w\in\Windows\},\quad M=2|\Windows|.
+\label{eq:windowgrid}
+\end{equation}
+\begin{explain}
+\(a\) 在本式只是非负整数指数。集合自动去掉重复的 \(W\)。\(R_w\) 中的 \(w\) 是最低恢复精度等级，不强迫销毁一个已经更准确的状态；\(P_w\) 则严格规定每次从零重放。\(w=0\) 不在主版中，避免无输入恢复、携带成本和公式的边界歧义。关闭模式由节点不在配置中表达。
+\end{explain}
+
+\begin{longtable}{p{.14\textwidth}p{.24\textwidth}p{.23\textwidth}p{.27\textwidth}}
+\toprule 模式 & 块首动作 & 块内每个后续起点 & 块结束后的物理状态\\\midrule\endhead
+关闭 & 删除旧状态 & 不更新、不读出 & 不保留节点状态\\
+\(R_w\) & 证书达标就携带，否则回放 & 对当前特征更新一次再读出 & 保留状态、时间戳与证书，等待下一块决策\\
+\(P_w\) & 从零回放后读出 & 每次从零重放同长后缀 & 每次读出后释放，不保留影子状态\\
+\bottomrule
+\end{longtable}
+
+\section{零锚点恢复证书的完整推导}
+令 \(\widetilde s_{\nu,t}^{(w)}\) 表示从零状态处理最近 \(w\) 个特征后的恢复状态。对于 \(w<t\)，恢复起点是时刻 \(t-w\)。理想状态在该时刻满足 \(\norm{s_{\nu,t-w}^\star}_2\le Q_s\)，其中 \(Q_s=\sqrt{d_s}\)。连续应用收缩式 \eqref{eq:contraction-proof} 得
+\begin{equation}
+\boxed{
+\norm{\widetilde s_{\nu,t}^{(w)}-s_{\nu,t}^\star}_2
+\le Q_s\rho_\nu^w,
+\qquad
+|\widetilde m_{\nu,t}^{(w)}-m_{\nu,t}^\star|
+\le L_\nu Q_s\rho_\nu^w.}
+\label{eq:replay-bound}
+\end{equation}
+\begin{explain}
+这里可以用状态\emph{半径} \(Q_s\)，因为一条轨迹的起点确实是零；若从任意合法锚点恢复，则应使用直径 \(S_s=2\sqrt{d_s}\)。若 \(t\le w\)，缓冲仍含所有已观测特征，从同一零初值回放全部前缀，误差精确为零。证书对任意输入序列成立，不要求周期、平稳或噪声独立。
+\end{explain}
+
+恢复后再连续驻留更新 \(h\) 次，其中 \(h\) 是非负整数，则
+\begin{equation}
+\norm{\widetilde s_{\nu,t+h}-s_{\nu,t+h}^\star}_2
+\le Q_s\rho_\nu^{w+h}.
+\label{eq:carry-bound}
+\end{equation}
+\begin{explain}
+误差只受同样的新输入收缩，不会每步重新从最坏状态开始。\(h\) 统计真正执行的状态更新次数，而不是单纯经过的墙钟时间。若输入缺失或更新被跳过，不能仍把未执行的步骤算进指数。
+\end{explain}
+
+\section{不用浮点阈值比较的证书元数据}
+精确算术版本为每个驻留节点保存整数 \(\mathrm{age}_\nu\) 和布尔标志 \(\mathrm{exact}_\nu\)。\textbf{布尔标志}只取真或假。\(\mathrm{age}\) 是从最近一次零锚点初始化之后连续处理的特征数。
+\begin{itemize}
+\item 截断回放 \(w\) 步：设置 \(\mathrm{age}_\nu=w\)，\(\mathrm{exact}_\nu=\mathrm{false}\)。
+\item 回放全部已观察前缀：设置 \(\mathrm{exact}_\nu=\mathrm{true}\)。
+\item 携带并对当前输入更新：\(\mathrm{age}_\nu\) 加一，精确标志保持。
+\item 删除：释放状态与证书；不能继续声称删除的状态已经免费接受了新输入。
+\end{itemize}
+在块首，旧缓存尚对齐 \(t-1\)。如果选择 \(R_w\)，携带条件是
+\begin{equation}
+\mathrm{exact}_\nu=\mathrm{true}
+\quad\text{或}\quad \mathrm{age}_\nu+1\ge w.
+\label{eq:age-check}
+\end{equation}
+\begin{explain}
+加一表示马上要执行的当前输入更新。条件成立后只调用一次 \(F_\nu\)，不再重放；不成立就从零重放最新后缀。请求更长的 \(w\) 等于要求更严格的误差等级，旧状态不一定够精确。这个整数规则依赖冻结的同一个更新映射；在线改变参数会破坏其含义。
+\end{explain}
+
+\begin{procedure}{恢复子程序：输入节点、起点、模式与公共缓冲}
+\item 检查缓冲的最旧与最新时间戳，确认所需后缀连续且真实存在。
+\item 若模式为 \(R_w\)、缓存确实存在且时间戳等于 \(t-1\)，并且式 \eqref{eq:age-check} 成立，则调用当前输入的一次状态更新，更新证书和时间戳，然后转到步骤 4。
+\item 否则建立零向量，按时间正序读取 \(f_{\max(1,t-w+1)},\ldots,f_t\)，每条恰调用一次 \(F_\nu\)。不能反序，也不能漏掉当前特征。
+\item 根据是否覆盖整个前缀设置精确标志或年龄；计算当前读出。
+\item \(R_w\) 保存新状态；\(P_w\) 仅保存必要的当前读出，释放临时状态。
+\end{procedure}
+
+\section{块边界顺序为什么影响成本}
+设 \(a_j=(j-1)H+1\) 是第 \(j\) 块首起点。正确顺序是：先处理截至 \(a_j-1\) 已收到且通道协议允许使用的旧审计反馈；观察当前数据并生成 \(f_{a_j}\)；选择新配置；删除不再驻留的旧状态；最后才更新所选驻留节点或执行恢复。不能先无条件更新全部旧驻留节点再淘汰，否则会付出未计入动作费用的更新。
+
+对于 \(H\) 个完整起点，模式的状态更新次数上界为
+\begin{equation}
+n_F(R_w)\le w+H-1,\qquad n_F(P_w)\le Hw.
+\label{eq:update-count}
+\end{equation}
+\begin{explain}
+\(n_F\) 是调用 \(F\) 的次数。驻留模式最多在块首重放 \(w\) 步，其余 \(H-1\) 步各更新一次；若旧状态可携带，总共 \(H\) 次，而 \(H\le w+H-1\) 因为 \(w\ge1\)。临时模式每次最多 \(w\) 次。早期历史不足 \(w\) 时次数更少。每种模式还需要 \(H\) 次读出，不能只计算状态更新。
+\end{explain}
+
+令 \(b_s\) 表示一份驻留状态连同节点编号、时间戳与证书的存储字数，\(c_F,c_h\) 是更新与读出的非负固定计费单位。资源价格满足 \(\lambda_M,\lambda_C\ge0\)。令 \(r_{j,i}\) 为模式 \(i\) 在块 \(j\) 真实发生的节点资源费用。其名义上界为
+\begin{equation}
+\begin{aligned}
+r_{j,R_w}&\le \lambda_MHb_s+\lambda_C[c_F(w+H-1)+Hc_h],\\
+r_{j,P_w}&\le \lambda_C[Hwc_F+Hc_h].
+\end{aligned}
+\label{eq:resource-modes}
+\end{equation}
+\begin{explain}
+\(\lambda_M\) 把存储字乘时间换成目标代价，\(\lambda_C\) 把计算量换成目标代价。临时模式的工作区没有被遗漏：本手册统一预留一份工作状态并在公共开销中收费。多节点串行恢复，共用这份工作区；如并行实现需更多工作区，必须修改总内存。共享矩阵乘法、批处理或其他优化可以改变实际成本，但要同时更新算法与基线的账目，不能继续把旧次数公式当成实测毫秒。
+\end{explain}
+
+\section{把状态偏差转成预测损失偏差}
+若两个修正预测 \(r,r'\) 和目标残差 \(z\) 的长度都不超过 \(R\)，则
+\begin{equation}
+\left|\norm{r-z}_2^2-\norm{r'-z}_2^2\right|
+=|\langle r-r',r+r'-2z\rangle|
+\le4R\norm{r-r'}_2.
+\label{eq:loss-lipschitz}
+\end{equation}
+\begin{explain}
+\(\langle\cdot,\cdot\rangle\) 是向量内积，\(r'\) 表示另一份预测修正。等号由平方展开得到，不等号使用内积的 Cauchy--Schwarz 不等式（内积绝对值不超过两向量长度的乘积）和三角不等式。它比较的是实际平方误差，不需要假设理想预测就是条件均值。
+\end{explain}
+
+令 \(G_{\nu,H}^{\rm geom}:=(1-\rho_\nu^H)/(1-\rho_\nu)\) 是几何和。对于整块的单节点恢复偏差，定义
+\begin{equation}
+\Gamma_{\nu,w}^{R}=4RL_\nu Q_s\rho_\nu^wG_{\nu,H}^{\rm geom},
+\qquad
+\Gamma_{\nu,w}^{P}=4RL_\nu Q_sH\rho_\nu^w.
+\label{eq:gamma-modes}
+\end{equation}
+\begin{explain}
+\(\Gamma\) 是相对同一全历史记忆的累计预测损失偏差上界。驻留后偏差按每个新观测继续收缩，所以求几何和；临时恢复每次重新开始，故乘 \(H\)。多个节点可以把这些上界相加，得到一个保守但可分解的系统证书。上界较小不等于真实损失一定较小，也不能把两个上界相减来证明谁更准确。
+\end{explain}
+
+\section{浮点执行的误差下限}
+有限精度是有限比特表示数值。令 \(\delta_F\ge0\) 是一次实际状态更新相对精确实数映射的已验证误差上界，\(\delta_h\ge0\) 是一次读出数值误差上界。它们不是凭空设为零的可学习参数。状态误差证书应改为
+\begin{equation}
+e_{n+1}\le\rho_\nu e_n+\delta_F,\qquad
+E_\nu(w)=Q_s\rho_\nu^w+\delta_F\frac{1-\rho_\nu^w}{1-\rho_\nu}.
+\label{eq:float-cert}
+\end{equation}
+\begin{explain}
+\(n\) 在本式统计该节点更新步数，\(e_n\) 是相对精确规范轨迹的状态误差界；\(E_\nu(w)\) 是截断回放后的数值证书。第一项是忘记旧初态的影响，第二项是每步舍入误差累积。随着 \(w\) 增大，第二项趋近 \(\delta_F/(1-\rho_\nu)\)，所以有限精度不能无限消除误差。读取同一浮点特征缓冲、同样运算顺序的临时模式可以逐位相同，但不等于与实数参考轨迹相同。
+\end{explain}
+继续驻留 \(h\) 次时，使用 \(e_h\le\rho_\nu^hE_\nu(w)+\delta_F(1-\rho_\nu^h)/(1-\rho_\nu)\)，把式 \eqref{eq:gamma-modes} 中每个读出误差替换成 \(L_\nu e_h+\delta_h\)。为了继续使用 \(4R\) 的损失常数，实际读出须最终截到可表示的幅度界内；若不截断，就需放宽范数界并同步修改常数。纯整数年龄只适用于理想证书；实际实现可保存数值误差上界，并检查 \(\rho_\nu e+\delta_F\le E_\nu(w)\)。若没有验证 \(\delta_F,\delta_h\)，主定理应标注为精确算术理论，不能声称逐比特认证。
+
+\section{回放长度的局部解释，不替代全局学习器}
+若暂时固定模式与其他资源，回放长度的可验证代价形如 \(a\rho^w+\gamma w\)，其中 \(a>0\) 是恢复偏差权重，\(\gamma>0\) 是每步回放价格，\(\rho\in(0,1)\) 是该节点收缩系数。相邻整数差为
+\begin{equation}
+[a\rho^{w+1}+\gamma(w+1)]-[a\rho^w+\gamma w]
+=\gamma-a(1-\rho)\rho^w.
+\label{eq:depth-rule}
+\end{equation}
+\begin{explain}
+继续重放一次，减少 \(a(1-\rho)\rho^w\) 的误差上界，但增加 \(\gamma\) 的计算价格。前者仍较大时值得多恢复，反之可以停止。这个比较说明精度应该随预测敏感度、收缩速度和资源价格变化。它优化的是证书，不是未知未来真实误差；本模型仍把各个网格模式交给全局控制器，根据实际延迟预测损失共同选择。
+\end{explain}

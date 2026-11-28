@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import io
 import json
+import hashlib
+import zipfile
 import numpy as np
 import pandas as pd
 import requests
@@ -27,6 +29,11 @@ REGISTRY = {
     'traffic': ('traffic/traffic.csv', 'road_occupancy', 'hourly'),
 }
 FRED_IDS = ['DEXUSEU','DEXJPUS','DEXUSUK','DEXCAUS','DEXSZUS','DEXCHUS','DEXUSAL','DEXKOUS']
+ECB_FX_COLUMNS = ['USD', 'JPY', 'GBP', 'CHF', 'CAD', 'AUD', 'SEK', 'NOK']
+ECB_FX_START = '2000-01-01'
+ECB_FX_END = '2026-11-27'
+ECB_FX_PAGE = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html'
+ECB_FX_ARCHIVE = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip'
 
 
 def request_bytes(url):
@@ -37,7 +44,61 @@ def request_bytes(url):
     return response.content
 
 
-def download(name, root='data', refresh=False, fred_end='2026-11-27'):
+def parse_ecb_archive(content, end=ECB_FX_END):
+    """Derive eight EUR-base rates without backward fill or calendar interpolation.
+
+    The ECB publishes newest rows first. Sort on parsed dates BEFORE any fill;
+    retain only official observation dates within the requested snapshot range.
+    Archive members are read in memory, never extracted to filesystem paths.
+    """
+    cutoff = pd.Timestamp(end)
+    if cutoff < pd.Timestamp(ECB_FX_START):
+        raise ValueError('ECB snapshot end must be on or after 2000-01-01')
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        members = [member for member in archive.infolist()
+                   if Path(member.filename).name == 'eurofxref-hist.csv' and not member.is_dir()]
+        if len(members) != 1 or members[0].file_size > 50_000_000:
+            raise ValueError('Expected one reasonably sized eurofxref-hist.csv archive member')
+        member = members[0]
+        csv_bytes = archive.read(member)
+    raw = pd.read_csv(io.BytesIO(csv_bytes), skipinitialspace=True,
+                      na_values=['N/A', 'NA', '-', '.'])
+    raw.columns = raw.columns.str.strip()
+    if 'Date' not in raw.columns or not set(ECB_FX_COLUMNS).issubset(raw.columns):
+        raise ValueError('ECB archive is missing Date or a required FX column')
+    dates = pd.to_datetime(raw['Date'], format='%Y-%m-%d', errors='raise')
+    if dates.isna().any() or dates.duplicated().any():
+        raise ValueError('ECB archive dates must be nonmissing and unique')
+    frame = raw[ECB_FX_COLUMNS].apply(pd.to_numeric, errors='raise')
+    frame.index = dates
+    frame = frame.sort_index()
+    frame = frame.loc[(frame.index >= pd.Timestamp(ECB_FX_START)) & (frame.index <= cutoff)]
+    if frame.empty:
+        raise ValueError('ECB archive contains no observations in the requested date range')
+    if np.isinf(frame.to_numpy()).any() or (frame <= 0).any().any():
+        raise ValueError('ECB exchange rates must be positive finite values or missing')
+    before_fill = int(frame.isna().sum().sum())
+    rows_before_fill = len(frame)
+    frame = frame.dropna(how='all').ffill().dropna()
+    if frame.empty:
+        raise ValueError('ECB archive has no complete causal observation rows')
+    frame.index = frame.index.strftime('%Y-%m-%d')
+    frame.index.name = 'date'
+    details = {
+        'member': member.filename, 'member_sha256': hashlib.sha256(csv_bytes).hexdigest(),
+        'requested_start': ECB_FX_START, 'requested_end': cutoff.strftime('%Y-%m-%d'),
+        'archive_first_date': dates.min().strftime('%Y-%m-%d'),
+        'archive_last_date': dates.max().strftime('%Y-%m-%d'),
+        'missing_values_before_fill': before_fill,
+        'rows_dropped_during_causal_cleaning': rows_before_fill - len(frame),
+        'preprocessing': 'Sort ascending by date, select requested date range, drop all-missing days, forward-fill causally, drop leading incomplete rows. No backfill, interpolation, weekend rows or returns transform.',
+        'units': 'Foreign-currency units per 1 EUR; all eight columns share EUR base currency.',
+        'column_order': ECB_FX_COLUMNS,
+    }
+    return frame, details
+
+
+def download(name, root='data', refresh=False, fred_end='2026-11-27', ecb_end=ECB_FX_END):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     path = root / f'{name}.csv'
@@ -45,9 +106,35 @@ def download(name, root='data', refresh=False, fred_end='2026-11-27'):
     if path.exists() and meta.exists() and not refresh:
         info = json.loads(meta.read_text(encoding='utf-8'))
         if sha256(path) != info['sha256']: raise ValueError('Dataset hash changed; do not silently reuse it')
+        if name == 'ecb_fx8':
+            if info.get('ecb_cutoff') != ecb_end:
+                raise ValueError('Cached ECB cutoff differs; use an explicit refresh for a new snapshot')
+            archive = root / info['raw_archive']['path']
+            if not archive.is_file() or sha256(archive) != info['raw_archive']['sha256']:
+                raise ValueError('ECB raw archive is missing or its hash changed')
         return path
     sources = []
-    if name == 'fred_fx8':
+    extra_info = {}
+    if name == 'ecb_fx8':
+        content = request_bytes(ECB_FX_ARCHIVE)
+        archive_hash = hashlib.sha256(content).hexdigest()
+        archive_relative = Path('raw') / 'ecb' / f'eurofxref-hist-{archive_hash}.zip'
+        archive_path = root / archive_relative
+        archive_path.parent.mkdir(parents=True, exist_ok=True)
+        if archive_path.exists():
+            if sha256(archive_path) != archive_hash:
+                raise ValueError('Existing content-addressed ECB archive hash changed')
+        else:
+            archive_path.write_bytes(content)
+        frame, derivation = parse_ecb_archive(content, ecb_end)
+        frame.to_csv(path, index=True, float_format='%.15g', lineterminator='\n')
+        sources.append({'url': ECB_FX_ARCHIVE, 'landing_page': ECB_FX_PAGE,
+                        'provider': 'European Central Bank', 'archive_sha256': archive_hash})
+        domain, frequency = 'financial_fx_recent_snapshot', 'ECB_business_observation_days'
+        extra_info = {'ecb_cutoff': ecb_end, 'derivation': derivation,
+                      'raw_archive': {'path': archive_relative.as_posix(), 'sha256': archive_hash,
+                                      'bytes': len(content)}}
+    elif name == 'fred_fx8':
         frames = []
         for series in FRED_IDS:
             url = f'https://fred.stlouisfed.org/graph/graph.csv?id={series}&cosd=2000-01-01&coed={fred_end}'
@@ -73,6 +160,7 @@ def download(name, root='data', refresh=False, fred_end='2026-11-27'):
             'rows':len(frame),'columns':list(frame.columns),'first_date':str(frame.iloc[0,0]),
             'last_date':str(frame.iloc[-1,0]), 'fred_cutoff':fred_end if name=='fred_fx8' else None,
             'license_note':'Retain source attribution; source dataset licensing applies. Raw data are not committed.'}
+    info.update(extra_info)
     save_json(meta, info)
     return path
 
@@ -155,7 +243,8 @@ def main():
     p.add_argument('--datasets',nargs='+',default=['etth1','exchange_rate','illness','weather'])
     p.add_argument('--root',default='data')
     p.add_argument('--refresh',action='store_true')
+    p.add_argument('--ecb-end',default=ECB_FX_END,help='Explicit fixed end date for the ECB snapshot')
     a=p.parse_args()
     for name in a.datasets:
-        print(download(name,a.root,a.refresh),flush=True)
+        print(download(name,a.root,a.refresh,ecb_end=a.ecb_end),flush=True)
 if __name__=='__main__': main()

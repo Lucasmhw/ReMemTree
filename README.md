@@ -1,0 +1,292 @@
+# ReMemTree：可恢复记忆树的时间序列预测
+
+**ReMemTree（Recoverable Memory Tree，可恢复记忆树）**把多变量预测的修正量分解到固定正交方向，再在线决定哪些方向的记忆驻留、哪些删除、哪些从共同历史特征的短后缀恢复。目标是在预测误差之外，显式计入存储、恢复重算、结构控制和延迟反馈档案的费用。
+
+这是一个可检查、可重新训练的研究实现。实际完成的实验、执行环境和成绩见 [RESULTS.md](RESULTS.md)；计划中的数据集或比较方法不能当作已完成结果。理论诊断图是有限数值检查，不是定理证明，也不意味着取得某种会议接收等级。
+
+## 1. 先看清这个实现做什么
+
+- **监督训练**：离线使用历史输入和真实未来标签，训练共享非线性编码、状态写入、门控读出等参数。训练完成后保存 checkpoint（模型参数与必要元数据的文件），以验证集选择的 checkpoint 重新构造模型。
+- **部署预测**：网络权重冻结，只随真实新观测更新被选择的记忆状态。之后真实标签到达，才更新结构控制器的统计量。没有后台更新已删除的状态，也没有部署时反向传播。
+- **预测任务**：在已观察到时刻 `t` 时，使用截至 `t` 的历史，直接预测单个未来时刻 `t + D` 的全部变量。`D` 是提前量。输出不是未来 `D` 个时刻的完整轨迹。
+- **比较对象**：同一 checkpoint 的自适应执行、全部驻留、统一后缀回放、参考预测和持久预测；另有固定源码版本的 DLinear、PatchTST、iTransformer、TSMixer、TimesNet 适配器。
+- **实现边界**：当前模型要求至少两个目标变量；节点不是患者、时刻或任意专家网络，而是一个固定输出修正方向及其独立状态。跨域分别训练说明跨域适用性，不等同于零样本泛化。
+
+### 1.1 架构与真实数据流
+
+```mermaid
+flowchart TD
+    A[截至 t 的真实观测窗口] --> B[已训练的参考预测器]
+    A --> C[共享非线性编码器]
+    C --> D[公共历史特征环形缓冲]
+    C --> E[被选节点的记忆执行器]
+    D -->|删除后需要恢复时：顺序回放后缀| E
+    H[结构与资源控制器] -->|节点、驻留/临时模式、恢复长度| E
+    E --> F[每个被选节点的修正系数]
+    F --> G[固定 Haar 方向重构修正向量]
+    B --> I[参考预测 + 修正向量]
+    G --> I
+    I --> J[在 t 发出对 t+D 的预测]
+    J -->|每块抽样保留原预测记录及原概率| K[有界延迟审计档案]
+    L[t+D 的真实观测到达] --> M[计算原预测的监督误差]
+    K --> M
+    M -->|标签成熟且本块账单完整之后| H
+    E -->|实际驻留、更新、恢复费用| H
+```
+
+`Haar 方向`指一组预先固定、互相正交的向量：每个方向在一组变量的左半部分取正常数、右半部分取负常数，并归一化。正交表示任意两个不同方向的内积为零。树按输入 CSV 的变量顺序平衡二分，支持非二次幂变量数，不根据测试相关性重排变量。
+
+一个节点包括：方向的编号与支持区间、固定节点编码、自己的状态向量，以及当前执行模式。不同节点共享网络权重，但持有不同状态。节点编码参与共享状态更新和读出，使同一个网络可以对不同方向产生不同系数。**节点关联输出方向；它的编码器仍读取整个输入窗口，并不是把输入变量硬切开各自建模。**
+
+全部 `p` 个变量对应 `p-1` 个零和修正方向；`p` 表示目标变量数。修正向量的各分量之和为零，因此共同均值方向只能由参考预测器承担。这是当前架构明确的表达能力限制，不能通过代码里偷偷增加均值头来绕过。
+
+### 1.2 “收缩”为什么允许回放短后缀
+
+令 `s` 表示一个节点的状态向量，`f` 表示同一个当前输入特征，`F(s,f)` 表示一次状态更新。模型的参数化保证：对于任意两份旧状态 `s` 与 `s'`，在接收相同 `f` 后，欧氏距离满足
+
+\[
+\|F(s,f)-F(s',f)\|_2\leq\rho\|s-s'\|_2,\qquad 0<\rho<1.
+\]
+
+这里 `||·||₂` 是欧氏长度，`ρ` 是该节点的收缩上界。它描述“两个不同起点经过相同新信息后逐渐接近”，并不是让输入特征的数值变小。连续回放 `w` 个相同特征后，旧起点造成的误差至多乘以 `ρ^w`；`w` 是实际回放步数。状态各坐标有界，从零恢复时的误差上界在 `executor.py` 中明确计算。
+
+因此缓冲保存较长历史供选择使用，但每次恢复不必全部重算。短回放便宜但有误差；长回放更接近全历史状态但更贵。驻留模式恢复一次后连续更新；临时模式每次需要输出时从零回放并释放。若收缩很慢、数据要求长期精确信息、或控制成本太高，该机制可能不如全部驻留；实验必须允许出现这种结果。
+
+## 2. 安装：本地与 Linux 服务器
+
+建议使用 **Python 3.12**，在仓库根目录执行以下命令。包的最低版本要求见 [pyproject.toml](pyproject.toml)。CUDA 是 NVIDIA GPU 的计算运行环境；无 GPU 时可把配置的 `device` 改为 `cpu`。
+
+Windows PowerShell：
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,baselines]"
+python -m pytest -q
+```
+
+Linux / SSH 服务器：
+
+```bash
+cd /root/autodl-tmp/ReMemTree
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev,baselines]'
+python -m pytest -q
+```
+
+若服务器已有合适的 Python/PyTorch 环境，也可以直接在该隔离环境执行安装。`-e` 是可编辑安装，改动 `src/` 后不必重装。`dev` 安装测试工具，`baselines` 安装所选上游模型的额外导入依赖。服务器的具体 PyTorch/CUDA/驱动和 Python 版本以运行目录的 `environment.json` 为准；不同设备不承诺逐位相同，但同设备 checkpoint 重载检查要求逐位一致。
+
+所有实验均应在数据盘目录执行；仓库、数据、日志、checkpoint 和图示都使用相对路径。不要把 SSH 密码、访问令牌、私钥写进配置、Git 或报告。
+
+## 3. 下载真实数据并冻结来源
+
+```bash
+python -m rememtree.data --datasets etth1 exchange_rate illness weather --root data
+python -m rememtree.data --datasets fred_fx8 --root data
+python -m rememtree.data --datasets ecb_fx8 --root data
+```
+
+按需要扩展：
+
+```bash
+python -m rememtree.data --datasets etth2 electricity traffic --root data
+```
+
+每个数据集保存 `data/<name>.csv` 和 `data/<name>.source.json`。来源文件包含下载 URL、获取时间、CSV 的 SHA256、日期范围、变量列顺序和固定镜像版本。SHA256 是检测文件是否改变的内容摘要；同名文件内容变化时不会静默复用。默认重复下载命令复用哈希验证通过的文件，`--refresh` 明确重新取数，可能得到不同快照。
+
+经典数据从 [Time-Series-Library 的固定 Hugging Face 版本](https://huggingface.co/datasets/thuml/Time-Series-Library/tree/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a) 下载。数据历史来源和限制见 [实验方案](docs/EXPERIMENT_PLAN.md)。`fred_fx8` 从 FRED 官方 CSV 端点取得八条外汇序列，当前默认截止日期为 `2026-11-27`；它是近期固定快照，不能当成没有修订的历史实时可见数据。
+
+`ecb_fx8` 使用欧洲中央银行官方日度汇率资料。已取得的固定快照包含 6,887 个观测日，范围为 `2000-01-03` 至 `2026-11-27`，实际文件哈希和变量以 `.source.json` 为准。成功下载不等于模型实验已经完成；该扩展套件的结果仍以完成记录为准。
+
+`illness` 是群体公共卫生监测数据，不是患者级医疗验证。患者级 PhysioNet 的扩展方案写在实验方案中，尚未执行的扩展不会被冒充为已完成实验。`electricity` 如果通过 `max_channels: 16` 使用子集，结果必须明确标成 16 通道子集，并保留实际列清单。
+
+## 4. 从一次 debug 训练到保存、重载、测试
+
+先查看 [configs/debug.yaml](configs/debug.yaml)。它只训练少量步数，目的在于检查完整路径。`debug: true` 打开异常梯度检测、有限数检查、确定性算法及同步 CUDA 调试；完整基准同样可以保留 debug 设置，耗时相应增加。`device: cuda` 要求可用的 CUDA PyTorch；没有 GPU 时先改为 `cpu`。
+
+```bash
+python -m rememtree.train --config configs/debug.yaml --output results/debug/etth1_train
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_adaptive --variant adaptive
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_full --variant full_retain
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_uniform8 --variant uniform_8
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_base --variant base
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_persistence --variant persistence
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_persistence_raw --variant persistence_raw
+```
+
+训练程序先用训练段拟合岭回归参考预测器，再训练非线性修正。它只按验证误差保存最优 `checkpoint.pt`，保存模型配置、参数、训练配置、数据哈希、训练尺度及优化器状态。训练结束后从磁盘构造两个新模型，对验证段的预测做逐位一致检查，生成 `reload_check.json`。`evaluate` 在独立调用里再次从磁盘加载 checkpoint，重置状态，在测试段按时间顺序预测；不会用最后一个训练步留在内存中的权重代替已选择 checkpoint。
+
+以上各输出目录必须不同。已有 checkpoint 或已完成指标的目录会拒绝覆盖，避免无意抹掉实验。需要重新实验时指定新的目录。调参应对验证段执行：
+
+```bash
+python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_validation --variant adaptive --split val
+```
+
+`--overrides` 可接收配置 JSON，但只应用于预先定义并在验证段选择的执行设置；不要在看过测试分数后继续修改参数再声称独立测试。主实验通过 suite 配置统一管理这些选择，避免命令行字符串转义和遗漏。
+
+### 4.1 最重要的配置参数
+
+| 字段 | 含义 | 训练/固定属性 |
+|---|---|---|
+| `lookback` | 每个输入窗口的历史长度 | 固定超参数，在验证集选择 |
+| `horizon` | 目标时刻与当前时刻的间隔 `D` | 任务定义 |
+| `feature_dim` | 共享编码后的特征维数 | 固定容量 |
+| `state_dim` | 每个节点状态向量的维数 | 固定容量 |
+| `kappa` | 状态映射矩阵的范数上界，必须严格位于 0 与 1 之间 | 固定约束常量 |
+| `alpha_min`, `alpha_max` | 各层更新时间系数的允许区间 | 固定边界；区间内系数可学习 |
+| `clip` | 输入/训练目标标准化后的逐坐标裁剪阈值 | 固定有界性参数 |
+| `r_b`, `r_c` | 参考输出与总修正的幅度预算 | 固定约束；`r_c <= clip + r_b` |
+| `K` | 同时选择节点数的最大值 | 执行预算；必须允许覆盖最长祖先链 |
+| `W` | 公共后缀最大长度，候选回放长度含二次幂和上限 | 固定最大容量，实际长度由控制器选择 |
+| `H` | 一个结构配置保持不变的预测起点数 | 块长；主实现要求 `H >= D` |
+| `epoch_blocks` | 时间分段统计重启周期的块数 | 预先固定，不能使用未来变化次数 |
+| `eta`, `epsilon` | 控制器学习率和探索概率 | 默认由已知实验长度设定；可在验证集选 |
+| `lambda_M`, `lambda_C` | 每个 8 字节存储单位每步、每个声明计算单位的价格 | 成本目标的定义；比较时一致 |
+| `burn_in`, `score_length` | 训练小序列前导状态建立长度和计损长度 | 训练设置；前导段建立状态，不直接计监督损失 |
+| `steps`, `batch_size`, `lr`, `l2`, `ridge` | 梯度步数、批量、学习率、自由参数正则、参考拟合正则 | 优化设置 |
+
+可学习网络参数见 [model.py](src/rememtree/model.py) 的 `ReMemTree`。树方向、节点编号、输出重构规则、幅度边界不通过测试数据学习。在线控制器更新的是选择统计，不是这些网络参数。`K/W/H` 等变化不允许绕过模型的形状、时序和预算断言。
+
+## 5. 运行固定方案的真实数据套件
+
+```bash
+python scripts/run_suite.py --config configs/suite.yaml --output results
+python scripts/run_suite.py --config configs/ecb_suite.yaml --output results_ecb
+```
+
+该命令的工作清单由 [configs/suite.yaml](configs/suite.yaml) 给出，具体训练步数、种子、提前量、控制配置和比较方法均应先阅读配置。套件的真实完成情况以日志和 `metrics.json` 为准；命令存在不代表其中所有任务已经完成。结果汇总见 [RESULTS.md](RESULTS.md)。
+
+每个结果记录 `suite_role`：`debug` 是管线检查；`benchmark` 是主比较；`sensitivity` 是超参数敏感性；`ablation` 是明确标注的组件对照。主比较图只聚合 `benchmark`，不会把调参和 debug 结果充当额外随机种子。相同数据、任务、方法和种子有重复结果时图程序拒绝静默平均，要求先区分实验身份。
+
+当前主套件的选择规则是：每个数据/提前量/方法仅在首个种子上比较两个学习率，以有界模型尺度验证 MSE 选胜者；首种子直接复用胜者 checkpoint，其他种子用选定学习率独立训练。这不是每个种子重新独立调参。选择报告保存全部候选和胜者；测试分数不参与选择。
+
+可另执行预先声明的控制器验证选择和执行消融。以下 `--suite` 指向上面实际采用的套件输出目录（若使用 `results/main` 则替换该参数）：
+
+```bash
+python scripts/run_control_selection.py --suite results --output results/controller_selection
+python scripts/run_ablations.py --suite results --output results/ablations
+python scripts/run_suite.py --config configs/horizon_suite.yaml --output results/horizons
+```
+
+控制器候选固定为统计周期 `E ∈ {8,128}` 与结构学习率 `eta ∈ {0.01,0.05}` 的四种组合，探索概率固定为 `0.1`。只使用每任务首种子的验证集完整数值代理总目标选取，随后对所有测试种子固定同一设置。结果另命名 `adaptive_tuned`，原 `adaptive` 保留。这给 ReMemTree 增加了控制器选择预算，而独立神经骨干仍只有两个学习率候选，因此**不能声称各方法的总调参预算完全相等**。默认固定 `E=8` 会不断重启先验，原理论界并不自动保证渐近次线性完整成本。
+
+消融共享同一 checkpoint，比较自适应、固定祖先闭合驻留子树、全驻留、统一回放和无修正参考；这是执行机制消融，不是每个变体重新训练。补充提前量配置对 ETTh1 的 `D=1/12` 采用预声明方法与种子，实际是否完成仍看结果档案。
+
+正式论文建议每任务至少三个、优选五个独立种子，在相同时间索引上做成对比较。当前完成种子数、参数搜索量和数据覆盖由结果报告明确列出，不预先声称完成大规模验证。需要追加实验时另存配置版本，并保留旧结果身份和日志。
+
+## 6. 代表性预测基线
+
+先取得固定 commit 的上游源码：
+
+```bash
+python scripts/fetch_baselines.py
+python -m rememtree.baselines --config configs/debug.yaml --baseline DLinear --output results/debug/dlinear_train
+python -m rememtree.baselines --config configs/debug.yaml --baseline PatchTST --output results/debug/patchtst_train
+python -m rememtree.evaluate_baseline --checkpoint results/debug/dlinear_train/checkpoint.pt --output results/debug/dlinear_test --split test
+```
+
+可用名字还包括 `iTransformer`、`TSMixer`、`TimesNet`。该训练入口保存 checkpoint 和重载检查；基线测试与主比较由 `run_suite.py` 统一执行。源码放在不提交 Git 的 `third_party/Time-Series-Library/`，保留上游许可证，并验证完整 Python 文件集合及哈希。当前固定源码 commit 为 `4e938a1767106324dd753b2a44832bf870a0252e`。
+
+适配器使用上游网络，不把本地简化网络冠以原论文模型名。但是输入预处理、直接提前量任务、小规模超参数和训练预算是本仓库自己的共同协议，**不能称为复现原论文全部 benchmark**。TSMixer 使用 TSLib 的实现，并非 Google 原作者仓库。TimesNet 的上游频率选择依赖批内统计，测试时逐起点处理，避免一个预测借用未来起点窗口。训练步数相同也不等于总训练样本数或 FLOPs 相同，报告中另记录参数量、样本量和时间。
+
+TimeMixer、PADRE、AURA 等位于 [完整文献比较计划](docs/RELATED_BASELINES.md)，不在当前已支持入口里的方法不能当成已运行。最近邻适配需要独立验证，普通 SGD 不能冒充这些方法。
+
+## 7. 训练损失、评估尺度和资源账本
+
+`p` 是目标变量数，`y` 是标准化、裁剪后再除以 `sqrt(p)` 的训练标签，`ŷ` 是同尺度的预测，`θ` 是参与正则化的自由网络参数。训练最小化
+
+\[
+\mathcal L_{\mathrm{train}}=\operatorname{mean}_{\mathrm{batch,time}}\!\left[\sum_{j=1}^{p}(\hat y_j-y_j)^2\right]+\lambda_2\|\theta\|_2^2.
+\]
+
+`j` 是变量坐标；`λ₂` 对应配置 `l2`；平均只遍历训练小序列计损段及批内样本。参考岭回归先在训练段单独拟合，之后固定。`train_loss` 是上述平方误差和加正则，`train_mse` 是每坐标均方误差；两者单位和数值不能直接比较。独立上游基线使用显式记录的每坐标 MSE 训练准则。
+
+| 字段 | 正确解释 |
+|---|---|
+| `metrics.mse`, `metrics.mae` | 标准化但**未裁剪真实标签**上的主要测试误差；预测映射回标准化尺度 |
+| `metrics.raw_mse`, `metrics.raw_mae` | 未裁剪原始真实值上的误差；跨不同单位变量求和需谨慎 |
+| `metrics.model_mse`, `metrics.model_sse_sum` | 有界模型尺度上的坐标均方误差与总平方误差和，用于理论和成本目标 |
+| `predictions.y_true/y_pred` | 与主要测试指标一致的标准化尺度 |
+| `predictions.model_y_true/model_y_pred` | 理论有界尺度 |
+| `predictions.raw_y_true/raw_y_pred` | 原始单位尺度 |
+| `trace.loss` | 控制账本使用的有界向量平方误差和 |
+| `trace.standardized_loss` | 主指标尺度的逐起点坐标均方误差 |
+
+`persistence` 沿用有界预处理后的最后观测，`persistence_raw` 使用不裁剪的原始最后观测。金融比较尤其应同时报告两者。`clipping_fraction` 给出数据被裁剪的比例；不能只报告裁剪标签上的有利误差。未裁剪的外部对照不自动继承有界模型的理论假设。
+
+资源目标中，`M_t` 表示时刻 `t` 的已计费数值载荷，以一个 8 字节单位计；`C_t` 表示该时刻声明的标量运算代理数量。两者不是测得的整机 RAM 或真实硬件 FLOPs。总目标为
+
+\[
+\sum_t\|\hat y_t-y_t\|_2^2+\lambda_M\sum_t M_t+\lambda_C\sum_t C_t+\text{初始化与收尾费用}.
+\]
+
+`λ_M/λ_C` 分别是配置里的存储和计算单价。账本包含共享权重、特征缓冲、状态、控制统计、动态规划工作区、待反馈档案、更新/读出/删除工作，以及初始化和最后反馈收尾。`node_resource_cost` 只包含节点相关部分；真正比较总成本要用 `resource_cost` 和 `total_objective`，不能只看节点费用。全部驻留组不承担它不需要的控制器费用。
+
+实际缓存容量以 `effective_buffer_W` 为准；`requested_config_W` 是请求配置的候选最大长度。`uniform_4` 仅保留 4 个特征，`uniform_16` 仅保留 16 个；全驻留/固定驻留只需 1 个。不能把自适应最大缓冲容量强加给不需要它的基线来制造节约。
+
+此外记录进程常驻内存峰值 `peak_process_rss_bytes`、实际墙钟时间、控制器时间和日志写入时间。Python 对象、库内部工作内存和研究评测数组不等于理论载荷，二者分别报告。离线诊断的全历史影子状态及反事实回放也单独收费，不能悄悄作为免费在线预测步骤。
+
+共同初始化和控制初始化的工作代理分别计费，checkpoint 磁盘加载耗时与字节量单列，磁盘 I/O 未校准为同一标量价格。对没有一致完整费用核的上游骨干，`resource_cost` 留空而不是写零；费用前沿图明确省略这些方法，精度比较仍包含其真实结果。
+
+## 8. 数值理论诊断与 48 种图示
+
+在已完成预测的目录添加诊断文件，便于绘图关联同一个 checkpoint 和数据：
+
+```bash
+python -m rememtree.diagnostics --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_adaptive --split test --sample-origins 12
+python -m rememtree.plots --results results --output figures --strict
+python -m rememtree.plots --results results --output figures_selected --only F11 F26 F37 F47 F48 --strict
+```
+
+诊断输出 `theory_checks.csv`、`contraction_checks.csv`、`basis_checks.json` 和 `diagnostics_summary.json`。检查包括：固定方向的正交性与零和性、共同输入下的一步收缩、后缀恢复的状态误差、读出误差和改变单个节点时损失变化的数学上界。检查点按时间均匀选取，不按结果挑选。数学界基于实数算术，浮点检查使用明确容差；当前未做区间算术的计算机认证。
+
+完整图目录见 [FIGURE_CATALOG.md](docs/FIGURE_CATALOG.md)。48 种图不是同一折线换颜色：包含任务误差地图、匹配排名、种子分布、提前量响应、误差费用前沿、优化轨迹、残差相关/频谱、成对时间块 bootstrap、延迟执行资源轨迹、节点驻留与回放热图、模式转移、恢复误差与收缩界检查等。
+
+每张图输出 PNG 与 PDF，并在 `figures/figure_manifest.json` 中保存使用的文件路径、SHA256、数据选择规则、解释限制及生成状态；`figures/INDEX.md` 是入口。缺少必要实验时明确跳过并说明原因，绝不补造数据。**有 48 个作图函数不表示已有 48 种真实结果图**，实际生成数量以 manifest 为准。
+
+图的默认代表运行优先选择主比较里的 ReMemTree，再按路径排序；不用测试分数挑最漂亮样本。依赖时间块 bootstrap 的区间是固定已训练模型下的经验稳定性分析，不能保证任意非平稳过程下的严格覆盖率。缺失证据不是失败结果的借口，真实不利结果同样需要保留。
+
+## 9. 文件布局与如何复核
+
+```text
+configs/                  固定训练与套件配置
+src/rememtree/
+  data.py                 固定来源、时间分段、训练尺度、合法目标
+  tree.py                 平衡 Haar 方向与快速投影/重构
+  model.py                共享监督模型、受限参数化、NumPy 部署导出
+  executor.py             真删除、驻留、临时后缀恢复、操作计数
+  controller.py           树预算分布、抽样、延迟统计、时间分段加权
+  train.py                监督训练、验证选择、checkpoint 保存/重载
+  evaluate.py             因果测试、原预测审计、完整成本与预测档案
+  baselines.py            固定源码版本的共同任务适配
+  diagnostics.py          与预测路径分离的数值理论检查
+  plots.py                48 种证据驱动的科学图示
+scripts/                  上游源码获取、套件执行与报告工具
+tests/                    模型、执行器、控制器、数据和适配检查
+docs/                     实验方案、文献来源、图目录、控制器审计
+data/                     本地真实数据和来源文件，不提交 Git
+third_party/              固定上游源码及许可证，不提交 Git
+results/                  训练、预测、统计、日志、模型与诊断档案
+figures/                  实际结果图与来源 manifest
+```
+
+一次训练至少应有 `config.json`、`data_manifest.json`、`environment.json`、`train_log.csv`、`training_summary.json`、`checkpoint.pt` 和 `reload_check.json`。一次完成的在线评测应有 `metrics.json`、`predictions.npz`、`trace.csv`、`selected.csv`、`feedback.csv` 等；独立骨干不伪造没有的节点控制文件。套件日志保留标准输出和异常，任何未完成实验不能仅凭目录存在算成功。
+
+训练目录的 `reload_check.json` 验证验证段重载；ReMemTree 评测目录的同名文件验证新实例重载后的真实测试预测；独立上游基线的真实测试重载证据是 `evaluation_reload_check.json`，其 `reload_check.json` 是训练验证报告副本。查看 `verified_on`/`split`，不能把验证重载混称为测试重载。
+
+Git 默认不提交大体积原始数据、checkpoint、完整预测档案和图文件；本地与服务器仍保留。克隆仓库后按来源重新下载、按配置训练，或通过明确提供的结果归档取得原始运行工件。只克隆 Git 历史并不自动获得已训练权重。复现实验时保存当前 commit、环境版本、数据摘要和上游 commit 四者。
+
+## 10. 能保证什么，哪些必须靠证据
+
+代码要求输入因果、训练尺度固定、标签不跨分段、删除状态不后台更新、原预测不被重算覆盖、原抽样概率归档、预算和祖先闭合合法。测试对小树枚举检查动态规划和边际概率，并核对监督模型与冻结执行器数值一致性。更多控制器对应关系见 [controller_audit.md](docs/controller_audit.md)。
+
+这些保证不意味着任意数据上更准、更便宜，也不意味着完整统计定理已经由一次实验自动验证。低维预测中控制器开销可能超过节约；固定变量次序和零和修正可能限制表达；极端漂移与长延迟可能使过去反馈价值变低。只有在真实误差、完整成本、置信分析和失败案例都公开后，才能描述具体在哪些任务和价格区间优于全保留或统一回放。
+
+更多研究设计与最近邻定位：[完整实验方案](docs/EXPERIMENT_PLAN.md)、[方法来源与比较边界](docs/RELATED_BASELINES.md)、[图示清单](docs/FIGURE_CATALOG.md)。
+
+原公式到源码的逐项对应及原始推导来源：[MODEL_IMPLEMENTATION.md](docs/MODEL_IMPLEMENTATION.md)、[未经修改的理论源码](docs/theory_source/README.md)。
+
+本地与服务器操作、归档及恢复：[OPERATIONS.md](docs/OPERATIONS.md)。独立审查记录：[REVIEW_NOTES.md](docs/REVIEW_NOTES.md)。生成正式图后运行 `python scripts/build_gallery.py --figures figures`，可离线打开 `figures/gallery.html` 检索全部 PNG/PDF。

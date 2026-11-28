@@ -1,0 +1,111 @@
+\chapter{空间树：不用连续投影也能严格满足预算}
+\section{为什么不先给每个节点打分再截取前几名}
+假设一个细节点十分有用，但它的祖先收益一般。直接选最高的 \(K\) 个分数，可能违反“激活细节点必须同时激活祖先”的规则；先选再补祖先，又可能超预算。\textbf{动态规划}是把大问题分解成可复用的小问题，并用表格保存中间结果。本模型直接在所有合法树上求概率与抽样，预算在生成配置时就满足。
+
+不需要把连续向量投影到复杂可行域，但也没有免费的优化：下文给出配分函数、边际概率、采样和各自开销。这里的“精确”指精确实数算术下的分布，不意味着一般浮点实现的逐比特精确性。
+
+\section{一个时间区间对应的一组空间权重}
+令 \(I\) 是某个时间区间，\(n_I\) 是其中已处理反馈的块数，\(G_{I,i}\) 是模式 \(i\) 的累计重要性加权估计。给每个模式定义权重
+\begin{equation}
+G_{I,i}=\sum_{j\in I\text{ 且已反馈}}\widehat h_{j,i},
+\qquad
+\omega_{I,i}=\exp\{-\eta(G_{I,i}-n_I/2)\}.
+\label{eq:spatial-weight}
+\end{equation}
+\begin{explain}
+\(\eta>0\) 是结构学习率，\(\omega_{I,i}>0\) 是未归一化的模式权重。减去 \(n_I/2\) 正是前章空槽校正。若忘掉它，算法会系统性偏向关闭节点。在本章计算单个区间时，为简洁省略 \(\omega\) 的 \(I\) 下标，写作 \(\omega_{\nu,m}\)。
+\end{explain}
+
+对节点 \(\nu\)，令 \(\mathsf P_\nu=\sum_{m\in\Modes}\omega_{\nu,m}\) 为该节点所有模式的权重和。令 \(n_\nu^{\rm tree}\) 为包括节点自身在内的候选子树节点数，\(K_\nu=\min\{K,n_\nu^{\rm tree}\}\) 为该子树可能使用的最大预算。这里 \(n_\nu^{\rm tree}\) 不等于 Haar 方向的支撑维数。
+
+\section{向上计算：把所有合法配置相加}
+令 \(\mathsf D_\nu[k]\) 为节点 \(\nu\) 子树中、激活节点数恰为 \(k\) 的所有合法配置的乘积权重之和。定义不存在的子树只有 \(\mathsf D_{\varnothing}[0]=1\)，其他位置为零。若左右子节点分别为 \(\nu_L,\nu_R\)，则
+\begin{equation}
+\begin{aligned}
+\mathsf D_\nu[0]&=1,\\
+\mathsf D_\nu[k]&=\mathsf P_\nu
+\sum_{a+b=k-1}\mathsf D_{\nu_L}[a]\mathsf D_{\nu_R}[b],
+\quad 1\le k\le K_\nu,\\
+\mathsf Z&=\sum_{k=0}^{K_1}\mathsf D_1[k].
+\end{aligned}
+\label{eq:tree-dp}
+\end{equation}
+\begin{explain}
+\(a,b\) 是分别分配给左右子树的非负整数预算，超过各自表范围的项视为零；根编号为一。选零个节点时整棵子树必须关闭，所以权重为一。选至少一个时根必须激活，占一个预算，其余在两边分配。\(\mathsf Z\) 是全部合法配置的总权重。因此每个配置的概率正比于其中模式权重的乘积，而非各节点独立开关的概率乘积。
+\end{explain}
+
+\begin{lemma}[空间递推的正确性]
+式 \eqref{eq:tree-dp} 恰好枚举所有祖先闭合、节点模式唯一且预算不超过 \(K\) 的配置，每个配置计数一次。
+\end{lemma}
+\begin{proof}
+叶节点只允许关闭，或打开并选择一个模式，递推显然成立。对内部节点归纳：若关闭，其子孙不能出现；若打开，一个合法配置唯一确定该节点模式、左子配置及右子配置。反之任意这样的三元组都产生合法配置，且激活数为一加左右激活数。不同三元组不能产生同一配置。对所有预算求和得到根结论。
+\end{proof}
+
+\section{向下计算：一次获得所有模式的边际概率}
+\textbf{反向求导}指沿计算图倒序传递“最终结果对中间数的变化率”，这里用于动态规划，不是在训练神经网络。令 \(\mathsf B_\nu[k]=\partial\mathsf Z/\partial\mathsf D_\nu[k]\) 为表项的伴随量。初始化根表所有有效位置的伴随为一，其余为零。记 \(\mathsf T_\nu=\partial\mathsf Z/\partial\mathsf P_\nu\)。则
+\begin{equation}
+\mathsf T_\nu=
+\sum_{k=1}^{K_\nu}\mathsf B_\nu[k]
+\sum_{a+b=k-1}\mathsf D_{\nu_L}[a]\mathsf D_{\nu_R}[b].
+\label{eq:reverse-node}
+\end{equation}
+\begin{explain}
+\(\mathsf T_\nu\) 汇集每一个“父节点激活、预算有效”的贡献。零预算表项是常数，不向子树传播梯度。接下来对每个有效 \(a,b\) 做如下累加：
+\end{explain}
+\begin{equation}
+\begin{aligned}
+\mathsf B_{\nu_L}[a]&\mathrel{+}=
+\mathsf B_\nu[a+b+1]\mathsf P_\nu\mathsf D_{\nu_R}[b],\\
+\mathsf B_{\nu_R}[b]&\mathrel{+}=
+\mathsf B_\nu[a+b+1]\mathsf P_\nu\mathsf D_{\nu_L}[a].
+\end{aligned}
+\label{eq:reverse-child}
+\end{equation}
+\begin{explain}
+符号 \(\mathrel{+}=\) 表示把右边加到已有值上，不是覆盖。只遍历 \(a+b+1\le K_\nu\) 的合法组合。不存在的子树无需存伴随。父到子的顺序保证处理一个节点时，其全部上游贡献已经汇集。
+\end{explain}
+
+最终单区间配置分布的模式边际为
+\begin{equation}
+q_{I,\nu,m}=\frac{\omega_{\nu,m}}{\mathsf Z}\mathsf T_\nu.
+\label{eq:dp-marginal}
+\end{equation}
+\begin{explain}
+对某一模式权重求导，会去掉每个包含该模式的配置中的这一因子；再乘回该因子并除以总权重，就得到“所有包含它的配置”的概率和。每个配置最多包含一个同节点模式，所以不会多重计数。
+\end{explain}
+
+\section{自顶向下抽样：产生一棵真实可运行的树}
+\begin{procedure}{空间配置抽样}
+\item 以概率 \(\mathsf D_1[k]/\mathsf Z\) 选择根总预算 \(k\)。若为零，返回空配置。
+\item 到达一个预算大于零的节点，以概率 \(\omega_{\nu,m}/\mathsf P_\nu\) 选择其唯一模式。
+\item 以正比于 \(\mathsf D_{\nu_L}[a]\mathsf D_{\nu_R}[k-1-a]\) 的概率选择左预算 \(a\)，右预算取 \(k-1-a\)。仅列出有效的整数位置。
+\item 分别递归处理两边非零预算子树；每加入一个节点就写入配置数组。结束时校验节点数、模式唯一性和祖先闭合性。
+\end{procedure}
+这里的递归是按树关系调用同一子过程。抽样的各个条件概率相乘时，中间表项相互抵消，最后得到配置乘积权重除以 \(\mathsf Z\)，与目标分布一致。无需独立采样后修补预算，也无需构造全部配置列表。
+
+\section{平衡树为何可以把开销降到线性乘预算}
+一次区间动态规划、反向边际计算和一次采样的总时间上界为
+\begin{equation}
+O(NK+d),\qquad
+\text{工作表存储为 }O\bigl(N\log(K+1)+d\bigr).
+\label{eq:dp-complexity}
+\end{equation}
+\begin{explain}
+大 \(O\) 表示忽略与数据规模无关的固定乘数；这些乘数在完整成本账中仍须校准。\(d=NM\) 覆盖各节点的模式求和与边际写出。这个较紧的上界使用本文平衡的空间树；任意退化长链不能不加证明地照搬同样结论。
+\end{explain}
+
+证明时间界时，把子树大小按二的幂分组。子树大小至少 \(K\) 的层，每节点卷积至多 \(K^2\) 次，总节点数为 \(O(N/K)\)，费用为 \(O(NK)\)。子树大小约为 \(s<K\) 的层约有 \(N/s\) 个节点，每个至多 \(s^2\) 次，费用为 \(O(Ns)\)；对几何递减的 \(s\) 求和仍为 \(O(NK)\)。反向使用同样的有效组合，量级相同。表项存储在大子树层共为 \(O(N)\)，小子树的每层为 \(O(N)\)，至多 \(O(\log(K+1))\) 层，得到存储界。
+
+全配置数 \(|\Trees|\) 不必枚举：把所有模式权重设为一，执行同一递推即可得到它。一个便于理论使用的粗界是
+\begin{equation}
+\log|\Trees|\le\log(K+1)+K\log(4M).
+\label{eq:tree-count}
+\end{equation}
+\begin{explain}
+\(|\Trees|\) 表示合法配置数量，和单个配置大小 \(|A|\) 不同。大小为 \(k\) 的有序二叉树形状至多 \(4^k\) 种，每个节点有 \(M\) 种模式；对 \(0\le k\le K\) 累加得到上界。实际有限树只会减少形状数。此界说明控制复杂度取决于预算树族，而不需要把全部 \(M^N\) 个独立选择都当作合法配置。
+\end{explain}
+
+\section{数值稳定实现与概率审计}
+\textbf{对数域计算}是保存正数的对数，乘法变加法，正数求和使用“先减最大值再指数求和”的方式，避免极小权重下溢。不能直接把数值下溢的模式当作不可选；探索覆盖仍必须保证其选择概率为正。
+
+部署时至少检查：各预算表非负；根归一化概率和接近一；每节点模式边际和不超过一；所有模式边际之和不超过 \(K\)；探索路径可行；抽样使用的分布与归档的边际相符。浮点边际误差与浮点抽样误差属于控制器数值误差，不能只用状态恢复的 \(\delta_F\) 覆盖。主定理先证明精确运算版本；若要计算机可认证的版本，还须给概率误差单独加界。

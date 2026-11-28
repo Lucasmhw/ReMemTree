@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Stable text bytes across Windows/Linux, including archived theory hashes.
+* text=auto eol=lf

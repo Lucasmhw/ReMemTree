@@ -9,7 +9,7 @@ python -m rememtree.plots --results results --output figures --strict
 python -m rememtree.plots --results results --output figures_selected --only F11 F21 F37 F38 F39
 ```
 
-查看 `figure_manifest.json` 的 `generated/skipped/error` 状态及 notes，再看 `INDEX.md`。`--strict` 对非预期绘图错误返回失败；缺少可选实验数据仍保留明确跳过记录。默认代表性轨迹优先 ReMemTree，随后按目录名字顺序选择；不按测试分数选择最好案例。F41 特意展示最差事件，并在标题明确说明。
+查看 `figure_manifest.json` 的 `generated/skipped/error` 状态及 notes，再看 `INDEX.md`。`--strict` 对非预期绘图错误返回失败；缺少可选实验数据仍保留明确跳过记录。默认代表性轨迹先按角色优先主比较，再优先 ReMemTree（`adaptive`），随后按目录名字顺序选择；不按测试分数选择最好案例。F01–F06 在存在 `suite_role` 时只聚合 `benchmark`，拒绝重复任务/方法/种子；旧档案没有角色时明确提示需要人工检查。F41 特意展示最差事件，并在标题明确说明。
 
 ## 48 类图示
 
@@ -44,11 +44,11 @@ python -m rememtree.plots --results results --output figures_selected --only F11
 | F27 | Controller overhead share | How much runtime is spent choosing structures? | trace.csv: controller_ms,wall_ms |
 | F28 | Active versus resident nodes | How much selected computation is kept in memory? | trace.csv: active_nodes,resident_nodes |
 | F29 | Replay work ledger | When is computation spent reconstructing memory? | trace.csv: update_calls,replayed_steps |
-| F30 | Selected-node activity raster | Which output tasks receive resources over time? | selected.csv: block,node |
-| F31 | Replay precision map | Does the controller allocate different recovery lengths? | selected.csv: block,node,w |
+| F30 | Selected-node activity raster | Which output tasks receive resources over time? | selected.csv: block,node; trace.csv: block |
+| F31 | Replay precision map | Does the controller allocate different recovery lengths? | selected.csv: block,node,w; trace.csv: block |
 | F32 | Selection-probability distribution | Are rare sampled choices producing large inverse weights? | selected.csv: pi |
 | F33 | Correction-coefficient raster | How do selected tasks modify predictions? | selected.csv: node,coefficient,origin or block |
-| F34 | Node duty-cycle profile | Which residual directions are used most often? | selected.csv: block,node |
+| F34 | Node duty-cycle profile | Which residual directions are used most often? | selected.csv: block,node; trace.csv: block |
 | F35 | Resident/replay mode composition | How does execution policy change over blocks? | selected.csv: block,node,mode; trace.csv: block |
 | F36 | Memory-age distribution | Are old summaries actually retained? | selected.csv: age,mode |
 | F37 | Recovery certificate audit | Do measured state errors stay below the claimed bound? | theory_checks.csv: state_error,state_bound,w |
@@ -57,7 +57,7 @@ python -m rememtree.plots --results results --output figures_selected --only F11
 | F40 | Paired temporal bootstrap gain | Is the observed gain stable to resampling time blocks? | predictions.npz: baseline; sufficiently long test stream |
 | F41 | Worst-error event profile | Which failures dominate aggregate error? | predictions.npz |
 | F42 | Configuration sensitivity | Does a conclusion survive different resource budgets? | metrics.json: varying config K or W, same task/model |
-| F43 | Recorded ablation contrast | Which implemented component changes alter performance? | metrics.json: ablation labels |
+| F43 | Paired execution ablation | Which implemented execution changes alter performance for the same trained predictor? | metrics.json: ablation,seed,checkpoint_sha256,data_sha256 |
 | F44 | Artifact evidence coverage | Which claimed experiments have auditable evidence? | metrics.json run directories |
 | F45 | Train-validation MSE gap | Does supervised fitting generalize to the held-out validation period? | train_log.csv: train_mse,val_mse |
 | F46 | Node mode-switch transitions | How often does structure actually split, close or change execution? | selected.csv: block,node,mode; trace.csv: block |
@@ -66,12 +66,13 @@ python -m rememtree.plots --results results --output figures_selected --only F11
 
 ## 输入协议与解释限制
 
-- `metrics.json`：`dataset/model/seed/horizon/mse/mae/resource_cost/config`；主结果 MSE 对照标准化但未经裁剪的标签。`config` 的 K、W、H、kappa 等标量用于敏感性图。方法、提前量、数据子集不同不能混作同一任务。
+- `metrics.json`：`dataset/model/seed/horizon/suite_role/mse/mae/resource_cost/config`；主结果 MSE 对照标准化但未经裁剪的标签。`config` 的 K、W、H、kappa 等标量用于敏感性图。方法、提前量、数据子集不同不能混作同一任务。上游方法 `resource_cost=null` 时只从费用图排除，并明确记录原因，不赋值为零。
 - `predictions.npz`：至少 `y_true/y_pred`，二维 `[预测起点数,变量数]`；建议同时有 `baseline/persistence/origin/target_index`。这些主数组使用标准化尺度，`model_*` 是有界理论尺度，`raw_*` 是原单位。不合形状或非有限值是错误，不能静默删除来美化结果。
 - `train_log.csv`：`step/epoch/train_loss/train_mse/val_mse/lr/grad_norm/seconds`。未到验证时刻的 `val_mse` 可以为空。训练目标含正则且按向量平方和时，F07 使用独立纵轴；F45 只比较相同坐标 MSE 口径。
 - `trace.csv`：`origin/block/loss/active_nodes/resident_nodes/update_calls/replayed_steps/memory_bytes/controller_bytes/archive_bytes/wall_ms/controller_ms`。`memory_bytes` 是总数，控制器/档案可能已经包含在内，F26 不把它们再重复叠加。`wall_ms` 应包含控制器时间，否则 F27 比例不可解释。
 - `selected.csv`：`block/node/mode/w/coefficient/pi/age`，有 `origin` 更好。应包含每个块全部被选节点；否则 F30/F34 的“不在表内”不能解释为未选择。空配置块要保留在 `trace.csv`，分母不能只统计非空块。
 - `theory_checks.csv`：至少 `node/w/state_error/state_bound/coefficient_error/coefficient_bound`。必须来自真实冻结模型与同输入参考轨迹的计算，不能只画理论公式并将其标作实测恢复误差。
+- `contraction_checks.csv`：`node/before_distance/after_distance/contraction_bound`；两份初态必须接受相同当前输入。F48 另需 `theory_checks.csv` 的 `loss_difference/loss_bound/w`，对应保持其他系数为全历史、只改变一个节点的损失检查。
 - `reload_check.json`：载入验证报告，可含 `max_abs_diff/atol/rtol/passed/checkpoint_sha256`。F44 只检查文件是否存在，不把存在直接当验证通过。
 
 图形用英文标签避免服务器缺少中文字体；配套文档是中文。PNG 用于浏览，PDF 保留文字和线条便于论文排版。长时间热图只减少显示的轴标签，不删除用于着色的数据。
@@ -81,9 +82,9 @@ python -m rememtree.plots --results results --output figures_selected --only F11
 1. F15 是点预测的分箱均值核对，不是概率预测校准或临床诊断准确率。
 2. F21 的累计误差差值是实际对照差，不是系统定理中的最坏情形 regret 上界。
 3. F23 用已实现的目标变化做事后诊断，不向在线模型提供未来变化强度。
-4. F37-F39 是有限数值审计，既不能替代证明，也不能把浮点实验说成所有实数输入下的形式化认证。
+4. F37-F39、F47-F48 是有限数值审计，既不能替代证明，也不能把浮点实验说成所有实数输入下的形式化认证。
 5. F40 的时间块 bootstrap 固定了已训练模型；它不涵盖训练种子全部不确定性，任意非平稳序列上没有自动的覆盖保证。
-6. F42 的观测范围带是样本最小/最大范围，不是置信区间；其他超参数如果同时变化就不能归因为单参数效果。
-7. F44 是审计材料覆盖图，不是精度或资源优势图，不应计入“48 个性能提升证据”。
+6. F42 的观测范围带是样本最小/最大范围，不是置信区间；程序匹配已记录的其他执行/容量参数，仍应检查未记录混杂因素。F43 只解释同种子、同 checkpoint 哈希、同数据哈希的执行消融；不同训练骨干不能冒充这一配对。
+7. F44 是审计材料覆盖图，不是精度或资源优势图，不应计入“48 个性能提升证据”。超过 32 个运行时按角色与方法显示文件可用比例，逐运行的完整存在性记录留在 manifest 的 `evidence_records`，不会因缩图而丢失清单。
 
 每个绘图函数解决不同的诊断问题；图数不能代替实验质量。正式论文应选择少数最能解释结论的主图，其余作为补充材料，保留失败案例和完整源数据。

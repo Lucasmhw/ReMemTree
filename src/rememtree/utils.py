@@ -44,6 +44,8 @@ def environment():
             'gpu':torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, 'git_commit':commit,
             'cuda_launch_blocking':os.getenv('CUDA_LAUNCH_BLOCKING'),
             'cublas_workspace_config':os.getenv('CUBLAS_WORKSPACE_CONFIG'),
+            'blas_thread_environment':{name:os.getenv(name) for name in
+                ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')},
             'threads':torch.get_num_threads()}
 
 

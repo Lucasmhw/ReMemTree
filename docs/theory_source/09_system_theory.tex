@@ -1,0 +1,408 @@
+\chapter{完整系统成本定理及逐步证明}
+\label{ch:system-theory}
+
+\section{本章究竟保证什么}
+本章把前面已经定义的预测器、缓存执行器、空间动态规划、时间分段先验及延迟审计接到同一个结论中。比较对象不仅有另一棵树，而且有\emph{自己的缓存历史}。算法既不提前知道未来变化次数，也不在后台维护全部候选状态。代价是必须支付结构学习、缓存追赶和控制基础设施三类费用。
+
+主结论是关于算法随机抽样的\textbf{期望成本}，不是每一次运行都成立的无损保证。状态恢复证书可以逐条输入路径成立；重要性加权的结构比较则需要取期望。这两个层次不能混写。
+
+本章取 \(T=JH\)，即一共发出 \(T\) 次预测、恰好包含 \(J\) 个完整块。尾块和最后标签等待采用上一章规定的单独计费协议。所有数据预处理、共享预测参数、更新映射和读出在整个部署期间冻结；本章不分析同时在线修改这些参数的另一种算法。
+
+\section{先把完整账目和实时峰值写清楚}
+\subsection{运行成本、启动成本与共同基础设施}
+令 \(\mathsf M_t\) 为预测起点 \(t\) 预留并实际占用的存储字数，\(\mathsf C_t\) 为该起点发生的计费运算数。采用上一章的固定串行运算核，一次节点更新和读出分别按 \(c_F,c_h\) 计费；若改用非加性的硬件批处理耗时，必须重建成本模型。运行阶段的完整目标定义为
+\begin{equation}
+\cost_T
+=\sum_{t=1}^{T}\norm{\widehat Y_t-Y_t}_2^2
++\lambda_M\sum_{t=1}^{T}\mathsf M_t
++\lambda_C\sum_{t=1}^{T}\mathsf C_t.
+\label{eq:full-cost}
+\end{equation}
+\begin{explain}
+第一项是所有实际发出预测的平方误差；第二项按“存储字乘预测起点”收取租金；第三项累计实际发生的计费运算。\(\lambda_M,\lambda_C\ge0\) 是预先确定的资源价格。没有把未审计起点的预测损失删掉：审计只是学习这些损失的抽样手段。
+\end{explain}
+
+令 \(\Omega_{\rm com,init}\ge0\) 为算法和参考共同需要的模型加载、冻结矩阵构造等启动费用，\(\Omega_{\rm init}\ge0\) 为本算法额外的控制初始化费用，包括全一权重计数、探索边际预计算及控制数组初始化。二者均按相同价格折成目标单位。含启动费用的部署账为
+\begin{equation}
+\cost_T^{\rm all}
+=\cost_T+\Omega_{\rm com,init}+\Omega_{\rm init}.
+\label{eq:all-cost}
+\end{equation}
+\begin{explain}
+区分这两个启动项，是为了让共同费用在比较中只出现一次。它们不包含离线训练费用；若研究目标包括训练总能耗和显存，应另加训练账目。启动可以发生在第一条在线输入到来之前，不能把它除以 \(T\) 后宣称第一条输入的实时延迟已经满足预算。
+\end{explain}
+
+\(M_0\) 包含冻结模型参数、当前因果输入窗口、预测变换和缓冲元数据、当前输出及矩阵运算临时数组；这里必须真实容纳旧状态、新状态和矩阵乘结果等工作向量。最近 \(W\) 个低维特征另占 \(Wd_f\) 个字。按照上一章的布局，\emph{再单独预留}一份大小为 \(b_s\) 的恢复工作状态，不能拿 \(K\) 个驻留槽中的一个同时充当尚未释放的工作区。定义共同基础设施总费用
+\begin{equation}
+\Omega_{\rm com}(T)
+=T\{\lambda_M(M_0+Wd_f+b_s)+\lambda_Cc_0\}
++\Omega_{\rm com,init}.
+\label{eq:common-cost}
+\end{equation}
+\begin{explain}
+\(c_0\) 是每起点公共预处理、特征编码、参考预测和输出变换的计费量；节点内部更新归入 \(c_F\)，不能重复收费。本章参考也使用同一套预留基础设施，即使某个块恰好不调用临时模式，这份工作区仍按预留内存收费。比较不需要这些缓冲的其他基线时，下一章会显式修正共同费用差，不能强迫所有基线背负它们不需要的开销。
+\end{explain}
+
+驻留池在主协议中是最多 \(K\) 份的\emph{逻辑容量限制}：节点状态载荷按真实驻留数量分配，删除时释放，因而可以按式 \eqref{eq:resource-modes} 收取驻留租金。若工程程序启动时就物理预留 \(K\) 份完整状态、删除后仍保留这块分配，则必须持续按 \(Kb_s\) 收费；不能一边保留物理池，一边把关闭节点算作已节省内存。预留的公共工作区、控制和审计数组则始终完整收费。
+
+\subsection{控制器和审计档案不是免费数组}
+本章的精确运算证明采用实数运算模型：一个实数、一个索引整数或一个布尔量都按一个存储字计数，基本算术和指数等操作按规定单位计费。这是\emph{运算数和数组字数模型}，不声称无限精度实数可由固定 64 位存储精确表示。上一章的 64 位布局是工程实例；其误差需要另行认证。
+
+沿用空间树的 \(K_\nu=\min\{K,n_\nu^{\rm tree}\}\)，给出一种保守预分配实现：
+\begin{equation}
+\begin{aligned}
+M_{\rm ctl}
+&=q(r+1)(d+6)
++4\sum_{\nu=1}^{N}(K_\nu+1)+6d+6N,\\
+M_{\rm aud}&=q(6K+8).
+\end{aligned}
+\label{eq:controller-memory-budget}
+\end{equation}
+\begin{explain}
+第一项为各通道活动区间的累计向量和常数元数据；四组预算表容纳正向、反向及复用工作表；六组模式数组和六组节点数组为权重、边际、探索及抽样元数据预留空间。审计档案每个模式预留六个字、每块再预留八个元数据字，共最多 \(q\) 块。这里的固定系数是一种可落实的保守布局，不是任何语言或 GPU 分配器都自动满足的普适常数。若实际程序额外分配对象、指针或张量，应增大相应账目。
+\end{explain}
+
+令 \(C_{\rm ctl}\) 为每个全局块的控制运算上界，并保证它也覆盖同一预测起点可能碰到的反馈处理与配置选择峰值。可按固定实现选取正常数 \(\chi_1,\chi_2,\chi_3\)，使
+\begin{equation}
+C_{\rm ctl}
+\le \chi_1(r+1)(NK+d)+\chi_2p+\chi_3(K+r+1).
+\label{eq:controller-compute-budget}
+\end{equation}
+\begin{explain}
+\(\chi_1,\chi_2,\chi_3\) 是在部署前按运算核核定的固定系数。第一项覆盖时间活动路径上的空间递推、反向边际和再抽样；\(p\) 项覆盖审计目标及参考方向的 Haar 处理；其余项覆盖配置校验、记录和释放。对同一时刻到达的反馈，不可把它的变换工作从峰值账中漏掉。此处需要一个已落实的上界，而不只是声称大 \(O\) 很小。
+\end{explain}
+
+定义算法相对参考额外支付的部署费用上界
+\begin{equation}
+\boxed{\displaystyle
+\Delta\Omega_T
+=\Omega_{\rm init}
++\lambda_MT(M_{\rm ctl}+M_{\rm aud})
++\lambda_CJC_{\rm ctl}.}
+\label{eq:extra-overhead}
+\end{equation}
+\begin{explain}
+该项同时包含持续保留的控制统计、未结算审计档案、每块控制计算及额外初始化。即使结构学习遗憾次线性，固定控制数组的租金仍可能随 \(T\) 线性增长。因此本定理不把“学习部分次线性”偷换成“完整硬件成本相对免费先知次线性”。
+\end{explain}
+
+\subsection{真正的硬内存与单起点计算约束}
+令 \(B_M\) 是设备允许的实时存储字数上限，\(B_C\) 是一次预测起点允许的运算上限。初始化完成后，充分的可执行条件为
+\begin{equation}
+\boxed{\begin{aligned}
+M_0+Wd_f+(K+1)b_s+M_{\rm ctl}+M_{\rm aud}&\le B_M,\\
+c_0+C_{\rm ctl}+K(Wc_F+c_h)&\le B_C.
+\end{aligned}}
+\label{eq:hard-system-budget}
+\end{equation}
+\begin{explain}
+内存中有最多 \(K\) 份驻留状态和额外一份恢复状态；矩阵运算临时数组已经包含在 \(M_0\)。最坏起点可能同时恢复 \(K\) 个节点，每个最多 \(W\) 次更新和一次读出，同时执行块控制。计算约束中是 \(C_{\rm ctl}\)，不是 \(C_{\rm ctl}/H\)；后者只能用于平均费用，不能证明峰值可运行。启动阶段另行核验自己的峰值；若启动也必须在第一条输入的截止时间前完成，需把启动峰值追加到该次约束。
+\end{explain}
+
+块切换时先释放新配置不再需要的旧驻留状态，再分配新驻留状态，因此从旧配置过渡到新配置的任何时刻都不超过 \(K\) 份驻留载荷。临时回放按编号串行共用额外工作状态。这一执行顺序是上式的组成部分；若并行恢复或先分配全部新状态再释放旧状态，峰值内存必须重新计算。
+
+\section{参考路径与主定理的全部条件}
+\subsection{参考有自己的缓存，不借用算法缓存}
+记 \(u_{1:J}=(u_1,\ldots,u_J)\in\Trees^J\) 为一条参考配置路径，\(u_j\) 是参考在第 \(j\) 块执行的合法配置。它使用同一冻结模型、同一观测流、同一零初值及同一恢复规则，却拥有自己的驻留池和证书。它不是从算法当前缓存中免费取一份状态。
+
+令 \(\widehat Y_t^{\rm ref}(u)\) 为这份独立执行器发出的预测，\(r^{\rm ref}_{j,i}(u)\) 为其节点模式实际资源费用。参考的含共同启动账为
+\begin{equation}
+\cost_T^{\rm ref}(u)
+=\sum_{t=1}^{T}\norm{\widehat Y_t^{\rm ref}(u)-Y_t}_2^2
++\sum_{j=1}^{J}\sum_{i\in u_j}r^{\rm ref}_{j,i}(u)
++\Omega_{\rm com}(T).
+\label{eq:reference-cost}
+\end{equation}
+\begin{explain}
+参考不承担学习如何选 \(u\) 的控制器费用，所以这个比较有意对参考有利；但它仍支付实际驻留、回放、读出和规定的公共缓冲。它的 \(P_w\) 必须每次从零回放，不能另享“首步借用旧驻留状态”的能力。这里不是对任意压缩算法、任意全局历史保存方式或任意在线重训模型的无约束最优比较。
+\end{explain}
+
+参考路径可以在看完整条外生数据后选定，但不能依赖本算法的随机数。定义它的相邻块配置改变次数
+\begin{equation}
+S(u)=\sum_{j=1}^{J-1}\1\{u_{j+1}\ne u_j\}.
+\label{eq:reference-switches}
+\end{equation}
+\begin{explain}
+一个块同时改变多个节点，也只在此处计一次配置变化。该数仅用于事后描述比较路径，算法不输入它。各模式的回放长度发生改变也算配置改变。
+\end{explain}
+
+\subsection{逐项列出的适用条件}
+\begin{enumerate}[label=\textbf{条件\arabic*.}]
+\item 数据是外生的被动预测流：固定整条观测序列后，算法随机选择不会反过来改变它。完全任意的非平稳序列可以满足此条件；会根据块内已暴露动作改变后续数据的对手不自动满足。
+\item 采用式 \eqref{eq:task} 的有界目标、冻结预处理与正交输出，\(\norm{z_t}_2\le R\)、所有允许修正范数不超过 \(R\)。节点状态和读出满足式 \eqref{eq:replay-bound}，每个真实观测恰好推进一次驻留更新。
+\item 模式遵守记忆执行器一章的协议，\(w\ge1\)，模式反事实只依赖块首该节点缓存及共同输入，不依赖同时激活的其他节点。节点资源费用可加，公共费用独立列账。
+\item 审计位置独立于当前配置抽样，执行轨迹不因审计标志而改变。式 \eqref{eq:G-bound} 同时界住每个单次审计值与块均值，不能只界均值。
+\item 使用真实发行混合边际 \eqref{eq:importance}，所有候选模式都有可行探索覆盖。\(0<\epsilon<1\)、\(\eta>0\) 在部署前确定，反馈到达后不裁剪重要性估计。
+\item 使用 \(q=1+\lceil D/H\rceil\) 条通道；每条通道独立每 \(E=2^r\) 个本地块结束周期。下一次同通道决策前，前一块标签与资源账目均已结清。
+\item 采用精确实数算术、精确边际、精确抽样和前述数组计费模型；初始化与实时预算分别可行。浮点实现未获得误差认证时，不属于本定理的逐比特保证。
+\end{enumerate}
+
+\section{系统级结论}
+定义路径先验复杂度上界 \(\Xi(u)\)、归一化结构代价 \(\mathfrak R_J(u)\) 和原始尺度结构代价 \(\Learn_T(u)\) 为
+\begin{equation}
+\begin{aligned}
+\Xi(u)&=\left(\frac JE+q+rqS(u)\right)
+\bigl(\log|\Trees|+2\log2\bigr),\\
+\mathfrak R_J(u)
+&=\frac{\Xi(u)}\eta
++\frac{\eta JK}{2}\left(\frac d{1-\epsilon}+\frac K4\right)
++\epsilon KJ,\\
+\Learn_T(u)&=2GH\,\mathfrak R_J(u).
+\end{aligned}
+\label{eq:structural-bound}
+\end{equation}
+\begin{explain}
+\(\log\) 是自然对数。\(\Xi\) 来自对时间分段及空间配置的先验编码；第二项是只观察所选模式造成的二阶估计代价；第三项是显式探索费用。\(v\) 在式 \eqref{eq:node-net} 中是每起点平均成本，所以返回真实整块费用时必须乘 \(2GH\)，而不是只乘 \(2G\)。可以用式 \eqref{eq:tree-count} 替代 \(\log|\Trees|\) 获得不依赖显式枚举的上界。
+\end{explain}
+
+沿用式 \eqref{eq:gamma-modes} 的驻留恢复证书，定义独立缓存追赶费用
+\begin{equation}
+\Chase_T(u)
+=\sum_{j=1}^{J}
+\sum_{(\nu,R_w)\in u_j}
+\left(2\Gamma_{\nu,w}^{R}+\lambda_Cc_Fw\right).
+\label{eq:chasing-bound}
+\end{equation}
+\begin{explain}
+\(2\Gamma^R\) 比较两套不同缓存分别到同一全历史状态的偏差；\(\lambda_Cc_Fw\) 覆盖算法这边可能需要恢复、参考那边恰好能够携带的启动差额。它们已经是整块费用，不再乘 \(2GH\)。双方严格相同的临时回放协议无需这项追赶费用。
+\end{explain}
+
+\begin{theorem}[含真实删除、恢复、延迟与控制费用的系统比较]
+\label{thm:system-cost}
+在上述条件下，对每一条不依赖算法随机数的参考配置路径 \(u_{1:J}\)，有
+\begin{equation}
+\boxed{\displaystyle
+\E_{\rm alg}\cost_T^{\rm all}
+\le
+\cost_T^{\rm ref}(u)+\Learn_T(u)+\Chase_T(u)+\Delta\Omega_T.}
+\label{eq:system-fixed-path}
+\end{equation}
+其中 \(\E_{\rm alg}\) 只对配置、探索、时间区间和审计等算法随机抽样取期望，整条外生数据在比较时固定。因此也有
+\begin{equation}
+\boxed{\displaystyle
+\E_{\rm alg}\cost_T^{\rm all}
+\le
+\inf_{u\in\Trees^J}
+\{\cost_T^{\rm ref}(u)+\Learn_T(u)+\Chase_T(u)\}
++\Delta\Omega_T.}
+\label{eq:system-infimum}
+\end{equation}
+\end{theorem}
+\begin{explain}
+\(\inf\) 表示在所有允许的独立参考路径中取最小下确界；本问题是有限配置的有限路径集合，实际可取最小值，但算法不需要计算它。该结论允许全历史非平稳，也明确支付参考改变结构的复杂度。它没有断言每次拆分都正确、每次删除都不损失精度，也没有断言参考拥有无限表达能力。
+\end{explain}
+
+\section{证明第一步：延迟协议和条件无偏性}
+\begin{proof}[定理 \ref{thm:system-cost} 的证明]
+先固定数据和所有冻结参数。令 \(\mathcal F_j\) 表示第 \(j\) 块抽样前的算法历史：包括先前随机动作、当前缓存、已观测输入、已成熟且可使用的反馈，但不包括本块配置和审计随机数。为证明期望，可以条件于整条固定外生数据；这不表示算法提前读取未来。
+
+块 \(j\) 的最晚完整反馈时刻至多 \(a_j+H-1+D\)，下一次同通道决策在 \(a_j+qH\)。由 \((q-1)H\ge D\)，
+\begin{equation}
+a_j+H-1+D<a_j+qH.
+\label{eq:delay-proof}
+\end{equation}
+\begin{explain}
+所以每个通道都能按本地顺序执行一个普通的“预测、收到反馈、再预测”过程。其他通道会改变物理缓存，但这些变化都已进入下一块的 \(\mathcal F_j\)，不会使同通道使用尚未到达的标签。
+\end{explain}
+
+记 \(X_{j,i}=\1\{i\in A_j\}\) 为本块模式被选择的指示变量。给定 \(\mathcal F_j\)，每个模式的反事实轨迹和资源计数都有明确值，不必真的计算。独立的均匀审计满足
+\begin{equation}
+\begin{aligned}
+\E[\widetilde h_{j,i}\mid\mathcal F_j]&=h_{j,i},\\
+\E[\widehat h_{j,i}\mid\mathcal F_j]
+&=\E\!\left[\frac{X_{j,i}\widetilde h_{j,i}}{\pi_{j,i}}
+\,\middle|\,\mathcal F_j\right]=h_{j,i},\\
+\E[\widehat h_{j,i}^2\mid\mathcal F_j]
+&=\frac{\E[\widetilde h_{j,i}^2\mid\mathcal F_j]}{\pi_{j,i}}
+\le\frac1{\pi_{j,i}}.
+\end{aligned}
+\label{eq:conditional-unbiased}
+\end{equation}
+\begin{explain}
+第一行来自均匀选择一个块内起点；第二行用包含概率补偿只看到所选模式；第三行使用 \(0\le\widetilde h\le1\)。第三行的分子是审计值的二阶矩，不能误写为块均值的平方 \(h_{j,i}^2\)。多个模式共用审计位置，因此它们可能相关；本证明不要求模式间独立。
+\end{explain}
+
+\section{证明第二步：二阶项为什么是这个常数}
+对任意固定配置 \(A\)，把式 \eqref{eq:estimated-config} 看作 \(|A|\) 个重要性估计和 \(K-|A|\) 个 \(1/2\) 之和。一共恰好 \(K\) 个非负数。Cauchy--Schwarz 不等式给出
+\begin{equation}
+\widehat L_j(A)^2
+\le K\left\{\sum_{i\in A}\widehat h_{j,i}^2
++\frac{K-|A|}{4}\right\}.
+\label{eq:dummy-second-moment}
+\end{equation}
+\begin{explain}
+这个步骤用到了空槽数的精确补齐。右侧没有对不同节点估计的乘积作独立性假设，而是直接把交叉项用平方和控制。
+\end{explain}
+
+对探索前配置分布 \(Q_j\) 再取平均，并用其边际 \(q_{j,i}\)，得到
+\begin{equation}
+\begin{aligned}
+\E\!\left[\E_{A\sim Q_j}\widehat L_j(A)^2
+\,\middle|\,\mathcal F_j\right]
+&\le K\left\{\sum_{i=1}^{d}\frac{q_{j,i}}{\pi_{j,i}}
++\frac K4\right\}\\
+&\le K\left\{\frac d{1-\epsilon}+\frac K4\right\}.
+\end{aligned}
+\label{eq:second-moment-final}
+\end{equation}
+\begin{explain}
+最后一步使用 \(\pi_{j,i}\ge(1-\epsilon)q_{j,i}\)。这是\emph{二阶矩本身}的界，前面没有 \(1/2\)；后面指数权重展开才会贡献 \(1/2\)。该界对所有合法配置分布成立，所以也覆盖时间树混合后的 \(Q_j\)。
+\end{explain}
+
+\section{证明第三步：时间先验覆盖哪一条参考路径}
+先看一条通道中的一个周期。令 \(\omega\) 表示“一个二分时间划分及每个叶区间的一份空间配置”，\(\varpi(\omega)\) 为它在 PTW 中的先验概率。每个非单位区间以 \(1/2\) 停止、以 \(1/2\) 继续划分；每个终止区间的配置均匀取自 \(\Trees\)。该生成规则的全部概率和为一。
+
+如果这份划分有 \(m_e\) 个叶区间，则有 \(m_e-1\) 个内部节点，至多还有 \(m_e\) 次停止选择；单位区间的停止概率为一。因此
+\begin{equation}
+\varpi(\omega)\ge
+2^{-(2m_e-1)}|\Trees|^{-m_e},
+\quad
+-\log\varpi(\omega)
+\le m_e\bigl(\log|\Trees|+2\log2\bigr).
+\label{eq:ptw-path-prior}
+\end{equation}
+\begin{explain}
+\(m_e\) 是此证明中新定义的时间叶区间数，不是模式编号，也不是节点模式总数 \(M\)。同一配置路径可能有多种划分表示；只需选择其中一种获得这条下界，无须它唯一。
+\end{explain}
+
+对一条含 \(s_e\) 次配置变化的参考周期路径，只在配置不恒定的区间继续二分。每个内部区间包含至少一个变化边界，每个边界最多属于深度 \(r\) 的 \(r\) 个内部祖先。因此内部节点至多 \(rs_e\) 个，叶数至多 \(1+rs_e\)。最后不足 \(E\) 个位置的周期，可把最后配置延伸到未发生位置，不引入新的变化也不计未来损失。
+
+令 \(J_\iota\) 为通道 \(\iota\in\{1,\ldots,q\}\) 实际收到的块数，\(\iota\) 是本证明的通道索引，\(A_E\) 为全部非空周期数。则
+\begin{equation}
+A_E=\sum_{\iota:J_\iota>0}\left\lceil\frac{J_\iota}{E}\right\rceil
+\le\frac JE+q,
+\qquad
+\sum_e m_e\le A_E+rqS(u).
+\label{eq:ptw-complexity-proof}
+\end{equation}
+\begin{explain}
+第二个不等式还用到：若相隔 \(q\) 个全局块的两个参考配置不同，中间必至少发生一次全局变化；每次全局变化最多被 \(q\) 对这样的相隔位置跨过。故通道内部变化总数至多 \(qS(u)\)。周期边界上的变化不增加周期内部复杂度。
+\end{explain}
+
+把式 \eqref{eq:ptw-path-prior} 对各通道、各周期求和，即得到 \(\Xi(u)\)。递推式 \eqref{eq:ptw} 正是在这些先验上求已观察前缀的总权重：未观察部分权重为一，停止分支用式 \eqref{eq:static-Z}，划分分支用两个孩子的乘积。由此，式 \eqref{eq:temporal-marginal} 确实是该先验后验对当前位置配置的边际，而不是一个未经证明的启发式混合。
+
+\section{证明第四步：完整指数势函数推导}
+仍固定一个通道周期。以 \(n\) 表示周期的本地决策编号，\(A_n(\omega)\) 表示路径 \(\omega\) 在位置 \(n\) 使用的配置。为避免和空间配分函数混淆，定义证明专用总权重
+\begin{equation}
+\mathsf V_n
+=\sum_\omega\varpi(\omega)
+\exp\left\{-\eta\sum_{s<n}\widehat L_s(A_s(\omega))\right\},
+\qquad \mathsf V_1=1.
+\label{eq:ew-potential}
+\end{equation}
+\begin{explain}
+这里 \(s,n\) 是本地块索引，估计损失通过通道映射读取相应全局块。\(\mathsf V_n\) 只是分析记号；算法使用时间与空间递推求同一量，不显式保存所有 \(\omega\)。缓存依赖过去动作并不影响下面的代数恒等式。
+\end{explain}
+
+对任何 \(x\ge0\)，有 \(e^{-x}\le1-x+x^2/2\)。将 \(x=\eta\widehat L_n(A)\) 代入，并使用 \(\log(1+y)\le y\)，得到
+\begin{equation}
+\log\frac{\mathsf V_{n+1}}{\mathsf V_n}
+\le
+-\eta\E_{A\sim Q_n}\widehat L_n(A)
++\frac{\eta^2}{2}\E_{A\sim Q_n}\widehat L_n(A)^2.
+\label{eq:ew-upper}
+\end{equation}
+\begin{explain}
+非负性保证这个二阶展开对任意 \(\eta>0\) 都可用；不需要错误地假设重要性估计小于一。这里出现的 \(1/2\) 正是最终二阶项的来源。若将负的节点增量直接送入未补空槽的指数证明，这一步的条件便不再成立。
+\end{explain}
+
+另一方面，总和至少包含参考表示 \(\omega_u\) 的一项。如果该周期实际执行 \(n_e\le E\) 个位置，则
+\begin{equation}
+\log\mathsf V_{n_e+1}
+\ge\log\varpi(\omega_u)
+-\eta\sum_{n=1}^{n_e}\widehat L_n(u_n).
+\label{eq:ew-lower}
+\end{equation}
+\begin{explain}
+\(n_e\) 是本周期实际出现的位置数。未来未出现的位置没有损失，因此先验中对它们的规定不会额外收费。参考路径先验可以很小，但严格为正。
+\end{explain}
+
+累加式 \eqref{eq:ew-upper} 并结合式 \eqref{eq:ew-lower}，再对全部周期求和，得到逐次实现都成立的\emph{估计损失}比较
+\begin{equation}
+\sum_{j=1}^{J}
+\{\E_{A\sim Q_j}\widehat L_j(A)-\widehat L_j(u_j)\}
+\le
+\frac{\Xi(u)}\eta
++\frac\eta2\sum_{j=1}^{J}\E_{A\sim Q_j}\widehat L_j(A)^2.
+\label{eq:estimated-ew-regret}
+\end{equation}
+\begin{explain}
+这一步本身是势函数代数结论；将估计损失换成真实损失时才需要条件无偏性和期望。\(\eta\) 固定，证明没有把未知的 \(S(u)\) 偷换成调参输入。
+\end{explain}
+
+由于 \(L_j(A)\in[0,K]\)，探索混合满足
+\begin{equation}
+\E_{A\sim P_j}L_j(A)
+-\E_{A\sim Q_j}L_j(A)
+=\epsilon\{\E_{A\sim Q_0}L_j(A)-\E_{A\sim Q_j}L_j(A)\}
+\le\epsilon K.
+\label{eq:exploration-penalty}
+\end{equation}
+\begin{explain}
+该式只使用两个合法配置分布的损失范围，不要求探索配置预测良好。它说明探索的价格被明确计入，而不是假设没有影响。
+\end{explain}
+
+对式 \eqref{eq:estimated-ew-regret} 取期望，使用式 \eqref{eq:conditional-unbiased}、\eqref{eq:second-moment-final} 和 \eqref{eq:exploration-penalty}，便得到
+\begin{equation}
+\E_{\rm alg}\sum_{j=1}^{J}\{L_j(A_j)-L_j(u_j)\}
+\le\mathfrak R_J(u).
+\label{eq:conditional-structural-regret}
+\end{equation}
+\begin{explain}
+此刻右侧参考 \(L_j(u_j)\) 仍是在\emph{算法块首缓存}上定义的条件反事实损失。不能在这里直接称为独立参考策略的实际损失；下一步正是补上这个有状态比较缺口。
+\end{explain}
+
+\section{证明第五步：从条件反事实走向独立缓存}
+用 \(\mathcal V_j^{\rm alg}(u_j):=H\sum_{i\in u_j}v_{j,i}\) 表示从算法块首缓存出发执行配置 \(u_j\) 的节点净总费用，\(\mathcal V_j^{\rm ref}(u_j)\) 表示独立参考缓存实际执行同一配置的节点净总费用。这两个符号均不包括共同基础设施和与配置无关的参考预测误差项。
+
+考虑一个参考 resident 模式 \((\nu,R_w)\)。两套缓存都按照整数证书先携带或恢复，再逐起点更新。因此它们各自相对同一全历史状态的块预测损失偏差不超过 \(\Gamma^R_{\nu,w}\)。由三角不等式，两者之差不超过 \(2\Gamma^R_{\nu,w}\)。这可以逐节点使用，因为式 \eqref{eq:additive-loss} 严格可加。也可直接检查节点增量差：
+\begin{equation}
+|g_{t,i}(m)-g_{t,i}(m')|
+=|(m-m')(m+m'-2c_\nu^\tr z_t)|
+\le4R|m-m'|.
+\label{eq:component-loss-bridge}
+\end{equation}
+\begin{explain}
+本式临时以 \(g_{t,i}(m)\) 表示把读出数值设为 \(m\) 时的节点增量。由 \(|m|,|m'|\le B_\nu\le R\) 和 \(|c_\nu^\tr z_t|\le R\) 得到最后一步；代入恢复与驻留证书、按块求和即为前述 \(\Gamma^R\)。
+\end{explain}
+
+两套 resident 轨迹的驻留字数和读出次数相同。若算法条件反事实需要回放、参考恰好能携带，首次状态更新次数的额外差最多 \(w-1\)，其余起点相同；用稍松的 \(w\) 上界即可。对临时模式，双方始终从同一零状态回放同一后缀，因此预测和节点运算数完全相同。关闭节点双方也相同。于是逐样本成立
+\begin{equation}
+\mathcal V_j^{\rm alg}(u_j)
+\le\mathcal V_j^{\rm ref}(u_j)
++\sum_{(\nu,R_w)\in u_j}
+\{2\Gamma^R_{\nu,w}+\lambda_Cc_Fw\}.
+\label{eq:independent-cache-bridge}
+\end{equation}
+\begin{explain}
+这条桥接不假设参考缓存与算法缓存恰好相同，也不要求参考在每块强制重置。它为两者不同的历史支付明确费用。参考若允许改变参数、使用更老的免费检查点或修改临时执行规则，就不再属于本条比较的对象。
+\end{explain}
+
+\section{证明最后一步：回到真实费用并完成取最优比较}
+由式 \eqref{eq:dummy}，两个配置的平移常数 \(K/2\) 抵消；由式 \eqref{eq:additive-loss}，与配置无关的 \(\sum_t\norm{z_t}_2^2\) 也抵消。因此式 \eqref{eq:conditional-structural-regret} 乘 \(2GH\) 后，正是算法实际节点净费用与 \(\sum_j\mathcal V_j^{\rm alg}(u_j)\) 的比较，代价为 \(\Learn_T(u)\)。随后累加式 \eqref{eq:independent-cache-bridge}，引入 \(\Chase_T(u)\)。
+
+为使账目完全透明，令 \(\Omega_T^{\rm ctl,actual}\) 表示运行中实际控制与审计费用，\(\Omega_T^{\rm ctl,actual}\le\lambda_MT(M_{\rm ctl}+M_{\rm aud})+\lambda_CJC_{\rm ctl}\)。完整部署账可分解为
+\begin{equation}
+\cost_T^{\rm all}
+=\sum_{t=1}^{T}\norm{z_t}_2^2
++H\sum_{j=1}^{J}\sum_{i\in A_j}v_{j,i}
++\Omega_{\rm com}(T)
++\Omega_T^{\rm ctl,actual}+\Omega_{\rm init}.
+\label{eq:cost-decomposition-proof}
+\end{equation}
+\begin{explain}
+该等式把节点费用与公共费用分开：临时恢复工作状态只出现在共同项，不能又向每个临时节点重复收取；控制统计、审计和初始化只出现在末两项。前面所定义的固定预留布局保证未执行节点的状态不会被暗中计为“免费存在”。
+\end{explain}
+
+代入以上三步比较，并识别式 \eqref{eq:reference-cost}，得到式 \eqref{eq:system-fixed-path}。最后，固定外生数据后，\(\cost_T^{\rm ref}(u)\)、\(S(u)\) 和追赶证书都是给定参考路径的确定量。因此可在所有不依赖算法随机数的路径上取下确界，得到式 \eqref{eq:system-infimum}，证明完成。
+\end{proof}
+
+\section{怎样正确理解这一定理的强弱}
+\begin{itemize}
+\item \textbf{它消除了未来变化预算作为算法输入。} 变化次数只通过 \(\Xi(u)\) 描述事后参考。若事后把 \(\eta\) 调成依赖未知 \(S(u)\) 的最优值，只能当作理论表达，不能声称现有算法自动使用了该值。
+\item \textbf{它比较的是独立缓存执行器。} 结构学习先比较同一算法历史上的条件损失，再用恢复证书转成独立历史；跳过中间桥接会得到错误的有状态策略遗憾解释。
+\item \textbf{它不隐藏实现费用。} \(\Delta\Omega_T\) 可能很大；固定 \(E\) 也会导致不断重新支付周期先验复杂度。选择更长统计周期和更大候选树，需要同时支付内存与计算。
+\item \textbf{它不保证所有非平稳流都容易预测。} 数据可以任意变化，参考本身也可能很差或不断切换。此时界如实变大，不会凭空推出准确预测。
+\item \textbf{它还不是浮点认证。} 状态误差可按式 \eqref{eq:float-cert} 扩展，但边际概率、抽样分布和指数权重的数值误差还须另证；不能只验证神经状态就宣称整个控制器已认证。
+\end{itemize}
+
+本证明使用的结构学习工具与重要性加权、组合半带和 PTW 文献有直接联系\cite{horvitz1952,zierahn2025,ptw2013}。组合半带反馈指只观察所选组合中各组件的损失；本版还通过审计估计其整块均值。通道处理属于延迟在线学习的常见思路\cite{delay2013}，有状态反事实比较需要格外谨慎\cite{policy2012}。本章把当前算法的无偏性、二阶项、先验和缓存桥接逐项展开；潜在研究贡献应评价这些约束形成的完整机制，而不是把经典工具重新命名。

@@ -14,10 +14,13 @@
 | DLinear | AAAI 2023 | 简单分解线性预测是否已经足够 | [作者论文](https://arxiv.org/abs/2205.13504)、[作者实现](https://github.com/cure-lab/LTSF-Linear) |
 | PatchTST | ICLR 2023 | 分段输入与通道独立 Transformer | [作者论文](https://arxiv.org/abs/2211.14730)、[作者实现](https://github.com/yuqinie98/PatchTST) |
 | TimesNet | ICLR 2023 | 多周期二维时间变化建模 | [作者论文](https://arxiv.org/abs/2210.02186)、[TSLib 作者实现](https://github.com/thuml/Time-Series-Library) |
+| TSMixer | TMLR 2023 | 时间与变量维度上的 MLP 混合 | [Google 原论文入口](https://research.google/pubs/tsmixer-an-all-mlp-architecture-for-time-series-forecasting/)、[原作者实现](https://github.com/google-research/google-research/tree/master/tsmixer)；本仓库使用 TSLib 版本，二者须区分 |
 | iTransformer | ICLR 2024 | 把变量作为 token，学习跨变量关系 | [作者论文](https://arxiv.org/abs/2310.06625)、[作者实现](https://github.com/thuml/iTransformer) |
 | TimeMixer | ICLR 2024 | 不同采样尺度上的分解与混合 | [作者论文](https://arxiv.org/abs/2405.14616)、[作者实现](https://github.com/kwuking/TimeMixer) |
 
 这里使用作者代码的前提是保留其许可证、固定源码 commit，并记录具体改动。不能把“从 TSLib 导入某模型类”自动等同于复现原论文训练协议。直接预测未来第 D 时刻、输出 D 步后取末端、训练整段 D 步损失，是三种不同设定，应提前选择统一的一种，而不是各方法任选对自己最有利的一种。
+
+当前 `baselines.py` 可执行入口为 DLinear、PatchTST、iTransformer、TSMixer、TimesNet，固定 TSLib commit `4e938a1767106324dd753b2a44832bf870a0252e`，校验源文件集合与 SHA256。TSMixer 的 TSLib 实现不冒充 Google 原作者实现。TimeMixer、N-HiTS、TFT 等仍属于计划比较，不能因为出现在此表就声称已运行。TimesNet 测试逐起点执行，避免其批内频率统计访问未来预测起点的输入窗口。
 
 基础对照不受年份限制：最后值持久预测、季节持久预测、训练段均值、岭回归。金融数据上强持久性可让这些对照非常有竞争力；不应因为它们不是最近论文而删掉。
 

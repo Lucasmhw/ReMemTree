@@ -1,0 +1,101 @@
+\documentclass[UTF8,zihao=-4,a4paper,openany,oneside,fontset=windows]{ctexbook}
+\usepackage[margin=23mm,headheight=16pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem,fancyhdr,etoolbox}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal!60!black,urlcolor=blue!60!black,citecolor=teal!60!black,pdftitle={预算 Haar 树上的可恢复预测记忆：中文模型说明与复现手册},pdfauthor={研究方案整理}}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{accent}{HTML}{087E8B}
+\definecolor{paperblue}{HTML}{EFF6F8}
+\definecolor{muted}{HTML}{526579}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei]
+\setCJKsansfont{Microsoft YaHei}
+\ctexset{chapter={format=\Large\bfseries\sffamily\color{ink},beforeskip=0pt,afterskip=18pt},section={format=\large\bfseries\sffamily\color{ink}},subsection={format=\normalsize\bfseries\sffamily\color{accent}}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setlist{nosep,leftmargin=2em,topsep=5pt,itemsep=3pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}预算 Haar 树上的可恢复预测记忆}
+\fancyhead[R]{\small\sffamily\color{muted}模型说明与复现手册}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newtcolorbox{idea}[1][]{enhanced,breakable,colback=paperblue,colframe=accent!65!white,boxrule=.5pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},fonttitle=\bfseries\sffamily,coltitle=ink,colbacktitle=accent!10!white}
+\newtcolorbox{caution}[1][]{enhanced,breakable,colback=orange!4!white,colframe=orange!55!black,boxrule=.5pt,arc=1mm,left=3mm,right=3mm,title={#1},fonttitle=\bfseries,coltitle=ink,colbacktitle=orange!10!white}
+\newenvironment{explain}{\par\noindent\textbf{逐项解释与含义。}\ }{\par}
+\newenvironment{procedure}[1]{\begin{idea}[#1]\begin{enumerate}[label=\arabic*.]}{\end{enumerate}\end{idea}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sigmoid}{\operatorname{sigmoid}}
+\newcommand{\softplus}{\operatorname{softplus}}
+\newcommand{\sg}{\operatorname{stopgrad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cost}{\mathcal J}
+\newcommand{\Modes}{\mathcal M}
+\newcommand{\Trees}{\mathcal A}
+\newcommand{\Windows}{\mathcal W}
+\newcommand{\budget}{K}
+\newcommand{\Learn}{\mathcal R}
+\newcommand{\Chase}{\mathcal B}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\renewcommand{\proofname}{证明}
+\numberwithin{equation}{chapter}
+\begin{document}
+\begin{titlepage}
+\vspace*{14mm}
+{\sffamily\color{accent}\large 研究模型规格书 · 中文详解版}\par
+\vspace{12mm}
+{\sffamily\bfseries\color{ink}\Huge 预算 Haar 树上的\\[6pt]可恢复预测记忆}\par
+\vspace{9mm}
+{\Large 通俗解释、数学定义、算法流程与复现细节}\par
+\vspace{7mm}
+{\large 含逐式说明、符号表、训练与部署协议、完整成本定理及证明}\par
+\vfill
+\begin{idea}[这份文档解决什么]
+在持续到来的时间序列上，模型需要一边预测，一边决定哪些细粒度记忆值得保留、哪些可以删除，以及重新需要时恢复多少历史。本手册把这一过程定义成可执行的算法，并明确每项学习、存储、计算与延迟反馈开销。
+\end{idea}
+\vspace{5mm}
+\noindent 版本：1.0\quad 文献核验日期：2026 年 11 月 27 日\par
+\noindent 范围：理论模型与实现规格；不含实验代码、跑分或已验证的发表级新颖性结论。\par
+\noindent 阅读原则：符号先定义，公式后解释；工程意义与严格数学保证分开说明。\par
+\end{titlepage}
+\frontmatter
+\input{00_guide}
+\tableofcontents
+\clearpage
+\input{01_notation}
+\mainmatter
+\input{02_task_tree}
+\input{03_predictor_training}
+\input{04_memory_executor}
+\input{05_audit_loss}
+\input{06_spatial_dp}
+\input{07_temporal_ptw}
+\input{08_implementation}
+\input{09_system_theory}
+\input{10_comparisons_limits}
+\input{11_references}
+\backmatter
+\input{12_checklist}
+\end{document}

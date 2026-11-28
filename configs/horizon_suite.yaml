@@ -1,0 +1,54 @@
+# Fixed additional horizons; declared before any formal test results.
+datasets:
+- etth1
+horizons:
+- 1
+- 12
+seeds:
+- 20261127
+models:
+- ReMemTree
+- DLinear
+training_candidates:
+- lr: 0.001
+- lr: 0.0003
+defaults:
+  data_root: data
+  split: ratio
+  lookback: 32
+  feature_dim: 8
+  state_dim: 32
+  burn_in: 32
+  score_length: 16
+  batch_size: 16
+  baseline_batch_size: 256
+  steps: 300
+  validate_every: 50
+  l2: 1.0e-05
+  ridge: 0.001
+  clip: 3.0
+  r_b: 3.0
+  r_c: 6.0
+  device: cuda
+  debug: true
+  threads: 1
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 8
+  lambda_M: 1.0e-06
+  lambda_C: 1.0e-08
+  d_model: 64
+  d_ff: 128
+  e_layers: 2
+  n_heads: 4
+  dropout: 0.1
+variants:
+- adaptive
+- full_retain
+- uniform_4
+- uniform_16
+- base
+- persistence
+- persistence_raw
+sensitivity: {}

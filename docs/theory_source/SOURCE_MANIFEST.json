@@ -1,0 +1,76 @@
+{
+  "copied_utc": "2026-11-28T11:22:51.1902252Z",
+  "policy": "Original source copied byte-for-byte; no theorem edits; no build caches",
+  "files": [
+    {
+      "file": "00_guide.tex",
+      "source": "work/pdf_manual/00_guide.tex",
+      "sha256": "e721440b247bd167499cbafc4490521a163da4c1bed078f94c26ff1bed510b10"
+    },
+    {
+      "file": "01_notation.tex",
+      "source": "work/pdf_manual/01_notation.tex",
+      "sha256": "b3d25b4688deecee0e3ca50580965b491fb745f778d083bb0b239abbae2b5773"
+    },
+    {
+      "file": "02_task_tree.tex",
+      "source": "work/pdf_manual/02_task_tree.tex",
+      "sha256": "51bed49e68db8aee60562efff45a35f1818efa398396ea28ec10c50cc5ac0649"
+    },
+    {
+      "file": "03_predictor_training.tex",
+      "source": "work/pdf_manual/03_predictor_training.tex",
+      "sha256": "a6d46cd996642d8ca0d02eb5323045e57c2db985324877c940a0147c3c1cce2a"
+    },
+    {
+      "file": "04_memory_executor.tex",
+      "source": "work/pdf_manual/04_memory_executor.tex",
+      "sha256": "3a477360af5a9ac168702a266b57d6b7979f91b0bf0e5fd78cdcb8d617c5c365"
+    },
+    {
+      "file": "05_audit_loss.tex",
+      "source": "work/pdf_manual/05_audit_loss.tex",
+      "sha256": "ec0b8460d06d9771452a791fd9e5c7d39a45b607edda36e89ef57fc2b90e1cae"
+    },
+    {
+      "file": "06_spatial_dp.tex",
+      "source": "work/pdf_manual/06_spatial_dp.tex",
+      "sha256": "4ab073bf17a2993d5efb5bf0acc14d45ca0c4790a2c300a75c408a78a96f001c"
+    },
+    {
+      "file": "07_temporal_ptw.tex",
+      "source": "work/pdf_manual/07_temporal_ptw.tex",
+      "sha256": "b00131a58215beef3cf81247d1e47402b9725fcf61c0465922afcb2adea5d89a"
+    },
+    {
+      "file": "08_implementation.tex",
+      "source": "work/pdf_manual/08_implementation.tex",
+      "sha256": "6ef2191893d149631738f1964223f7659579b3a69bf9160a07c6ab3d715d4f61"
+    },
+    {
+      "file": "09_system_theory.tex",
+      "source": "work/pdf_manual/09_system_theory.tex",
+      "sha256": "b5a801c9223b1e2777a91ad19f9e4a01547637992918ee53e2e17816ff952363"
+    },
+    {
+      "file": "10_comparisons_limits.tex",
+      "source": "work/pdf_manual/10_comparisons_limits.tex",
+      "sha256": "a0cc1f7e7e5883431e7d6055816ce79e4dd47587c1f462642007b0faf5c138e3"
+    },
+    {
+      "file": "11_references.tex",
+      "source": "work/pdf_manual/11_references.tex",
+      "sha256": "bce43f8f18eea294b621627d0fa49cd11448167faaaa39e2596a79ecd4d2e088"
+    },
+    {
+      "file": "12_checklist.tex",
+      "source": "work/pdf_manual/12_checklist.tex",
+      "sha256": "f23263089ac79edab830a35ab477ea10b16a409c3e922a7fe02e80448b9d491c"
+    },
+    {
+      "file": "main.tex",
+      "source": "work/pdf_manual/main.tex",
+      "sha256": "46fad6cdb29bfb06b9616cf92f2a6c7e1a71f36391c54a61c44c7e0e7b61103d"
+    }
+  ]
+}
