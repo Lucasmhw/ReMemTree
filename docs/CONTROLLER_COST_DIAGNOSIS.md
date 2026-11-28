@@ -1,38 +1,38 @@
-# 控制器成本下界：只读代码诊断与下一版候选机制
+# Controller-cost lower bound: read-only code diagnosis and candidate mechanisms for a later version
 
-> 来源与版本范围：下文主体保存第一阶段 **shared 读出** 的只读代码诊断及其候选建议，不是本轮确认任务的结果，也没有据此实施新的控制机制。所列价格、状态维度、树结构、固定 epoch 设置和工作区计费条件不可省略。新增 directional 读出的适用修正见文末；禁止跨不同 predictor checkpoint 抵消共享成本。
+> Source and version scope: the main text preserves a read-only diagnosis of the phase-1 **shared readout** and its candidate recommendations. It is not a result from the current confirmation task, and no new controller mechanism has been implemented on this basis. The listed prices, state dimensions, tree structure, fixed epoch settings, and workspace-charging conditions must not be omitted. Conditional adjustments for the new directional readout appear at the end. Shared costs must not be canceled across different predictor checkpoints.
 
-本报告没有读取真实测试预测或测试分数，没有修改源码、正式配置或正式结果。数值检查只实例化树/控制器及调用纯成本公式，无训练、无数据选参、无硬件速度测量。
+This report did not read real test predictions or test scores and did not modify source code, formal configurations, or formal results. Numerical checks only instantiate trees/controllers and call pure cost formulas: no training, data-based parameter selection, or hardware-speed measurement.
 
-## 1. 结论与适用范围
+## 1. Conclusion and scope
 
-当前默认 `state_dim=32, feature_dim=8, W=16, E=8`，在原价目 `lambda_M=1e-6, lambda_C=1e-8` 下，adaptive 的**已定义资源代理成本**必然高于同一 frozen predictor 的 full_retain。仅永久控制统计的存储成本就足以证明；不依赖预测好坏、被选节点、随机种子或测试表现。因此，仅调 eta/epsilon 无法扭转这项纯资源比较。
+With the current defaults `state_dim=32, feature_dim=8, W=16, E=8` and original prices `lambda_M=1e-6, lambda_C=1e-8`, adaptive necessarily has a higher **defined resource-proxy cost** than full_retain for the same frozen predictor. Persistent controller-statistics storage alone is sufficient to prove this, regardless of prediction quality, selected nodes, random seed, or test performance. Tuning eta/epsilon alone therefore cannot reverse this pure resource comparison.
 
-FullBasis 默认 E=128 的全部候选维度也存在下述正的下界，其中 ds=64/df=16 需要纳入当前账本明确收费的工作区预留项才得到保证。不能把该结论延伸到任意 E、状态维数、价格或修改后的实现；例如 ds=64/df=16/E=8 的保守下界为负，不能据此证明必然更贵。
+All candidate dimensions under the FullBasis default E=128 also have the positive lower bounds below. For ds=64/df=16, the guarantee requires including the workspace reservation explicitly charged by the current ledger. This conclusion must not be extended to arbitrary E, state dimensions, prices, or modified implementations. For example, the conservative bound for ds=64/df=16/E=8 is negative and therefore does not prove that it is necessarily more expensive.
 
-这里比较的是 `resource_cost`，不是预测损失，也不是 `total_objective = model_sse_sum + resource_cost`。adaptive 理论上仍可能凭更小预测损失降低总目标，但必须用独立验证和未触碰的确认任务检验，不能从纯资源下界推出预测结论。
+The comparison concerns `resource_cost`, not prediction loss or `total_objective = model_sse_sum + resource_cost`. Adaptive could still theoretically reduce the total objective through lower prediction loss, but that requires independent validation and an untouched confirmation task. Prediction conclusions cannot be inferred from a pure resource lower bound.
 
-## 2. 常数逐项核对
+## 2. Checking the constants term by term
 
-定义 p 为输出变量数；N 为可执行树节点数（contrast: N=p−1；complete: N=p）；s 为状态维数；f 为共享特征维数；K 为活跃节点预算；W 为特征历史长度；E 为每个PTW通道的epoch块数；L=1+log2(E) 为每条活动路径层数。M 为每节点模式数，q 为延迟通道数。所有下式的 word 指账本中的8字节数值单位，不代表完整Python对象或RSS。
+Define p as the number of output variables; N as the number of executable tree nodes (contrast: N=p−1; complete: N=p); s as state dimension; f as shared-feature dimension; K as the active-node budget; W as feature-history length; E as epoch blocks per PTW lane; and L=1+log2(E) as the number of levels on each active path. M is the number of modes per node and q is the number of delayed-feedback lanes. In all formulas below, a word is the ledger's 8-byte numeric unit, not a complete Python object or RSS.
 
-W=16 的长度网格是 {1,2,4,8,16}，每个长度都有 R 与 P 两种模式，所以 **M=10**。实现要求 H>=D>=1，因此 q=1+ceil(D/H)=**2**。
+For W=16, the length grid is {1,2,4,8,16}. Each length has both R and P modes, so **M=10**. The implementation requires H>=D>=1, hence q=1+ceil(D/H)=**2**.
 
-控制器的永久数值数组来自 `controller.py:controller_array_bytes`：
+The controller's persistent numeric arrays are counted by `controller.py:controller_array_bytes`:
 
 \[
 P=qLNM+NM+4N=[(qL+1)M+4]N.
 \]
 
-- q条通道，各L个interval，每个interval持有完整 N×M 的累计重要性估计数组；
-- 探索边际数组 N×M；
-- parent/depth/subtree_size/caps 四个长度N的int64数组。
+- q lanes, each with L intervals, each interval holding a complete N×M cumulative importance-estimate array;
+- an N×M exploration-marginal array;
+- four length-N int64 arrays: parent/depth/subtree_size/caps.
 
-所以 E8 时 L4、P=**94N**；E128 时 L8、P=**174N**。这些是实际永久NumPy数组。尚未包括pending的节点/模式/概率数组、runner档案、工作区、配置字典等。
+Thus E8 gives L4 and P=**94N**; E128 gives L8 and P=**174N**. These are actual persistent NumPy arrays. Pending node/mode/probability arrays, runner archives, workspaces, configuration dictionaries, and other items are not yet included.
 
-full_retain 每个节点的 `resident_words=s+4`，runner另收费3个配置元数据word，因此其差异项为 **(s+7)N**；s32时是**39N**，s64时是**71N**。shared模型权重、Haar树元数据、rho、共享输入/特征及状态工作区在同checkpoint的两个执行器中完全相同，比较时抵消；没有把它们从完整账本删除。adaptive保留W条历史，full只保留1条，差值为 **(W−1)(f+1)** word，最后的1是时间戳。
+For full_retain, each node has `resident_words=s+4`, and the runner additionally charges 3 configuration-metadata words. Its differential term is therefore **(s+7)N**: **39N** for s32 and **71N** for s64. Shared-model weights, Haar-tree metadata, rho, shared inputs/features, and state workspace are identical between two executors of the same checkpoint and cancel in the comparison; they have not been removed from the full ledger. Adaptive retains W history items, while full retains only 1. The difference is **(W−1)(f+1)** words, where the final 1 is the timestamp.
 
-`model.py:cost_model` 与 `evaluate.py` 的完整单节点费用给出：
+The complete per-node costs in `model.py:cost_model` and `evaluate.py` give:
 
 \[
 c_F=2s^2+2sf+19s+32,\qquad c_h=2s+2f+19,
@@ -41,21 +41,21 @@ c_F=2s^2+2sf+19s+32,\qquad c_h=2s+2f+19,
 c_F+c_h=2s^2+2sf+21s+2f+51.
 \]
 
-s32/f8 时分别为 **3200、99，合计3299**；s64/f16 时为 **11488、179，合计11667**。full_retain 从第1个预测起每节点恰更新1次、读出1次。不能将R/P重建后的额外更新当成免费。
+For s32/f8 these are **3200 and 99, totaling 3299**; for s64/f16 they are **11488 and 179, totaling 11667**. From the first prediction onward, full_retain performs exactly one update and one readout per node. Additional updates following R/P reconstruction cannot be treated as free.
 
-当前空间DP在计算边际之后，工作区上界为
+After the current spatial DP calculates marginals, its workspace upper bound is
 
 \[
 U=2NM+2N+2S+5(K+1),\quad S=\sum_{v=1}^N(\min(K,\text{subtree_size}_v)+1).
 \]
 
-这是代码计数的逐项和，不是大O猜测。K>=1时 S>=2N，故 U>=(2M+6)N+5(K+1)。**当前 evaluate 对每个预测时间点收费 controller永久数组+历史工作区峰值（以及更大的live峰值，二者取max）**，所以 U 可以加入本账本的逐点下界。应明确这是工作区容量预留代理，不是声称临时DP数组在每个时刻都物理存活。Python容器/分配器开销不在这套数值word账本内，另有RSS证据；不能只对full计对象开销来改善adaptive比较。
+This is the term-by-term sum of code counts, not a big-O guess. For K>=1, S>=2N, so U>=(2M+6)N+5(K+1). **At every prediction time, the current evaluator charges persistent controller arrays plus the historical workspace peak, or the larger live peak, whichever is greater.** U may therefore enter this ledger's per-point lower bound. This is a workspace-capacity reservation proxy, not a claim that temporary DP arrays are physically alive at every moment. Python container/allocator overhead is outside this numeric-word ledger and has separate RSS evidence. Charging object overhead only to full would not be a valid way to improve adaptive's comparison.
 
-## 3. 资源不可能性引理及证明
+## 3. Resource-impossibility lemma and proof
 
-假定两种执行方式使用同一已冻结模型、同一输入窗口、相同N/s/f、预测时间范围、价格和当前完整账本；full_retain用W=1且N个R1节点；adaptive满足当前预算与反馈协议。令 λM、λC 为每word及每计算单位的价格。令 Δ_t 为第t次预测的adaptive资源费用减full费用。
+Assume both execution methods use the same frozen model, input window, N/s/f, prediction time range, prices, and current complete ledger. Full_retain uses W=1 and N R1 nodes; adaptive satisfies the current budget and feedback protocol. Let λM and λC denote prices per word and per computation unit. Let Δ_t be adaptive resource cost minus full resource cost at prediction t.
 
-**引理。** 不看任何标签或结果，已有下界
+**Lemma.** Without inspecting any labels or outcomes, the following lower bound holds:
 
 \[
 \Delta_t\ge
@@ -63,34 +63,34 @@ U=2NM+2N+2S+5(K+1),\quad S=\sum_{v=1}^N(\min(K,\text{subtree_size}_v)+1).
 -\lambda_C N(c_F+c_h)=:\delta_0.
 \]
 
-在当前每点预留DP工作区的账本下，还成立
+Under the current ledger that reserves DP workspace at every point, we also have
 
 \[
 \Delta_t\ge\delta_0+\lambda_M U=:\delta_1.
 \]
 
-**证明。** 公共模型/编码/参考预测/公共工作区收费相同并抵消。adaptive至少保存P个控制word和W条缓冲；full差异存储恰为(s+7)N个节点/配置word及1条缓冲。adaptive的实际节点更新、读出、控制器计算、审计操作和额外档案均为非负；为给adaptive最大优惠，把它们全部设为0。full每点的全部节点计算为N(cF+ch)，全部作为adaptive可节省项扣除，得到δ0。代码在第一次choose执行后已计算边际，且所有预测时间点至少收费永久控制数组加峰值工作区U，所以可再加λMU。每点成立即对任意随机配置路径成立。对T个预测求和，额外的adaptive初始化和尾部反馈清理仍是非负，而共同初始化抵消，故累计资源差至少Tδ0或Tδ1。证毕。
+**Proof.** Charges for the common model, encoding, reference prediction, and common workspace are identical and cancel. Adaptive stores at least P controller words and W buffer entries. Full's differential storage is exactly (s+7)N node/configuration words and one buffer entry. Adaptive's actual node updates, readouts, controller computation, audits, and additional archives all have nonnegative costs. To give adaptive the greatest possible advantage, set all of these to zero. Full's complete per-point node computation is N(cF+ch); subtract all of it as a possible adaptive saving to obtain δ0. After the first choose call, the code has calculated marginals, and every prediction point is charged at least the persistent controller arrays plus peak workspace U. Therefore λMU may also be added. The bound holds pointwise and hence for every random configuration path. Summing over T predictions, additional adaptive initialization and trailing-feedback cleanup remain nonnegative, while common initialization cancels. The cumulative resource difference is therefore at least Tδ0 or Tδ1. QED.
 
-默认 s32/f8/E8/W16：
+For the default s32/f8/E8/W16:
 
 \[
 \delta_0=(55N+135)10^{-6}-3299N10^{-8}
 =(22.01N+135)10^{-6}>0.
 \]
 
-因此该下界实际上不只覆盖p<=21，而覆盖满足同一协议的任何N。**只增大p而不改变上述存储实现、维数和价目，也无法消除此项障碍。**
+This bound therefore covers not only p<=21 but every N satisfying the same protocol. **Increasing p alone, without changing the storage implementation, dimensions, and prices above, cannot remove this obstacle.**
 
-FullBasis E128、K6 时，由U>=26N+35：
+For FullBasis E128 and K6, using U>=26N+35:
 
-- s32/f8：δ1 >= (128.01N+170)×10^-6；
-- s32/f16：δ1 >= (122.73N+290)×10^-6；
-- s64/f16：δ1 >= (12.33N+290)×10^-6。
+- s32/f8: δ1 >= (128.01N+170)×10^-6;
+- s32/f16: δ1 >= (122.73N+290)×10^-6;
+- s64/f16: δ1 >= (12.33N+290)×10^-6.
 
-这些都是严格正值。E8/s64/f16没有对应正保证，不得把默认引理套到那个不同配置。
+All are strictly positive. E8/s64/f16 has no corresponding positive guarantee; the default lemma must not be applied to that different configuration.
 
-独立数组/公式实测核对（不是数据实验，K6）：
+Independent array/formula checks (not data experiments, K6):
 
-| p / basis | s / f / E | P words | full节点+配置words | U words | δ0 / 每预测 | δ1 / 每预测 |
+| p / basis | s / f / E | P words | full node+configuration words | U words | δ0 / prediction | δ1 / prediction |
 |---|---|---:|---:|---:|---:|---:|
 | 7 / contrast | 32 / 8 / 8 | 564 | 234 | 207 | 0.00026706 | 0.00047406 |
 | 21 / contrast | 32 / 8 / 8 | 1880 | 780 | 621 | 0.00057520 | 0.00119620 |
@@ -98,54 +98,53 @@ FullBasis E128、K6 时，由U>=26N+35：
 | 21 / complete | 64 / 16 / 128 | 3654 | 1491 | 657 | −0.00003207 | 0.00062493 |
 | 21 / complete | 64 / 16 / 8 | 1974 | 1491 | 657 | −0.00171207 | −0.00105507 |
 
-负下界只表示该引理不能排除节省，绝不表示实际已经节省。
+A negative lower bound means only that this lemma cannot rule out savings. It never means that actual savings have occurred.
 
-## 4. 最小、真实的改进优先级
+## 4. Minimal, substantive improvement priorities
 
-**首选：保持原概率分布不变的累计统计压缩。** 每个已结算块最多给K个(node,mode)坐标增加非零值，但当前所有interval都保存密集NM数组。可以用有序紧凑的index/value数组保存非零累计量，超过实际字节阈值时转为dense；明确收费index、value、capacity、转换和合并工作区。不要用未计Python开销的dict宣称零成本。对每个坐标维持相同时间顺序的加法，查询时补零即可还原同一log-weight；PTW、探索和重要性估计公式都可保持不变。
+**First priority: compress cumulative statistics without changing the original probability distribution.** Each settled block adds nonzero values to at most K (node,mode) coordinates, yet every interval currently stores a dense NM array. Sorted compact index/value arrays could store nonzero cumulative values, switching to dense when an actual byte threshold is exceeded. Charge explicitly for indices, values, capacity, conversion, and merge workspaces. Do not claim zero cost using dictionaries whose Python overhead is uncharged. Preserving the same chronological addition order per coordinate and supplying zeros at query time reconstructs the same log-weight. The PTW, exploration, and importance-estimation formulas can all remain unchanged.
 
-同一lane中多个活动interval常有相同起点，因而截至当前时刻的累计向量和count完全相同，可共享对象、一次更新；各interval自己的log_w及已完成左子树权重必须分开。空interval无需单独分配全零矩阵。**不同延迟lane的已见块序列不同，不能直接合并其可变累计统计。** 只能共享不可变零模板、树几何和先验，或显式证明某时刻状态完全一致后copy-on-write。共享比较/引用元数据仍收费。
+Multiple active intervals in the same lane often have the same start, so their cumulative vectors and counts up to the current time are identical. They can share an object and be updated once; each interval's own log_w and completed-left-subtree weight must remain separate. Empty intervals need not allocate separate all-zero matrices. **Different delayed-feedback lanes have seen different block sequences, so their mutable cumulative statistics cannot simply be merged.** They may share immutable zero templates, tree geometry, and priors, or use copy-on-write after explicitly establishing identical states at a particular time. Sharing checks/reference metadata are still charged.
 
-**第二优先：先抽样已定义配置，只查询选中模式的精确无条件边际。** temporal β来自旧反馈，先按原混合分布抽取explore/exploit、temporal component和合法配置；然后对选中的至多K个模式，精确计算所有temporal component混合后的π，保存于发行档案。数学上不需要生成、持久化和返回整个N×M边际矩阵。必须使用**混合后的无条件π**，不能偷换成“被抽中的component内概率”或“只在exploit下的概率”。查询发生在标签到达前，并且不改变抽样分布，重要性无偏性仍成立。当前metadata里的完整marginals马上被删除，正适合减少这类实际临时数组。
+**Second priority: sample the defined configuration first, then query exact unconditional marginals only for the selected modes.** Temporal β comes from past feedback. First sample exploration/exploitation, the temporal component, and a legal configuration under the original mixture distribution. Then, for at most K selected modes, calculate the exact π after mixing every temporal component and retain it in the issuance archive. Mathematically, the full N×M marginal matrix need not be generated, persisted, and returned. The probability must be the **mixed unconditional π**, not the probability within the sampled component or conditional on exploitation. Queries occur before labels arrive and do not change the sampling distribution, preserving importance-estimator unbiasedness. The full marginals in the current metadata are deleted immediately, making these actual temporary arrays a suitable target for reduction.
 
-**可选的精确增量DP，需要先核算缓存成本。** 中心化log-weight中的 `+eta*count/2` 是所有节点相同的偏移，可在预算k上化为根表的 `+eta*count*k/2`；不必为了这个全局偏移重算全部节点。其余非零loss更新只触及所选节点；配置祖先闭合，所以需要重算的祖先也在所选集合内。但若跨块缓存每个interval的DP表，会增加真实存储。只有在“省下的计算价格 > 缓存word×保留时间的存储价格+更新/转换费用”时才启用，且这个判定只能用当前已知的计数/维数。不要拿更多缓存换速度后仍沿用旧内存收费。
+**Optional exact incremental DP requires accounting for cache costs first.** The `+eta*count/2` term in centered log-weights is the same shift for every node; for budget k it becomes `+eta*count*k/2` in the root table. This global shift need not trigger recomputation of every node. Other nonzero loss updates affect only selected nodes; because configurations are ancestor-closed, the ancestors requiring recomputation are also selected. However, caching each interval's DP table across blocks adds real storage. Enable it only when the computation price saved exceeds cached words × retention time × storage price plus update/conversion charges, using only currently known counts/dimensions for the decision. Do not trade more cache for speed while retaining the old memory charge.
 
-上述优化保留同一有限专家族及同一数学分布，可以沿用原统计论证，只需重给诚实的控制器存储、计算上界，并通过小树枚举/边际/同随机流回归验证数值实现。它们不保证最终优于full；在编写代码前先把新表示的最坏容量代入δ式，排除仍不可能的设计。
+These optimizations preserve the same finite expert family and mathematical distribution. The original statistical argument can be retained with new, honest controller storage/computation bounds and numerical checks against small-tree enumeration, marginals, and same-random-stream regression. They do not guarantee eventual superiority over full. Before coding, substitute the new representation's worst-case capacity into the δ formulas to reject designs that remain impossible under the bound.
 
-**E从128改32只是降低固定层数，不是存储机制突破。** L从8降6、永久统计每节点少40 word，但改变时间分区族/epoch，并不能解决默认s32的永久成本障碍。若纳入下一阶段候选，只能预先声明后使用validation选择；不得改写已完成的原协议。
+**Changing E from 128 to 32 reduces a fixed number of levels; it is not a storage-mechanism breakthrough.** L falls from 8 to 6, saving 40 persistent-statistics words per node, but changing the temporal-partition family/epoch does not solve the default s32 persistent-cost obstacle. If included in a later study, declare it in advance and select using validation. Do not rewrite the completed original protocol.
 
-**工作区按阶段收费要单独声明。** 原账本把高水位工作区作为每点预留容量。如果新的实现确实释放/复用临时数组，可另给阶段分辨的物理数值payload账本，但须对所有方法应用同一规则、保留旧账本对照、重新证明完整成本上界。仅改账单而没有真实实现变化，不是算法节省。
+**Charging workspace by execution stage requires a separate declaration.** The original ledger treats the high-water workspace mark as reserved capacity at every point. If a new implementation actually frees/reuses temporary arrays, a stage-resolved physical numeric-payload ledger may be added. Apply the same rule to every method, retain the old-ledger comparison, and re-prove the complete cost bound. Changing the bill without a corresponding implementation change is not algorithmic savings.
 
-## 5. 关于“冻结active配置后再做counterfactual skip／full fallback”
+## 5. Counterfactual skipping/full fallback after freezing an active configuration
 
-安全顺序是：块开始时仅用许可的历史信息，确定本块使用的已定义策略/抽样配置、保存其发行概率；执行该配置并保存必要审计量；等真实标签到达后反馈。可以先冻结配置再省掉**无用的计算**，前提是输出、选中模式的精确概率和反馈量不变。
+The safe order is: at block start, use only permitted history to determine the defined policy/sampled configuration and retain its issuance probabilities; execute that configuration and retain the required audit quantities; provide feedback after true labels arrive. A configuration may be frozen before eliminating **unnecessary computation**, provided that outputs, exact selected-mode probabilities, and feedback quantities remain unchanged.
 
-不能先看当前块实际误差或免费计算full/其他模式的反事实预测后决定跳过；反事实状态推进、恢复、预测和审计都要付费。不能在冻结某个“adaptive配置”后偷偷执行full，同时沿用原配置的π。
+The decision to skip cannot first inspect the current block's actual error or use supposedly free counterfactual predictions from full/other modes. Counterfactual state advancement, recovery, prediction, and auditing all incur charges. It is invalid to freeze an "adaptive configuration," secretly execute full, and retain the original configuration's π.
 
-若跳过的是统计学习/抽样本身（例如连续数块沿用旧配置），那已是新在线策略：需要显式predictable activation概率、完整行动概率与反馈估计，以及新的跳过损失项或受限比较族证明。简单把未执行块从regret求和删掉不成立。若用状态收缩界有证据地近似省更新，也需将输出误差上界传导为预测损失代价，不能仍声称与原精确模型等价。
+Skipping statistical learning/sampling itself, for example by retaining an old configuration for several blocks, defines a new online policy. It requires explicit predictable activation probabilities, complete action probabilities and feedback estimators, and a new skipped-loss term or proof for a restricted comparison family. Simply removing unexecuted blocks from the regret sum is invalid. If a state-contraction bound supports approximate update skipping, the output-error bound must also be propagated into prediction-loss cost; equivalence to the original exact model can no longer be claimed.
 
-以维数/价格计算的成本准入门槛可以在看到测试数据前静态选择“运行自适应控制”或“直接固定执行”，这是合理的新系统设计。若full有N个活跃节点而原预算K<N，full fallback违反原硬预算，必须明确允许新的资源档位/比较族，不能悄悄纳入旧定理。选择固定预算子树则仍可满足K，但要用新的验证证据评估预测代价。
+A cost-admission threshold calculated from dimensions/prices can statically choose whether to run adaptive control or fixed execution before test data are viewed. That is a reasonable new system design. If full activates N nodes while the original budget K<N, full fallback violates the original hard budget. A new resource tier/comparison family must be explicitly allowed rather than quietly included in the old theorem. A fixed budgeted subtree can still satisfy K, but its prediction cost requires new validation evidence.
 
-下一步应先冻结少量真正可能通过成本准入的表示方案和价格协议，只用训练/验证调整；再预先登记尚未查看标签/结果的新确认任务及成功标准。既有414份交付工件保留为旧协议证据，不能用它们反复选择新策略后再称为未见测试验证。
+The next step should first freeze a small number of representations that could genuinely pass cost admission and their pricing protocol, adjusting them only with training/validation. Then preregister a new confirmation task whose labels/results have not been viewed, together with success criteria. The existing 414 delivered artifacts remain evidence for the old protocol. Repeatedly using them to select new strategies and then calling them unseen-test validation is invalid.
 
+## 6. Conditional adaptation for the phase-2 directional readout
 
-## 6. 第二阶段 directional 读出的条件适配
+The new `readout_mode=directional` does not change the controller, residency/replay protocol, or state recurrence. When comparing adaptive and full_retain for **the same directional checkpoint**, all resident readout parameter tables, normalization initialization, and common serial workspace are still identical and cancel in the execution-cost difference. They remain in each strategy's complete ledger. These terms cannot cancel when comparing two different predictors, shared and directional.
 
-新的 `readout_mode=directional` 不修改控制器、驻留/回放协议或状态递推。若比较 **同一个 directional checkpoint** 的 adaptive 与 full_retain，所有常驻读出参数表、归一化初始化及公共串行工作区仍相同，故可在两种执行策略的成本差中抵消；它们仍计入每种策略各自的完整账本。若比较的是 shared 与 directional 两个不同 predictor，则这些项不可抵消。
-
-单节点算术 `readout_units` 不变，但当前评价器为逐节点高级索引实际复制增加 `s+f+1` 个单位，故本节应使用
+Per-node arithmetic `readout_units` is unchanged, but the current evaluator adds `s+f+1` units for actual per-node advanced-indexing copies. This section therefore uses
 
 \[
 c_h^{\mathrm{directional}}=2s+2f+19+(s+f+1).
 \]
 
-s32/f16 时，c_h=164、c_F+c_h=3876；s64/f16 时，c_h=260、合计11748。原 E128/K6/W16 及原价格下，主体对应的工作区下界应修正为：
+For s32/f16, c_h=164 and c_F+c_h=3876; for s64/f16, c_h=260 and the total is 11748. Under the original E128/K6/W16 and prices, the corresponding workspace lower bounds in the main text become:
 
-- s32/f16：δ1 >= (122.24N+290)×10^-6；
-- s64/f16：δ1 >= (11.52N+290)×10^-6。
+- s32/f16: δ1 >= (122.24N+290)×10^-6;
+- s64/f16: δ1 >= (11.52N+290)×10^-6.
 
-两者仍严格为正，说明仅换读出表示并未解决此条件下 adaptive 相对 full_retain 的资源障碍。其原因是为给 adaptive 最大优惠，证明已经把 adaptive 的节点读出开销设为零；full_retain 的复制成本增加只会使保守下界变小，不能沿用未修正的旧数值。
+Both remain strictly positive. Changing the readout representation alone therefore does not solve adaptive's resource obstacle relative to full_retain under these conditions. To give adaptive the greatest possible advantage, the proof already sets adaptive node-readout cost to zero. Increasing full_retain's copy cost only reduces the conservative lower bound, so the old unadjusted numbers cannot be reused.
 
-串行读出的临时数值数组上界为 `max(2s,f+2,4)+1` 个字。评价器复用原先 `5s` 个共享工作区字，只为 `max(0,max(2s,f+2,4)+1−5s)` 的超出量额外收费。上述实际候选维度中该超出量为零；一般维度若非零，同一 checkpoint 两种策略共同预留的这部分也相消。它是 API 可见数组的代理上界，不是完整 RSS、BLAS 内部工作区或 Python 分配器开销保证。
+The serial-readout temporary numeric-array upper bound is `max(2s,f+2,4)+1` words. The evaluator reuses the original `5s` common-workspace words and charges additionally only for the excess `max(0,max(2s,f+2,4)+1−5s)`. This excess is zero for the actual candidate dimensions above. If nonzero for general dimensions, this common reservation also cancels between two strategies using the same checkpoint. It is an upper-bound proxy for API-visible arrays, not a guarantee for complete RSS, BLAS-internal workspaces, or Python allocator overhead.
 
-这些条件性代数结论与新候选的预测精度无关；不能在没有独立预测证据时据此判断总目标更好或更差，也不能把该诊断称为 SOTA 或通用效率证明。
+These conditional algebraic conclusions are independent of new candidates' prediction accuracy. Without independent prediction evidence, they cannot establish whether the total objective is better or worse. This diagnosis is not SOTA or a proof of universal efficiency.

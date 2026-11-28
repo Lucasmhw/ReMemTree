@@ -1,19 +1,19 @@
-# 图示目录与证据约定
+# Figure Catalog and Evidence Conventions
 
-本模块包含 50 种不同问题驱动的图示。全部从已保存实验文件读取数据；缺失证据时写明 `skipped`，不伪造曲线。每张成功图输出 PNG 与 PDF，并记录输入文件 SHA256。图示支持理论假设和执行机制的经验检查，不替代定理证明。
+This module contains 50 distinct, question-driven figure types. All read data from saved experiment artifacts. Missing evidence is explicitly marked `skipped`; curves are never fabricated. Each successful figure produces PNG and PDF files and records input-file SHA256 hashes. Figures support empirical checks of theoretical assumptions and execution mechanisms; they do not replace theorem proofs.
 
-## 运行
+## Running the plots
 
 ```bash
 python -m rememtree.plots --results results --output figures --strict
 python -m rememtree.plots --results results --output figures_selected --only F11 F21 F37 F38 F39
 ```
 
-查看 `figure_manifest.json` 的 `generated/skipped/error` 状态及 notes，再看 `INDEX.md`。`--strict` 对非预期绘图错误返回失败；缺少可选实验数据仍保留明确跳过记录。默认代表性轨迹先按角色优先主比较，再优先 ReMemTree（`adaptive`），随后按目录名字顺序选择；不按测试分数选择最好案例。F01–F06 在存在 `suite_role` 时只聚合 `benchmark`，拒绝重复任务/方法/种子；旧档案没有角色时明确提示需要人工检查。F41 特意展示最差事件，并在标题明确说明。
+Inspect `generated/skipped/error` statuses and notes in `figure_manifest.json`, then read `INDEX.md`. `--strict` fails on unexpected plotting errors; missing optional experimental data still receives an explicit skip record. The default representative trajectory first prioritizes the main-comparison role, then ReMemTree (`adaptive`), and finally directory-name order. It does not select the best case by test score. F01–F06 aggregate only `benchmark` when `suite_role` is present and reject duplicate task/method/seed entries. Legacy artifacts without roles explicitly require manual review. F41 intentionally displays the worst event and says so in its title.
 
-## 50 类图示
+## 50 figure types
 
-| ID | 图示 | 要回答的问题 | 所需真实记录 |
+| ID | Figure | Question | Required actual records |
 |---|---|---|---|
 | F01 | Forecast error across tasks | Which methods perform well on matched tasks? | metrics.json: mse |
 | F02 | Skill relative to the saved reference | Does the correction improve its own reference prediction? | predictions.npz: baseline |
@@ -63,56 +63,56 @@ python -m rememtree.plots --results results --output figures_selected --only F11
 | F46 | Node mode-switch transitions | How often does structure actually split, close or change execution? | selected.csv: block,node,mode; trace.csv: block |
 | F47 | One-step contraction audit | Do two initial states move closer under the same new input? | contraction_checks.csv: before_distance,after_distance,contraction_bound,node |
 | F48 | Recovery-to-loss bound audit | Does the one-direction forecast-loss change fit the propagated bound? | theory_checks.csv: loss_difference,loss_bound,w |
-| F49 | Uncorrectable common-direction floor | 固定零和修正无法消除多少共同方向误差？ | graph_zero_sum=true；predictions.npz: y_true,y_pred,baseline；全部起点零和检查通过 |
-| F50 | Frozen-trajectory break-even regions | 已保存的自适应动作轨迹在哪些正价格下比全驻留或统一回放总费用更低？ | benchmark 的 adaptive/full_retain/uniform_16，同 checkpoint/数据/任务/种子/预测索引，完整费用账 |
+| F49 | Uncorrectable common-direction floor | How much common-direction error cannot be removed by a fixed zero-sum correction? | graph_zero_sum=true; predictions.npz: y_true,y_pred,baseline; zero-sum checks pass at all origins |
+| F50 | Frozen-trajectory break-even regions | At which positive prices does the saved adaptive action trajectory have lower total cost than full residency or uniform replay? | benchmark adaptive/full_retain/uniform_16; same checkpoint/data/task/seed/prediction indices; complete cost ledger |
 
-## 输入协议与解释限制
+## Input conventions and interpretation limits
 
-- `metrics.json`：`dataset/model/seed/horizon/suite_role/mse/mae/resource_cost/config`；主结果 MSE 对照标准化但未经裁剪的标签。`config` 的 K、W、H、kappa 等标量用于敏感性图。方法、提前量、数据子集不同不能混作同一任务。上游方法 `resource_cost=null` 时只从费用图排除，并明确记录原因，不赋值为零。
-- `predictions.npz`：至少 `y_true/y_pred`，二维 `[预测起点数,变量数]`；建议同时有 `baseline/persistence/origin/target_index`。这些主数组使用标准化尺度，`model_*` 是有界理论尺度，`raw_*` 是原单位。不合形状或非有限值是错误，不能静默删除来美化结果。
-- `train_log.csv`：`step/epoch/train_loss/train_mse/val_mse/lr/grad_norm/seconds`。未到验证时刻的 `val_mse` 可以为空。训练目标含正则且按向量平方和时，F07 使用独立纵轴；F45 只比较相同坐标 MSE 口径。
-- `trace.csv`：`origin/block/loss/active_nodes/resident_nodes/update_calls/replayed_steps/memory_bytes/controller_bytes/archive_bytes/wall_ms/controller_ms`。`memory_bytes` 是总数，控制器/档案可能已经包含在内，F26 不把它们再重复叠加。`wall_ms` 应包含控制器时间，否则 F27 比例不可解释。
-- `selected.csv`：`block/node/mode/w/coefficient/pi/age`，有 `origin` 更好。应包含每个块全部被选节点；否则 F30/F34 的“不在表内”不能解释为未选择。空配置块要保留在 `trace.csv`，分母不能只统计非空块。
-- `theory_checks.csv`：至少 `node/w/state_error/state_bound/coefficient_error/coefficient_bound`。必须来自真实冻结模型与同输入参考轨迹的计算，不能只画理论公式并将其标作实测恢复误差。
-- `contraction_checks.csv`：`node/before_distance/after_distance/contraction_bound`；两份初态必须接受相同当前输入。F48 另需 `theory_checks.csv` 的 `loss_difference/loss_bound/w`，对应保持其他系数为全历史、只改变一个节点的损失检查。
-- `reload_check.json`：载入验证报告，可含 `max_abs_diff/atol/rtol/passed/checkpoint_sha256`。F44 只检查文件是否存在，不把存在直接当验证通过。
+- `metrics.json`: `dataset/model/seed/horizon/suite_role/mse/mae/resource_cost/config`. Main-result MSE compares against standardized but unclipped labels. Scalars such as K, W, H, and kappa in `config` support sensitivity plots. Different methods, leads, and data subsets cannot be merged into the same task. Upstream methods with `resource_cost=null` are excluded only from cost plots, with the reason recorded; they are not assigned zero cost.
+- `predictions.npz`: at least `y_true/y_pred`, two-dimensional `[number of forecast origins, number of variables]`; preferably also `baseline/persistence/origin/target_index`. These main arrays use the standardized scale, `model_*` the bounded theoretical scale, and `raw_*` original units. Invalid shapes or nonfinite values are errors, not observations to silently delete to improve results.
+- `train_log.csv`: `step/epoch/train_loss/train_mse/val_mse/lr/grad_norm/seconds`. `val_mse` may be empty between validation steps. When training loss includes regularization and uses vector SSE, F07 uses separate vertical axes; F45 compares only like-for-like coordinate MSE.
+- `trace.csv`: `origin/block/loss/active_nodes/resident_nodes/update_calls/replayed_steps/memory_bytes/controller_bytes/archive_bytes/wall_ms/controller_ms`. `memory_bytes` is a total that may already include the controller/archive; F26 does not stack them again. `wall_ms` should include controller time, otherwise F27's ratio is uninterpretable.
+- `selected.csv`: `block/node/mode/w/coefficient/pi/age`, preferably with `origin`. It should include every selected node in every block; otherwise absence from the table cannot mean “not selected” in F30/F34. Empty-configuration blocks must remain in `trace.csv`; denominators cannot count only nonempty blocks.
+- `theory_checks.csv`: at least `node/w/state_error/state_bound/coefficient_error/coefficient_bound`. Values must come from computations using actual frozen models and reference trajectories with identical inputs. Do not plot only theoretical formulas and label them measured recovery errors.
+- `contraction_checks.csv`: `node/before_distance/after_distance/contraction_bound`; both initial states must receive the same current input. F48 additionally needs `loss_difference/loss_bound/w` from `theory_checks.csv`, corresponding to a loss check that changes just one node while keeping other coefficients at their full-history values.
+- `reload_check.json`: a reload-verification report, possibly including `max_abs_diff/atol/rtol/passed/checkpoint_sha256`. F44 checks only file presence; presence is not treated as proof of passing verification.
 
-图形用英文标签避免服务器缺少中文字体；配套文档是中文。PNG 用于浏览，PDF 保留文字和线条便于论文排版。长时间热图只减少显示的轴标签，不删除用于着色的数据。
+Figures use English labels to avoid missing Chinese fonts on the server; the accompanying original documentation is in Chinese. PNG files support browsing, while PDF preserves text and lines for paper layout. Long heatmaps reduce displayed axis labels only, without removing the data used for coloring.
 
-## 哪些图不能用来宣称什么
+## Claims these figures do not support
 
-1. F15 是点预测的分箱均值核对，不是概率预测校准或临床诊断准确率。
-2. F21 的累计误差差值是实际对照差，不是系统定理中的最坏情形 regret 上界。
-3. F23 用已实现的目标变化做事后诊断，不向在线模型提供未来变化强度。
-4. F37-F39、F47-F48 是有限数值审计，既不能替代证明，也不能把浮点实验说成所有实数输入下的形式化认证。
-5. F40 的时间块 bootstrap 固定了已训练模型；它不涵盖训练种子全部不确定性，任意非平稳序列上没有自动的覆盖保证。
-6. F42 的观测范围带是样本最小/最大范围，不是置信区间；程序匹配已记录的其他执行/容量参数，仍应检查未记录混杂因素。F43 只解释同种子、同 checkpoint 哈希、同数据哈希的执行消融；不同训练骨干不能冒充这一配对。
-7. F44 是审计材料覆盖图，不是精度或资源优势图，不应计入“50 个性能提升证据”。超过 32 个运行时按角色与方法显示文件可用比例，逐运行的完整存在性记录留在 manifest 的 `evidence_records`，不会因缩图而丢失清单。
+1. F15 checks binned mean consistency for point predictions; it is not probabilistic calibration or clinical diagnostic accuracy.
+2. F21's cumulative error difference is an actual comparison, not a worst-case regret upper bound from the system theorem.
+3. F23 uses realized target changes for retrospective diagnosis; it does not provide future change magnitudes to the online model.
+4. F37–F39 and F47–F48 are finite numerical audits. They neither replace proofs nor turn floating-point experiments into formal certification for all real-valued inputs.
+5. F40's temporal-block bootstrap fixes the trained model. It does not encompass all training-seed uncertainty or automatically guarantee coverage for arbitrary nonstationary sequences.
+6. F42's observed-range bands show sample minima/maxima, not confidence intervals. The program matches other recorded execution/capacity parameters; unrecorded confounders still need examination. F43 interprets execution ablations only when seed, checkpoint hash, and data hash match. Different trained backbones cannot masquerade as such a pair.
+7. F44 shows audit-material coverage, not accuracy or resource superiority, and must not count as one of “50 pieces of evidence for performance improvement.” Above 32 runs it displays file-availability proportions by role and method. Complete per-run presence records remain in the manifest's `evidence_records`; reducing the figure does not lose the inventory.
 
-## F49：共同方向的架构误差下界
+## F49: Architectural error floor in the common direction
 
-`p` 为变量数，`t` 为预测起点，`Y_t` 为标准化但未裁剪的真实目标，`b_t` 为已经发出的参考预测，`ŷ_t` 为最终预测。令修正 `r_t = ŷ_t - b_t`，共同残差 `μ_t = mean(Y_t - b_t)`，其中 `mean` 只对变量维求平均。固定零和方向意味着 `sum(r_t)=0`。因此误差向量的平均值必为 `-μ_t`。
+`p` is the variable count, `t` the forecast origin, `Y_t` the standardized but unclipped true target, `b_t` the reference prediction already issued, and `ŷ_t` the final prediction. Define the correction `r_t = ŷ_t - b_t` and common residual `μ_t = mean(Y_t - b_t)`, where `mean` averages over variables only. Fixed zero-sum directions imply `sum(r_t)=0`. Consequently the mean of the error vector must be `-μ_t`.
 
-令 `1_p` 表示全部坐标为一的长度 `p` 向量，`v_t = ŷ_t - Y_t + μ_t 1_p` 是去掉共同均值后的误差，故它与 `1_p` 正交。每起点的坐标均方误差满足：
+Let `1_p` be the length-`p` vector of ones. The error with its common mean removed is `v_t = ŷ_t - Y_t + μ_t 1_p`, which is orthogonal to `1_p`. Coordinate mean squared error at each origin satisfies:
 
 \[
 \mathrm{MSE}_t=\frac1p\|\hat y_t-Y_t\|_2^2
 =\mu_t^2+\frac1p\|v_t\|_2^2\ge\mu_t^2.
 \]
 
-程序逐起点验证保存预测的修正和接近零，并检查 MSE 没有在数值容差外低于该下界。上图显示实际 MSE 与下界；下图显示 `累计 μ_t² / 累计 MSE_t`，分母为零时不定义。所有起点都参与验证；过长轨迹仅按固定步长减少绘制点数，不挑低误差片段。
+The program checks at every origin that the saved prediction correction sums approximately to zero and that MSE does not fall below the bound beyond numerical tolerance. The upper panel shows actual MSE and the floor; the lower panel shows `cumulative μ_t² / cumulative MSE_t`, undefined when the denominator is zero. Every origin participates in verification. Long trajectories are plotted with fixed-stride thinning only, without choosing low-error intervals.
 
-只选择明确记录 `graph_zero_sum=true` 的运行。包含共同均值方向的完整基不满足本图前提，应跳过或使用保留的原对比基运行；不适用不等于该模型失败。候选新版本只有完成实际训练、验证选择和测试之后，才能出现于正式结果。
+Only runs explicitly recording `graph_zero_sum=true` are selected. A complete basis containing the common-mean direction does not satisfy this figure's assumptions; skip it or use retained original contrast-basis runs. Inapplicability is not model failure. Candidate new versions may appear in formal results only after actual training, validation selection, and testing.
 
-这是**固定参考预测与零和修正架构**的表达限制，不是数据噪声的不可约下界，也不是预测成功保证。允许修改共同均值方向的其他架构不受同一个限制。界不要求标签被裁剪，但它不能代替其他有界系统定理的假设。有限浮点核对不是区间算术认证。
+This is an expressiveness restriction of a **fixed reference prediction with a zero-sum correction architecture**, not an irreducible data-noise lower bound or a guarantee of forecasting success. Other architectures that can modify the common-mean direction are not subject to the same restriction. The bound does not require clipped labels, but it cannot substitute for the assumptions of other bounded system theorems. Finite floating-point checks are not interval-arithmetic certification.
 
-这里的共同均值是训练标准化坐标中的平均，不等于不同原单位变量的物理平均值；这一区别在混合金融、气象或生理变量时尤其需要保留。
+The common mean here averages training-standardized coordinates; it is not a physical average of variables with different original units. This distinction is particularly important for mixed financial, meteorological, or physiological variables.
 
-## F50：固定已实现轨迹的费用盈亏区域
+## F50: Cost break-even regions for fixed realized trajectories
 
-这里比较首个按数据集、提前量、种子排序的主比较任务；不根据测试误差换一个更有利任务。必须同时找到同 checkpoint、同数据、同任务、同种子和相同预测/标签时间索引的 `adaptive`、`full_retain`、`uniform_16`。缺少配对证据就跳过，账本不一致则报错。
+This figure uses the first main-comparison task ordered by dataset, lead, and seed; it does not switch to a more favorable task based on test error. It requires `adaptive`, `full_retain`, and `uniform_16` runs with the same checkpoint, data, task, seed, and forecast/label time indices. Missing paired evidence causes a skip; inconsistent ledgers cause an error.
 
-对任意一个已完成运行，`L` 是保存预测的有界模型尺度总平方误差，`M` 是数值载荷的累计“8 字节字 × 预测/等待时间”，`C` 是声明的累计标量工作代理。程序使用：
+For any completed run, `L` is total squared error from saved predictions on the bounded model scale, `M` is cumulative numeric payload in “8-byte words × prediction/waiting time,” and `C` is the declared cumulative scalar-work proxy. The program uses:
 
 \[
 M=\sum_t\frac{\texttt{memory\_bytes}_t}{8}
@@ -120,16 +120,24 @@ M=\sum_t\frac{\texttt{memory\_bytes}_t}{8}
 C=\texttt{total\_operation\_units}.
 \]
 
-总工作数包含已声明的初始化与尾部清算。程序重新核验实际 `model_sse_sum` 与保存预测相符，并检查原 `resource_cost = λ_M M + λ_C C`。`λ_M` 和 `λ_C` 分别是每字时间和每运算代理的非负价格，三个配对运行的原价格必须相同。
+Total work includes declared initialization and tail settlement. The program rechecks that actual `model_sse_sum` matches saved predictions and verifies the original `resource_cost = λ_M M + λ_C C`. `λ_M` and `λ_C` are nonnegative prices per word-time and work-proxy unit, respectively. The three paired runs must have identical original prices.
 
-令 `ΔL`、`ΔM`、`ΔC` 分别为自适应运行减比较运行的这三项差值。对于固定的两条已经发生的轨迹，正价格平面上，自适应总目标更低的精确代数条件是：
+Let `ΔL`, `ΔM`, and `ΔC` be these quantities for the adaptive run minus those for the comparison run. For two fixed trajectories that have already occurred, the exact algebraic condition for a lower adaptive total objective in the positive-price plane is:
 
 \[
 \Delta L+\lambda_M\Delta M+\lambda_C\Delta C<0.
 \]
 
-两幅面板分别与全驻留、统一 16 步回放比较，标出盈亏区域、可能存在的等价边界和原价格位置。价格显示范围预先定为以原正价格为中心的上下各三数量级；原价格为零时，仅为显示采用固定正锚点 `10^-6`（存储）或 `10^-8`（工作），不按得分挑范围。数值差值与账本核验误差保存在 manifest。
+Two panels compare against full residency and uniform 16-step replay, showing break-even regions, any equality boundaries, and the original price point. Display ranges are fixed in advance at three orders of magnitude above and below the original positive prices. If an original price is zero, a fixed positive anchor of `10^-6` for storage or `10^-8` for work is used only for display, without selecting a range by score. Numeric differences and ledger-verification errors are saved in the manifest.
 
-**它只重新定价已实现的动作轨迹。** 新价格通常会改变控制器选出的节点、模式和回放长度，因此该图不是在新价格下重新训练或重新运行策略的实验，也不是所有轨迹或期望成本上的普遍优越性证明。磁盘 I/O 的未定价成本、物理 RAM、GPU FLOPs 和墙钟不能被偷换成这里的数值代理。
+**This only reprices already realized action trajectories.** New prices usually change the nodes, modes, and replay lengths selected by the controller. This figure is therefore not an experiment that retrains or reruns policies at new prices, nor a universal superiority proof over all trajectories or expected costs. Unpriced disk I/O, physical RAM, GPU FLOPs, and wall-clock time must not be substituted for these numeric proxies.
 
-每个绘图函数解决不同的诊断问题；图数不能代替实验质量。正式论文应选择少数最能解释结论的主图，其余作为补充材料，保留失败案例和完整源数据。
+Each plotting function addresses a distinct diagnostic question. Figure count does not replace experimental quality. A formal paper should choose a small set of main figures that best explain its conclusions, put the rest in supplementary material, and retain failure cases and complete source data.
+
+## Additional completed stages: R01-R06 and S01-S04
+
+The original 50 types above belong to phase 1. Phase 2 adds six types through `scripts/plot_refinement.py`: all 20 representation candidates (R01), per-task validation gains and regressions (R02), fixed-method test metrics and seed variation (R03), same-checkpoint prediction/resource costs (R04), all learning-rate validation curves (R05), and seven-variable MAE (R06). See [REFINEMENT_REPRODUCTION.md](REFINEMENT_REPRODUCTION.md).
+
+Phase 3 adds four types through `scripts/plot_dataset_refinement.py`: all four candidates' MSE/MAE validation ratios for six tasks (S01), all six tasks' full/reference/persistence test metrics (S02), memory corrections relative to the same checkpoint's reference (S03), and every scheduled validation point for all 24 candidate trainings (S04). See [DATASET_REFINEMENT_REPRODUCTION.md](DATASET_REFINEMENT_REPRODUCTION.md). All four retain regressions and unselected candidates; sample standard deviations are not confidence intervals.
+
+There are 60 distinct completed figure types across the three separate stages, each saved as PNG and PDF. No single default command generates all 60. Historical source identity and artifact requirements are described in [EXPERIMENT_ARCHIVES.md](EXPERIMENT_ARCHIVES.md). These empirical diagnostics do not prove theorems or establish universal superiority.

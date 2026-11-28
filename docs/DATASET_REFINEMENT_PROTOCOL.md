@@ -1,51 +1,50 @@
-# 第三阶段预声明：逐数据集的双指标验证优化
+# Phase 3 preregistration: per-dataset validation optimization for two metrics
 
-制定时间：2026-11-29（北京时间）。这是看过第一阶段五个任务及第二阶段 ETTh2 测试成绩后的后续探索，不能称为独立确认。该协议在本阶段任何候选训练之前制定；每次比较均保留失败结果。目标是争取各数据集 MSE 与 MAE 一起改善，不保证任意数据或未来时段必然受益。
+Prepared on 2026-11-29 (Beijing time). This is follow-up exploration after viewing the phase-1 test results on five tasks and the phase-2 ETTh2 test results; it cannot be called independent confirmation. This protocol was prepared before training any candidate in this phase. Failed results are retained in every comparison. The aim is to improve MSE and MAE together on each dataset, without guaranteeing that every dataset or future period will benefit.
 
-## 1. 限定问题与来源
+## 1. Restricted question and sources
 
-只改变两个有明确作用的因素：参考预测器的正则中心，以及离线监督损失。树方向、共享编码、收缩状态更新、记忆恢复、方向读出幅度约束和在线平方误差控制器保持其已有定义。阶段二显示的负结果保留；本轮不能把参考预测的改进解释成树机制已获支持。
+Only two factors with explicit roles change: the regularization center of the reference predictor and the offline supervised loss. Tree directions, shared encoding, contractive state updates, memory recovery, directional-readout amplitude constraints, and the online squared-error controller retain their existing definitions. The negative results from phase 2 are retained. Improvements to the reference predictor in this phase must not be interpreted as evidence supporting the tree mechanism.
 
-六个数据集固定为 etth1、exchange_rate、illness、ecb_fx8、weather_clean、etth2，D=4，全部现有变量。前五个来源固定为第二阶段表示研究 candidate3，即 unit_norm/directional，而不是各数据集的测试最优机制；ETTh2 来源固定为第二阶段 Refined 验证注册表中首种子选择。已有 head 选择不因 ETTh2 测试退步切换为 shared。
+The six fixed datasets are etth1, exchange_rate, illness, ecb_fx8, weather_clean, and etth2, with D=4 and all existing variables. The source for each of the first five tasks is fixed to candidate3 of the phase-2 representation study, namely unit_norm/directional, rather than the mechanism with the best test result on each dataset. The ETTh2 source is fixed to the first-seed selection in the phase-2 Refined validation registry. The existing head selection will not be switched to shared in response to worse ETTh2 test results.
 
-各数据集继承其来源的训练配置、学习率、窗口、维数、clip、ridge、r_b/r_c 和优化预算。旧五任务为300步，ETTh2为1000步。每个数据集的四个候选使用相同预算、设备CPU、debug开启、线程1、首种子20261127，全部从头训练；来源权重仅用于预先计算验证评分的尺度，不继续训练。来源CSV及检查点、训练记录与配置必须核验并绑定哈希。
+Each dataset inherits its source training configuration, learning rate, window, dimensions, clip, ridge, r_b/r_c, and optimization budget. The five older tasks use 300 steps; ETTh2 uses 1000 steps. The four candidates for each dataset use the same budget, CPU device, debug enabled, one thread, and first seed 20261127, and are all trained from scratch. Source weights are used only to calculate the validation-score scales in advance, not to resume training. Source CSVs, checkpoints, training records, and configurations must be verified and bound by hashes.
 
-## 2. 四个候选及数学定义
+## 2. Four candidates and mathematical definitions
 
-候选固定顺序：
+The candidate order is fixed:
 
-| 编号 | base_mode | training_loss |
+| Index | base_mode | training_loss |
 |---|---|---|
 | 0 | level | mse |
 | 1 | persistence_delta | mse |
 | 2 | level | mixed_mse_mae |
 | 3 | persistence_delta | mixed_mse_mae |
 
-原参考预测拟合有界未来目标。锚定参考改为拟合“未来有界目标减当前有界观测”，然后将固定的最后值映射折回现有参考权重矩阵。在原特征归一化下，当前块加入 sqrt(L) 乘单位矩阵，其中 L 是输入历史长度。原截距与缺失目标处理保持一致。
+The original reference predictor fits the bounded future target. The anchored reference instead fits the future bounded target minus the current bounded observation, then folds the fixed last-value map into the existing reference weight matrix. Under the original feature normalization, sqrt(L) times the identity matrix is added to the current-observation block, where L is the input history length. The original intercept and missing-target handling remain the same.
 
-这等价于把 ridge 正则中心从零矩阵移至固定持久预测矩阵。它没有新增部署分支或状态，没有把无效左填充观测误当成相对差，也没有扩大线性参考函数类；改变的是学习偏好。最终仍是同一矩阵乘与 r_b 范数投影，部署存储与推理操作数不增加；训练额外操作另行披露。此处不声称输入平移等变，也不声称产生新的树结构定理。
+This is equivalent to moving the ridge regularization center from the zero matrix to a fixed persistence matrix. It adds no deployment branch or state, does not mistake invalid left-padding observations for relative differences, and does not expand the linear reference function class; it changes the learning prior. Inference still uses the same matrix multiplication and r_b norm projection, with no increase in deployment storage or inference operations. Additional training operations are disclosed separately. No input-translation equivariance or new tree-structure theorem is claimed here.
 
-令 e 表示单个有界模型尺度预测误差，混合项为 0.8 e² + 0.2 (sqrt(e² + 0.01²) − 0.01)，依原监督坐标掩码和归一化规则聚合。0.01是固定平滑参数；0.8/0.2不是两个梯度贡献的比例。原MSE损失候选保持旧数值路径，正则项保持来源设置。混合损失只用于离线训练；在线控制器继续使用原平方误差，不能改成MAE破坏正交平方分解。
+Let e denote one prediction error in bounded model units. The mixed term is 0.8 e² + 0.2 (sqrt(e² + 0.01²) − 0.01), aggregated using the original supervised coordinate mask and normalization rules. The smoothing parameter 0.01 is fixed; 0.8/0.2 is not the ratio of the two gradient contributions. MSE-loss candidates retain the old numerical path, and regularization retains the source settings. The mixed loss is used only for offline training. The online controller continues to use the original squared error; changing it to MAE would invalidate the orthogonal squared-loss decomposition.
 
-## 3. 验证选择与重复训练
+## 3. Validation selection and repeated training
 
-每个来源检查点先以冻结权重在完整验证段生成预测并独立重载验证。对未裁剪标准化真值计算验证MSE与MAE，将两个严格正且有限的数固定为该数据集的选择尺度。已有加载器可以读取完整CSV及构造划分；本阶段训练／选择不进行测试前向、不计算测试指标，也不依测试选择参数。数据字节哈希不是未访问任何测试文件字节的声明。
+Each source checkpoint first generates predictions with frozen weights over the complete validation segment and passes an independent reload check. Validation MSE and MAE are calculated against unclipped standardized true targets. These two strictly positive, finite values are fixed as the selection scales for that dataset. The existing loader may read the complete CSV and construct the splits. Training and selection in this phase do not perform test forward passes, calculate test metrics, or select parameters using test results. A data-byte hash is not a claim that no test-file bytes were accessed.
 
-每个候选的所有预定验证点均计算两个指标，选择 max(当前MSE/来源MSE, 当前MAE/来源MAE) 最小的检查点，严格同分选最早步。新score独立命名，不能把该最大比值冒称MSE。完整训练步数不能以最佳步提前结束代替。
+Both metrics are calculated at every scheduled validation point of each candidate. The checkpoint minimizing max(current MSE/source MSE, current MAE/source MAE) is selected, with exact ties resolved in favor of the earliest step. The new score has its own name; this maximum ratio must not be called MSE. Completing the full training budget cannot be replaced by stopping at the best step.
 
-四个候选完成后，以本轮候选0的两项验证指标重新作为候选选择分母。只允许两项指标都不高于候选0的候选胜出，取最大比值最小者；严格同分取最小编号。因此没有共同改善证据时保留候选0，完整列出改善、退步与Pareto前沿。Pareto前沿指不存在另一个候选在两项都不差且至少一项更好的候选集合。
+After all four candidates finish, the two validation metrics of candidate0 in this round become the denominators for candidate selection. Only candidates whose two metrics are both no higher than candidate0 may win. The one with the smallest maximum ratio is selected, with exact ties resolved by the smallest index. Thus candidate0 is retained when there is no evidence of joint improvement, and improvements, regressions, and the Pareto frontier are all listed. The Pareto frontier is the set of candidates for which no other candidate is no worse on both metrics and strictly better on at least one.
 
-选定候选后固定配置，再从头训练种子20261128和20261129。它们仍使用预先固定的来源尺度选择各自checkpoint，不能用测试或后两种子成绩重新选择候选。共六数据×（四候选＋两重复）=36次训练。
+After choosing a candidate, its configuration is fixed and seeds 20261128 and 20261129 are trained from scratch. They still use the previously fixed source scales to select their own checkpoints. Neither test results nor the results of these later two seeds may be used to reselect the candidate. The total is six datasets × (four candidates + two repeats) = 36 training runs.
 
-这个双指标规则保证的是本次首种子候选选择在验证集相对其控制不劣，不保证其它种子、测试集或未来数据双提升。训练/验证/测试之间的分布变化允许出现负结果。
+This two-metric rule guarantees only that the first-seed candidate selection in this round is no worse than its control on validation. It does not guarantee joint improvement for other seeds, test sets, or future data. Distribution changes between training, validation, and test may produce negative results.
 
-## 4. 冻结、测试与报告
+## 4. Freeze, testing, and reporting
 
-全部六数据、36次训练及候选选择完整后，冻结源码、协议、配置、选中权重与数据身份，再进行预定测试。每数据三种子、每种子固定 full_retain、base、persistence_raw，共54项。主要预测方法是full_retain；base用于检查收益归属，persistence_raw是固定规则而非三次独立训练。不同来源标签也不能冒充不同的固定基线。
+After all six datasets, 36 training runs, and candidate selections are complete, freeze the source code, protocol, configurations, selected weights, and data identities before performing the scheduled tests. For each dataset and each of three seeds, the fixed variants are full_retain, base, and persistence_raw, totaling 54 evaluations. The primary prediction method is full_retain. The base variant checks the attribution of gains; persistence_raw is a fixed rule, not three independent training runs. Different source labels must not be presented as distinct fixed baselines either.
 
-本阶段不重新搜索控制参数或重复制造成本优势；已有完整控制策略对照保留在阶段二。新参考折叠路径需核对Torch与NumPy一致、保存重载一致以及费用不漏算。
+This phase does not search controller parameters again or repeatedly attempt to create a cost advantage. The complete existing controller-policy comparisons remain in phase 2. The folded reference path must be checked for Torch/NumPy agreement, save/reload agreement, and complete cost accounting.
 
-与成熟监督基线比较时同时报告两指标及全部数据。旧五任务引用第一阶段已验证基线，明确窗口、裁剪、候选预算可能不同；ETTh2引用第二阶段对齐设置的基线。外部预训练Chronos单列。追加研发预算不是基线原论文完整复现，不把不对齐预算称为等预算排名。所有测试成绩均属于已知任务上的后续探索，需新的未使用任务或时段才能获得进一步独立确认。
+Comparisons against established supervised baselines report both metrics and every dataset. The five older tasks use the verified phase-1 baselines, explicitly noting that windows, clipping, and candidate budgets may differ. ETTh2 uses the baselines with aligned settings from phase 2. Externally pretrained Chronos is listed separately. Additional development budgets do not constitute full reproduction of the baselines' original papers, and unequal budgets must not be described as equal-budget rankings. All test results in this phase are follow-up exploration on known tasks. Further independent confirmation requires a new, unused task or period.
 
-不因负结果改测试范围、删数据集、选测试最优执行策略或无限追加候选。本轮固定候选完成后报告实际改善与未解决问题。
-
+Negative results do not justify changing the test scope, deleting datasets, selecting the best execution policy on test, or adding candidates indefinitely. Once this round's fixed candidates are complete, report the actual improvements and unresolved problems.
