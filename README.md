@@ -350,6 +350,16 @@ python scripts/run_foundation_suite.py --config configs/foundation_nonweather_su
 
 共同初始化和控制初始化的工作代理分别计费，checkpoint 磁盘加载耗时与字节量单列，磁盘 I/O 未校准为同一标量价格。对没有一致完整费用核的上游骨干，`resource_cost` 留空而不是写零；费用前沿图明确省略这些方法，精度比较仍包含其真实结果。
 
+### 7.1 CPU／GPU 训练速度对照
+
+此前用于选择执行设备的并发速度探测不是公平硬件基准。需要在正式实验全部结束后，用同一个固定 ETTh1 FullBasis 小规模配置，串行比较 CPU/CUDA 与 debug 开关，各重复三次：
+
+```bash
+python scripts/profile_training_device.py --data-root data --output results/device_profile --steps 20 --repeats 3
+```
+
+结果保存至 `results/device_profile/profile_summary.json` 和 `profile_runs.csv`，每次的配置、日志、checkpoint 与验证重载证据一并保留。主时间包含完整新进程工作流；辅助训练步间隔不等于 GPU 内核时间。当前线上记忆执行器是 NumPy CPU 实现，这项对照不能证明其 GPU 版本更慢，也不能推出普遍的能耗、内存或总体资源优势。范围、占用检查和 debug 定义见 [设备计时说明](docs/TRAINING_DEVICE_PROFILE.md)。
+
 ## 8. 数值理论诊断与 50 种图示
 
 在已完成预测的目录添加诊断文件，便于绘图关联同一个 checkpoint 和数据：
