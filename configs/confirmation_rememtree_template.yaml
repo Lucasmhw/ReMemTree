@@ -1,0 +1,52 @@
+# TEMPLATE ONLY: DO NOT LAUNCH TRAINING FROM THIS FILE.
+# Root materializes a separate final config only after the complete five-task study
+# selects ONE global mechanism under docs/REFINEMENT_PROTOCOL.md. The legacy/shared
+# values below are placeholders, not a selected result. If legacy/shared wins, reuse
+# the control as the same method and do not claim an independently trained refinement.
+name: etth2_confirmation_refined_template_v1
+template_only: true
+method_prefix: Refined/
+datasets: [etth2]
+horizons: [4]
+seeds: [20261127, 20261128, 20261129]
+models: [ReMemTree]
+training_candidates:
+  - {lr: 0.0001}
+  - {lr: 0.0003}
+  - {lr: 0.001}
+  - {lr: 0.003}
+
+defaults:
+  data_root: data
+  split: ratio
+  basis: complete
+  encoder_init: legacy  # PLACEHOLDER: replace only with the five-task global selection.
+  readout_mode: shared  # PLACEHOLDER: replace only with the same global selection.
+  zero_readout_init: true
+  lookback: 64
+  feature_dim: 16
+  state_dim: 32
+  clip: 6.0
+  r_b: 6.0
+  r_c: 2.0
+  ridge: 1.0
+  selection_metric: standardized_unclipped_mse
+  burn_in: 32
+  score_length: 16
+  batch_size: 16
+  steps: 1000
+  validate_every: 50
+  l2: 0.00001
+  device: cpu
+  debug: true
+  threads: 1
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 128
+  eta: 0.01
+  epsilon: 0.1
+  lambda_M: 0.000001
+  lambda_C: 0.00000001
+variants: [full_retain, adaptive, uniform_4, uniform_16, base, persistence_raw]
+sensitivity: {}

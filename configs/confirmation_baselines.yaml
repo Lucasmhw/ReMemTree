@@ -1,0 +1,55 @@
+# Frozen ETTh2 confirmation protocol: docs/REFINEMENT_PROTOCOL.md, section 3.
+# TRAIN ONLY until every method's selections, checkpoint registries and source identity are frozen.
+# 256 supervised future vectors per step matches 16 * 16 for our model, not equal compute,
+# context accesses, parameter count or training objective. Baselines retain MSE without L2.
+name: etth2_confirmation_official_baselines_v1
+datasets: [etth2]
+horizons: [4]
+seeds: [20261127, 20261128, 20261129]
+models: [DLinear, PatchTST, iTransformer, TSMixer, TimeMixer]
+training_candidates:
+  - {lr: 0.0001}
+  - {lr: 0.0003}
+  - {lr: 0.001}
+  - {lr: 0.003}
+
+defaults:
+  data_root: data
+  split: ratio
+  lookback: 64
+  clip: 6.0
+  selection_metric: standardized_unclipped_mse
+  batch_size: 256
+  baseline_batch_size: 256
+  steps: 1000
+  validate_every: 50
+  # Only baseline_l2 is read by the TSLib adapter; l2 belongs to our own model.
+  l2: 0.00001
+  baseline_l2: 0.0
+  device: cuda
+  debug: true
+  threads: 1
+  d_model: 64
+  d_ff: 128
+  e_layers: 2
+  n_heads: 4
+  dropout: 0.1
+  # Explicit existing TimeMixer adapter choices; no upstream architecture edits.
+  decomp_method: moving_avg
+  moving_avg: 25
+  down_sampling_method: avg
+  down_sampling_layers: 3
+  down_sampling_window: 2
+  channel_independence: 1
+  use_norm: 1
+  # Common declared resource settings; TSLib does not use this tree controller.
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 128
+  eta: 0.01
+  epsilon: 0.1
+  lambda_M: 0.000001
+  lambda_C: 0.00000001
+variants: []
+sensitivity: {}

@@ -1,0 +1,51 @@
+# Frozen legacy/shared control: docs/REFINEMENT_PROTOCOL.md, section 3.
+# TRAIN ONLY until all methods' selections, checkpoint registries and source hashes are frozen.
+# batch_size * score_length = 256 supervised target vectors per optimizer step.
+# This does not equate compute, parameter counts, context accesses or loss functions.
+name: etth2_confirmation_legacy_shared_control_v1
+method_prefix: Control/
+datasets: [etth2]
+horizons: [4]
+seeds: [20261127, 20261128, 20261129]
+models: [ReMemTree]
+training_candidates:
+  - {lr: 0.0001}
+  - {lr: 0.0003}
+  - {lr: 0.001}
+  - {lr: 0.003}
+
+defaults:
+  data_root: data
+  split: ratio
+  basis: complete
+  encoder_init: legacy
+  readout_mode: shared
+  zero_readout_init: true
+  lookback: 64
+  feature_dim: 16
+  state_dim: 32
+  clip: 6.0
+  r_b: 6.0
+  r_c: 2.0
+  ridge: 1.0
+  selection_metric: standardized_unclipped_mse
+  burn_in: 32
+  score_length: 16
+  batch_size: 16
+  steps: 1000
+  validate_every: 50
+  l2: 0.00001
+  device: cpu
+  debug: true
+  threads: 1
+  K: 6
+  W: 16
+  H: 64
+  epoch_blocks: 128
+  eta: 0.01
+  epsilon: 0.1
+  lambda_M: 0.000001
+  lambda_C: 0.00000001
+# full_retain is the predeclared primary prediction method; others are execution comparisons.
+variants: [full_retain, adaptive, uniform_4, uniform_16, base, persistence_raw]
+sensitivity: {}
