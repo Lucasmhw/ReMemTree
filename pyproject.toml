@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rememtree"
+version = "0.1.0"
+description = "Recoverable Memory Trees for Resource-Constrained Time-Series Forecasting"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "torch>=2.2,<3", "pandas>=2.1,<4", "scipy>=1.11,<2", "matplotlib>=3.8,<4", "PyYAML>=6,<7", "psutil>=5.9", "requests>=2.31", "einops>=0.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+baselines = ["reformer-pytorch==1.4.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+
