@@ -152,9 +152,13 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     cfg=dict(payload['training_config'])
     if overrides and 'basis' in overrides and overrides['basis'] != model.cfg.basis:
         raise ValueError('Override changes the trained model basis')
-    for field in ('encoder_init','readout_mode'):
+    for field in ('encoder_init','readout_mode','base_mode'):
         if overrides and field in overrides and overrides[field] != getattr(model.cfg,field):
             raise ValueError(f'Override changes the trained model mechanism: {field}')
+    provenance_defaults={'training_loss':'mse','selection_metric':'model_scale'}
+    for field in ('training_loss','selection_metric','selection_mse_normalizer','selection_mae_normalizer'):
+        if overrides and field in overrides and overrides[field] != cfg.get(field,provenance_defaults.get(field)):
+            raise ValueError(f'Override changes the recorded training/selection provenance: {field}')
     # Resource controls can be selected on validation. Changing the supervised
     # task or the split of an existing checkpoint is not a resource override.
     for field in ('dataset', 'horizon', 'lookback', 'max_channels', 'split', 'clip'):
@@ -224,7 +228,7 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         kappa=frozen.cfg.kappa,d_s=frozen.cfg.state_dim,variant=variant,
         requested_config_W=W,effective_buffer_W=effective_buffer_W,
         basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,
-        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode)
+        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,base_mode=frozen.cfg.base_mode)
     save_json(output/'config.json',cfg)
     save_json(output/'data_manifest.json',current_data)
     save_json(output/'environment.json',environment())
@@ -438,7 +442,7 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     metric.update(dataset=cfg['dataset'],model=cfg.get('model_label',variant),execution_variant=variant,
         seed=cfg['seed'],horizon=D,split=split_name,
         basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,model_family=frozen.cfg.model_name,
-        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,
+        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,base_mode=frozen.cfg.base_mode,
         model_variant=f'{frozen.cfg.model_name}/{variant}',
         config=cfg,suite_role=cfg.get('suite_role','unspecified'),n_origins=T,resource_cost=resources,node_resource_cost=sum(r['node_resource_cost'] for r in records),
         requested_config_W=W,effective_buffer_W=effective_buffer_W,

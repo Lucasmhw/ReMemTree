@@ -1,0 +1,1172 @@
+{
+  "scope": "Read-only existing phase-1 checkpoint and fixed persistence rules; train/val prefixes only. No fitting or test rows.",
+  "caveats": [
+    "Unprojected ridge is a diagnostic outside the current base bound, not a new benchmark.",
+    "Label clipping distortion is NOT a lower bound on the model prediction error.",
+    "Masked observed coordinates only; no filled missing values used as targets.",
+    "Stored checkpoint was selected on validation, so its train/val contrast is descriptive, not an unbiased generalization estimate."
+  ],
+  "records": [
+    {
+      "dataset": "etth1",
+      "checkpoint_sha256": "81bc27f69dd0a8c512553f578212370a989251a842e654ab59a535fd4cbfe4c7",
+      "source_evidence": {
+        "dataset_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+        "source_metadata_sha256": "fcc682af4dc99223f8f4ab78349f1bfe93c103f140b79297641c58403f0d4800",
+        "csv_relative_path": "data/etth1.csv",
+        "parsed_nrows": 13936,
+        "train_end": 12194,
+        "column_order": [
+          "HUFL",
+          "HULL",
+          "MUFL",
+          "MULL",
+          "LUFL",
+          "LULL",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "model_config": {
+        "p": 7,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete",
+        "encoder_init": "legacy",
+        "readout_mode": "shared"
+      },
+      "train": {
+        "n_origins": 12190,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.17732406754770685,
+            "mae": 0.29137802908244176,
+            "largest_5pct_errors_sse_fraction": 0.4925324505240352
+          },
+          "frozen_base": {
+            "mse": 0.17686605243542508,
+            "mae": 0.29012543059614965,
+            "largest_5pct_errors_sse_fraction": 0.4937903049086253
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.17686605243542508,
+            "mae": 0.29012543059614965,
+            "largest_5pct_errors_sse_fraction": 0.4937903049086253
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.5369443123946342,
+            "mae": 0.48121082730267656,
+            "largest_5pct_errors_sse_fraction": 0.513489627296258
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.5369443123946342,
+            "mae": 0.48121082730267656,
+            "largest_5pct_errors_sse_fraction": 0.5134896272962579
+          }
+        },
+        "target_clipped_fraction_observed": 0.0,
+        "target_clipping_distortion_mse": 0.0,
+        "target_clipping_distortion_mae": 0.0,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          0.00010349691929390757,
+          2.3277557488654567e-06,
+          0.00016720007824646633,
+          4.85322095328643e-05,
+          -0.00029435054517400975,
+          -0.0002583422635389197,
+          -0.0004517156622155493
+        ],
+        "base_residual_mean_by_channel": [
+          2.537385552145332e-08,
+          4.088800827411708e-08,
+          3.226713056550873e-08,
+          3.3980557491545904e-08,
+          -3.669334422670862e-10,
+          8.271810728201501e-09,
+          -1.4216496404064504e-07
+        ],
+        "base_residual_median_by_channel": [
+          0.008514958001735018,
+          -0.013984470698668035,
+          0.013334589456961754,
+          -0.012572394454753305,
+          -0.03583195897123331,
+          -0.0190705142723768,
+          0.009281017101541764
+        ],
+        "movement_std_by_channel": [
+          1.0013760551278066,
+          0.6724952346892172,
+          1.0134562243269465,
+          0.6574389746544462,
+          0.7852088371082713,
+          0.4103623385125085,
+          0.24358809848424082
+        ],
+        "level_std_by_channel": [
+          1.000147307486757,
+          1.0001634699273259,
+          1.0001213667726023,
+          1.0001603959074221,
+          1.0000277332614653,
+          1.0000610484571317,
+          0.9998441789167362
+        ]
+      },
+      "val": {
+        "n_origins": 1738,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.2251247847698499,
+            "mae": 0.3194713410762093,
+            "largest_5pct_errors_sse_fraction": 0.5207747709389539
+          },
+          "frozen_base": {
+            "mse": 0.22725679337417637,
+            "mae": 0.32221519109818847,
+            "largest_5pct_errors_sse_fraction": 0.5158799013115946
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.22725679337417637,
+            "mae": 0.32221519109818847,
+            "largest_5pct_errors_sse_fraction": 0.5158799013115946
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.7372825990867855,
+            "mae": 0.5164746291445403,
+            "largest_5pct_errors_sse_fraction": 0.6091453469848107
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.7372825990867855,
+            "mae": 0.5164746291445403,
+            "largest_5pct_errors_sse_fraction": 0.6091453469848107
+          }
+        },
+        "target_clipped_fraction_observed": 0.0,
+        "target_clipping_distortion_mse": 0.0,
+        "target_clipping_distortion_mae": 0.0,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          0.2579563617605155,
+          0.5660404678360396,
+          0.16236544448611825,
+          0.46389020489049215,
+          0.45913968201101674,
+          0.32273286459013134,
+          -1.5039535673806739
+        ],
+        "base_residual_mean_by_channel": [
+          0.07352511320187559,
+          0.10943116007898789,
+          0.02472270978893301,
+          0.07701186331782085,
+          0.11003431941144463,
+          0.05691959612612307,
+          -0.03619750696169172
+        ],
+        "base_residual_median_by_channel": [
+          0.09340974813190428,
+          0.1253799544600666,
+          0.04905893225057323,
+          0.0790815731037032,
+          0.07735105107218426,
+          0.03749121574989167,
+          -0.027601255912650946
+        ],
+        "movement_std_by_channel": [
+          1.3199471976914352,
+          0.6442534880904612,
+          1.3090795443522902,
+          0.6062518930644978,
+          0.8596069480482851,
+          0.40918365071541624,
+          0.12645725694679424
+        ],
+        "level_std_by_channel": [
+          1.1102172603494627,
+          0.5481623980890328,
+          1.1125251955254962,
+          0.5008109773005703,
+          0.7657720203477456,
+          0.4361774515266413,
+          0.29043494794327246
+        ]
+      }
+    },
+    {
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "52d4bca13a66a976961436d72591b2a31dcd8b5a336faf18f9b8c716028d25ad",
+      "source_evidence": {
+        "dataset_sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+        "source_metadata_sha256": "69503f0891f90c9e04a700596afc31aa559c57151ee71681628e2b575f1344dc",
+        "csv_relative_path": "data/exchange_rate.csv",
+        "parsed_nrows": 6070,
+        "train_end": 5311,
+        "column_order": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "model_config": {
+        "p": 8,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete",
+        "encoder_init": "legacy",
+        "readout_mode": "shared"
+      },
+      "train": {
+        "n_origins": 5307,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.014456972729886651,
+            "mae": 0.08097772567358749,
+            "largest_5pct_errors_sse_fraction": 0.4995732623777118
+          },
+          "frozen_base": {
+            "mse": 0.014382457846267158,
+            "mae": 0.08053429833091205,
+            "largest_5pct_errors_sse_fraction": 0.5032297983779064
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.014382457846267158,
+            "mae": 0.08053429833091205,
+            "largest_5pct_errors_sse_fraction": 0.5032297983779064
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.009766467488245976,
+            "mae": 0.06246422030542019,
+            "largest_5pct_errors_sse_fraction": 0.5436900473343421
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.009766467488245976,
+            "mae": 0.06246422030542019,
+            "largest_5pct_errors_sse_fraction": 0.5436900473343421
+          }
+        },
+        "target_clipped_fraction_observed": 0.0,
+        "target_clipping_distortion_mse": 0.0,
+        "target_clipping_distortion_mae": 0.0,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          -0.00045369163597765454,
+          0.0002239057588302375,
+          -0.0005526401627020897,
+          0.0008234470095448531,
+          -0.0021495306843480194,
+          0.0013555528028416537,
+          0.0013797197627165348,
+          7.51342392005134e-05
+        ],
+        "base_residual_mean_by_channel": [
+          2.1255311431315978e-07,
+          -9.843520232481897e-07,
+          5.735946320209946e-07,
+          5.51313886077826e-07,
+          -1.9896125452182232e-07,
+          7.277286632224701e-07,
+          8.241648798850899e-07,
+          1.3137650022296974e-07
+        ],
+        "base_residual_median_by_channel": [
+          0.0061076395249705095,
+          0.0013191325433006273,
+          -0.0003436522046870172,
+          -0.005380180493945064,
+          -0.00047752088313468555,
+          -0.01117891721283204,
+          0.005584411960789182,
+          0.007449126214506219
+        ],
+        "movement_std_by_channel": [
+          0.10196591851014364,
+          0.12687095986469074,
+          0.08260891050430713,
+          0.10580622963313942,
+          0.06654124170182234,
+          0.11672887879915032,
+          0.0804633979458773,
+          0.09523412442869192
+        ],
+        "level_std_by_channel": [
+          1.0002400550576707,
+          1.0003416970853403,
+          1.0001740842812925,
+          0.9999245590197948,
+          0.9973058088207879,
+          0.9991555743165461,
+          0.9991125645958562,
+          1.0003728996870418
+        ]
+      },
+      "val": {
+        "n_origins": 755,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.02823115638586967,
+            "mae": 0.11012934355170924,
+            "largest_5pct_errors_sse_fraction": 0.54789097116197
+          },
+          "frozen_base": {
+            "mse": 0.02835055527924044,
+            "mae": 0.1106843505220784,
+            "largest_5pct_errors_sse_fraction": 0.5459897080645185
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.02835055527924044,
+            "mae": 0.1106843505220784,
+            "largest_5pct_errors_sse_fraction": 0.5459897080645185
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.012141136352202165,
+            "mae": 0.07666006803983144,
+            "largest_5pct_errors_sse_fraction": 0.4501045287651404
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.012141136352202165,
+            "mae": 0.07666006803983144,
+            "largest_5pct_errors_sse_fraction": 0.45010452876514034
+          }
+        },
+        "target_clipped_fraction_observed": 0.0,
+        "target_clipping_distortion_mse": 0.0,
+        "target_clipping_distortion_mae": 0.0,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          2.7832064160300134,
+          -0.5091413117842981,
+          2.06178771299173,
+          3.0494426118353117,
+          0.6666225269999739,
+          3.150464114614248,
+          2.834089188564682,
+          1.8580152191291908
+        ],
+        "base_residual_mean_by_channel": [
+          0.07159295245825893,
+          -0.0016388358149242589,
+          0.02548999312725689,
+          0.07613453470239974,
+          -0.009792292884536272,
+          0.0010810127595517536,
+          -0.011416270216333296,
+          -0.005102806436612699
+        ],
+        "base_residual_median_by_channel": [
+          0.07728395649899689,
+          0.00790748302415023,
+          0.029748272425472733,
+          0.08679831848064712,
+          -0.016056909797118823,
+          0.009670407057511543,
+          0.0016280001785911047,
+          0.013052613718550266
+        ],
+        "movement_std_by_channel": [
+          0.13636285232752784,
+          0.0828075894246822,
+          0.08880598025365434,
+          0.1635638910081758,
+          0.013284494377185934,
+          0.10486507273258948,
+          0.10337249108470378,
+          0.12150959631652385
+        ],
+        "level_std_by_channel": [
+          0.5331401258333733,
+          0.2076528501915491,
+          0.2498761672217426,
+          0.7584177228292139,
+          0.14656907022689908,
+          0.42164459225192685,
+          0.475568019697405,
+          0.4193219453001649
+        ]
+      }
+    },
+    {
+      "dataset": "illness",
+      "checkpoint_sha256": "ea9e5a9ca6cb8ee8771c457d7fd589d2f9b48dffa498d222e5de3a364273f55d",
+      "source_evidence": {
+        "dataset_sha256": "93601f64d2566dc796ca4305adad8b8560c2db1a1ff04543c3bd813a7263570a",
+        "source_metadata_sha256": "14d9ef3787104dd2578c3adbbb6100d3c2342bd3b9d0325ba9d43a18c806af87",
+        "csv_relative_path": "data/illness.csv",
+        "parsed_nrows": 772,
+        "train_end": 676,
+        "column_order": [
+          "% WEIGHTED ILI",
+          "%UNWEIGHTED ILI",
+          "AGE 0-4",
+          "AGE 5-24",
+          "ILITOTAL",
+          "NUM. OF PROVIDERS",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "model_config": {
+        "p": 7,
+        "lookback": 32,
+        "feature_dim": 8,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 3.0,
+        "r_b": 3.0,
+        "r_c": 1.0,
+        "basis": "complete",
+        "encoder_init": "legacy",
+        "readout_mode": "shared"
+      },
+      "train": {
+        "n_origins": 672,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.18023376562720486,
+            "mae": 0.23015670269545088,
+            "largest_5pct_errors_sse_fraction": 0.7234240590037411
+          },
+          "frozen_base": {
+            "mse": 0.1798521101622478,
+            "mae": 0.23127768458773046,
+            "largest_5pct_errors_sse_fraction": 0.7193680127350304
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.1798521101622478,
+            "mae": 0.23127768458773046,
+            "largest_5pct_errors_sse_fraction": 0.7193680127350304
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.4661452194647617,
+            "mae": 0.39265644057347404,
+            "largest_5pct_errors_sse_fraction": 0.6351974156583374
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.40183346415820376,
+            "mae": 0.3805169619655257,
+            "largest_5pct_errors_sse_fraction": 0.5885303817209511
+          }
+        },
+        "target_clipped_fraction_observed": 0.012755102040816327,
+        "target_clipping_distortion_mse": 0.036933551168557836,
+        "target_clipping_distortion_mae": 0.015232811732780332,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          0.0019275049997179174,
+          0.002683514520777784,
+          0.005628575779701502,
+          0.003989530445200768,
+          0.004736661772207234,
+          0.006198487134962875,
+          0.007879966799466146
+        ],
+        "base_residual_mean_by_channel": [
+          0.020099411433968643,
+          0.019942978251075872,
+          0.012557531585383693,
+          0.031675731632491926,
+          0.022365104612142424,
+          6.077906934448342e-06,
+          5.9890255972920385e-06
+        ],
+        "base_residual_median_by_channel": [
+          -0.04906291668802357,
+          -0.05802571310926363,
+          -0.028941530443769917,
+          -0.04357035690733421,
+          -0.037148079729993504,
+          -0.005854571068616407,
+          0.007871680977090179
+        ],
+        "movement_std_by_channel": [
+          0.807622674214997,
+          0.8300214196921962,
+          0.6071090690148668,
+          0.8227825460392797,
+          0.7211245425148971,
+          0.45328374865288484,
+          0.38807332616784374
+        ],
+        "level_std_by_channel": [
+          1.0026399107193416,
+          1.002360029970954,
+          1.0002972174161886,
+          1.0016286392552838,
+          1.0010782916284724,
+          0.999708171293281,
+          0.9977194898412725
+        ]
+      },
+      "val": {
+        "n_origins": 92,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.14146134378748793,
+            "mae": 0.27139704646125185,
+            "largest_5pct_errors_sse_fraction": 0.517382719636544
+          },
+          "frozen_base": {
+            "mse": 0.14184651135030538,
+            "mae": 0.27285976124223427,
+            "largest_5pct_errors_sse_fraction": 0.5127707633424926
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.14184651135030538,
+            "mae": 0.27285976124223427,
+            "largest_5pct_errors_sse_fraction": 0.5127707633424926
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814,
+            "largest_5pct_errors_sse_fraction": 0.3810603465342969
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.3199812178175321,
+            "mae": 0.4180731438235226,
+            "largest_5pct_errors_sse_fraction": 0.3613923452168277
+          }
+        },
+        "target_clipped_fraction_observed": 0.012422360248447204,
+        "target_clipping_distortion_mse": 0.0031829848018675648,
+        "target_clipping_distortion_mae": 0.005365261677858673,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          0.14290027684962253,
+          0.21194412336659318,
+          0.6231794139693533,
+          0.4869951913626743,
+          0.652193683311206,
+          0.9429121023751089,
+          1.1247117842272243
+        ],
+        "base_residual_mean_by_channel": [
+          -0.03393258174309968,
+          -0.028703690686994698,
+          -0.05570242645095086,
+          0.03567545849537791,
+          0.052910923468759696,
+          -0.0054053552962624795,
+          0.039242987913544566
+        ],
+        "base_residual_median_by_channel": [
+          -0.1846688708610433,
+          -0.15705611145488033,
+          -0.12182391824854953,
+          -0.14265907582826848,
+          -0.09245187759451612,
+          -0.09703140272127814,
+          -0.03904442676401598
+        ],
+        "movement_std_by_channel": [
+          0.582468261641727,
+          0.58977288095422,
+          0.5382436055088868,
+          0.7545552293981712,
+          0.6960363148223513,
+          0.39785789580101616,
+          0.39750933631690377
+        ],
+        "level_std_by_channel": [
+          0.8419452398023927,
+          0.8323854978336024,
+          0.8446315912648719,
+          0.9397346880792695,
+          0.9882622263079144,
+          0.516459663917208,
+          0.45811839780394353
+        ]
+      }
+    },
+    {
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "c7a775169cc7c7b2e9f1159de03d907047796886f6316d6bb6950d0e2c51476c",
+      "source_evidence": {
+        "dataset_sha256": "e725dd2a0d520e370a43687a7f5b7e3e2f46014c9dac00e015441f64e9fc91a6",
+        "source_metadata_sha256": "22882a8177107035d13cfb9a9dce97aad7d0febebbfe6d8877e8c4522c14d784",
+        "csv_relative_path": "data/ecb_fx8.csv",
+        "parsed_nrows": 5509,
+        "train_end": 4820,
+        "column_order": [
+          "USD",
+          "JPY",
+          "GBP",
+          "CHF",
+          "CAD",
+          "AUD",
+          "SEK",
+          "NOK"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "model_config": {
+        "p": 8,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 64,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete",
+        "encoder_init": "legacy",
+        "readout_mode": "shared"
+      },
+      "train": {
+        "n_origins": 4816,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.02027024040368934,
+            "mae": 0.10294018991472177,
+            "largest_5pct_errors_sse_fraction": 0.4310777721816525
+          },
+          "frozen_base": {
+            "mse": 0.020076451396658982,
+            "mae": 0.1020879149977606,
+            "largest_5pct_errors_sse_fraction": 0.4350567574378614
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.020076451396658982,
+            "mae": 0.1020879149977606,
+            "largest_5pct_errors_sse_fraction": 0.4350567574378614
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.014946042471897913,
+            "mae": 0.0844545347127388,
+            "largest_5pct_errors_sse_fraction": 0.47549880839888936
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.014946042471897913,
+            "mae": 0.08445453471273881,
+            "largest_5pct_errors_sse_fraction": 0.47549880839888936
+          }
+        },
+        "target_clipped_fraction_observed": 0.0,
+        "target_clipping_distortion_mse": 0.0,
+        "target_clipping_distortion_mae": 0.0,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          0.0009088958228144257,
+          0.0010648792747569064,
+          0.001117592581930716,
+          -0.0009721250331416396,
+          -0.000272926207646749,
+          2.2563687818489865e-05,
+          0.0010748180342602656,
+          0.00017446813456339566
+        ],
+        "base_residual_mean_by_channel": [
+          -1.0877487361115233e-07,
+          3.7569546288186094e-07,
+          8.089229345276043e-07,
+          -8.239195607386648e-07,
+          9.907383708815028e-08,
+          -2.912640324356278e-07,
+          8.623424832364524e-07,
+          1.060789090896847e-06
+        ],
+        "base_residual_median_by_channel": [
+          -0.0006808182170361388,
+          0.009134100230696107,
+          -0.001620771232616225,
+          0.0015399249048064778,
+          -0.0073644061897925675,
+          -0.008611988492762929,
+          -0.004650569218182937,
+          -0.01180122357568969
+        ],
+        "movement_std_by_channel": [
+          0.08909502439025138,
+          0.11034586184358788,
+          0.0836091577272237,
+          0.057508255142715736,
+          0.18338691814479033,
+          0.13352712147492046,
+          0.14779274628873162,
+          0.12582536562610566
+        ],
+        "level_std_by_channel": [
+          0.9999155486219867,
+          0.9997249105037739,
+          0.9996623394270212,
+          0.9998458823896892,
+          1.0003530674205126,
+          1.0004095319568485,
+          0.9997171500225274,
+          1.0003932409498946
+        ]
+      },
+      "val": {
+        "n_origins": 685,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.0297689753653582,
+            "mae": 0.10601404180269221,
+            "largest_5pct_errors_sse_fraction": 0.6362108222920635
+          },
+          "frozen_base": {
+            "mse": 0.030116476549245673,
+            "mae": 0.10559519400566839,
+            "largest_5pct_errors_sse_fraction": 0.6391448370781012
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.030116476549245673,
+            "mae": 0.10559519400566839,
+            "largest_5pct_errors_sse_fraction": 0.6391448370781012
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.013248728380897766,
+            "mae": 0.07113637826841288,
+            "largest_5pct_errors_sse_fraction": 0.6010967544198627
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.012988752495946112,
+            "mae": 0.0709578231679126,
+            "largest_5pct_errors_sse_fraction": 0.5931125215759347
+          }
+        },
+        "target_clipped_fraction_observed": 0.0005474452554744526,
+        "target_clipping_distortion_mse": 6.760464703461654e-05,
+        "target_clipping_distortion_mae": 0.00017855510050027276,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          -0.40615186859409164,
+          -0.23719044376984189,
+          1.2347712501779253,
+          -1.4637878091160221,
+          0.4788878717841992,
+          0.2801338896635714,
+          2.155329540628871,
+          3.1288868573855186
+        ],
+        "base_residual_mean_by_channel": [
+          0.01706729812595305,
+          0.03538998786441912,
+          -0.025153633563434214,
+          -0.0262438872408696,
+          -0.004484090072484684,
+          0.07460194083983503,
+          0.0013537122500378682,
+          0.1027590252685011
+        ],
+        "base_residual_median_by_channel": [
+          0.025368024399205713,
+          0.042942771237923505,
+          -0.04622392990330115,
+          -0.012484664075742113,
+          -0.017215501929825905,
+          0.07905779393791124,
+          -0.012503554301091846,
+          0.04811176424123076
+        ],
+        "movement_std_by_channel": [
+          0.054909349899234954,
+          0.06082677413446292,
+          0.08379016467457087,
+          0.025839255681657125,
+          0.11622680898472061,
+          0.10141323443451797,
+          0.1299032664537967,
+          0.22550296316148863
+        ],
+        "level_std_by_channel": [
+          0.24858102356135497,
+          0.25611798554162035,
+          0.2234122626166273,
+          0.12615504855947995,
+          0.3672525287822991,
+          0.30117768511393705,
+          0.4559931792436823,
+          0.799136090419945
+        ]
+      }
+    },
+    {
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "4f984b77d62c22647047ecf893ba335db205a2d9c7f12919eff0156f5d742a7d",
+      "source_evidence": {
+        "dataset_sha256": "76d3d74b2ab2c213681b078182d8699cb5cb0dc44ddf13760496dc86bc4f9731",
+        "source_metadata_sha256": "db127964be23eed258ec674ca7906f41021d4940c73512d46eb653722e663106",
+        "csv_relative_path": "data/weather_clean.csv",
+        "parsed_nrows": 42156,
+        "train_end": 36887,
+        "column_order": [
+          "p (mbar)",
+          "T (degC)",
+          "Tpot (K)",
+          "Tdew (degC)",
+          "rh (%)",
+          "VPmax (mbar)",
+          "VPact (mbar)",
+          "VPdef (mbar)",
+          "sh (g/kg)",
+          "H2OC (mmol/mol)",
+          "rho (g/m**3)",
+          "wv (m/s)",
+          "max. wv (m/s)",
+          "wd (deg)",
+          "rain (mm)",
+          "raining (s)",
+          "SWDR (W/m�)",
+          "PAR (�mol/m�/s)",
+          "max. PAR (�mol/m�/s)",
+          "Tlog (degC)",
+          "OT"
+        ],
+        "read_policy": "Hash complete CSV bytes for identity; parse only train/validation prefix via nrows."
+      },
+      "model_config": {
+        "p": 21,
+        "lookback": 64,
+        "feature_dim": 16,
+        "state_dim": 32,
+        "kappa": 0.5,
+        "alpha_min": 0.05,
+        "alpha_max": 0.5,
+        "v_max": 1.0,
+        "r_y": 6.0,
+        "r_b": 6.0,
+        "r_c": 2.0,
+        "basis": "complete",
+        "encoder_init": "legacy",
+        "readout_mode": "shared"
+      },
+      "train": {
+        "n_origins": 36883,
+        "missing_target_cells": 81,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.14867074047386025,
+            "mae": 0.15312656509158515,
+            "largest_5pct_errors_sse_fraction": 0.8580756154913706
+          },
+          "frozen_base": {
+            "mse": 0.14852485364409213,
+            "mae": 0.15184822950006624,
+            "largest_5pct_errors_sse_fraction": 0.8594129971739457
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.14852485364409213,
+            "mae": 0.15184822950006624,
+            "largest_5pct_errors_sse_fraction": 0.8594129971739457
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.22608709092462462,
+            "mae": 0.15777224752670554,
+            "largest_5pct_errors_sse_fraction": 0.8990131490149523
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.1950718967694985,
+            "mae": 0.1568726242809365,
+            "largest_5pct_errors_sse_fraction": 0.8829678762589577
+          }
+        },
+        "target_clipped_fraction_observed": 0.0001614023670625544,
+        "target_clipping_distortion_mse": 0.023691392502030038,
+        "target_clipping_distortion_mae": 0.001048256498623283,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          -0.000227377108948252,
+          0.0001593199427310986,
+          0.00017523841213940448,
+          0.00011654582697632186,
+          -0.0001049228748364724,
+          0.00012419688524575523,
+          0.00010766810046321462,
+          9.047656958520712e-05,
+          0.00010954866594673115,
+          0.00010969101289063538,
+          -0.00021095893899808306,
+          9.2766980500876e-05,
+          0.00010071668940863083,
+          -4.07354924572364e-05,
+          1.0140771786274754e-05,
+          2.3973149556022872e-05,
+          7.296225816821507e-05,
+          7.369170417007928e-05,
+          7.349681299350959e-05,
+          0.00015288537218748706,
+          -1.9356471214929532e-05
+        ],
+        "base_residual_mean_by_channel": [
+          6.345452019998842e-09,
+          8.66858957898973e-09,
+          7.566392821835868e-09,
+          5.304591437663833e-10,
+          1.230968375408893e-08,
+          2.106985021867562e-09,
+          9.329110900631684e-09,
+          6.183552622162041e-06,
+          8.5956053435794e-09,
+          8.28321252945881e-09,
+          -8.275394331586745e-09,
+          9.496310561866707e-05,
+          0.00011510148572429944,
+          -1.0697674156996165e-08,
+          0.021778709227905726,
+          2.7633252741358564e-08,
+          2.2393586762324146e-08,
+          1.850904927222239e-08,
+          1.0428796634346617e-08,
+          1.1520076782410047e-08,
+          -1.5817329904075423e-05
+        ],
+        "base_residual_median_by_channel": [
+          3.592331560697826e-05,
+          -0.00013376381296792417,
+          0.00011498975512447274,
+          0.0017585513191714086,
+          0.00172912954955029,
+          0.0009231689453061687,
+          -0.00015151419054171278,
+          0.0020757773255797307,
+          -0.00011462749951796081,
+          -0.000138299517332241,
+          -0.0004045134340412426,
+          -0.041585114064124004,
+          -0.03495170089051702,
+          0.020232567302358923,
+          -0.019160854210459835,
+          -0.05504429382868775,
+          -0.01121628803738453,
+          -0.012148009554146855,
+          -0.01938444160735353,
+          -0.00034551446203390235,
+          -0.006147394015936114
+        ],
+        "movement_std_by_channel": [
+          0.03881309954452313,
+          0.10575745542598469,
+          0.10431069148488341,
+          0.0838002813076959,
+          0.2138116438955471,
+          0.12052433958826848,
+          0.09130921562304786,
+          0.18936033543221953,
+          0.0910782923189179,
+          0.0909409929084419,
+          0.09286853222837406,
+          0.5634069716114535,
+          0.5369946193074123,
+          0.9729960749052565,
+          1.272525883327118,
+          0.8721094788616215,
+          0.42363960585539295,
+          0.415729717628219,
+          0.42650665448202346,
+          0.10735752443551,
+          0.330562248690419
+        ],
+        "level_std_by_channel": [
+          0.9998158175648695,
+          0.9999371641278454,
+          0.9999126093351905,
+          0.999991580247232,
+          1.000003421819937,
+          0.9999830987409961,
+          1.0000007682923462,
+          1.0000164780363168,
+          0.9999988865465065,
+          0.9999987418227421,
+          0.9998489956374834,
+          1.0000130006624126,
+          1.0000067365402836,
+          1.0000458799107905,
+          1.0000537499189328,
+          1.0000515742692713,
+          1.0000296791314247,
+          1.0000291858923025,
+          1.0000293825516169,
+          0.9999464421841434,
+          1.0000524309686056
+        ]
+      },
+      "val": {
+        "n_origins": 5265,
+        "missing_target_cells": 0,
+        "scores": {
+          "frozen_full": {
+            "mse": 0.21157145348967177,
+            "mae": 0.15458430122501482,
+            "largest_5pct_errors_sse_fraction": 0.9054574465530725
+          },
+          "frozen_base": {
+            "mse": 0.21170222749151266,
+            "mae": 0.15404556749685314,
+            "largest_5pct_errors_sse_fraction": 0.9057720262386174
+          },
+          "unprojected_existing_ridge_diagnostic": {
+            "mse": 0.21170222749151266,
+            "mae": 0.15404556749685314,
+            "largest_5pct_errors_sse_fraction": 0.9057720262386174
+          },
+          "raw_persistence_fixed_rule": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565,
+            "largest_5pct_errors_sse_fraction": 0.9250230925831825
+          },
+          "bounded_persistence_fixed_rule": {
+            "mse": 0.22516321757764016,
+            "mae": 0.14634213115469066,
+            "largest_5pct_errors_sse_fraction": 0.9146577676982373
+          }
+        },
+        "target_clipped_fraction_observed": 0.0004250893139782029,
+        "target_clipping_distortion_mse": 0.07390657479477533,
+        "target_clipping_distortion_mae": 0.002757527875703763,
+        "reference_radial_projection_active_fraction": 0.0,
+        "target_standardized_mean_by_channel": [
+          -0.4355431836633704,
+          0.07432808725652981,
+          0.11083443517607332,
+          0.4731348054874852,
+          0.6437842805000981,
+          -0.025999763054725355,
+          0.343743456959443,
+          -0.2917632479020936,
+          0.3484289475928034,
+          0.3498381284781987,
+          -0.21617142210439663,
+          -0.15152537605442976,
+          -0.21335398771271588,
+          -0.11891298788423078,
+          0.15709029507436229,
+          0.24349180723301173,
+          -0.21737342077933627,
+          -0.2197446900209146,
+          -0.23493043036694053,
+          0.07677153237192255,
+          0.054403888138216824
+        ],
+        "base_residual_mean_by_channel": [
+          -0.005424392215787153,
+          0.0010815422608371323,
+          0.0014825548094286704,
+          0.0076266044033173885,
+          0.03227156370041273,
+          -0.004031568420789249,
+          0.0038696951082203596,
+          -0.008430464900068746,
+          0.00535871122725011,
+          0.005806485794392217,
+          -0.002318299108563927,
+          -0.009226878375883573,
+          -0.025316870024862076,
+          -0.04513935640629338,
+          0.08129627975874305,
+          -0.0008087257548934256,
+          -0.021193370571243084,
+          -0.03375669608360993,
+          -0.05080021095077481,
+          0.006813300392788789,
+          0.00767235884638419
+        ],
+        "base_residual_median_by_channel": [
+          -0.006430976988544335,
+          0.0020306270040498786,
+          0.001723986569661884,
+          0.012253013622253284,
+          0.04813362784408315,
+          -0.0032470604542682024,
+          0.007981652222989383,
+          -0.011266738118155262,
+          0.009274571256454811,
+          0.009483600845842544,
+          -0.001578982757419467,
+          -0.046358187385752314,
+          -0.06380400851537604,
+          -0.014688108290129148,
+          -0.04373838302943926,
+          -0.12732791855615944,
+          -0.007040422779032718,
+          -0.019692895053405025,
+          -0.044321934539010566,
+          -0.005385994822496021,
+          -0.008593889799649923
+        ],
+        "movement_std_by_channel": [
+          0.03058342580611124,
+          0.09933686082903895,
+          0.09780612237395461,
+          0.07628640564758209,
+          0.21018636219035242,
+          0.11402999796082605,
+          0.08930146645016272,
+          0.1702047177679162,
+          0.0893854834920761,
+          0.08931352461637597,
+          0.08589555411393768,
+          0.4877030726009585,
+          0.4578255174848045,
+          0.8552751651944838,
+          1.6297233735886858,
+          1.0129801866249877,
+          0.2891511333966957,
+          0.2793965219949445,
+          0.3021735078719481,
+          0.10723981085045282,
+          0.3340265595810774
+        ],
+        "level_std_by_channel": [
+          1.0408434048402493,
+          0.7101646186853945,
+          0.6961826765090746,
+          0.4784319118804519,
+          1.0186827010091952,
+          0.7899721952599874,
+          0.5588568631929318,
+          0.8994200852922888,
+          0.5585973327622873,
+          0.5582951152068065,
+          0.6677143420207082,
+          0.8955950849236165,
+          0.8558074581051126,
+          0.936232805544752,
+          1.7185059701260852,
+          1.4537699159469855,
+          0.7294708576308438,
+          0.7256328128583358,
+          0.6873984639051306,
+          0.8035403991179514,
+          1.134916521914187
+        ]
+      }
+    }
+  ]
+}

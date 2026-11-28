@@ -44,14 +44,70 @@ def fit_ridge(x, y, regularization, label_mask=None):
     return np.linalg.solve(gram,design.T@y).T
 
 
-def remem_supervised_loss(prediction, target, label_mask=None):
+def fit_reference(x, y, regularization, label_mask=None, *, base_mode='level', lookback=32):
+    """Ridge around zero or the fixed causal persistence matrix.
+
+    x stores [current, previous, ...] bounded values divided by sqrt(lookback).
+    For persistence_delta, fit future-current on EXACTLY the same causal x,
+    then fold sqrt(lookback)*I into its current-value columns. Intercept and
+    deviation weights are regularized; the fixed persistence prior is not.
+    Target missingness is always the mask at origin+horizon. A causally filled
+    current input is a legal input anchor, never substituted as a target.
+    """
+    if base_mode=='level':
+        return fit_ridge(x,y,regularization,label_mask)
+    if base_mode!='persistence_delta':
+        raise ValueError('Unknown base_mode')
+    if isinstance(lookback,bool) or not isinstance(lookback,int) or lookback<1:
+        raise ValueError('lookback must be a positive integer')
+    if x.ndim!=2 or y.ndim!=2 or len(x)!=len(y) or x.shape[1]!=lookback*y.shape[1]:
+        raise ValueError('Reference data must have [time,p*lookback] inputs and [time,p] targets')
+    p=y.shape[1]
+    persistence_scale=math.sqrt(lookback)
+    current=x[:,:p]*persistence_scale
+    weight=fit_ridge(x,y-current,regularization,label_mask)
+    rows=np.arange(p)
+    weight[rows,rows]+=persistence_scale
+    return weight
+
+
+def validation_minimax_score(mse,mae,normalizers):
+    """Two fixed source-validation denominators; no candidate/test fitting."""
+    values=(mse,mae,normalizers['mse'],normalizers['mae'])
+    if (any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in values)
+            or mse<0 or mae<0 or normalizers['mse']<=0 or normalizers['mae']<=0):
+        raise ValueError('Minimax requires finite nonnegative errors and strictly positive finite normalizers')
+    result=max(mse/normalizers['mse'],mae/normalizers['mae'])
+    if not math.isfinite(result):raise ValueError('Nonfinite normalized validation score')
+    return result
+
+
+def remem_supervised_loss(prediction, target, label_mask=None, training_loss='mse'):
     """Return (sum-per-vector objective, per-vector coordinate-average MSE).
 
     For p outputs and n observed targets in a vector, its contribution is
     (p/n) * observed SSE. Average only vectors with n > 0. An all-missing
     batch contributes differentiable zero; the caller's L2 remains separate.
-    All-observed calls execute exactly the historical two reductions.
+    Default all-observed calls execute the historical two reductions exactly.
+    mixed_mse_mae uses 0.8*e^2 + 0.2*(sqrt(e^2+0.01^2)-0.01), in bounded
+    model units, with the SAME vector/mask normalization. These coefficients
+    are loss weights, not gradient-contribution fractions. The returned MSE
+    remains actual squared error, never the mixed objective divided by p.
     """
+    if training_loss not in {'mse','mixed_mse_mae'}:
+        raise ValueError('training_loss must be mse or mixed_mse_mae')
+    if training_loss=='mixed_mse_mae':
+        supervised,mse=remem_supervised_loss(prediction,target,label_mask,'mse')
+        error=prediction-target
+        if label_mask is not None and not bool(label_mask.all()):
+            counts=label_mask.sum(-1);nonempty=counts>0
+            if not bool(nonempty.any()):return supervised,mse
+            error=torch.where(label_mask,error,torch.zeros_like(prediction))
+            smooth=torch.where(label_mask,torch.sqrt(error.square()+.01**2)-.01,torch.zeros_like(prediction))
+            smooth_vector=(smooth.sum(-1)[nonempty]*(prediction.shape[-1]/counts[nonempty])).mean()
+        else:
+            smooth_vector=(torch.sqrt(error.square()+.01**2)-.01).sum(-1).mean()
+        return .8*supervised+.2*smooth_vector,mse
     if prediction.shape!=target.shape:
         raise ValueError('Prediction and target shapes differ')
     if label_mask is not None:
@@ -119,6 +175,21 @@ def train(config, output):
     if (output/'checkpoint.pt').exists():
         raise FileExistsError(f'Refusing to overwrite trained checkpoint: {output}')
     save_json(output/'config.json',config)
+    training_loss=config.get('training_loss','mse')
+    if training_loss not in {'mse','mixed_mse_mae'}:
+        raise ValueError('training_loss must be mse or mixed_mse_mae')
+    selection_metric=config.get('selection_metric','model_scale')
+    if selection_metric not in {'model_scale','standardized_unclipped_mse','validation_minimax_mse_mae'}:
+        raise ValueError('Unknown validation selection_metric')
+    minimax=selection_metric=='validation_minimax_mse_mae'
+    normalizers=None
+    if minimax:
+        try:
+            normalizers={'mse':config['selection_mse_normalizer'],'mae':config['selection_mae_normalizer']}
+        except KeyError as error:
+            raise ValueError('Minimax requires both fixed selection normalizers') from error
+        validation_minimax_score(0.,0.,normalizers)
+        normalizers={key:float(value) for key,value in normalizers.items()}
     rngs=seed_everything(config['seed'],config.get('debug',True),config.get('threads',1))
     segments,scaler,data_info=load_dataset(config['dataset'],config.get('data_root','data'),
         config.get('lookback',32),config['horizon'],config.get('clip',3.0),config.get('max_channels'),
@@ -132,7 +203,7 @@ def train(config, output):
         alpha_max=config.get('alpha_max',.5),v_max=config.get('v_max',1.0),
         r_y=config.get('clip',3.0),r_b=config.get('r_b',3.0),r_c=config.get('r_c',6.0),
         basis=config.get('basis','contrast'),encoder_init=config.get('encoder_init','legacy'),
-        readout_mode=config.get('readout_mode','shared'))
+        readout_mode=config.get('readout_mode','shared'),base_mode=config.get('base_mode','level'))
     device=config.get('device','cuda' if torch.cuda.is_available() else 'cpu')
     model=ReMemTree(model_cfg).to(device)
     zero_readout_init=config.get('zero_readout_init',False)
@@ -143,7 +214,23 @@ def train(config, output):
     x=train_seg.inputs()[:train_seg.n_origins]
     y=train_seg.y[train_seg.horizon:]
     label_mask=training_label_mask(train_seg)
-    model.set_base(fit_ridge(x,y,config.get('ridge',1e-3),label_mask))
+    reference_start=time.perf_counter()
+    model.set_base(fit_reference(x,y,config.get('ridge',1e-3),label_mask,
+                                base_mode=model_cfg.base_mode,lookback=model_cfg.lookback))
+    reference_seconds=time.perf_counter()-reference_start
+    reference_info={}
+    if minimax or model_cfg.base_mode!='level' or training_loss!='mse':
+        anchor=model_cfg.base_mode=='persistence_delta';T,p=y.shape
+        reference_info={'base_mode':model_cfg.base_mode,'training_loss':training_loss,
+            'smooth_mae_epsilon_model_units':.01 if training_loss=='mixed_mse_mae' else None,
+            'training_loss_weights':{'mse':.8,'smooth_mae':.2} if training_loss=='mixed_mse_mae' else {'mse':1.},
+            'reference_fit_seconds':reference_seconds,
+            'reference_fit_accounting':{
+                'additional_training_operation_units_upper':4*T*p+8*p+4 if anchor else 0,
+                'additional_training_numeric_payload_words_upper':2*T*p+4*p+2 if anchor else 0,
+                'additional_inference_operations':0,'additional_inference_parameter_bytes':0,
+                'scope':'Conservative delta-versus-level arithmetic/copy and array-payload proxy only; Gram/solve and framework overhead excluded here, not hardware FLOPs/RSS. No extra frozen inference operation or array.',
+                'definition':'Residual target = future bounded observation minus causal current input; fixed sqrt(L)*I folded once into current columns of saved base_weight.' if anchor else 'Original level ridge.'}}
     tx=torch.as_tensor(x,dtype=torch.float32,device=device)
     ty=torch.as_tensor(y,dtype=torch.float32,device=device)
     target_mask=None if label_mask is None else torch.as_tensor(label_mask,dtype=torch.bool,device=device)
@@ -154,6 +241,8 @@ def train(config, output):
         'ridge_normalization':'per output: sum of observed squared errors + ridge * penalized weights including intercept',
         'loss_normalization':'mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p',
         'all_missing_batch':'differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters'}}
+    if label_mask is not None and training_loss=='mixed_mse_mae':
+        missing_info['missing_label_training']['loss_normalization']='mean over nonempty vectors of p / observed_count * sum[0.8*e^2+0.2*(sqrt(e^2+0.01^2)-0.01)]; train_mse remains mean observed coordinate MSE per nonempty vector'
     sampled_empty_vectors=0
     sampled_empty_batches=0
     sampled_missing_coordinates=0
@@ -162,17 +251,18 @@ def train(config, output):
     length=burn+score
     if length>len(x): raise ValueError('Training segment is shorter than burn-in + scored window')
     optimizer=torch.optim.Adam(model.parameters(),lr=config.get('lr',1e-3),betas=(.9,.999),eps=1e-8)
-    selection_metric=config.get('selection_metric','model_scale')
-    if selection_metric not in {'model_scale','standardized_unclipped_mse'}:
-        raise ValueError('selection_metric must be model_scale or standardized_unclipped_mse')
     log_fields=['step','epoch','train_loss','train_mse','val_mse','lr','grad_norm','seconds']
     if selection_metric!='model_scale':
         log_fields.append('val_selection_mse')
+    if minimax:
+        log_fields.extend(['val_standardized_mse','val_standardized_mae','val_selection_score'])
     logger=CSVLogger(output/'train_log.csv',log_fields)
     save_json(output/'data_manifest.json',data_info)
     save_json(output/'environment.json',environment())
     best=float('inf')
     best_model_mse=float('inf')
+    best_selection_mse=float('inf')
+    best_minimax_info={}
     best_step=0
     start=time.perf_counter()
     iterations=config.get('steps',400)
@@ -186,7 +276,7 @@ def train(config, output):
             prediction=model.forward_window(tx[indices],burn)
             target=ty[indices[:,burn:]]
             scored_mask=None if target_mask is None else target_mask[indices[:,burn:]]
-            supervised,mse=remem_supervised_loss(prediction,target,scored_mask)
+            supervised,mse=remem_supervised_loss(prediction,target,scored_mask,training_loss)
             if scored_mask is not None:
                 nonempty=scored_mask.any(-1)
                 sampled_missing_coordinates+=int((~scored_mask).sum().item())
@@ -210,27 +300,40 @@ def train(config, output):
             val_mse=float(np.mean((val_pred-val_seg.y[val_seg.horizon:])**2))
             row['val_mse']=val_mse
             val_selection_mse=val_mse
-            if selection_metric=='standardized_unclipped_mse':
+            if selection_metric!='model_scale':
                 unbounded_truth=(val_seg.raw[val_seg.horizon:]-scaler.mean)/scaler.std
                 val_selection_mse=float(np.mean((val_pred*math.sqrt(model_cfg.p)-unbounded_truth)**2))
                 row['val_selection_mse']=val_selection_mse
+            val_selection_score=val_selection_mse
+            minimax_info={}
+            if minimax:
+                val_standardized_mae=float(np.mean(np.abs(val_pred*math.sqrt(model_cfg.p)-unbounded_truth)))
+                val_selection_score=validation_minimax_score(val_selection_mse,val_standardized_mae,normalizers)
+                minimax_info={'val_standardized_mse':val_selection_mse,
+                              'val_standardized_mae':val_standardized_mae,
+                              'val_selection_score':val_selection_score}
+                row.update(minimax_info)
             progress={'step':step,'train_loss':row['train_loss'],'val_mse':val_mse,
                       'seconds':row['seconds']}
             if selection_metric!='model_scale':
                 progress['val_selection_mse']=val_selection_mse
+            progress.update(minimax_info)
             print(json.dumps(progress),flush=True)
-            if val_selection_mse<best:
-                best,best_model_mse,best_step=val_selection_mse,val_mse,step
+            if val_selection_score<best:
+                best,best_model_mse,best_step=val_selection_score,val_mse,step
+                best_selection_mse=val_selection_mse
+                best_minimax_info=({**minimax_info,'best_val_selection_score':best,
+                                    'selection_normalizers':dict(normalizers)} if minimax else {})
                 payload={'format_version':1,'model_config':asdict(model_cfg),
                          'state_dict':{k:v.detach().cpu().clone() for k,v in model.state_dict().items()},
                          'training_config':config,'data_manifest':data_info,'best_step':step,'val_mse':val_mse,
                          'val_selection_mse':val_selection_mse,
-                         'best_val_selection_mse':best,'selection_metric':selection_metric,
+                         'best_val_selection_mse':best_selection_mse,'selection_metric':selection_metric,
                          'zero_readout_init':zero_readout_init,
                          'encoder_init':model_cfg.encoder_init,'readout_mode':model_cfg.readout_mode,
                          'optimizer_state_dict':optimizer.state_dict(),
                          'rng_torch':torch.random.get_rng_state(), 'rng_window_json':json.dumps(rngs[1].bit_generator.state),
-                         'environment':environment(),**missing_info}
+                         'environment':environment(),**missing_info,**reference_info,**best_minimax_info}
                 torch.save(payload,output/'checkpoint.pt.tmp')
                 (output/'checkpoint.pt.tmp').replace(output/'checkpoint.pt')
         logger.write(row)
@@ -244,14 +347,14 @@ def train(config, output):
     if not np.array_equal(a,b): raise AssertionError('Same-host checkpoint reload is not identical')
     save_json(output/'reload_check.json',{'passed':True,'max_abs_diff':delta,'rtol':0,'atol':0,
         'checkpoint_sha256':sha256(output/'checkpoint.pt'),'verified_on':'validation; test reload is separate',
-        'best_step':best_step})
+        'best_step':best_step,**({'predictions_checked':len(a)} if minimax else {})})
     save_json(output/'training_summary.json',{'best_val_mse_model_scale':best_model_mse,'best_step':best_step,
-        'best_val_selection_mse':best,'selection_metric':selection_metric,'zero_readout_init':zero_readout_init,
+        'best_val_selection_mse':best_selection_mse,'selection_metric':selection_metric,'zero_readout_init':zero_readout_init,
         'predictor_name':model_cfg.model_name,'basis':model_cfg.basis,
         'encoder_init':model_cfg.encoder_init,'readout_mode':model_cfg.readout_mode,
         'total_steps':iterations,'training_seconds':time.perf_counter()-start,'checkpoint_sha256':sha256(output/'checkpoint.pt'),
         'parameters':sum(p.numel() for p in model.parameters()),'seed_stream_states':
-        [json.dumps(r.bit_generator.state) for r in rngs],**missing_info,
+        [json.dumps(r.bit_generator.state) for r in rngs],**missing_info,**reference_info,**best_minimax_info,
         **({'sampled_all_missing_target_vectors':sampled_empty_vectors,
             'sampled_all_missing_batches':sampled_empty_batches,
             'sampled_missing_target_coordinates':sampled_missing_coordinates} if label_mask is not None else {})})

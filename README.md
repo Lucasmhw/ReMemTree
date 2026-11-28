@@ -4,7 +4,7 @@
 
 这是一个可检查、可重新训练的研究实现。实际完成的实验、执行环境和成绩见 [RESULTS.md](RESULTS.md)；计划中的数据集或比较方法不能当作已完成结果。理论诊断图是有限数值检查，不是定理证明，也不意味着取得某种会议接收等级。
 
-本分支 `research/validation-refinement` 保留第一阶段实现，并加入预先声明的表示改进和 ETTh2 确认实验。第一阶段完整归档位于 `main` 分支的 `phase1-2026-11-28` 标签；不要把两个阶段的结果目录混合成同一选模过程。第二阶段逐步操作见 [REFINEMENT_REPRODUCTION.md](docs/REFINEMENT_REPRODUCTION.md)，实际结论见本分支 [RESULTS.md](RESULTS.md)。
+本分支 `research/dataset-refinement` 是第三阶段：逐数据集验证选择参考正则先验与离线训练损失，兼顾 MSE 和 MAE。第一阶段归档标签为 `phase1-2026-11-28`，第二阶段标签为 `phase2-2026-11-29`，全部旧结果保留。第三阶段是在看过六个任务既有测试结果后的后续探索，不是新的独立确认。运行入口见 [DATASET_REFINEMENT_REPRODUCTION.md](docs/DATASET_REFINEMENT_REPRODUCTION.md)，实际结果见 [RESULTS.md](RESULTS.md)。
 
 ## 1. 先看清这个实现做什么
 

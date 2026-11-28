@@ -34,6 +34,7 @@ class ModelConfig:
     basis: str = "contrast"
     encoder_init: str = "legacy"
     readout_mode: str = "shared"
+    base_mode: str = "level"
 
     def __post_init__(self) -> None:
         for name in ("p", "lookback", "feature_dim", "state_dim"):
@@ -48,6 +49,8 @@ class ModelConfig:
             raise ValueError("encoder_init must be 'legacy' or 'unit_norm'")
         if self.readout_mode not in {"shared", "directional"}:
             raise ValueError("readout_mode must be 'shared' or 'directional'")
+        if self.base_mode not in {"level", "persistence_delta"}:
+            raise ValueError("base_mode must be 'level' or 'persistence_delta'")
         if not 0 < self.kappa < 1:
             raise ValueError("kappa must be in (0,1)")
         if not 0 < self.alpha_min < self.alpha_max <= 1:
@@ -160,6 +163,12 @@ class ReMemTree(nn.Module):
         return a_s, v, alpha
 
     def set_base(self, weight: np.ndarray | Tensor) -> None:
+        """Install the final reference matrix, including any folded anchor.
+
+        base_mode records its training provenance. Both modes execute the same
+        matrix multiplication and radial projection; there is no runtime skip
+        connection, extra history, extra parameters or extra inference work.
+        """
         value = torch.as_tensor(weight, dtype=self.base_weight.dtype, device=self.base_weight.device)
         if value.shape != self.base_weight.shape or not torch.isfinite(value).all():
             raise ValueError(f"Base weights must be finite with shape {tuple(self.base_weight.shape)}")
