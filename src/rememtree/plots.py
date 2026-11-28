@@ -235,13 +235,22 @@ def _thin(x, y, maximum=4000):
     return x[::stride], y[::stride]
 
 
+def _fixed_rule_provenance_caption(ctx, fig, caption):
+    """Display source-label caveats without changing any values or ranks."""
+    fig.suptitle(caption, x=.015, ha="left", fontsize=9, color="#4b5563")
+    ctx.notes.append("persistence_raw and FullBasis/persistence_raw are source-checkpoint labels for the same unclipped last-observation rule, not independent forecasting methods. Fixed-rule checkpoint seed labels are not independent training repetitions. Values and execution-label ranks are retained unchanged.")
+    return fig
+
+
 @figure("F01", "Forecast error across tasks", "Which methods perform well on matched tasks?", "metrics.json: mse")
 def metric_heatmap(ctx):
     df = numeric_frame(ctx.metric_frame(primary=True), ["mse"])
     ctx.notes.append("forecast_task comparison: same scored forecast task may use different lookback, clip, basis, or external pretraining. This is predictive performance, not an architecture-only causal comparison. Inspect each run's config/protocol and the separately verified summary evidence_manifest for exact target/scaler matching.")
     df["task"] = df["dataset"].astype(str) + "/D=" + df["horizon"].astype(str)
-    return _heatmap(df.pivot_table(index="task", columns="model", values="mse", aggfunc="mean"),
-                    "Mean test MSE by task (same scale within each task)", "MSE")
+    fig = _heatmap(df.pivot_table(index="task", columns="model", values="mse", aggfunc="mean"),
+                   "Mean test MSE by task (same scale within each task)", "MSE")
+    return _fixed_rule_provenance_caption(ctx, fig,
+        "Raw-persistence source labels share one rule; fixed-rule seeds are not refits.")
 
 
 @figure("F02", "Skill relative to the saved reference", "Does the correction improve its own reference prediction?", "predictions.npz: baseline")
@@ -268,7 +277,9 @@ def rank_map(ctx):
     df["task"]=df.dataset.astype(str)+"/D="+df.horizon.astype(str)
     table=df.pivot_table(index="task",columns="model",values="mse").dropna()
     if table.shape[1]<2 or table.shape[0]<1: raise MissingEvidence("Need at least two models on a common task")
-    return _heatmap(table.rank(axis=1, method="average"), "Ranks on fully matched tasks only", "Rank (lower better)", "viridis_r")
+    fig = _heatmap(table.rank(axis=1, method="average"), "Ranks on fully matched tasks only", "Rank (lower better)", "viridis_r")
+    return _fixed_rule_provenance_caption(ctx, fig,
+        "Ranks describe listed execution labels, including duplicate raw-persistence labels.")
 
 
 @figure("F04", "Seed sensitivity", "How much does initialization affect results?", "metrics.json: >=2 seeds per group")
@@ -285,7 +296,8 @@ def seed_distribution(ctx):
     for i,(_,g) in enumerate(groups):
         ax.scatter(np.linspace(i+1-.12,i+1+.12,len(g)),g.mse,s=28,zorder=3)
     ax.tick_params(axis="x",rotation=35)
-    return fig
+    return _fixed_rule_provenance_caption(ctx, fig,
+        "Fixed-rule seed labels are not independent training repetitions.")
 
 
 @figure("F05", "Horizon response", "How does difficulty change with prediction lead?", "metrics.json: >=2 horizons")
@@ -329,7 +341,8 @@ def pareto_error_cost(ctx):
     if len(front)>1:
         front=np.array(front);ax.plot(front[:,0],front[:,1],"--",color="gray",label="Observed nondominated envelope")
     ax.legend(fontsize=8)
-    return fig
+    return _fixed_rule_provenance_caption(ctx, fig,
+        "Raw-persistence source labels denote the same fixed rule.")
 
 
 @figure("F07", "Training and validation trajectories", "Did optimization stabilize before selection?", "train_log.csv: train_loss,val_mse")
