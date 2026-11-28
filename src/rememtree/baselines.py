@@ -50,6 +50,24 @@ PROTOCOL = {
 }
 
 
+def baseline_selection_metric(config: dict) -> str:
+    metric=config.get('selection_metric','model_scale')
+    if not isinstance(metric,str) or metric not in {'model_scale','standardized_unclipped_mse'}:
+        raise ValueError('selection_metric must be model_scale or standardized_unclipped_mse')
+    return metric
+
+
+def baseline_protocol(config: dict) -> dict:
+    """Declare actual checkpoint selection without mutating the legacy protocol."""
+    metric=baseline_selection_metric(config)
+    protocol=dict(PROTOCOL)
+    if metric!='model_scale':
+        protocol.update(selection_metric=metric,
+            validation_selection='lowest train-standardized UNCLIPPED validation per-coordinate MSE; earliest strict minimum',
+            validation_target_scale='(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping')
+    return protocol
+
+
 def _digest(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
@@ -264,8 +282,10 @@ def build_baseline(config: dict, p: int) -> TSLibBaseline:
         "model_type": "tslib_baseline", "model_name": name, "p": int(p),
         "lookback": int(config.get("lookback", 32)), "horizon": int(config["horizon"]),
         "upstream_commit": TSLIB_COMMIT, "official_config": upstream,
-        "protocol": dict(PROTOCOL),
+        "protocol": baseline_protocol(config),
     }
+    if baseline_selection_metric(config)!='model_scale':
+        model_config['selection_metric']=baseline_selection_metric(config)
     return TSLibBaseline(model_config, root)
 
 
@@ -332,6 +352,8 @@ def train_baseline(config: dict, output) -> Path:
     Equal optimizer steps do not imply equal training tokens or compute; those
     counts and parameter totals are recorded explicitly for honest comparison.
     """
+    selection_metric=baseline_selection_metric(config)
+    protocol=baseline_protocol(config)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     checkpoint = output / "checkpoint.pt"
@@ -377,14 +399,17 @@ def train_baseline(config: dict, output) -> Path:
         raise ValueError("baseline_l2 must be nonnegative")
     effective_config = dict(config)
     effective_config.update({"baseline": model.baseline_name, "baseline_batch_size": batchsize,
-                             "baseline_l2": baseline_l2, "protocol": PROTOCOL})
+                             "baseline_l2": baseline_l2, "protocol": protocol})
     save_json(output / "config.json", effective_config)
     save_json(output / "data_manifest.json", data_info)
     save_json(output / "environment.json", environment())
     save_json(output / "upstream_source.json", source_manifest)
-    logger = CSVLogger(output / "train_log.csv", ["step", "epoch", "train_loss", "train_mse",
-        "val_mse", "lr", "grad_norm", "seconds"])
+    log_fields=["step", "epoch", "train_loss", "train_mse", "val_mse", "lr", "grad_norm", "seconds"]
+    if selection_metric!='model_scale':
+        log_fields.append('val_selection_mse')
+    logger = CSVLogger(output / "train_log.csv", log_fields)
     best, best_step = float("inf"), 0
+    best_model_mse=float('inf')
     started = time.perf_counter()
     try:
         for step in range(1, steps + 1):
@@ -421,11 +446,21 @@ def train_baseline(config: dict, output) -> Path:
                                                          int(config.get("eval_batch_size", 128)))
                 validation_mse = float(np.mean((validation_prediction - validation_segment.y[validation_segment.horizon:]) ** 2))
                 row["val_mse"] = validation_mse
-                print(json.dumps({"model": model.baseline_name, "step": step,
-                                  "train_loss": row["train_loss"], "val_mse": validation_mse,
-                                  "seconds": row["seconds"]}), flush=True)
-                if validation_mse < best:
-                    best, best_step = validation_mse, step
+                validation_selection_mse=validation_mse
+                if selection_metric!='model_scale':
+                    unbounded_truth=(validation_segment.raw[validation_segment.horizon:]-scaler.mean)/scaler.std
+                    validation_selection_mse=float(np.mean((validation_prediction*math.sqrt(model.p)-unbounded_truth)**2))
+                    if not math.isfinite(validation_selection_mse):
+                        raise FloatingPointError('Nonfinite baseline validation selection score')
+                    row['val_selection_mse']=validation_selection_mse
+                progress={"model": model.baseline_name, "step": step,
+                          "train_loss": row["train_loss"], "val_mse": validation_mse,
+                          "seconds": row["seconds"]}
+                if selection_metric!='model_scale':
+                    progress['val_selection_mse']=validation_selection_mse
+                print(json.dumps(progress), flush=True)
+                if validation_selection_mse < best:
+                    best, best_model_mse, best_step = validation_selection_mse, validation_mse, step
                     payload = {
                         "format_version": 1, "model_config": model.model_config,
                         "state_dict": {key: value.detach().cpu().clone() for key, value in model.state_dict().items()},
@@ -436,6 +471,8 @@ def train_baseline(config: dict, output) -> Path:
                         "rng_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
                         "rng_window_json": json.dumps(rngs[1].bit_generator.state),
                         "environment": environment(),**missing_info,
+                        **({'selection_metric':selection_metric,'val_selection_mse':validation_selection_mse,
+                            'best_val_selection_mse':best} if selection_metric!='model_scale' else {}),
                     }
                     torch.save(payload, checkpoint)
             logger.write(row)
@@ -456,7 +493,7 @@ def train_baseline(config: dict, output) -> Path:
         "best_step": best_step, "upstream_commit": TSLIB_COMMIT,
     })
     save_json(output / "training_summary.json", {
-        "model": model.baseline_name, "best_val_mse_model_scale": best, "best_step": best_step,
+        "model": model.baseline_name, "best_val_mse_model_scale": best_model_mse, "best_step": best_step,
         "total_steps": steps, "training_seconds": time.perf_counter() - started,
         "checkpoint_sha256": sha256(checkpoint), "parameters": sum(p.numel() for p in model.parameters()),
         "training_examples_presented": steps * batchsize,
@@ -465,7 +502,9 @@ def train_baseline(config: dict, output) -> Path:
                       else "per-coordinate MSE + explicit baseline_l2 * parameter square sum"),
         "baseline_l2": baseline_l2, "upstream_commit": TSLIB_COMMIT,
         "evaluation_batch_size": 1 if model.baseline_name == "TimesNet" else int(config.get("eval_batch_size", 128)),
-        "protocol": PROTOCOL,**missing_info,
+        "protocol": protocol,**missing_info,
+        **({'selection_metric':selection_metric,'best_val_selection_mse':best}
+           if selection_metric!='model_scale' else {}),
         **({'sampled_all_missing_target_vectors':sampled_empty_vectors,
             'sampled_all_missing_batches':sampled_empty_batches,
             'sampled_missing_target_coordinates':sampled_missing_coordinates} if label_mask is not None else {}),

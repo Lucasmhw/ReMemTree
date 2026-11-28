@@ -131,7 +131,8 @@ def train(config, output):
         kappa=config.get('kappa',0.5),alpha_min=config.get('alpha_min',.05),
         alpha_max=config.get('alpha_max',.5),v_max=config.get('v_max',1.0),
         r_y=config.get('clip',3.0),r_b=config.get('r_b',3.0),r_c=config.get('r_c',6.0),
-        basis=config.get('basis','contrast'))
+        basis=config.get('basis','contrast'),encoder_init=config.get('encoder_init','legacy'),
+        readout_mode=config.get('readout_mode','shared'))
     device=config.get('device','cuda' if torch.cuda.is_available() else 'cpu')
     model=ReMemTree(model_cfg).to(device)
     zero_readout_init=config.get('zero_readout_init',False)
@@ -226,6 +227,7 @@ def train(config, output):
                          'val_selection_mse':val_selection_mse,
                          'best_val_selection_mse':best,'selection_metric':selection_metric,
                          'zero_readout_init':zero_readout_init,
+                         'encoder_init':model_cfg.encoder_init,'readout_mode':model_cfg.readout_mode,
                          'optimizer_state_dict':optimizer.state_dict(),
                          'rng_torch':torch.random.get_rng_state(), 'rng_window_json':json.dumps(rngs[1].bit_generator.state),
                          'environment':environment(),**missing_info}
@@ -246,6 +248,7 @@ def train(config, output):
     save_json(output/'training_summary.json',{'best_val_mse_model_scale':best_model_mse,'best_step':best_step,
         'best_val_selection_mse':best,'selection_metric':selection_metric,'zero_readout_init':zero_readout_init,
         'predictor_name':model_cfg.model_name,'basis':model_cfg.basis,
+        'encoder_init':model_cfg.encoder_init,'readout_mode':model_cfg.readout_mode,
         'total_steps':iterations,'training_seconds':time.perf_counter()-start,'checkpoint_sha256':sha256(output/'checkpoint.pt'),
         'parameters':sum(p.numel() for p in model.parameters()),'seed_stream_states':
         [json.dumps(r.bit_generator.state) for r in rngs],**missing_info,

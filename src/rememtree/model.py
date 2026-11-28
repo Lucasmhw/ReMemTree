@@ -32,6 +32,8 @@ class ModelConfig:
     r_b: float = 3.0
     r_c: float = 6.0
     basis: str = "contrast"
+    encoder_init: str = "legacy"
+    readout_mode: str = "shared"
 
     def __post_init__(self) -> None:
         for name in ("p", "lookback", "feature_dim", "state_dim"):
@@ -42,6 +44,10 @@ class ModelConfig:
             raise ValueError("Strict ReMemTree requires p >= 2")
         if self.basis not in {"contrast", "complete"}:
             raise ValueError("basis must be 'contrast' or 'complete'")
+        if self.encoder_init not in {"legacy", "unit_norm"}:
+            raise ValueError("encoder_init must be 'legacy' or 'unit_norm'")
+        if self.readout_mode not in {"shared", "directional"}:
+            raise ValueError("readout_mode must be 'shared' or 'directional'")
         if not 0 < self.kappa < 1:
             raise ValueError("kappa must be in (0,1)")
         if not 0 < self.alpha_min < self.alpha_max <= 1:
@@ -75,10 +81,12 @@ class ReMemTree(nn.Module):
         self.V_e = nn.Parameter(torch.empty(ds, 2))
         self.b_e = nn.Parameter(torch.zeros(ds))
         self.U = nn.Parameter(torch.empty(ds, ds))
-        self.bar_v = nn.Parameter(torch.empty(ds))
-        self.a_f = nn.Parameter(torch.empty(df))
+        # Default shapes and RNG call order are retained for old checkpoints.
+        directional = cfg.readout_mode == "directional"
+        self.bar_v = nn.Parameter(torch.empty((self.tree.N, ds) if directional else (ds,)))
+        self.a_f = nn.Parameter(torch.empty((self.tree.N, df) if directional else (df,)))
         self.a_xi = nn.Parameter(torch.empty(2))
-        self.beta_h = nn.Parameter(torch.zeros(()))
+        self.beta_h = nn.Parameter(torch.zeros((self.tree.N,) if directional else ()))
         self.gamma = nn.Parameter(torch.zeros(self.tree.max_depth + 1))
         self.register_buffer("base_weight", torch.zeros(cfg.p, dx + 1))
         self.register_buffer("node_codes", torch.tensor(self.tree.node_codes.copy(), dtype=torch.get_default_dtype()))
@@ -115,9 +123,15 @@ class ReMemTree(nn.Module):
             for value in (self.W_f, self.W_e, self.V_e, self.U):
                 value.normal_(0, 1 / math.sqrt(value.shape[-1]))
             for value in (self.bar_v, self.a_f, self.a_xi):
-                value.normal_(0, 1 / math.sqrt(value.numel()))
+                # Independent readout rows use the same per-row distribution
+                # as the legacy vector. The default draws are exactly unchanged.
+                value.normal_(0, 1 / math.sqrt(value.shape[-1]))
             for value in (self.b_f, self.b_e, self.beta_h, self.gamma):
                 value.zero_()
+            if self.cfg.encoder_init == "unit_norm":
+                # Inputs already include 1/sqrt(p*lookback) normalization.
+                # This is an initialization gain, never a forward-time scale.
+                self.W_f.mul_(math.sqrt(self.cfg.input_dim))
 
     def zero_readout(self) -> None:
         """Optional residual-training start: initially predict the ridge only.
@@ -138,7 +152,10 @@ class ReMemTree(nn.Module):
 
     def effective_parameters(self) -> tuple[Tensor, Tensor, Tensor]:
         a_s = self.cfg.kappa * (self.U @ self.U.T) / (1 + self.U.square().sum())
-        v = self.cfg.v_max * self.bar_v / torch.sqrt(1 + self.bar_v.square().sum())
+        if self.cfg.readout_mode == "shared":
+            v = self.cfg.v_max * self.bar_v / torch.sqrt(1 + self.bar_v.square().sum())
+        else:
+            v = self.cfg.v_max * self.bar_v / torch.sqrt(1 + self.bar_v.square().sum(-1, keepdim=True))
         alpha = self.cfg.alpha_min + (self.cfg.alpha_max - self.cfg.alpha_min) * self.gamma.sigmoid()
         return a_s, v, alpha
 
@@ -183,8 +200,14 @@ class ReMemTree(nn.Module):
         return self._update(states, features, ids, a_s, alpha)
 
     def _readout(self, states: Tensor, features: Tensor, ids: Tensor, v: Tensor) -> Tensor:
-        argument = (states @ v + (features @ self.a_f).unsqueeze(-1)
-                    + self.node_codes[ids] @ self.a_xi + self.beta_h)
+        if self.cfg.readout_mode == "shared":
+            argument = (states @ v + (features @ self.a_f).unsqueeze(-1)
+                        + self.node_codes[ids] @ self.a_xi + self.beta_h)
+        else:
+            # Each fixed orthogonal direction can learn a different bounded
+            # residual map. The state transition, basis and amplitude are shared.
+            argument = ((states * v[ids]).sum(-1) + features @ self.a_f[ids].T
+                        + self.node_codes[ids] @ self.a_xi + self.beta_h[ids])
         return self.amplitude * torch.tanh(argument)
 
     def readout(self, states: Tensor, features: Tensor,
@@ -266,7 +289,23 @@ class FrozenModel:
         self.rho = 1 - self.alpha[self.tree.depths] * (1 - cfg.kappa)
         self.rho.setflags(write=False)
         self.state_radius = math.sqrt(cfg.state_dim)
-        self.readout_lipschitz = self.amplitude * float(np.linalg.norm(self.v))
+        if cfg.readout_mode == "shared":
+            # Preserve the legacy reduction, including its floating-point order.
+            self.readout_lipschitz = self.amplitude * float(np.linalg.norm(self.v))
+        else:
+            self.readout_lipschitz = self.amplitude * float(np.max(np.linalg.norm(self.v, axis=-1)))
+
+    @property
+    def readout_lipschitz_by_node(self) -> np.ndarray:
+        """State sensitivity per direction; generated on demand, not stored.
+
+        Since tanh is 1-Lipschitz, |h_i(s)-h_i(s')| is at most
+        amplitude*||v_i||_2*||s-s'||_2 at a fixed current feature. The public
+        scalar readout_lipschitz is their maximum for legacy executor bounds.
+        """
+        norms = (np.linalg.norm(self.v) if self.cfg.readout_mode == "shared"
+                 else np.linalg.norm(self.v, axis=-1))
+        return np.broadcast_to(self.amplitude * norms, (self.tree.N,)).copy()
 
     def encode(self, x: np.ndarray) -> np.ndarray:
         x = np.asarray(x, dtype=np.float64)
@@ -297,7 +336,11 @@ class FrozenModel:
             raise ValueError("node_ids must be valid zero-based IDs")
         if states.shape[-2:] != (len(ids), self.cfg.state_dim):
             raise ValueError("states must end in [len(node_ids),state_dim]")
-        argument = states @ self.v + np.expand_dims(features @ self.a_f, -1) + self.tree.node_codes[ids] @ self.a_xi + self.beta_h
+        if self.cfg.readout_mode == "shared":
+            argument = states @ self.v + np.expand_dims(features @ self.a_f, -1) + self.tree.node_codes[ids] @ self.a_xi + self.beta_h
+        else:
+            argument = ((states * self.v[ids]).sum(-1) + features @ self.a_f[ids].T
+                        + self.tree.node_codes[ids] @ self.a_xi + self.beta_h[ids])
         return self.amplitude * np.tanh(argument)
 
     def cost_model(self) -> dict[str, int | str]:
@@ -316,5 +359,7 @@ class FrozenModel:
                 "base_units": 2 * p * (dx + 1) + 3 * p + 3,
                 "haar_transform_units_upper": 12 * p,
                 "resident_words": ds + 4,
+                "readout_normalization_units": 7 * ds * (self.tree.N if self.cfg.readout_mode == "directional" else 1),
+                "readout_parameter_bytes": sum(self.weights[name].nbytes for name in ("v", "a_f", "a_xi", "beta_h")),
                 "shared_weight_bytes": sum(a.nbytes for a in self.weights.values()),
                 "tree_metadata_bytes": self.tree.metadata_nbytes}

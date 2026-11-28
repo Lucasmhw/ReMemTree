@@ -118,6 +118,9 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     cfg=dict(payload['training_config'])
     if overrides and 'basis' in overrides and overrides['basis'] != model.cfg.basis:
         raise ValueError('Override changes the trained model basis')
+    for field in ('encoder_init','readout_mode'):
+        if overrides and field in overrides and overrides[field] != getattr(model.cfg,field):
+            raise ValueError(f'Override changes the trained model mechanism: {field}')
     # Resource controls can be selected on validation. Changing the supervised
     # task or the split of an existing checkpoint is not a resource override.
     for field in ('dataset', 'horizon', 'lookback', 'max_channels', 'split', 'clip'):
@@ -162,7 +165,7 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     # A declared arithmetic-and-array-copy proxy, not measured hardware FLOPs.
     # Loading/deserializing this research checkpoint is reported separately.
     if executor is not None:
-        shared_init_ops=(2*ds**3+4*ds**2+7*ds+6*len(frozen.alpha)+4*N
+        shared_init_ops=(2*ds**3+4*ds**2+int(cost['readout_normalization_units'])+6*len(frozen.alpha)+4*N
                          +80*p+8*sum(a.size for a in frozen.weights.values()))
     elif variant=='base':
         shared_init_ops=4*frozen.base_weight.size+2*p
@@ -184,7 +187,8 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     cfg.update(K=K,W=W,H=H,D=D,eta=eta,epsilon=epsilon,epoch_blocks=int(cfg.get('epoch_blocks',8)),
         kappa=frozen.cfg.kappa,d_s=frozen.cfg.state_dim,variant=variant,
         requested_config_W=W,effective_buffer_W=effective_buffer_W,
-        basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name)
+        basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,
+        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode)
     save_json(output/'config.json',cfg)
     save_json(output/'data_manifest.json',current_data)
     save_json(output/'environment.json',environment())
@@ -398,6 +402,7 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     metric.update(dataset=cfg['dataset'],model=cfg.get('model_label',variant),execution_variant=variant,
         seed=cfg['seed'],horizon=D,split=split_name,
         basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,model_family=frozen.cfg.model_name,
+        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,
         model_variant=f'{frozen.cfg.model_name}/{variant}',
         config=cfg,suite_role=cfg.get('suite_role','unspecified'),n_origins=T,resource_cost=resources,node_resource_cost=sum(r['node_resource_cost'] for r in records),
         requested_config_W=W,effective_buffer_W=effective_buffer_W,
