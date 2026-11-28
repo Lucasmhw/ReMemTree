@@ -16,6 +16,10 @@ import numpy as np
 
 
 class HaarTree:
+    basis = "contrast"
+    has_mean_direction = False
+    mean_node = None
+
     def __init__(self, p: int):
         if isinstance(p, bool) or int(p) != p or p < 2:
             raise ValueError("The strict contrast model requires integer p >= 2")
@@ -127,6 +131,52 @@ class HaarTree:
         """NumPy metadata payload bytes; Python containers are not included."""
         arrays = {id(v): v for v in vars(self).values() if isinstance(v, np.ndarray)}
         return sum(v.nbytes for v in arrays.values())
+
+
+class CompleteHaarTree(HaarTree):
+    """Complete p-direction basis with a constant root above the old tree.
+
+    Node0 is c_mean = ones(p)/sqrt(p). Every old contrast node is shifted by
+    one, with the old root as the mean root's sole child. Its range-addition
+    representation uses [start,mid,stop]=[0,p,p] and weights [1/sqrt(p),0],
+    so the existing O(p) projection/synthesis kernels need no dense basis.
+    The original HaarTree constructor and arithmetic remain unchanged.
+    """
+    basis = "complete"
+    has_mean_direction = True
+    mean_node = 0
+
+    def __init__(self, p: int):
+        super().__init__(p)
+        self.children = ((1, None),) + tuple(
+            tuple(None if child is None else child + 1 for child in pair)
+            for pair in self.children)
+        self.parent = np.concatenate((np.array([-1], dtype=np.int64), self.parent + 1))
+        self.start = np.concatenate((np.array([0], dtype=np.int64), self.start))
+        self.mid = np.concatenate((np.array([self.p], dtype=np.int64), self.mid))
+        self.stop = np.concatenate((np.array([self.p], dtype=np.int64), self.stop))
+        self.depths = self.depth = np.concatenate((np.array([0], dtype=np.int64), self.depth + 1))
+        self.max_depth = int(self.depth.max())
+        self.left_weight = np.concatenate((np.array([1 / np.sqrt(self.p)]), self.left_weight))
+        self.right_weight = np.concatenate((np.array([0.0]), self.right_weight))
+        self.n_nodes = self.N = self.p
+        self.position_codes = self.node_codes = np.column_stack((
+            self.depth / max(1, self.max_depth),
+            (self.start + self.stop) / (2 * self.p),
+        ))
+        self.subtree_sizes = np.concatenate((np.array([self.N], dtype=np.int64), self.subtree_sizes))
+        for value in vars(self).values():
+            if isinstance(value, np.ndarray):
+                value.setflags(write=False)
+
+
+def make_tree(p: int, basis: str = "contrast") -> HaarTree:
+    """Explicit basis choice; legacy checkpoints omit it and stay contrast."""
+    if basis == "contrast":
+        return HaarTree(p)
+    if basis == "complete":
+        return CompleteHaarTree(p)
+    raise ValueError("basis must be 'contrast' or 'complete'")
 
 
 def replay_lengths(max_window: int) -> tuple[int, ...]:

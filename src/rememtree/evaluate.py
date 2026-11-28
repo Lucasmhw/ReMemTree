@@ -116,6 +116,8 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     model,payload=checkpoint_load(checkpoint)
     checkpoint_loading_seconds=time.perf_counter()-loading_started
     cfg=dict(payload['training_config'])
+    if overrides and 'basis' in overrides and overrides['basis'] != model.cfg.basis:
+        raise ValueError('Override changes the trained model basis')
     # Resource controls can be selected on validation. Changing the supervised
     # task or the split of an existing checkpoint is not a resource override.
     for field in ('dataset', 'horizon', 'lookback', 'max_channels', 'split', 'clip'):
@@ -181,7 +183,8 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     if G<=0: raise ValueError('Audit normalization must be positive')
     cfg.update(K=K,W=W,H=H,D=D,eta=eta,epsilon=epsilon,epoch_blocks=int(cfg.get('epoch_blocks',8)),
         kappa=frozen.cfg.kappa,d_s=frozen.cfg.state_dim,variant=variant,
-        requested_config_W=W,effective_buffer_W=effective_buffer_W)
+        requested_config_W=W,effective_buffer_W=effective_buffer_W,
+        basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name)
     save_json(output/'config.json',cfg)
     save_json(output/'data_manifest.json',current_data)
     save_json(output/'environment.json',environment())
@@ -392,7 +395,10 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     init_cost=lc*init_ops+shared_init_cost
     resources=sum(r['resource_cost'] for r in records)+init_cost+cleanup_cost
     elapsed=evaluation_end-start
-    metric.update(dataset=cfg['dataset'],model=variant,seed=cfg['seed'],horizon=D,split=split_name,
+    metric.update(dataset=cfg['dataset'],model=cfg.get('model_label',variant),execution_variant=variant,
+        seed=cfg['seed'],horizon=D,split=split_name,
+        basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,model_family=frozen.cfg.model_name,
+        model_variant=f'{frozen.cfg.model_name}/{variant}',
         config=cfg,suite_role=cfg.get('suite_role','unspecified'),n_origins=T,resource_cost=resources,node_resource_cost=sum(r['node_resource_cost'] for r in records),
         requested_config_W=W,effective_buffer_W=effective_buffer_W,
         total_objective=metric['model_sse_sum']+resources,
@@ -422,7 +428,9 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         fixed_subtree_node_ids=list(range(K)) if variant=='fixed_subtree' else None,
         offline_primary_array_bytes=x.nbytes+pred.nbytes+base.nbytes,
         state_deletion_allowance_in_update_units=True,
-        rho_by_node=frozen.rho.tolist(),amplitude=frozen.amplitude,graph_zero_sum=True,
+        rho_by_node=frozen.rho.tolist(),amplitude=frozen.amplitude,
+        graph_zero_sum=not frozen.tree.has_mean_direction,
+        mean_direction_node=frozen.tree.mean_node,basis_node_count=N,
         audit_max_records=0 if control is None else control.q,controller_summary=None if control is None else control.diagnostic_state(),
         work_unit_model={**cost,'billed_update_units':cF,'billed_readout_units':ch,'G':G})
     metrics_files=sum(f.stat().st_size for f in output.iterdir() if f.is_file())

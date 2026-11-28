@@ -117,13 +117,14 @@ class Context:
             seen.add(key)
         return runs
 
-    def choose(self, artifact, columns=()):
+    def choose(self, artifact, columns=(), predicate=None):
         # Prefer the method being examined, then lexicographic paths. Never select
         # the best test score or the prettiest segment.
         role_order={"benchmark":0,"ablation":1,"sensitivity":2,"debug":4}
         ordered = sorted(self.runs, key=lambda r: (role_order.get(r.metrics.get("suite_role"),3),not ("remem" in r.model.lower() or r.model.lower()=="adaptive"), str(r.path)))
         errors = []
         for run in ordered:
+            if predicate is not None and not predicate(run):continue
             try:
                 data = run.predictions() if artifact == "predictions.npz" else run.table(artifact, columns)
                 self.selected_runs.append(str(run.path))
@@ -237,6 +238,7 @@ def _thin(x, y, maximum=4000):
 @figure("F01", "Forecast error across tasks", "Which methods perform well on matched tasks?", "metrics.json: mse")
 def metric_heatmap(ctx):
     df = numeric_frame(ctx.metric_frame(primary=True), ["mse"])
+    ctx.notes.append("forecast_task comparison: same scored forecast task may use different lookback, clip, basis, or external pretraining. This is predictive performance, not an architecture-only causal comparison. Inspect each run's config/protocol and the separately verified summary evidence_manifest for exact target/scaler matching.")
     df["task"] = df["dataset"].astype(str) + "/D=" + df["horizon"].astype(str)
     return _heatmap(df.pivot_table(index="task", columns="model", values="mse", aggfunc="mean"),
                     "Mean test MSE by task (same scale within each task)", "MSE")
@@ -262,6 +264,7 @@ def reference_skill(ctx):
 @figure("F03", "Matched-task rank map", "Are results consistent across tasks?", "metrics.json: >=2 models on common tasks")
 def rank_map(ctx):
     df=numeric_frame(ctx.metric_frame(primary=True), ["mse"])
+    ctx.notes.append("forecast_task comparison: ranks match dataset/horizon coverage, not input context or training budget. Lookback/clip/basis/zero-shot differences remain disclosed in configs/protocols and the summary report; exact target/scaler alignment must be verified by summarize_results --comparison-scope forecast_task.")
     df["task"]=df.dataset.astype(str)+"/D="+df.horizon.astype(str)
     table=df.pivot_table(index="task",columns="model",values="mse").dropna()
     if table.shape[1]<2 or table.shape[0]<1: raise MissingEvidence("Need at least two models on a common task")
@@ -861,6 +864,158 @@ def loss_bound_audit(ctx):
     hi=max(t.loss_bound.max(),t.loss_difference.max(),1e-15);ax.plot([0,hi],[0,hi],"--",color="gray")
     fig.colorbar(pts,ax=ax,label="Replay length")
     ctx.notes.append("Each row changes one node while other coefficients remain full-history; bounded model-scale SSE, not standardized unclipped MSE. Diagnostic shadow computation is excluded from deployment cost and reported separately.")
+    return fig
+
+
+@figure("F49", "Uncorrectable common-direction floor", "How much observed error is forced by the fixed reference and zero-sum correction?", "graph_zero_sum=True; predictions.npz: y_true,y_pred,baseline; zero-sum correction verified")
+def common_direction_floor(ctx):
+    if not any(r.metrics.get("graph_zero_sum") is True for r in ctx.runs):
+        raise MissingEvidence("No graph_zero_sum=True contrast run; a full basis with a mean direction is outside this zero-sum floor, not a failed model")
+    eligible=lambda r: r.metrics.get("graph_zero_sum") is True
+    run,d=ctx.choose("predictions.npz",predicate=eligible)
+    if "baseline" not in d:raise MissingEvidence("Need the saved issued reference prediction")
+    baseline=np.asarray(d["baseline"],float)
+    if baseline.shape!=d["y_true"].shape or not np.isfinite(baseline).all():
+        raise ValueError("Reference must have the same finite target shape")
+    if baseline.shape[1]<2:raise MissingEvidence("The contrast model requires at least two target variables")
+    correction=d["y_pred"]-baseline
+    p=baseline.shape[1]
+    scale=max(1.,float(np.max(np.abs(baseline))),float(np.max(np.abs(d["y_pred"]))))
+    zero_tolerance=512*np.finfo(float).eps*p*scale
+    zero_defect=float(np.max(np.abs(correction.sum(axis=1))))
+    if zero_defect>zero_tolerance:
+        raise MissingEvidence(f"Zero-sum architecture check fails: max |sum correction|={zero_defect:.6g} > tolerance {zero_tolerance:.6g}; no floor claim")
+    floor=np.mean(d["y_true"]-baseline,axis=1)**2
+    actual=np.mean(_error(d)**2,axis=1)
+    loss_tolerance=512*np.finfo(float).eps*max(1.,float(actual.max()),float(floor.max()))
+    if np.min(actual-floor)<-loss_tolerance:
+        raise ValueError("Observed MSE violates the zero-sum floor beyond the numerical audit tolerance")
+    cumulative_actual=np.cumsum(actual)
+    share=np.divide(np.cumsum(floor),cumulative_actual,out=np.full_like(actual,np.nan),where=cumulative_actual>0)
+    import matplotlib.pyplot as plt
+    fig,(ax,ratio)=plt.subplots(2,1,figsize=(10,7),sharex=True,layout="constrained",gridspec_kw={"height_ratios":[2,1]})
+    origin=_origin(d)
+    ax.plot(*_thin(origin,actual),lw=.7,alpha=.7,label="Actual per-origin MSE")
+    ax.plot(*_thin(origin,floor),lw=1.1,label="Fixed common-direction floor")
+    ax.set_title("Zero-sum correction limitation | "+run.label,loc="left",fontweight="bold")
+    ax.set_ylabel("Unclipped standardized target MSE");ax.legend(fontsize=8)
+    ratio.plot(*_thin(origin,share),color="C3",label="Cumulative floor / cumulative MSE")
+    ratio.set_xlabel("Prediction origin");ratio.set_ylabel("Cumulative share");ratio.set_ylim(-.02,1.02)
+    ratio.axhline(1,color="gray",ls="--",lw=.7);ratio.legend(fontsize=8)
+    for axis in (ax,ratio):axis.grid(alpha=.18);axis.spines[["top","right"]].set_visible(False)
+    ctx.notes.append("Algebraic architecture floor: mean(prediction-baseline)=0 implies per-origin MSE >= mean(truth-baseline)^2. This holds for the saved unclipped standardized target; it is not a Bayes noise floor or a success guarantee.")
+    ctx.notes.append("Only graph_zero_sum=True runs are eligible. Full bases including a common-mean direction are outside this claim; exclusion is not a model failure.")
+    ctx.notes.append(f"Checked all {len(actual)} origins: max absolute correction sum={zero_defect:.6g}, zero-sum tolerance={zero_tolerance:.6g}; minimum MSE-minus-floor={float(np.min(actual-floor)):.6g}, loss tolerance={loss_tolerance:.6g}. These are finite floating-point checks, not interval certificates.")
+    if len(actual)>4000:ctx.notes.append("All origins checked; trajectory display thinned deterministically to at most about 4000 points.")
+    ctx.evidence_records.append({"kind":"zero_sum_architecture_floor","run":str(run.path),"target_scale":"train_standardized_unclipped","n_origins":len(actual),"variables":p,"max_absolute_correction_sum":zero_defect,"zero_sum_tolerance":zero_tolerance,"sum_floor":float(floor.sum()),"sum_observed_mse":float(actual.sum()),"final_floor_share":float(share[-1]) if np.isfinite(share[-1]) else None})
+    run.used.add(run.path/"metrics.json")
+    return fig
+
+
+def _fixed_trajectory_ledger(run):
+    """Reconstruct the saved numerical cost ledger; never rerun a controller."""
+    names=("model_sse_sum","resource_cost","total_operation_units","cleanup_retained_payload_word_steps")
+    if any(run.metrics.get(name) is None for name in names):
+        raise MissingEvidence(f"{run.name}: need {', '.join(names)} for complete repricing")
+    values={name:float(run.metrics[name]) for name in names}
+    if any(not np.isfinite(value) or value<0 for value in values.values()):
+        raise ValueError(f"{run.name}: nonfinite/negative aggregate ledger")
+    config=run.metrics.get("config",{})
+    if any(config.get(name) is None for name in ("lambda_M","lambda_C")):
+        raise MissingEvidence(f"{run.name}: missing explicit original resource prices")
+    prices=np.asarray([config["lambda_M"],config["lambda_C"]],float)
+    if not np.isfinite(prices).all() or (prices<0).any():raise ValueError("Resource prices must be finite and nonnegative")
+    trace=numeric_frame(run.table("trace.csv",["origin","memory_bytes"]),["origin","memory_bytes"])
+    if (trace.memory_bytes<0).any():raise ValueError("Memory byte counts cannot be negative")
+    data=run.predictions()
+    for key in ("origin","target_index","model_y_true","model_y_pred"):
+        if key not in data:raise MissingEvidence(f"{run.name}: predictions lack {key}")
+    n=len(data["y_true"])
+    if data["origin"].shape!=(n,) or data["target_index"].shape!=(n,) or len(trace)!=n:
+        raise ValueError(f"{run.name}: prediction/trace/index lengths differ")
+    if not np.all(np.diff(data["origin"])>0) or not np.array_equal(data["target_index"],data["origin"]+int(run.metrics.get("horizon",1))):
+        raise ValueError(f"{run.name}: origin order or target delay is inconsistent")
+    if not np.array_equal(trace.origin.to_numpy(),data["origin"]):
+        raise ValueError(f"{run.name}: trace and prediction origins differ")
+    model_true=np.asarray(data["model_y_true"],float);model_pred=np.asarray(data["model_y_pred"],float)
+    if model_true.shape!=data["y_true"].shape or model_pred.shape!=model_true.shape or not np.isfinite(model_true).all() or not np.isfinite(model_pred).all():
+        raise ValueError(f"{run.name}: invalid model-scale arrays")
+    measured_loss=float(np.sum((model_pred-model_true)**2))
+    if not np.isclose(measured_loss,values["model_sse_sum"],rtol=5e-9,atol=5e-9):
+        raise ValueError(f"{run.name}: bounded loss total disagrees with saved predictions")
+    memory=float(trace.memory_bytes.sum()/8)+values["cleanup_retained_payload_word_steps"]
+    computation=values["total_operation_units"]
+    reconstructed=float(prices[0]*memory+prices[1]*computation)
+    if not np.isclose(reconstructed,values["resource_cost"],rtol=5e-9,atol=5e-9):
+        raise ValueError(f"{run.name}: original price ledger mismatch: reconstructed={reconstructed}, reported={values['resource_cost']}")
+    run.used.add(run.path/"metrics.json")
+    return dict(run=run,data=data,loss=measured_loss,memory_word_steps=memory,operation_units=computation,prices=prices,resource_cost=values["resource_cost"],ledger_absolute_difference=abs(reconstructed-values["resource_cost"]))
+
+
+@figure("F50", "Frozen-trajectory break-even regions", "At which positive resource prices would the same saved adaptive trajectory beat full retention or uniform replay?", "Matched benchmark adaptive/full_retain/uniform_16; predictions, trace.memory_bytes and complete total/cleanup cost fields")
+def frozen_trajectory_break_even(ctx):
+    runs=ctx.benchmark_runs()
+    candidates=[r for r in runs if r.model=="adaptive" and r.metrics.get("split","test")=="test"]
+    if not candidates:raise MissingEvidence("Need benchmark adaptive test trajectory")
+    def order(r):return (r.dataset,int(r.metrics.get("horizon",1)),int(r.metrics.get("seed",-1)),str(r.path))
+    adaptive=sorted(candidates,key=order)[0]
+    task=order(adaptive)[:3]
+    competitors=[]
+    for name in ("full_retain","uniform_16"):
+        matched=[r for r in runs if r.model==name and order(r)[:3]==task and r.metrics.get("split","test")=="test"]
+        if len(matched)!=1:raise MissingEvidence(f"First preselected task/seed {task}: need exactly one matched {name}, found {len(matched)}")
+        other=matched[0]
+        for identity in ("checkpoint_sha256","data_sha256"):
+            if not adaptive.metrics.get(identity) or adaptive.metrics.get(identity)!=other.metrics.get(identity):
+                raise MissingEvidence(f"First task/seed {task}: {name} has missing/different {identity}")
+        competitors.append(other)
+    ledgers=[_fixed_trajectory_ledger(r) for r in [adaptive,*competitors]]
+    reference=ledgers[0]
+    for entry in ledgers[1:]:
+        for key in ("origin","target_index","y_true","model_y_true"):
+            if not np.array_equal(reference["data"][key],entry["data"][key]):
+                raise MissingEvidence(f"{entry['run'].name}: mismatched {key}; trajectories are not paired")
+        if not np.array_equal(reference["prices"],entry["prices"]):
+            raise MissingEvidence("Original price settings differ; use a matched-price suite before interpreting this paired map")
+    original_M,original_C=reference["prices"]
+    anchor_M=original_M if original_M>0 else 1e-6
+    anchor_C=original_C if original_C>0 else 1e-8
+    grid_M=np.logspace(np.log10(anchor_M)-3,np.log10(anchor_M)+3,121)
+    grid_C=np.logspace(np.log10(anchor_C)-3,np.log10(anchor_C)+3,121)
+    xx,yy=np.meshgrid(grid_M,grid_C)
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Patch
+    fig,axs=plt.subplots(1,2,figsize=(12,5.4),layout="constrained")
+    colors=["#E4AB8B","#75B8C5"]
+    for ax,entry in zip(axs,ledgers[1:]):
+        dl=reference["loss"]-entry["loss"]
+        dm=reference["memory_word_steps"]-entry["memory_word_steps"]
+        dc=reference["operation_units"]-entry["operation_units"]
+        difference=dl+xx*dm+yy*dc
+        ax.pcolormesh(xx,yy,(difference<0).astype(int),cmap=ListedColormap(colors),vmin=0,vmax=1,shading="nearest",rasterized=True)
+        if difference.min()<0<difference.max():ax.contour(xx,yy,difference,levels=[0],colors="black",linewidths=1)
+        if (difference<0).all():
+            ax.text(.5,.03,"Adaptive lower throughout this displayed grid",transform=ax.transAxes,ha="center",fontsize=8,bbox={"facecolor":"white","alpha":.8,"edgecolor":"none"})
+        elif not (difference<0).any():
+            ax.text(.5,.03,"No strictly lower adaptive total in this grid",transform=ax.transAxes,ha="center",fontsize=8,bbox={"facecolor":"white","alpha":.8,"edgecolor":"none"})
+        if original_M>0 and original_C>0:ax.scatter([original_M],[original_C],marker="*",s=90,c="black",zorder=3)
+        ax.set_xscale("log");ax.set_yscale("log")
+        ax.set_xlabel("Storage price lambda_M (per word-step)");ax.set_ylabel("Work price lambda_C (per operation unit)")
+        ax.set_title(f"adaptive minus {entry['run'].model}\nDelta loss={dl:.3g}; Delta M={dm:.3g}; Delta C={dc:.3g}",fontsize=10)
+        handles=[Patch(facecolor=colors[1],label="Adaptive lower total"),Patch(facecolor=colors[0],label="Adaptive not lower")]
+        if original_M>0 and original_C>0:
+            from matplotlib.lines import Line2D
+            handles.append(Line2D([],[],marker="*",linestyle="none",color="black",label="Original prices"))
+        ax.legend(handles=handles,fontsize=7,loc="best")
+        ctx.evidence_records.append({"kind":"frozen_trajectory_price_comparison","task":list(task),"adaptive_run":str(adaptive.path),"comparison_run":str(entry["run"].path),"delta_bounded_sse":dl,"delta_memory_word_steps":dm,"delta_operation_units":dc,"condition":"delta_bounded_sse + lambda_M*delta_memory_word_steps + lambda_C*delta_operation_units < 0","original_lambda_M":float(original_M),"original_lambda_C":float(original_C),"original_adaptive_resource_cost":reference["resource_cost"],"original_comparison_resource_cost":entry["resource_cost"],"adaptive_ledger_absolute_difference":reference["ledger_absolute_difference"],"comparison_ledger_absolute_difference":entry["ledger_absolute_difference"]})
+    fig.suptitle(f"Repricing frozen realized trajectories | {task[0]}, D={task[1]}, seed={task[2]}\nController actions are held fixed; no policy rerun at new prices",fontsize=11,fontweight="bold")
+    ctx.selected_runs.extend(str(r.path) for r in [adaptive,*competitors])
+    ctx.notes.append(f"Task and seed selected lexicographically before reading scores: {task}. No substitution of a later favorable task when matching evidence is absent.")
+    ctx.notes.append("Complete recorded ledger checked: M=sum(trace.memory_bytes/8)+cleanup_retained_payload_word_steps; C=total_operation_units (including declared initialization/tail work); original resource_cost=lambda_M*M+lambda_C*C. Checkpoint/data hashes, prediction origins, target indices, target arrays, and original prices match.")
+    ctx.notes.append("Ledger and bounded loss equality checks use numpy.isclose with rtol=5e-9 and atol=5e-9; recorded differences remain in the manifest.")
+    ctx.notes.append("This is algebraic repricing of already realized trajectories: delta bounded model-scale SSE + lambda_M*delta M + lambda_C*delta C. A different price would generally change adaptive choices; this figure is not an experiment rerunning the controller at those prices and not a system-wide superiority theorem. Unpriced disk I/O and physical RAM/FLOPs remain outside the declared numeric proxy.")
+    ctx.notes.append("Positive price grid is fixed to six orders of magnitude centered on the original prices; a zero original price uses the documented display anchor 1e-6 (storage) or 1e-8 (work), not a score-selected interval.")
     return fig
 
 

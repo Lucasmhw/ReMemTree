@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import numpy as np
 from rememtree.utils import save_json, sha256
+from rememtree.artifact_paths import load_path_map
 
 
 def _read(path):
@@ -29,12 +30,13 @@ def _equal_metric(metric, key, actual, path):
              f"Saved predictions disagree with {key}: {path}")
 
 
-def verify_evaluation(path, expected=None, checkpoint=None, allow_running=False):
+def verify_evaluation(path, expected=None, checkpoint=None, allow_running=False, path_map=None):
     """Verify one evaluation, optionally against a specific suite job identity."""
     path = Path(path)
     if path.is_dir():
         path = path / "metrics.json"
     folder = path.parent
+    mapping=load_path_map(path_map)
     _require(not (folder / "failure.json").exists(), f"Failed evaluation retained: {folder}")
     status = folder / "job_status.json"
     if status.exists() and not allow_running:
@@ -59,11 +61,19 @@ def verify_evaluation(path, expected=None, checkpoint=None, allow_running=False)
     cfg = metric.get("config", {})
     for key in ("dataset", "seed", "horizon"):
         _require(cfg.get(key) == metric.get(key), f"Metric/config task mismatch {key}: {folder}")
-    actual_checkpoint = Path(checkpoint) if checkpoint is not None else Path(metric["checkpoint_path"])
+    checkpoint_reference=checkpoint if checkpoint is not None else metric['checkpoint_path']
+    checkpoint_resolution=mapping.resolve(checkpoint_reference)
+    actual_checkpoint=checkpoint_resolution.path
     _require(actual_checkpoint.is_file(), f"Referenced checkpoint unavailable: {actual_checkpoint}")
     checkpoint_hash = sha256(actual_checkpoint)
     _require(metric.get("checkpoint_sha256") == checkpoint_hash, f"Checkpoint hash mismatch: {folder}")
-    source_path = Path(cfg.get("data_root", "data")) / f"{metric['dataset']}.csv"
+    data_resolution=mapping.resolve(cfg.get('data_root','data'))
+    source_path=data_resolution.path/f"{metric['dataset']}.csv"
+    if data_resolution.mapping_applied:
+        _require(source_path.resolve().is_relative_to(data_resolution.path.resolve()),
+                 f'Mapped source CSV escaped its explicit data directory: {source_path}')
+    if mapping.enabled:
+        _require(source_path.is_file(), f'Path mapping requires source CSV verification; source unavailable: {source_path}')
     if source_path.is_file():
         _require(sha256(source_path) == manifest["sha256"], f"Source CSV hash mismatch: {folder}")
 
@@ -151,16 +161,21 @@ def verify_evaluation(path, expected=None, checkpoint=None, allow_running=False)
             "data_source_file_verified": source_path.is_file(), "truth_sha256": truth_hash,
             "source_targets_verified": source_path.is_file(),
             "origin_sha256": origin_hash, "reload_check": check,
+            "path_resolution": {'mapping_enabled':mapping.enabled,
+                'recorded_checkpoint_path':metric['checkpoint_path'],
+                'checkpoint':checkpoint_resolution.report(),'data_root':data_resolution.report(),
+                'source_csv_actual_path':str(source_path.absolute())},
             "task_signature": {key: manifest[key] for key in ("columns", "boundaries", "lookback", "horizon", "scaler")}}
 
 
-def verify(root):
+def verify(root,path_map=None):
+    mapping=load_path_map(path_map)
     checked = []
     for path in sorted(Path(root).rglob("metrics.json")):
         metric = _read(path)
         if metric.get("suite_role") not in {"benchmark", "sensitivity", "ablation"}:
             continue
-        checked.append(verify_evaluation(path))
+        checked.append(verify_evaluation(path,path_map=mapping))
     if not checked:
         raise ValueError("No completed actual experiment artifacts")
     report = {"passed": True, "count": len(checked),
@@ -173,4 +188,9 @@ def verify(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default="results")
-    verify(parser.parse_args().results)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--path-map',help='Read-only JSON mapping of recorded prefixes to local absolute prefixes')
+    group.add_argument('--path-map-file',help='UTF-8 JSON path-map file; original artifact JSON is never rewritten')
+    args=parser.parse_args()
+    mapping=(Path(args.path_map_file).read_text(encoding='utf-8-sig') if args.path_map_file else args.path_map)
+    verify(args.results,path_map=mapping)

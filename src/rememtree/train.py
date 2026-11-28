@@ -58,9 +58,15 @@ def train(config, output):
         feature_dim=config.get('feature_dim',8),state_dim=config.get('state_dim',32),
         kappa=config.get('kappa',0.5),alpha_min=config.get('alpha_min',.05),
         alpha_max=config.get('alpha_max',.5),v_max=config.get('v_max',1.0),
-        r_y=config.get('clip',3.0),r_b=config.get('r_b',3.0),r_c=config.get('r_c',6.0))
+        r_y=config.get('clip',3.0),r_b=config.get('r_b',3.0),r_c=config.get('r_c',6.0),
+        basis=config.get('basis','contrast'))
     device=config.get('device','cuda' if torch.cuda.is_available() else 'cpu')
     model=ReMemTree(model_cfg).to(device)
+    zero_readout_init=config.get('zero_readout_init',False)
+    if not isinstance(zero_readout_init,bool):
+        raise ValueError('zero_readout_init must be a boolean')
+    if zero_readout_init:
+        model.zero_readout()
     x=train_seg.inputs()[:train_seg.n_origins]
     y=train_seg.y[train_seg.horizon:]
     model.set_base(fit_ridge(x,y,config.get('ridge',1e-3)))
@@ -71,10 +77,17 @@ def train(config, output):
     length=burn+score
     if length>len(x): raise ValueError('Training segment is shorter than burn-in + scored window')
     optimizer=torch.optim.Adam(model.parameters(),lr=config.get('lr',1e-3),betas=(.9,.999),eps=1e-8)
-    logger=CSVLogger(output/'train_log.csv',['step','epoch','train_loss','train_mse','val_mse','lr','grad_norm','seconds'])
+    selection_metric=config.get('selection_metric','model_scale')
+    if selection_metric not in {'model_scale','standardized_unclipped_mse'}:
+        raise ValueError('selection_metric must be model_scale or standardized_unclipped_mse')
+    log_fields=['step','epoch','train_loss','train_mse','val_mse','lr','grad_norm','seconds']
+    if selection_metric!='model_scale':
+        log_fields.append('val_selection_mse')
+    logger=CSVLogger(output/'train_log.csv',log_fields)
     save_json(output/'data_manifest.json',data_info)
     save_json(output/'environment.json',environment())
     best=float('inf')
+    best_model_mse=float('inf')
     best_step=0
     start=time.perf_counter()
     iterations=config.get('steps',400)
@@ -106,13 +119,24 @@ def train(config, output):
                 val_pred=dense_predict(model,val_seg)
             val_mse=float(np.mean((val_pred-val_seg.y[val_seg.horizon:])**2))
             row['val_mse']=val_mse
-            print(json.dumps({'step':step,'train_loss':row['train_loss'],'val_mse':val_mse,
-                              'seconds':row['seconds']}),flush=True)
-            if val_mse<best:
-                best,best_step=val_mse,step
+            val_selection_mse=val_mse
+            if selection_metric=='standardized_unclipped_mse':
+                unbounded_truth=(val_seg.raw[val_seg.horizon:]-scaler.mean)/scaler.std
+                val_selection_mse=float(np.mean((val_pred*math.sqrt(model_cfg.p)-unbounded_truth)**2))
+                row['val_selection_mse']=val_selection_mse
+            progress={'step':step,'train_loss':row['train_loss'],'val_mse':val_mse,
+                      'seconds':row['seconds']}
+            if selection_metric!='model_scale':
+                progress['val_selection_mse']=val_selection_mse
+            print(json.dumps(progress),flush=True)
+            if val_selection_mse<best:
+                best,best_model_mse,best_step=val_selection_mse,val_mse,step
                 payload={'format_version':1,'model_config':asdict(model_cfg),
                          'state_dict':{k:v.detach().cpu().clone() for k,v in model.state_dict().items()},
                          'training_config':config,'data_manifest':data_info,'best_step':step,'val_mse':val_mse,
+                         'val_selection_mse':val_selection_mse,
+                         'best_val_selection_mse':best,'selection_metric':selection_metric,
+                         'zero_readout_init':zero_readout_init,
                          'optimizer_state_dict':optimizer.state_dict(),
                          'rng_torch':torch.random.get_rng_state(), 'rng_window_json':json.dumps(rngs[1].bit_generator.state),
                          'environment':environment()}
@@ -130,7 +154,9 @@ def train(config, output):
     save_json(output/'reload_check.json',{'passed':True,'max_abs_diff':delta,'rtol':0,'atol':0,
         'checkpoint_sha256':sha256(output/'checkpoint.pt'),'verified_on':'validation; test reload is separate',
         'best_step':best_step})
-    save_json(output/'training_summary.json',{'best_val_mse_model_scale':best,'best_step':best_step,
+    save_json(output/'training_summary.json',{'best_val_mse_model_scale':best_model_mse,'best_step':best_step,
+        'best_val_selection_mse':best,'selection_metric':selection_metric,'zero_readout_init':zero_readout_init,
+        'predictor_name':model_cfg.model_name,'basis':model_cfg.basis,
         'total_steps':iterations,'training_seconds':time.perf_counter()-start,'checkpoint_sha256':sha256(output/'checkpoint.pt'),
         'parameters':sum(p.numel() for p in model.parameters()),'seed_stream_states':
         [json.dumps(r.bit_generator.state) for r in rngs]})

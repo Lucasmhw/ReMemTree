@@ -2,7 +2,8 @@
 
 Exact formulas follow manual chapter 3 (feature, psd, alpha, state, readout).
 This module trains a dense output correction; sparse deployment is implemented
-by executor.py. No hidden mean-direction head or online weight updates exist.
+by executor.py. The default contrast model has no mean-direction head. The
+explicit complete-basis extension adds a mean root. Neither updates weights online.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import numpy as np
 import torch
 from torch import Tensor, nn
 
-from .tree import HaarTree
+from .tree import make_tree
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,7 @@ class ModelConfig:
     r_y: float = 3.0
     r_b: float = 3.0
     r_c: float = 6.0
+    basis: str = "contrast"
 
     def __post_init__(self) -> None:
         for name in ("p", "lookback", "feature_dim", "state_dim"):
@@ -38,6 +40,8 @@ class ModelConfig:
                 raise ValueError(f"{name} must be a positive integer")
         if self.p < 2:
             raise ValueError("Strict ReMemTree requires p >= 2")
+        if self.basis not in {"contrast", "complete"}:
+            raise ValueError("basis must be 'contrast' or 'complete'")
         if not 0 < self.kappa < 1:
             raise ValueError("kappa must be in (0,1)")
         if not 0 < self.alpha_min < self.alpha_max <= 1:
@@ -51,6 +55,10 @@ class ModelConfig:
     def input_dim(self) -> int:
         return self.p * self.lookback
 
+    @property
+    def model_name(self) -> str:
+        return "ReMemTree-FullBasis" if self.basis == "complete" else "ReMemTree"
+
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -59,7 +67,7 @@ class ReMemTree(nn.Module):
     def __init__(self, cfg: ModelConfig):
         super().__init__()
         self.cfg = cfg
-        self.tree = HaarTree(cfg.p)
+        self.tree = make_tree(cfg.p, cfg.basis)
         ds, df, dx = cfg.state_dim, cfg.feature_dim, cfg.input_dim
         self.W_f = nn.Parameter(torch.empty(df, dx))
         self.b_f = nn.Parameter(torch.zeros(df))
@@ -109,6 +117,19 @@ class ReMemTree(nn.Module):
             for value in (self.bar_v, self.a_f, self.a_xi):
                 value.normal_(0, 1 / math.sqrt(value.numel()))
             for value in (self.b_f, self.b_e, self.beta_h, self.gamma):
+                value.zero_()
+
+    def zero_readout(self) -> None:
+        """Optional residual-training start: initially predict the ridge only.
+
+        U and the state/feature parameters remain nonzero. The supervised first
+        step trains readout weights; gradients through the zero readout to the
+        state/encoder are initially zero. Explicit L2 can still affect them.
+        Later steps open this gradient path as readout weights become nonzero.
+        This is an initialization option, never called during checkpoint load.
+        """
+        with torch.no_grad():
+            for value in (self.bar_v, self.a_f, self.a_xi, self.beta_h):
                 value.zero_()
 
     @property
@@ -232,7 +253,7 @@ class FrozenModel:
     floating-point error bounds. Their numerical checks use explicit tolerance.
     """
     def __init__(self, cfg: ModelConfig, weights: dict[str, np.ndarray]):
-        self.cfg, self.tree = cfg, HaarTree(cfg.p)
+        self.cfg, self.tree = cfg, make_tree(cfg.p, cfg.basis)
         self.weights = {}
         for name, value in weights.items():
             array = np.asarray(value, dtype=np.float64).copy()

@@ -25,6 +25,12 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
+def selection_score(summary):
+    if summary.get('selection_metric','model_scale')=='standardized_unclipped_mse':
+        return summary['best_val_selection_mse']
+    return summary['best_val_mse_model_scale']
+
+
 def expected_tasks(spec):
     for key in ('datasets', 'horizons', 'models', 'seeds'):
         if not spec[key] or len(spec[key]) != len(set(spec[key])):
@@ -32,7 +38,7 @@ def expected_tasks(spec):
     if not spec.get('training_candidates'):
         raise ValueError('At least one prespecified training candidate is required')
     for patch in spec['training_candidates']:
-        if set(patch) & {'dataset', 'horizon', 'seed', 'baseline', 'suite_role'}:
+        if set(patch) & {'dataset', 'horizon', 'seed', 'baseline', 'suite_role', 'selection_metric'}:
             raise ValueError('A training candidate cannot change task identity')
     for patch in [spec.get('controller',{}), *spec.get('sensitivity',{}).values()]:
         if set(patch) & {'dataset','horizon','seed','baseline','suite_role','lookback','split','max_channels','clip'}:
@@ -88,15 +94,28 @@ def validate_training(folder, config=None, model=None, allow_running=False):
                            if step == 1 or step % check_every == 0 or step == total}
     if {int(row['step']) for row in rows if row.get('val_mse')} != expected_validation:
         raise ValueError(f'Incomplete validation schedule in training log: {folder}')
-    validation = [(float(row['val_mse']), int(row['step'])) for row in rows if row.get('val_mse')]
+    selection_metric=saved.get('selection_metric','model_scale')
+    selection_column='val_mse' if selection_metric=='model_scale' else 'val_selection_mse'
+    if selection_metric not in {'model_scale','standardized_unclipped_mse'}:
+        raise ValueError('Unknown validation selection metric')
+    if selection_column!='val_mse' and {int(row['step']) for row in rows if row.get(selection_column)}!=expected_validation:
+        raise ValueError('Incomplete unclipped validation selection schedule')
+    validation = [(float(row[selection_column]), int(row['step'])) for row in rows if row.get(selection_column)]
     if not validation or any(not math.isfinite(value) for value, _ in validation):
         raise ValueError(f'Missing/nonfinite validation scores: {folder}')
     best_score, best_step = min(validation, key=lambda row: (row[0], row[1]))
     if summary.get('best_step') != best_step or payload.get('best_step') != best_step:
         raise ValueError(f'Checkpoint did not use the validation-only best step: {folder}')
+    selected_bounded=float(next(row['val_mse'] for row in rows if int(row['step'])==best_step))
     for recorded in (summary.get('best_val_mse_model_scale'), payload.get('val_mse')):
-        if recorded is None or not math.isclose(recorded, best_score, rel_tol=1e-12, abs_tol=1e-14):
+        if recorded is None or not math.isclose(recorded, selected_bounded, rel_tol=1e-12, abs_tol=1e-14):
             raise ValueError(f'Best validation score mismatch: {folder}')
+    if selection_metric!='model_scale':
+        for recorded in (summary.get('best_val_selection_mse'),payload.get('val_selection_mse')):
+            if recorded is None or not math.isclose(recorded,best_score,rel_tol=1e-12,abs_tol=1e-14):
+                raise ValueError(f'Unclipped validation selection score mismatch: {folder}')
+        if summary.get('selection_metric')!=selection_metric or payload.get('selection_metric')!=selection_metric:
+            raise ValueError('Checkpoint selection-metric identity mismatch')
     return {'config': saved, 'model': actual_model, 'summary': summary,
             'data_manifest': payload['data_manifest'], 'checkpoint_sha256': checkpoint_hash}
 
@@ -120,7 +139,7 @@ def validate_selection(spec, root, dataset, horizon, model):
                   'dataset':dataset,'horizon':horizon,**patch,'seed':spec['seeds'][0],'suite_role':'tuning'}
         if model != 'ReMemTree': config['baseline'] = model
         evidence = validate_training(folder, config, model)
-        if candidate.get('validation_mse') != evidence['summary']['best_val_mse_model_scale']:
+        if candidate.get('validation_mse') != selection_score(evidence['summary']):
             raise ValueError('Selection score differs from actual validation evidence')
     best = min(candidates, key=lambda candidate:(candidate['validation_mse'], candidate['trial']))
     if choice.get('winner') != best:
@@ -234,11 +253,12 @@ def train_suite(spec,root):
                     checkpoint=training_job(run_cfg,folder,model,require_existing=selection.exists())
                     summary=json.loads((folder/'training_summary.json').read_text())
                     candidates.append({'trial':trial,'patch':patch,'checkpoint':str(checkpoint),
-                        'validation_mse':summary['best_val_mse_model_scale']})
+                        'validation_mse':selection_score(summary)})
                 best=min(candidates,key=lambda c:(c['validation_mse'],c['trial']))
                 choice={'dataset':dataset,'model':model,'horizon':horizon,
                     'selection_split':'validation only; no test predictions yet',
-                    'selection_metric':'bounded model-scale per-coordinate validation MSE',
+                    'selection_metric':('train-standardized UNCLIPPED validation MSE' if cfg.get('selection_metric')=='standardized_unclipped_mse'
+                                        else 'bounded model-scale per-coordinate validation MSE'),
                     'candidates':candidates,'winner':best}
                 if selection.exists():
                     if read_json(selection) != choice:
@@ -273,7 +293,7 @@ def evaluate_suite(spec,root):
     evaluated=[]
     def evaluation_job(entry,folder,variant,role,overrides,function):
         expected={key:entry[key] for key in ('dataset','seed','horizon','checkpoint_sha256')}
-        expected.update(model=variant,split='test',suite_role=role,config=overrides)
+        expected.update(model=overrides.get('model_label',variant),split='test',suite_role=role,config=overrides)
         validator=lambda:verify_evaluation(folder,expected,entry['checkpoint'],allow_running=True)
         completed_job(folder,'metrics.json',function,validator=validator)
         evaluated.append({'path':str(folder),'role':role,**validator()})
@@ -285,6 +305,7 @@ def evaluate_suite(spec,root):
             for variant in spec['variants']:
                 folder=root/'benchmark'/prefix/variant
                 overrides={**spec.get('controller',{}),'suite_role':'benchmark'}
+                if spec.get('method_prefix'): overrides['model_label']=spec['method_prefix']+variant
                 evaluation_job(entry,folder,variant,'benchmark',overrides,
                     lambda:evaluate(checkpoint,folder,variant,'test',overrides))
             if entry['seed']==spec['seeds'][0] and 'adaptive' in spec['variants']:
@@ -301,6 +322,7 @@ def evaluate_suite(spec,root):
                 for label,patch in spec.get('sensitivity',{}).items():
                     folder=root/'sensitivity'/prefix/label
                     overrides={**spec.get('controller',{}),**patch,'suite_role':'sensitivity','sensitivity_label':label}
+                    if spec.get('method_prefix'): overrides['model_label']=spec['method_prefix']+'adaptive'
                     evaluation_job(entry,folder,'adaptive','sensitivity',overrides,
                         lambda:evaluate(checkpoint,folder,'adaptive','test',overrides))
         else:

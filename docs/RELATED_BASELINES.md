@@ -20,7 +20,11 @@
 
 这里使用作者代码的前提是保留其许可证、固定源码 commit，并记录具体改动。不能把“从 TSLib 导入某模型类”自动等同于复现原论文训练协议。直接预测未来第 D 时刻、输出 D 步后取末端、训练整段 D 步损失，是三种不同设定，应提前选择统一的一种，而不是各方法任选对自己最有利的一种。
 
-当前 `baselines.py` 可执行入口为 DLinear、PatchTST、iTransformer、TSMixer、TimesNet，固定 TSLib commit `4e938a1767106324dd753b2a44832bf870a0252e`，校验源文件集合与 SHA256。TSMixer 的 TSLib 实现不冒充 Google 原作者实现。TimeMixer、N-HiTS、TFT 等仍属于计划比较，不能因为出现在此表就声称已运行。TimesNet 测试逐起点执行，避免其批内频率统计访问未来预测起点的输入窗口。
+当前 `baselines.py` 可执行入口为 DLinear、PatchTST、iTransformer、TSMixer、TimesNet、TimeMixer，固定 TSLib commit `4e938a1767106324dd753b2a44832bf870a0252e`，校验源文件集合与 SHA256。TSMixer 的 TSLib 实现不冒充 Google 原作者实现。N-HiTS、TFT 等仍属于计划比较，不能因为出现在此表就声称已运行。TimesNet 测试逐起点执行，避免其批内频率统计访问未来预测起点的输入窗口。
+
+TimeMixer 是用户追加的正式适配入口，导入[固定 TSLib 的原始模型类](https://github.com/thuml/Time-Series-Library/blob/4e938a1767106324dd753b2a44832bf870a0252e/models/TimeMixer.py)，不改写上游源码；作者仓库明确记录了 [2024 年 3 月的 TSLib 集成](https://github.com/kwuking/TimeMixer)。`configs/timemixer_suite.yaml` 另存五数据集、三种子、两学习率、300 步的追加实验设计。默认移动平均分解、平均池化、三层下采样、窗口 2、通道独立和窗口内归一化；直接标签仍为 `y[t+D]`，输出长度为 1，不冒充原论文多步预测表格的完整复现。
+
+这份固定源码的 DFT 分解使用跨批全局阈值，`conv` 下采样分支在前向中创建新卷积层。适配器因此拒绝这两个分支，而使用上游已有的移动平均与确定性池化配置；不是暗中修补源码再称为原版。`tests/test_timemixer.py` 检查真实模型前后向、训练后重载、批次重排、不同起点输入梯度隔离和未来输入扰动。软件测试通过不构成真实 benchmark 结果；实际完成情况必须看追加套件的 checkpoint、测试重载记录和结果报告。
 
 基础对照不受年份限制：最后值持久预测、季节持久预测、训练段均值、岭回归。金融数据上强持久性可让这些对照非常有竞争力；不应因为它们不是最近论文而删掉。
 

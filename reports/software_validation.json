@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-28",
+  "source_commit": "0e810f4a9fd4c707a6643a48d11e476359ff8a2a",
+  "local_tests": {
+    "passed": 88,
+    "official_model_subtests_passed": 5
+  },
+  "server_tests": {
+    "passed": 88,
+    "official_model_subtests_passed": 5
+  },
+  "github_actions": {
+    "run_id": 46141066784,
+    "conclusion": "success",
+    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46141066784"
+  },
+  "note": "This snapshot verifies software behavior; real experiment completion is recorded separately."
+}

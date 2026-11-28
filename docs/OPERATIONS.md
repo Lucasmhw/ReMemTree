@@ -31,7 +31,7 @@ python scripts/run_suite.py --config configs/ecb_suite.yaml --output results/ecb
 
 ```bash
 python scripts/verify_artifacts.py --results results
-python scripts/summarize_results.py --results results --output reports
+python scripts/summarize_results.py --results results --output reports --comparison-scope forecast_task
 python -m rememtree.plots --results results --output figures --strict
 python scripts/build_gallery.py --figures figures
 python scripts/source_snapshot.py --output reports/source_manifest.json
@@ -43,6 +43,10 @@ python scripts/source_snapshot.py --output reports/source_manifest.json
 
 ## 性能测量范围
 
-调试实验开启数值断言、确定性算法、梯度异常检测及 CUDA 同步调试。训练可能由两个套件并行使用同一 GPU，训练日志时间因此不是模型间公平吞吐排名。正式推理阶段应在训练结束后顺序执行；真实调度信息以交付报告为准。
+调试实验开启数值断言、确定性算法、梯度异常检测及 CUDA 同步调试。训练可能由多个套件并行使用同一 GPU，训练日志时间因此不是模型间公平吞吐排名。正式推理阶段应在训练结束后顺序执行；真实调度信息以交付报告为准。
+
+FullBasis、TimeMixer 与 Chronos-2 的追加配置分别位于 `configs/full_basis_suite.yaml`、`configs/timemixer_suite.yaml`、`configs/foundation_suite.yaml`。必须保留独立输出目录与方法名，不能覆盖原版结果。完整比较使用上面的 `forecast_task` 显式模式；原版单独比较仍可用默认严格输入模式。
+
+本地与服务器之间复制 checkpoint 后，可直接使用 `python -m rememtree.evaluate --checkpoint <本地checkpoint路径> --output <新的本地输出目录> --variant full_retain` 在 Windows CPU 上推理；先进入本地仓库根目录，保持同哈希数据。GPU训练的权重无需重新训练即可按CPU入口加载。这里检验的是每台主机内部的独立重载一致性，不保证两台主机预测逐位相同。已有完整运行的来源路径和哈希记录不应为了迁移而被静默改写；新推理另存新的目录。
 
 数值载荷与声明的工作单位、进程 RSS、GPU 显存和真实墙钟时间分别记录。磁盘读写、框架反序列化及 Python 对象开销未被校准成同一个资源价格，不能把数值总目标称为整个服务器的账单。测试预测和理论诊断属于研究记录；它们的存储不应被隐藏成部署算法的免费内存。

@@ -34,7 +34,7 @@ TSLIB_COMMIT = "4e938a1767106324dd753b2a44832bf870a0252e"
 TSLIB_REPOSITORY = "https://github.com/thuml/Time-Series-Library"
 TSLIB_ARCHIVE_URL = f"https://codeload.github.com/thuml/Time-Series-Library/zip/{TSLIB_COMMIT}"
 DEFAULT_TSLIB_ROOT = Path(__file__).resolve().parents[2] / "third_party" / "Time-Series-Library"
-SUPPORTED_BASELINES = ("DLinear", "PatchTST", "iTransformer", "TSMixer", "TimesNet")
+SUPPORTED_BASELINES = ("DLinear", "PatchTST", "iTransformer", "TSMixer", "TimesNet", "TimeMixer")
 SOURCE_MANIFEST = ".rememtree-source.json"
 PROTOCOL = {
     "name": "shared_direct_horizon_v1",
@@ -189,6 +189,30 @@ def official_config(config: dict, p: int, name: str) -> dict:
         raise ValueError("The upstream default PatchTST patch length is 16; use lookback >= 16")
     if name == "TimesNet" and not 1 <= values["top_k"] <= (lookback + 1) // 2:
         raise ValueError("top_k must fit the available nonzero FFT frequencies")
+    if name == "TimeMixer":
+        # These are supported upstream configurations, not source patches.
+        # The pinned DFT branch thresholds across the batch, while its conv
+        # downsampler creates fresh, unregistered weights inside forward.
+        # Neither branch meets this adapter's causal/reloadable protocol.
+        values.update({
+            "decomp_method": str(config.get("decomp_method", "moving_avg")),
+            "down_sampling_method": str(config.get("down_sampling_method", "avg")),
+            "down_sampling_layers": int(config.get("down_sampling_layers", 3)),
+            "down_sampling_window": int(config.get("down_sampling_window", 2)),
+            "channel_independence": int(config.get("channel_independence", 1)),
+            "use_norm": int(config.get("use_norm", 1)),
+        })
+        if values["decomp_method"] != "moving_avg":
+            raise ValueError("TimeMixer requires moving_avg: pinned DFT decomposition mixes batch origins")
+        if values["down_sampling_method"] not in {"avg", "max"}:
+            raise ValueError("TimeMixer requires avg/max pooling: pinned conv creates unregistered forward weights")
+        if values["down_sampling_layers"] < 1 or values["down_sampling_window"] < 2:
+            raise ValueError("TimeMixer needs at least one downsampling layer and window >= 2")
+        coarse_length = lookback // values["down_sampling_window"] ** values["down_sampling_layers"]
+        if coarse_length < 2:
+            raise ValueError("TimeMixer coarsest scale needs >= 2 samples; reduce down_sampling_layers or increase lookback")
+        if values["channel_independence"] not in {0, 1} or values["use_norm"] not in {0, 1}:
+            raise ValueError("TimeMixer channel_independence and use_norm must be 0 or 1")
     return values
 
 

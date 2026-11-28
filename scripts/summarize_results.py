@@ -1,6 +1,7 @@
 """Build transparent CSV/Markdown summaries from completed real evaluations."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -11,23 +12,109 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verify_artifacts import verify_evaluation
 
 
-def summarize(results,output):
-    rows=[];evidence=[];originals={};task_signatures={}
+COMPARISON_SCOPES = ('matched_inputs', 'forecast_task')
+PRIMARY_SCALE = 'train_standardized_unclipped_per_coordinate'
+
+
+def _array_hash(array, dtype):
+    value = np.ascontiguousarray(array, dtype=dtype)
+    return hashlib.sha256(str(value.shape).encode() + value.tobytes()).hexdigest()
+
+
+def comparison_identity(path, metric, audit):
+    """Separate the scored task from the information supplied to a predictor.
+
+    verify_evaluation has already recomputed all metric scales and verified the
+    individual artifact. Here exact cross-run identities prohibit pooling two
+    different target series that happen to have similar summary metrics.
+    """
+    folder = Path(path).parent
+    manifest = json.loads((folder / 'data_manifest.json').read_text(encoding='utf-8'))
+    config, scale = metric.get('config', {}), manifest['scaler']
+    protocol = metric.get('protocol', {})
+    if not isinstance(protocol, dict):
+        raise ValueError(f'Input protocol must be a mapping: {folder}')
+    for key, value in [('lookback', manifest['lookback']), ('clip', scale['clip'])]:
+        if key in config and config[key] != value:
+            raise ValueError(f'Input metadata {key} disagrees with saved data manifest: {folder}')
+    if not isinstance(metric.get('data_sha256'), str) or not metric['data_sha256']:
+        raise ValueError(f'Missing dataset hash for comparison: {folder}')
+    with np.load(folder / 'predictions.npz', allow_pickle=False) as data:
+        targets = {
+            'raw_truth_sha256': _array_hash(data['raw_y_true'], '<f8'),
+            'target_index_sha256': _array_hash(data['target_index'], '<i8'),
+            'target_date_sha256': hashlib.sha256(json.dumps(
+                data['target_date'].astype(str).tolist(), ensure_ascii=False).encode('utf-8')).hexdigest(),
+        }
+    task_signature = {
+        'data_sha256': metric['data_sha256'], 'columns': manifest['columns'],
+        'boundaries': manifest['boundaries'], 'horizon': manifest['horizon'],
+        'split': metric['split'], 'mean': scale['mean'], 'std': scale['std'],
+        'metric_scale': PRIMARY_SCALE, 'truth_sha256': audit['truth_sha256'],
+        'origin_sha256': audit['origin_sha256'], **targets,
+    }
+    # Native Chronos context is selected inside build_contexts, independently of
+    # the manifest's lookback used for common split/target construction.
+    input_scale = protocol.get('input_scale', 'bounded')
+    if input_scale not in {'bounded', 'raw'}:
+        raise ValueError(f'Unknown declared input scale: {folder}')
+    context_length = int(protocol.get('context_length', manifest['lookback']))
+    if context_length < 1:
+        raise ValueError(f'Invalid effective context length: {folder}')
+    zero_shot = metric.get('task_specific_training') is False
+    if metric.get('model_family') == 'Foundation' and not zero_shot:
+        raise ValueError(f'Foundation artifact must explicitly disclose task-specific training: {folder}')
+    basis = metric.get('basis', config.get('basis'))
+    if basis is None:
+        basis = 'contrast' if metric.get('graph_zero_sum') is True else 'not_applicable_or_unrecorded'
+    disclosure = {
+        'lookback': manifest['lookback'], 'context_length': context_length,
+        'clip': scale['clip'], 'input_clip': None if input_scale == 'raw' else scale['clip'],
+        'input_scale': input_scale,
+        'input_padding': 'observed_only_no_padding' if input_scale == 'raw' else 'left_zero_padding',
+        'basis': basis, 'zero_shot': zero_shot,
+        'selection_metric': 'none_zero_shot' if zero_shot else config.get('selection_metric', 'model_scale'),
+        'metric_scale': PRIMARY_SCALE,
+        'pretrained_budget_matched': metric.get('pretrained_budget_comparable_to_supervised'),
+        'pretrained_data_overlap': metric.get('pretrained_data_overlap', 'not_reported'),
+    }
+    input_signature = {key: disclosure[key] for key in
+        ('lookback', 'context_length', 'clip', 'input_clip', 'input_scale', 'input_padding')}
+    # Keep the complete previous scaler signature, including clipping, rather
+    # than weakening the historical default when adding forecast_task.
+    input_signature['original_task_signature'] = audit['task_signature']
+    return task_signature, input_signature, disclosure
+
+
+def summarize(results,output,comparison_scope='matched_inputs'):
+    if comparison_scope not in COMPARISON_SCOPES:
+        raise ValueError(f'Unknown comparison scope: {comparison_scope}')
+    rows=[];evidence=[];originals={};task_signatures={};original_protocols={}
+    input_signatures={}
     for path in sorted(Path(results).rglob('metrics.json')):
         metric=json.loads(path.read_text(encoding='utf-8'))
         if metric.get('suite_role')!='benchmark': continue
         audit=verify_evaluation(path)
         task=(metric['dataset'],metric['horizon'])
-        signature={key:audit[key] for key in ('task_signature','truth_sha256','origin_sha256')}
+        signature,inputs,disclosure=comparison_identity(path,metric,audit)
         if task in task_signatures and task_signatures[task]!=signature:
-            raise ValueError(f'Cannot pool different input/target/normalization tasks under {task}')
+            raise ValueError(f'Cannot pool different forecast target/data/normalization tasks under {task}')
+        if comparison_scope=='matched_inputs' and task in input_signatures and input_signatures[task]!=inputs:
+            raise ValueError(f'Cannot pool different inputs under {task} with matched_inputs; '
+                             'explicit forecast_task is required for a disclosed performance-only comparison')
         task_signatures[task]=signature
+        input_signatures.setdefault(task,inputs)
         originals[(metric['dataset'],metric['horizon'],metric['model'],metric['seed'])]=metric
+        original_protocols[(metric['dataset'],metric['horizon'],metric['model'],metric['seed'])]=disclosure
         row={k:metric.get(k) for k in ['dataset','model','seed','horizon','mse','mae','raw_mse',
             'model_mse','resource_cost','total_objective','peak_algorithm_payload_bytes','wall_seconds',
             'controller_seconds','n_origins','data_sha256','checkpoint_sha256']}
         row['artifact_path']=str(path.parent)
+        row.update(disclosure)
+        row['comparison_scope']=comparison_scope
         rows.append(row)
+        audit.update(comparison_scope=comparison_scope,forecast_task_signature=signature,
+                     input_signature=inputs,input_protocol_disclosure=disclosure)
         evidence.append(audit)
     if not rows: raise ValueError('No completed benchmark evaluations found')
     frame=pd.DataFrame(rows)
@@ -39,19 +126,48 @@ def summarize(results,output):
         seeds=('seed','nunique'),mse_mean=('mse','mean'),mse_sd=('mse','std'),
         mae_mean=('mae','mean'),resource_mean=('resource_cost','mean'),
         objective_mean=('total_objective','mean'),payload_bytes_mean=('peak_algorithm_payload_bytes','mean'))
+    # A different clip changes bounded truth. Keep individual scores for audit,
+    # but never create a cross-protocol bounded-objective performance table.
+    if comparison_scope=='forecast_task':
+        grouped=grouped.drop(columns='objective_mean')
     grouped.to_csv(output/'aggregate_metrics.csv')
     lines=['# 已完成运行结果（不代表整个预设套件已经完成）','',
         '本表自动读取真实运行产物。MSE/MAE 对训练集尺度标准化、但未裁剪的测试真值计算。',
-        '± 是独立随机种子的样本标准差，不是时间点独立假设下的置信区间。不同数据集单独训练。',
-        '预设套件先在首个随机种子上依据有界尺度验证 MSE 选训练配置，复用该次赢家，再训练其他种子；不根据测试分数调参。一次预测输出 t+D 的一个向量。训练步数与候选范围较小，不能据此宣称完整论文基线复现或 SOTA。','',
+        '监督模型的 ± 是训练随机种子的样本标准差，不是时间点独立假设下的置信区间。监督模型按数据集分别训练；零样本模型不进行本任务训练。',
+        '监督套件在验证集选择预声明候选，再按既定种子训练；具体选择尺度列在下面的协议表，不能把所有套件都说成有界 MSE 选模。零样本方法使用外部预训练权重，不进行本任务训练，其预训练预算和数据重叠风险另列。一次预测评分 t+D 的一个向量。训练步数与候选范围较小，不能据此宣称完整论文基线复现或 SOTA。',
+        f'比较范围：`{comparison_scope}`。同一任务已核验数据哈希、列顺序、划分边界、训练 mean/std、未裁剪标准化/原始真值及全部起点、目标索引和目标日期一致。',
+        ('`forecast_task` 允许不同历史窗口、裁剪、结构基和外部预训练。这是同一预测任务的性能比较，不是隔离架构影响的因果实验；不得从此表声称输入信息或总训练预算相等。'
+         if comparison_scope=='forecast_task' else
+         '`matched_inputs` 还要求输入窗口、有效上下文、裁剪及预处理一致；架构、优化和预训练预算仍可能不同，不自动构成架构因果结论。'),'',
         '| 数据集 | 提前量 D | 执行方式/模型 | 种子数 | MSE（均值±标准差） | MAE |',
         '|---|---:|---|---:|---:|---:|']
     for (dataset,horizon,model),r in grouped.iterrows():
         deviation='—' if pd.isna(r.mse_sd) else f'{r.mse_sd:.5f}'
         lines.append(f'| {dataset} | {horizon} | {model} | {int(r.seeds)} | {r.mse_mean:.5f} ± {deviation} | {r.mae_mean:.5f} |')
+    lines += ['','## 各运行的输入、结构与训练协议','',
+        '`lookback` 是数据构造记录，实际最长上下文单独列出；例如 native_raw512 可与 lookback=32 的共同标签构造并存。clip 是有界标签的阈值；raw 输入无输入裁剪，不能把该标签阈值误称为输入裁剪。',
+        '同一行列出的种子共享所披露协议；原始逐运行记录全部保留在 run_metrics.csv。zero-shot=true 表示本任务无训练，不表示从未预训练或已排除数据污染。重复零样本种子不是独立重新训练。','',
+        '| 数据集 / D | 模型 | 种子 | lookback | 实际最长上下文 | 标签 clip / 输入 clip | 输入尺度 / 补齐 | basis | zero-shot | 验证选择尺度 |',
+        '|---|---|---|---:|---:|---|---|---|---|---|']
+    disclosure_columns=['dataset','horizon','model','lookback','context_length','clip','input_clip',
+                        'input_scale','input_padding','basis','zero_shot','selection_metric']
+    for values,g in frame.groupby(disclosure_columns,sort=True,dropna=False):
+        item=dict(zip(disclosure_columns,values))
+        input_clip='无' if pd.isna(item['input_clip']) else f"{item['input_clip']:g}"
+        seeds=', '.join(str(int(seed)) for seed in sorted(g.seed.unique()))
+        lines.append(f"| {item['dataset']} / {item['horizon']} | {item['model']} | {seeds} | "
+            f"{item['lookback']} | {item['context_length']} | {item['clip']:g} / {input_clip} | "
+            f"{item['input_scale']} / {item['input_padding']} | {item['basis']} | "
+            f"{str(bool(item['zero_shot'])).lower()} | {item['selection_metric']} |")
+    if frame.zero_shot.any():
+        lines += ['', '零样本预训练披露：']
+        for model,g in frame.loc[frame.zero_shot].groupby('model',sort=True):
+            for overlap in sorted(g.pretrained_data_overlap.unique()):
+                lines.append(f'- {model}：{overlap}；预训练预算不与监督训练步数相等。')
     lines += ['','## 同一 checkpoint 的完整标量费用比较','',
         '下表总目标 = 有界模型尺度的累计平方误差 + 存储字时租金 + 声明的工作量代理费用；包含控制器及反馈档案。它不是美元、物理 RAM 或真实 FLOPs。',
-        '比值小于 1 才表示在当前明示价格下更低；参数/数据/种子严格配对。现代神经基线没有校准同一成本核，因此不填零费用。','',
+        '比值小于 1 才表示在当前明示价格下更低；参数/数据/种子严格配对。这里只比较原 adaptive 与其同 checkpoint 执行对照，不将 FullBasis 或不同裁剪标签的有界总目标与原模型混排。现代神经基线没有校准同一成本核，因此不填零费用。',
+        '单运行 CSV 保留 total_objective 供审计；它不是跨 clip 的可比指标。forecast_task 汇总 CSV 不输出 objective_mean。','',
         '| 数据集 | 自适应 / 全驻留总目标 | 自适应 / 统一4步回放总目标 | 自适应 / 统一16步回放总目标 |',
         '|---|---:|---:|---:|']
     ratios=[];unpaired=[]
@@ -69,12 +185,19 @@ def summarize(results,output):
                         'adaptive_seeds':sorted(adaptive_seeds),'reference_seeds':sorted(reference_seeds)})
                     vals.append('—')
                     continue
+                if len(pair)!=len(adaptive_seeds):
+                    raise ValueError(f'Incomplete numeric cost evidence in {dataset}/{horizon}/{ref}; '
+                                     'no selectively paired cost ratio allowed')
                 for seed in pair.index:
                     a=originals[(dataset,horizon,'adaptive',seed)]
                     b=originals[(dataset,horizon,ref,seed)]
                     for key in ('checkpoint_sha256','data_sha256','column_order','n_origins'):
                         if a[key]!=b[key]:
                             raise ValueError(f'Unmatched {key} in cost comparison {dataset}/{seed}/{ref}')
+                    if a.get('basis')!=b.get('basis'):
+                        raise ValueError(f'Unmatched basis in cost comparison {dataset}/{seed}/{ref}')
+                    if original_protocols[(dataset,horizon,'adaptive',seed)]!=original_protocols[(dataset,horizon,ref,seed)]:
+                        raise ValueError(f'Unmatched input/basis protocol in cost comparison {dataset}/{seed}/{ref}')
                     for key in ('lambda_M','lambda_C','K','W','H','epoch_blocks','lookback','clip'):
                         if a['config'].get(key)!=b['config'].get(key):
                             raise ValueError(f'Unmatched cost/configuration {key} in {dataset}/{seed}/{ref}')
@@ -91,7 +214,8 @@ def summarize(results,output):
     diagnostics=[]
     for path in sorted(Path(results).rglob('diagnostics_summary.json')):
         diagnostics.append({'path':str(path),'summary':json.loads(path.read_text())})
-    save_json(output/'evidence_manifest.json',{'evaluations':evidence,'paired_objective_comparisons':ratios,
+    save_json(output/'evidence_manifest.json',{'comparison_scope':comparison_scope,
+        'primary_metric_scale':PRIMARY_SCALE,'evaluations':evidence,'paired_objective_comparisons':ratios,
         'unpaired_objective_comparisons':unpaired,
         'heldout_predictions_checked':sum(row['predictions_checked'] for row in evidence),
         'diagnostics':diagnostics,'warning':'Finite checks do not prove universal theoretical claims.'})
@@ -107,4 +231,6 @@ def summarize(results,output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--results',default='results');p.add_argument('--output',default='reports')
-    a=p.parse_args();summarize(a.results,a.output)
+    p.add_argument('--comparison-scope',choices=COMPARISON_SCOPES,default='matched_inputs',
+                   help='forecast_task explicitly permits different input protocols after exact target/scaler matching')
+    a=p.parse_args();summarize(a.results,a.output,a.comparison_scope)

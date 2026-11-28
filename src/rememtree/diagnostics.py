@@ -146,15 +146,28 @@ def generate_theory_checks(checkpoint, segment: Segment, output_dir,
     # Dense basis is deliberately allocated here only, as an offline diagnostic.
     directions = tree.directions
     basis_summary = {
+        "basis": cfg.basis, "predictor_name": cfg.model_name,
         "node_count": tree.N, "target_dimension": cfg.p,
         "orthogonality_max_abs_error": float(np.max(np.abs(directions @ directions.T - np.eye(tree.N)))),
-        "zero_sum_max_abs_error": float(np.max(np.abs(directions.sum(axis=1)))),
+        "zero_sum_applicable": not tree.has_mean_direction,
+        "zero_sum_max_abs_error": (None if tree.has_mean_direction else
+                                   float(np.max(np.abs(directions.sum(axis=1))))),
+        "contrast_zero_sum_max_abs_error": float(np.max(np.abs(
+            directions[int(tree.has_mean_direction):].sum(axis=1)))),
+        "mean_direction_node": tree.mean_node,
+        "mean_direction_max_abs_error": (float(np.max(np.abs(directions[0] - 1 / np.sqrt(cfg.p))))
+                                         if tree.has_mean_direction else None),
+        "reconstruction_target": "identity" if tree.has_mean_direction else "zero_mean_projection",
+        "reconstruction_max_abs_error": float(np.max(np.abs(
+            directions.T @ directions - (np.eye(cfg.p) if tree.has_mean_direction else
+                                           np.eye(cfg.p) - np.ones((cfg.p,cfg.p))/cfg.p)))),
         "dense_basis_allocated_only_for_offline_check": True,
         "dense_basis_bytes": directions.nbytes,
     }
     save_json(output_dir / "basis_checks.json", basis_summary)
     summary = {
         "status": "finite_sample_numerical_checks_not_a_proof",
+        "basis_type": cfg.basis, "predictor_name": cfg.model_name,
         "checkpoint_sha256": sha256(checkpoint),
         "dataset_sha256_from_checkpoint": manifest.get("sha256"),
         "segment": segment.name, "segment_global_start": segment.global_start,

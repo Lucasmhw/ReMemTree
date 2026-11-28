@@ -11,6 +11,8 @@ __pycache__/
 data/
 third_party/
 checkpoints/
+results/
+logs/
 *.pt
 *.pth
 results/**/checkpoint.pt

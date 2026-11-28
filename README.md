@@ -9,7 +9,7 @@
 - **监督训练**：离线使用历史输入和真实未来标签，训练共享非线性编码、状态写入、门控读出等参数。训练完成后保存 checkpoint（模型参数与必要元数据的文件），以验证集选择的 checkpoint 重新构造模型。
 - **部署预测**：网络权重冻结，只随真实新观测更新被选择的记忆状态。之后真实标签到达，才更新结构控制器的统计量。没有后台更新已删除的状态，也没有部署时反向传播。
 - **预测任务**：在已观察到时刻 `t` 时，使用截至 `t` 的历史，直接预测单个未来时刻 `t + D` 的全部变量。`D` 是提前量。输出不是未来 `D` 个时刻的完整轨迹。
-- **比较对象**：同一 checkpoint 的自适应执行、全部驻留、统一后缀回放、参考预测和持久预测；另有固定源码版本的 DLinear、PatchTST、iTransformer、TSMixer、TimesNet 适配器。
+- **比较对象**：同一 checkpoint 的自适应执行、全部驻留、统一后缀回放、参考预测和持久预测；另有固定源码版本的 DLinear、PatchTST、iTransformer、TSMixer、TimesNet、TimeMixer 适配器，以及单独标注协议的官方 Chronos-2 零样本入口。
 - **实现边界**：当前模型要求至少两个目标变量；节点不是患者、时刻或任意专家网络，而是一个固定输出修正方向及其独立状态。跨域分别训练说明跨域适用性，不等同于零样本泛化。
 
 ### 1.1 架构与真实数据流
@@ -38,7 +38,9 @@ flowchart TD
 
 一个节点包括：方向的编号与支持区间、固定节点编码、自己的状态向量，以及当前执行模式。不同节点共享网络权重，但持有不同状态。节点编码参与共享状态更新和读出，使同一个网络可以对不同方向产生不同系数。**节点关联输出方向；它的编码器仍读取整个输入窗口，并不是把输入变量硬切开各自建模。**
 
-全部 `p` 个变量对应 `p-1` 个零和修正方向；`p` 表示目标变量数。修正向量的各分量之和为零，因此共同均值方向只能由参考预测器承担。这是当前架构明确的表达能力限制，不能通过代码里偷偷增加均值头来绕过。
+**原始 ReMemTree（`basis=contrast`）**中，`p` 表示目标变量数，全部 `p` 个变量对应 `p-1` 个零和修正方向。修正向量各分量之和为零，共同均值方向只能由参考预测器承担。这是原始版本明确保留的表达能力限制；原始 checkpoint、结果身份和适用于它的 F49 误差下界均不改写。
+
+**ReMemTree-FullBasis（`basis=complete`）**是另行命名的扩展：显式增加单位长度的共同常数方向作为树根，共 `p` 个正交方向，因而可以修正共同均值。上图的执行流程仍相同，但其 G 框使用包含常数根的完整基。扩展通过独立配置、重新训练和 `FullBasis/…` 结果名称记录，没有暗中替换原版零和模型；零和误差下界不适用于这个完整基版本。
 
 ### 1.2 “收缩”为什么允许回放短后缀
 
@@ -79,13 +81,24 @@ python -m pytest -q
 
 若服务器已有合适的 Python/PyTorch 环境，也可以直接在该隔离环境执行安装。`-e` 是可编辑安装，改动 `src/` 后不必重装。`dev` 安装测试工具，`baselines` 安装所选上游模型的额外导入依赖。服务器的具体 PyTorch/CUDA/驱动和 Python 版本以运行目录的 `environment.json` 为准；不同设备不承诺逐位相同，但同设备 checkpoint 重载检查要求逐位一致。
 
+若要在新的同平台环境尽量重现本次 Linux/Python 3.12 依赖，使用 [requirements-server-repro.lock.txt](requirements-server-repro.lock.txt)。它固定本次使用的 57 个相关包及其依赖版本，服务器 PyTorch 为 2.8.0、CUDA wheel 为 cu128。先安装匹配的 PyTorch wheel，再装其余固定版本：
+
+```bash
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements-server-repro.lock.txt
+python -m pip install -e '.[dev,baselines]'
+```
+
+[requirements-local-repro.lock.txt](requirements-local-repro.lock.txt) 记录本次 Windows CPU 环境的 43 个相关包版本；CPU 环境可使用前面的通用安装流程，或在相同平台使用对应本地 lock。两种 lock 不可跨平台混用。依赖版本相同仍需相同数据/源码快照和匹配硬件才能判断复现程度。
+
+`requirements-server.lock.txt` 是服务器镜像的完整 `pip freeze` 观察记录，含 conda 构建路径，**不能直接当作可安装依赖文件**。如需记录自己的实际相关依赖闭包，可运行 `python scripts/environment_lock.py --output requirements-my-platform-repro.lock.txt`；该工具读取当前环境，不替你安装或改变包版本。
+
 所有实验均应在数据盘目录执行；仓库、数据、日志、checkpoint 和图示都使用相对路径。不要把 SSH 密码、访问令牌、私钥写进配置、Git 或报告。
 
 ## 3. 下载真实数据并冻结来源
 
 ```bash
 python -m rememtree.data --datasets etth1 exchange_rate illness weather --root data
-python -m rememtree.data --datasets fred_fx8 --root data
 python -m rememtree.data --datasets ecb_fx8 --root data
 ```
 
@@ -95,9 +108,15 @@ python -m rememtree.data --datasets ecb_fx8 --root data
 python -m rememtree.data --datasets etth2 electricity traffic --root data
 ```
 
+`fred_fx8` 是另一个可选扩展，**不属于本次正式五数据集的复现前置步骤**。本服务器访问 FRED 官方端点曾超时，未将该扩展纳入正式结果；需要独立尝试时再运行：
+
+```bash
+python -m rememtree.data --datasets fred_fx8 --root data
+```
+
 每个数据集保存 `data/<name>.csv` 和 `data/<name>.source.json`。来源文件包含下载 URL、获取时间、CSV 的 SHA256、日期范围、变量列顺序和固定镜像版本。SHA256 是检测文件是否改变的内容摘要；同名文件内容变化时不会静默复用。默认重复下载命令复用哈希验证通过的文件，`--refresh` 明确重新取数，可能得到不同快照。
 
-经典数据从 [Time-Series-Library 的固定 Hugging Face 版本](https://huggingface.co/datasets/thuml/Time-Series-Library/tree/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a) 下载。数据历史来源和限制见 [实验方案](docs/EXPERIMENT_PLAN.md)。`fred_fx8` 从 FRED 官方 CSV 端点取得八条外汇序列，当前默认截止日期为 `2026-11-27`；它是近期固定快照，不能当成没有修订的历史实时可见数据。
+经典数据从 [Time-Series-Library 的固定 Hugging Face 版本](https://huggingface.co/datasets/thuml/Time-Series-Library/tree/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a) 下载。数据历史来源和限制见 [实验方案](docs/EXPERIMENT_PLAN.md)。可选的 `fred_fx8` 提供从 FRED 官方 CSV 端点下载八条外汇序列的入口，默认截止日期为 `2026-11-27`；成功获取后的快照也不能当成没有修订的历史实时可见数据。
 
 `ecb_fx8` 使用欧洲中央银行官方日度汇率资料。已取得的固定快照包含 6,887 个观测日，范围为 `2000-01-03` 至 `2026-11-27`，实际文件哈希和变量以 `.source.json` 为准。成功下载不等于模型实验已经完成；该扩展套件的结果仍以完成记录为准。
 
@@ -118,6 +137,8 @@ python -m rememtree.evaluate --checkpoint results/debug/etth1_train/checkpoint.p
 ```
 
 训练程序先用训练段拟合岭回归参考预测器，再训练非线性修正。它只按验证误差保存最优 `checkpoint.pt`，保存模型配置、参数、训练配置、数据哈希、训练尺度及优化器状态。训练结束后从磁盘构造两个新模型，对验证段的预测做逐位一致检查，生成 `reload_check.json`。`evaluate` 在独立调用里再次从磁盘加载 checkpoint，重置状态，在测试段按时间顺序预测；不会用最后一个训练步留在内存中的权重代替已选择 checkpoint。
+
+已完成一项实际本地可移植性核验：把服务器训练并由验证集选中的 ETTh1 checkpoint 载入 Windows，使用 `full_retain` 对完整 3,480 个测试起点预测，再独立重载并重复，Windows 两次结果逐元素一致。记录位于 `results/local_portability/etth1_full_retain`，角色为 `debug`，不混入主成绩或额外种子。这里核验的是同一服务器来源 checkpoint 在本地的完整加载与重复推理，不把它扩大为任意 CPU/GPU 组合逐位一致的承诺。
 
 以上各输出目录必须不同。已有 checkpoint 或已完成指标的目录会拒绝覆盖，避免无意抹掉实验。需要重新实验时指定新的目录。调参应对验证段执行：
 
@@ -161,6 +182,23 @@ python scripts/run_suite.py --config configs/ecb_suite.yaml --output results_ecb
 
 每个结果记录 `suite_role`：`debug` 是管线检查；`benchmark` 是主比较；`sensitivity` 是超参数敏感性；`ablation` 是明确标注的组件对照。主比较图只聚合 `benchmark`，不会把调参和 debug 结果充当额外随机种子。相同数据、任务、方法和种子有重复结果时图程序拒绝静默平均，要求先区分实验身份。
 
+完成运行后可生成经产物审计的 CSV 和中文结果表。默认 `matched_inputs` 要求共同任务的输入窗口、实际上下文和裁剪一致；若将 FullBasis 的不同裁剪设置或 Chronos 的原始 512 步上下文放入同一性能表，必须显式使用 `forecast_task`。下面的目录应替换为实际套件输出目录；第二个命令的根目录应包含待比较的完整套件：
+
+```bash
+python scripts/summarize_results.py --results results/main --output reports/main
+python scripts/summarize_results.py --results results --output reports/all --comparison-scope forecast_task
+```
+
+两种模式都核验相同数据哈希、变量顺序、划分边界、训练均值/标准差、未裁剪的原始与标准化真值、预测起点、目标索引及目标日期。`forecast_task` 只放宽输入协议；报告逐项披露窗口、实际上下文、输入/标签裁剪、结构基与零样本预训练状态，因此是**预测任务性能比较，不是单独隔离架构影响的因果结论**。不同 clip 的有界 `total_objective` 只保留单运行审计值，不进入该模式的跨模型汇总；费用比只允许原 adaptive 与同 checkpoint、同配置、完整种子配对的执行对照。
+
+原版与 FullBasis 的 `adaptive/adaptive_tuned` 完整资源对照另用专门报告，分别配对各自同 checkpoint 的 `full_retain/uniform_4/uniform_16`：
+
+```bash
+python scripts/compare_execution_costs.py --results results --output reports/execution_costs
+```
+
+默认要求完整种子集合 `20261127 20261128 20261129`；其他预声明集合用 `--expected-seeds` 显式给出。程序逐文件核验真实预测、身份与账单，导出 `execution_cost_pairs.csv`、`execution_cost_report.json` 和 `EXECUTION_COSTS.md`。缺少任一种子或成本证据时保留原因，整组不做部分种子均值；不同 clip 不合并。控制器周期、学习率等执行策略设置允许不同，数据/标签、checkpoint、价格和计费定义必须相同。账单是完整声明范围内的数值代理，仍不是整机硬件成本。
+
 当前主套件的选择规则是：每个数据/提前量/方法仅在首个种子上比较两个学习率，以有界模型尺度验证 MSE 选胜者；首种子直接复用胜者 checkpoint，其他种子用选定学习率独立训练。这不是每个种子重新独立调参。选择报告保存全部候选和胜者；测试分数不参与选择。
 
 可另执行预先声明的控制器验证选择和执行消融。以下 `--suite` 指向上面实际采用的套件输出目录（若使用 `results/main` 则替换该参数）：
@@ -175,6 +213,24 @@ python scripts/run_suite.py --config configs/horizon_suite.yaml --output results
 
 消融共享同一 checkpoint，比较自适应、固定祖先闭合驻留子树、全驻留、统一回放和无修正参考；这是执行机制消融，不是每个变体重新训练。补充提前量配置对 ETTh1 的 `D=1/12` 采用预声明方法与种子，实际是否完成仍看结果档案。
 
+FullBasis 的四组搭配搜索与 TimeMixer 的两个学习率搜索并不等预算；窗口、clip、初始化、容量、验证尺度和控制器设置也可能不同。各自每次训练 300 步不能证明相同总算力。准确的预算表、三个种子的统计限制和允许结论见 [实验公平性审查](docs/EXPERIMENT_PLAN.md)。五个数据集实际覆盖四类广义领域，监督模型逐数据集重新训练，不是同一模型跨域零样本迁移。
+
+FullBasis 正式运行现采用 [configs/full_basis_cpu_suite.yaml](configs/full_basis_cpu_suite.yaml)，独立从头输出到 `results/full_basis_cpu`。它与原 GPU 配置保持相同四候选、300 步和验证选择规则，仅改变执行设备与行政名称：
+
+```bash
+python scripts/run_suite.py --config configs/full_basis_cpu_suite.yaml --output results/full_basis_cpu
+```
+
+该设备调整仅依据开启 debug 后的吞吐测试决定，未依据测试误差。旧 GPU 的未完成试验保存在 `results/full_basis`，并以 `suite_superseded.json` 标注；不得与 CPU 正式运行混合，也不当成额外随机种子。原主套件与 TimeMixer 的 GPU 运行保持各自身份。不同设备的训练耗时须连同硬件与 debug 设置解释，不能直接归因于模型速度优势。
+
+要检查完整基与原对比基在同一所选训练设置下的差异，可另运行匹配结构消融；它复制 FullBasis 首种子验证选中的设置，仅改变基定义后从头训练，角色为 `ablation`，不与同 checkpoint 执行消融混合：
+
+```bash
+python scripts/run_matched_basis.py --suite results/full_basis_cpu --output results/matched_basis
+```
+
+来源必须先通过完整训练与选模产物验收，但不要求先查看来源测试成绩。节点数、深度和幅度归一化会随基改变，因此这也不是孤立一个均值参数的实验；具体限制和配对字段见 [MATCHED_BASIS_ABLATION.md](docs/MATCHED_BASIS_ABLATION.md)。
+
 正式论文建议每任务至少三个、优选五个独立种子，在相同时间索引上做成对比较。当前完成种子数、参数搜索量和数据覆盖由结果报告明确列出，不预先声称完成大规模验证。需要追加实验时另存配置版本，并保留旧结果身份和日志。
 
 ## 6. 代表性预测基线
@@ -188,11 +244,28 @@ python -m rememtree.baselines --config configs/debug.yaml --baseline PatchTST --
 python -m rememtree.evaluate_baseline --checkpoint results/debug/dlinear_train/checkpoint.pt --output results/debug/dlinear_test --split test
 ```
 
-可用名字还包括 `iTransformer`、`TSMixer`、`TimesNet`。该训练入口保存 checkpoint 和重载检查；基线测试与主比较由 `run_suite.py` 统一执行。源码放在不提交 Git 的 `third_party/Time-Series-Library/`，保留上游许可证，并验证完整 Python 文件集合及哈希。当前固定源码 commit 为 `4e938a1767106324dd753b2a44832bf870a0252e`。
+可用名字还包括 `iTransformer`、`TSMixer`、`TimesNet`、`TimeMixer`。该训练入口保存 checkpoint 和重载检查；基线测试与主比较由 `run_suite.py` 统一执行。源码放在不提交 Git 的 `third_party/Time-Series-Library/`，保留上游许可证，并验证完整 Python 文件集合及哈希。当前固定源码 commit 为 `4e938a1767106324dd753b2a44832bf870a0252e`。
 
 适配器使用上游网络，不把本地简化网络冠以原论文模型名。但是输入预处理、直接提前量任务、小规模超参数和训练预算是本仓库自己的共同协议，**不能称为复现原论文全部 benchmark**。TSMixer 使用 TSLib 的实现，并非 Google 原作者仓库。TimesNet 的上游频率选择依赖批内统计，测试时逐起点处理，避免一个预测借用未来起点窗口。训练步数相同也不等于总训练样本数或 FLOPs 相同，报告中另记录参数量、样本量和时间。
 
-TimeMixer、PADRE、AURA 等位于 [完整文献比较计划](docs/RELATED_BASELINES.md)，不在当前已支持入口里的方法不能当成已运行。最近邻适配需要独立验证，普通 SGD 不能冒充这些方法。
+用户追加的 **TimeMixer** 已接入同一固定 TSLib 源码，采用上游支持的移动平均分解 `moving_avg` 和平均下采样 `avg`，不修改上游网络。三层下采样、窗口 2 将 32 个观测形成 32/16/8/4 四个尺度；`channel_independence=1` 表示同一时间混合网络分别处理各变量，`use_norm=1` 表示只用当前输入窗口计算每个样本的归一化统计。这里不启用固定源码中的 DFT 分解，因为它的阈值依赖同批其他起点；也不启用其 `conv` 下采样，因为该分支每次前向新建未注册卷积权重，不能由保存的 checkpoint 确定。选用这些原生配置不等于复现原论文全部训练协议。[论文](https://arxiv.org/abs/2405.14616)与[固定源码](https://github.com/thuml/Time-Series-Library/blob/4e938a1767106324dd753b2a44832bf870a0252e/models/TimeMixer.py)可核查具体机制。
+
+```bash
+python -m pytest tests/test_timemixer.py -q
+python scripts/run_suite.py --config configs/timemixer_suite.yaml --output results/timemixer
+```
+
+该追加套件覆盖 ETTh1、Exchange Rate、ILI、Weather、ECB FX8，每任务三个种子、两个首种子学习率候选、每次训练 300 步。以验证集选择学习率，之后沿用选定值训练其余种子；保留原套件配置与结果。前后向、不同批次起点隔离和 checkpoint 重载的单元检查使用明确标注的合成测试数据，**不代表真实数据的 TimeMixer 成绩已经完成**；实际训练与测试完成状态以套件日志、重载证据和 [RESULTS.md](RESULTS.md) 为准。
+
+PADRE、AURA 等位于 [完整文献比较计划](docs/RELATED_BASELINES.md)，不在当前已支持入口里的方法不能当成已运行。最近邻适配需要独立验证，普通 SGD 不能冒充这些方法。
+
+官方 Chronos-2 另设固定权重的零样本比较，分别保留 `Chronos2ZS_matched32` 与 `Chronos2ZS_native_raw512` 两个名称。后者拥有更长、未经外部裁剪的原始上下文；两个协议都固定用中位数点预测，并不声称这是 MSE 最优的条件均值。外部预训练预算不等同于本任务 300 步训练，逐序列数据污染尚未排除。独立依赖、资产校验、单次入口及新增套件编排以 [FOUNDATION.md](docs/FOUNDATION.md) 为准；运行入口存在不表示两个协议的真实成绩已完成。
+
+在该文档所述的 Linux 隔离依赖已安装后，正式编排入口如下；它固定执行五数据集 × 两协议共十项推理任务，仅使用一个推理种子，不生成虚构训练重复：
+
+```bash
+python scripts/run_foundation_suite.py --config configs/foundation_suite.yaml --output results/foundation --dependency-root third_party/foundation-deps-linux
+```
 
 ## 7. 训练损失、评估尺度和资源账本
 
@@ -231,21 +304,23 @@ TimeMixer、PADRE、AURA 等位于 [完整文献比较计划](docs/RELATED_BASEL
 
 共同初始化和控制初始化的工作代理分别计费，checkpoint 磁盘加载耗时与字节量单列，磁盘 I/O 未校准为同一标量价格。对没有一致完整费用核的上游骨干，`resource_cost` 留空而不是写零；费用前沿图明确省略这些方法，精度比较仍包含其真实结果。
 
-## 8. 数值理论诊断与 48 种图示
+## 8. 数值理论诊断与 50 种图示
 
 在已完成预测的目录添加诊断文件，便于绘图关联同一个 checkpoint 和数据：
 
 ```bash
 python -m rememtree.diagnostics --checkpoint results/debug/etth1_train/checkpoint.pt --output results/debug/etth1_adaptive --split test --sample-origins 12
 python -m rememtree.plots --results results --output figures --strict
-python -m rememtree.plots --results results --output figures_selected --only F11 F26 F37 F47 F48 --strict
+python -m rememtree.plots --results results --output figures_selected --only F11 F26 F37 F47 F48 F49 F50 --strict
 ```
 
 诊断输出 `theory_checks.csv`、`contraction_checks.csv`、`basis_checks.json` 和 `diagnostics_summary.json`。检查包括：固定方向的正交性与零和性、共同输入下的一步收缩、后缀恢复的状态误差、读出误差和改变单个节点时损失变化的数学上界。检查点按时间均匀选取，不按结果挑选。数学界基于实数算术，浮点检查使用明确容差；当前未做区间算术的计算机认证。
 
-完整图目录见 [FIGURE_CATALOG.md](docs/FIGURE_CATALOG.md)。48 种图不是同一折线换颜色：包含任务误差地图、匹配排名、种子分布、提前量响应、误差费用前沿、优化轨迹、残差相关/频谱、成对时间块 bootstrap、延迟执行资源轨迹、节点驻留与回放热图、模式转移、恢复误差与收缩界检查等。
+完整图目录见 [FIGURE_CATALOG.md](docs/FIGURE_CATALOG.md)。50 种图不是同一折线换颜色：包含任务误差地图、匹配排名、种子分布、提前量响应、误差费用前沿、优化轨迹、残差相关/频谱、成对时间块 bootstrap、延迟执行资源轨迹、节点驻留与回放热图、模式转移、恢复误差与收缩界检查等。F49 检查固定零和修正无法改变的共同方向误差下界；F50 在严格配对和账本核验后，显示已实现动作轨迹相对全驻留/统一回放的价格盈亏区域。
 
-每张图输出 PNG 与 PDF，并在 `figures/figure_manifest.json` 中保存使用的文件路径、SHA256、数据选择规则、解释限制及生成状态；`figures/INDEX.md` 是入口。缺少必要实验时明确跳过并说明原因，绝不补造数据。**有 48 个作图函数不表示已有 48 种真实结果图**，实际生成数量以 manifest 为准。
+F49 的架构下界不是精度成功保证。F50 只是给保存的真实动作轨迹重新定价；改变价格后重新运行控制器可能选择不同动作，不能把此图当成那些新策略的实验结果。两图缺少所需证据时仍明确跳过。
+
+每张图输出 PNG 与 PDF，并在 `figures/figure_manifest.json` 中保存使用的文件路径、SHA256、数据选择规则、解释限制及生成状态；`figures/INDEX.md` 是入口。缺少必要实验时明确跳过并说明原因，绝不补造数据。**有 50 个作图函数不表示已有 50 种真实结果图**，实际生成数量以 manifest 为准。
 
 图的默认代表运行优先选择主比较里的 ReMemTree，再按路径排序；不用测试分数挑最漂亮样本。依赖时间块 bootstrap 的区间是固定已训练模型下的经验稳定性分析，不能保证任意非平稳过程下的严格覆盖率。缺失证据不是失败结果的借口，真实不利结果同样需要保留。
 
@@ -263,7 +338,7 @@ src/rememtree/
   evaluate.py             因果测试、原预测审计、完整成本与预测档案
   baselines.py            固定源码版本的共同任务适配
   diagnostics.py          与预测路径分离的数值理论检查
-  plots.py                48 种证据驱动的科学图示
+  plots.py                50 种证据驱动的科学图示
 scripts/                  上游源码获取、套件执行与报告工具
 tests/                    模型、执行器、控制器、数据和适配检查
 docs/                     实验方案、文献来源、图目录、控制器审计
@@ -277,13 +352,15 @@ figures/                  实际结果图与来源 manifest
 
 训练目录的 `reload_check.json` 验证验证段重载；ReMemTree 评测目录的同名文件验证新实例重载后的真实测试预测；独立上游基线的真实测试重载证据是 `evaluation_reload_check.json`，其 `reload_check.json` 是训练验证报告副本。查看 `verified_on`/`split`，不能把验证重载混称为测试重载。
 
-Git 默认不提交大体积原始数据、checkpoint、完整预测档案和图文件；本地与服务器仍保留。克隆仓库后按来源重新下载、按配置训练，或通过明确提供的结果归档取得原始运行工件。只克隆 Git 历史并不自动获得已训练权重。复现实验时保存当前 commit、环境版本、数据摘要和上游 commit 四者。
+Git 保存代码、配置、文档和聚合报告；默认不提交大体积原始数据、checkpoint、完整预测档案、原始运行日志和图文件，这些仍保留在本地与服务器。克隆仓库后按来源重新下载、按配置训练，或通过明确提供的结果归档取得原始运行工件。只克隆 Git 历史并不自动获得已训练权重与全部训练日志。复现实验时保存当前 commit、环境版本、数据摘要和上游 commit 四者。
+
+服务器产物下载后不要改写原始 JSON 中的绝对路径。按 [ARTIFACT_MIGRATION.md](docs/ARTIFACT_MIGRATION.md) 提供前缀映射；通过环境变量 `REMEMTREE_ARTIFACT_PATH_MAP` 可让验证、性能汇总和上述资源报告继承同一映射，同时强制核验本地源 CSV 与 checkpoint 的哈希。
 
 ## 10. 能保证什么，哪些必须靠证据
 
 代码要求输入因果、训练尺度固定、标签不跨分段、删除状态不后台更新、原预测不被重算覆盖、原抽样概率归档、预算和祖先闭合合法。测试对小树枚举检查动态规划和边际概率，并核对监督模型与冻结执行器数值一致性。更多控制器对应关系见 [controller_audit.md](docs/controller_audit.md)。
 
-这些保证不意味着任意数据上更准、更便宜，也不意味着完整统计定理已经由一次实验自动验证。低维预测中控制器开销可能超过节约；固定变量次序和零和修正可能限制表达；极端漂移与长延迟可能使过去反馈价值变低。只有在真实误差、完整成本、置信分析和失败案例都公开后，才能描述具体在哪些任务和价格区间优于全保留或统一回放。
+这些保证不意味着任意数据上更准、更便宜，也不意味着完整统计定理已经由一次实验自动验证。低维预测中控制器开销可能超过节约；固定变量次序和原始 contrast 版本的零和修正可能限制表达；极端漂移与长延迟可能使过去反馈价值变低。只有在真实误差、完整成本、置信分析和失败案例都公开后，才能描述具体在哪些任务和价格区间优于全保留或统一回放。
 
 更多研究设计与最近邻定位：[完整实验方案](docs/EXPERIMENT_PLAN.md)、[方法来源与比较边界](docs/RELATED_BASELINES.md)、[图示清单](docs/FIGURE_CATALOG.md)。
 

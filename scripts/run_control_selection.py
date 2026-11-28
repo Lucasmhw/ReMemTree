@@ -20,6 +20,7 @@ CANDIDATES = [{'epoch_blocks':epoch, 'eta':eta, 'epsilon':.1}
 def run(suite, output):
     suite, output = Path(suite), Path(output)
     spec = read_json(suite/'suite_config.json')
+    method_name=spec.get('method_prefix','')+'adaptive_tuned'
     registry = validate_registry(spec, read_json(suite/'checkpoint_registry.json'), suite)
     selected = [entry for entry in registry if entry['model']=='ReMemTree']
     if not selected:
@@ -30,7 +31,7 @@ def run(suite, output):
         'registry_sha256':sha256(suite/'checkpoint_registry.json'),
         'metric':'validation bounded sum-squared loss plus declared complete numeric-payload/work proxy cost',
         'seed_policy':'select using first preregistered seed; apply identical chosen controls to every seed',
-        'original_benchmark_preserved':True, 'test_method_name':'adaptive_tuned',
+        'original_benchmark_preserved':True, 'test_method_name':method_name,
         'additional_validation_candidates_per_task':len(CANDIDATES),
     }
     design_path = output/'controller_selection_design.json'
@@ -76,14 +77,14 @@ def run(suite, output):
             patch = {**spec.get('controller',{}), **choice['patch'],
                      'suite_role':'benchmark','controller_validation_selected':True}
             expected = {key:entry[key] for key in ('dataset','horizon','seed','checkpoint_sha256')}
-            expected.update(model='adaptive_tuned',split='test',suite_role='benchmark',config=patch,
+            expected.update(model=method_name,split='test',suite_role='benchmark',config=patch,
                             controller_selection_sha256=selection_hash,
                             controller_selection_path=str(selection),execution_variant='adaptive')
             def evaluate_selected():
                 metric = evaluate(entry['checkpoint'],folder,'adaptive','test',patch)
                 # Name the additional validation-selected method BEFORE the job
                 # validator or completion marker can observe a successful run.
-                metric.update(model='adaptive_tuned', execution_variant='adaptive',
+                metric.update(model=method_name, execution_variant='adaptive',
                               controller_selection_path=str(selection),
                               controller_selection_sha256=selection_hash)
                 save_json(folder/'metrics.json',metric)
