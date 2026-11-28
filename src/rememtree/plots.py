@@ -783,7 +783,12 @@ def ablation_contrast(ctx):
         df=df[df.suite_role=="ablation"]
         ctx.notes.append("Ablation figure uses only suite_role=ablation trials.")
     key="ablation" if "ablation" in df else "cfg_ablation"
-    if key not in df or df[key].dropna().nunique()<2:raise MissingEvidence("Need at least two recorded ablation labels")
+    if key not in df:raise MissingEvidence("Need at least two recorded ablation labels")
+    labelled=df[key].notna() & df[key].astype(str).str.strip().ne("")
+    if (~labelled).any():
+        ctx.notes.append(f"Excluded {int((~labelled).sum())} unlabelled ablation records before task/seed/checkpoint matching. Retrained structural ablations are not same-checkpoint execution variants.")
+    df=df.loc[labelled].copy()
+    if df[key].nunique()<2:raise MissingEvidence("Need at least two recorded ablation labels")
     if any(c not in df for c in ("seed","checkpoint_sha256","data_sha256")):
         raise MissingEvidence("Paired execution ablation requires seeds, checkpoint and dataset hashes")
     groups=[(task,g) for task,g in df.groupby(["dataset","horizon"],sort=True) if g[key].dropna().nunique()>=2]
