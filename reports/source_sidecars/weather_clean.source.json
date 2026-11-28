@@ -1,0 +1,102 @@
+{
+  "dataset": "weather_clean",
+  "domain": "meteorology",
+  "frequency": "10 minutes",
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a/weather/weather.csv?download=true",
+      "repository_revision": "ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a"
+    }
+  ],
+  "retrieved_utc": "2026-11-28T11:08:41.274751+00:00",
+  "sha256": "76d3d74b2ab2c213681b078182d8699cb5cb0dc44ddf13760496dc86bc4f9731",
+  "rows": 52696,
+  "columns": [
+    "date",
+    "p (mbar)",
+    "T (degC)",
+    "Tpot (K)",
+    "Tdew (degC)",
+    "rh (%)",
+    "VPmax (mbar)",
+    "VPact (mbar)",
+    "VPdef (mbar)",
+    "sh (g/kg)",
+    "H2OC (mmol/mol)",
+    "rho (g/m**3)",
+    "wv (m/s)",
+    "max. wv (m/s)",
+    "wd (deg)",
+    "rain (mm)",
+    "raining (s)",
+    "SWDR (W/m�)",
+    "PAR (�mol/m�/s)",
+    "max. PAR (�mol/m�/s)",
+    "Tlog (degC)",
+    "OT"
+  ],
+  "first_date": "2020-01-01 00:10:00",
+  "last_date": "2021-01-01 00:00:00",
+  "fred_cutoff": null,
+  "license_note": "Retain source attribution; source dataset licensing applies. Raw data are not committed.",
+  "derived_utc": "2026-11-28T13:22:43.479453+00:00",
+  "missing_label_policy": "mask_original_missing",
+  "derivation": {
+    "protocol": "weather_exact_minus9999_missing_v1",
+    "parent_dataset": "weather",
+    "parent_file": "weather.csv",
+    "parent_sha256": "34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63",
+    "parent_metadata_sha256": "d38b4647e42623fcd47c777c01b726dab1e2fec33bd8b909a793cf1c5415207a",
+    "parent_sources": [
+      {
+        "url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a/weather/weather.csv?download=true",
+        "repository_revision": "ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a"
+      }
+    ],
+    "conversion": "Exact numeric -9999 becomes an empty CSV field; other cell text is retained.",
+    "semantic_status": "User-requested missing-value treatment; not a verified provider definition.",
+    "row_date_column_order_preserved": true,
+    "rows_dropped": 0,
+    "replacement_count": 81,
+    "replacement_count_by_column": {
+      "p (mbar)": 0,
+      "T (degC)": 0,
+      "Tpot (K)": 0,
+      "Tdew (degC)": 0,
+      "rh (%)": 0,
+      "VPmax (mbar)": 0,
+      "VPact (mbar)": 0,
+      "VPdef (mbar)": 0,
+      "sh (g/kg)": 0,
+      "H2OC (mmol/mol)": 0,
+      "rho (g/m**3)": 0,
+      "wv (m/s)": 1,
+      "max. wv (m/s)": 0,
+      "wd (deg)": 0,
+      "rain (mm)": 0,
+      "raining (s)": 0,
+      "SWDR (W/m�)": 0,
+      "PAR (�mol/m�/s)": 0,
+      "max. PAR (�mol/m�/s)": 30,
+      "Tlog (degC)": 0,
+      "OT": 50
+    },
+    "original_nonfinite_cells": 0,
+    "missing_cells_by_split": {
+      "train": 81,
+      "val": 0,
+      "test": 0
+    },
+    "ratio_split_boundaries": [
+      0,
+      36887,
+      42156,
+      52696
+    ],
+    "observed_mask_sha256": "42a3971a69b0639c15cf061d26192b70553bbc652f4163f060e509d017438234",
+    "input_policy": "Causal forward fill per column; before its first observed value use fixed 0 in original units. Preserve all rows.",
+    "scaling_policy": "Per-column mean and population standard deviation use observed training values only; std floor 1e-6.",
+    "supervision_policy": "Only observed_mask=true cells are genuine target observations. Filled inputs are never supervised as observations.",
+    "heldout_policy": "Reject any missing validation/test cells; existing unmasked evaluation and feedback require complete heldout observations."
+  }
+}

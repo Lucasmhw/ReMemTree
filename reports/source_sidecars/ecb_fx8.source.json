@@ -1,0 +1,59 @@
+{
+  "dataset": "ecb_fx8",
+  "domain": "financial_fx_recent_snapshot",
+  "frequency": "ECB_business_observation_days",
+  "sources": [
+    {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "landing_page": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "provider": "European Central Bank",
+      "archive_sha256": "5100374d7fe6f8cd5dd552f077341d41578464ad4d33a7a6d8d0cf02c0950ab4"
+    }
+  ],
+  "retrieved_utc": "2026-11-28T11:21:05.000217+00:00",
+  "sha256": "e725dd2a0d520e370a43687a7f5b7e3e2f46014c9dac00e015441f64e9fc91a6",
+  "rows": 6887,
+  "columns": [
+    "date",
+    "USD",
+    "JPY",
+    "GBP",
+    "CHF",
+    "CAD",
+    "AUD",
+    "SEK",
+    "NOK"
+  ],
+  "first_date": "2000-01-03",
+  "last_date": "2026-11-27",
+  "fred_cutoff": null,
+  "license_note": "Retain source attribution; source dataset licensing applies. Raw data are not committed.",
+  "ecb_cutoff": "2026-11-27",
+  "derivation": {
+    "member": "eurofxref-hist.csv",
+    "member_sha256": "4df524eebac6ba78d99abd106641cfe561bd3ebc6db4c85e1a824e658495e980",
+    "requested_start": "2000-01-01",
+    "requested_end": "2026-11-27",
+    "archive_first_date": "1999-01-04",
+    "archive_last_date": "2026-11-27",
+    "missing_values_before_fill": 0,
+    "rows_dropped_during_causal_cleaning": 0,
+    "preprocessing": "Sort ascending by date, select requested date range, drop all-missing days, forward-fill causally, drop leading incomplete rows. No backfill, interpolation, weekend rows or returns transform.",
+    "units": "Foreign-currency units per 1 EUR; all eight columns share EUR base currency.",
+    "column_order": [
+      "USD",
+      "JPY",
+      "GBP",
+      "CHF",
+      "CAD",
+      "AUD",
+      "SEK",
+      "NOK"
+    ]
+  },
+  "raw_archive": {
+    "path": "raw/ecb/eurofxref-hist-5100374d7fe6f8cd5dd552f077341d41578464ad4d33a7a6d8d0cf02c0950ab4.zip",
+    "sha256": "5100374d7fe6f8cd5dd552f077341d41578464ad4d33a7a6d8d0cf02c0950ab4",
+    "bytes": 644068
+  }
+}
