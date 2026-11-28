@@ -1,168 +1,170 @@
-# 原模型、代码与理论适用范围的对应说明
+# Correspondence between the original model, code, and scope of the theory
 
-本文解释当前代码怎样实现原中文手册第 2—9 章，区分数学规范、有限精度程序和实验计费。原 `.tex` 文件逐字节复制到 [theory_source](theory_source/README.md)，文件摘要见 [SOURCE_MANIFEST.json](theory_source/SOURCE_MANIFEST.json)。本文不改写原定理，不把单元测试通过当成新的证明。
+This document explains how the current code implements chapters 2–9 of the original Chinese manual, distinguishing the mathematical specification, finite-precision program, and experimental accounting. Original `.tex` files are copied byte for byte into [theory_source](theory_source/README.md); file hashes appear in [SOURCE_MANIFEST.json](theory_source/SOURCE_MANIFEST.json). This document does not rewrite the original theorems or treat passing unit tests as new proofs.
 
-## 1. 任务、下标、数据尺度
+Version scope: the formulas below map the original `basis=contrast`, `legacy/shared` model to code. In particular, `N=p-1`, zero-sum-only corrections and the unchanged common-direction restriction describe that original basis. The optional `basis=complete` includes the common direction; see [FULL_BASIS_EXTENSION.md](FULL_BASIS_EXTENSION.md). Optional per-direction readout weights are described in [REPRESENTATION_DIAGNOSIS.md](REPRESENTATION_DIAGNOSIS.md). These extensions must not be evaluated using the original restricted-basis conclusion.
 
-`p` 表示同时预测的变量数，至少为 2；`D` 表示预测提前量；`L_x` 表示输入历史长度。代码使用零起始的局部预测起点 `i`，其标签是同一时间段的 `raw[i + D]`；数学手册的记忆时钟从 1 开始，所以执行器接收 `t = i + 1`。写入日志的 `origin` 是数据清洗后的全局行号，`target_index = origin + D`。日期在 `predictions.npz` 里另外保存，不能把删去非观测日后的行号误称为自然日间隔。
+## 1. Task, indices, and data scales
 
-`y_t` 表示有界模型尺度观测，`Y_t = y_{t+D}` 表示该起点的未来标签，`b_t` 是参考预测，`r_t` 是树记忆的修正，实际发出预测为 `Ŷ_t = b_t + r_t`。输入是当前及过去 `L_x` 个观测的拼接，再除以 `sqrt(L_x)`。每个时间段开头不足的窗口用零填充。
+`p` is the number of simultaneously predicted variables, at least 2; `D` is the forecast horizon; `L_x` is the input history length. Code uses a zero-based local prediction origin `i`, whose label is `raw[i + D]` within the same segment. The mathematical manual's memory clock starts at 1, so the executor receives `t = i + 1`. Logged `origin` is the global row number after data cleaning, with `target_index = origin + D`. Dates are saved separately in `predictions.npz`; row distances after removing non-observation days must not be mislabeled as calendar-day intervals.
 
-| 原手册公式标签 | 代码位置 | 核对点 |
+`y_t` is an observation in bounded model units, `Y_t = y_{t+D}` is the future label for that origin, `b_t` is the reference prediction, and `r_t` is the tree-memory correction. The issued prediction is `Ŷ_t = b_t + r_t`. Input concatenates `L_x` current/past observations and divides by `sqrt(L_x)`. Incomplete windows at the start of each segment are zero-padded.
+
+| Original manual equation label | Code location | Verification point |
 |---|---|---|
-| `eq:task` | [data.py](../src/rememtree/data.py) `Segment.n_origins`；[evaluate.py](../src/rememtree/evaluate.py) | 每个起点只预测一个未来向量；最后 `D` 行用来提供最终真实标签 |
-| `eq:normalize` | `Scaler.transform`、`load_dataset` | 均值/标准差只用训练段；逐坐标裁剪后除以 `sqrt(p)` |
-| `eq:input` | `Segment.inputs` | 排列为当前、前一时刻、直到最旧；零填充；不含未来 |
-| `eq:baseline` | [model.py](../src/rememtree/model.py) `ReMemTree.base`、`FrozenModel.base` | 线性参考输出再做向量球投影；不是逐坐标裁剪参考输出 |
-| `eq:ridge` | [train.py](../src/rememtree/train.py) `fit_ridge` | 用线性方程求解；截距也正则；拟合的是投影前岭目标 |
+| `eq:task` | [data.py](../src/rememtree/data.py) `Segment.n_origins`; [evaluate.py](../src/rememtree/evaluate.py) | Each origin predicts one future vector; the final `D` rows supply the last true labels |
+| `eq:normalize` | `Scaler.transform`, `load_dataset` | Means/standard deviations use training only; clip coordinate-wise, then divide by `sqrt(p)` |
+| `eq:input` | `Segment.inputs` | Order is current, previous, through oldest; zero-padding; no future inputs |
+| `eq:baseline` | [model.py](../src/rememtree/model.py) `ReMemTree.base`, `FrozenModel.base` | Project linear reference outputs onto a vector ball rather than clipping reference coordinates individually |
+| `eq:ridge` | [train.py](../src/rememtree/train.py) `fit_ridge` | Solve linear equations; the intercept is also regularized; fit the pre-projection ridge objective |
 
-当前经典数据按时间 70%/10%/20% 划分；可显式选 ETT 固定划分，但不能混报。训练目标留在训练段内，验证目标留在验证段内。状态、特征缓冲和控制统计在每个分段独立清零。这里的“独立重置”不意味着时间样本统计独立。数据读取的缺失处理是因果前向填充，可能继承时间上更早分段已经知道的值；不会用未来值回填。
+Current classic datasets use chronological 70%/10%/20% splits. The fixed ETT split can be selected explicitly, but results must not mix split protocols. Training targets remain within training and validation targets within validation. States, feature buffers, and controller statistics are reset separately in every segment. "Separate resets" do not imply statistical independence of temporal samples. Missing inputs are handled by causal forward filling, which may inherit values already known from an earlier segment; future values are never used for backward filling.
 
-理论只分析有界模型尺度。主实验仍对标准化但**未经裁剪**的真实目标报告 `mse/mae`，并对原始目标报告 `raw_mse/raw_mae`；这些指标不自动继承有界损失定理。`trace.loss` 和 `model_sse_sum` 才使用理论对应的有界向量平方误差。
+The theory analyzes only bounded model units. Main experiments nevertheless report `mse/mae` against standardized but **unclipped** true targets, and `raw_mse/raw_mae` against raw targets. These metrics do not automatically inherit the bounded-loss theorem. `trace.loss` and `model_sse_sum` use the bounded vector squared error corresponding to the theory.
 
-## 2. 节点是什么，树如何投影与重构
+## 2. What a node is, and how the tree projects and reconstructs
 
-`N = p - 1` 表示预测节点总数。节点对应一个固定的零和对比方向 `c_ν`，其中 `ν` 是节点编号；零和表示该向量全部坐标相加为零。方向把一组连续变量的左半组与右半组作相反修正。`ξ_ν` 是固定二维节点编码，由相对深度和相对位置中心构成。它不是可学习的每节点大向量表。
+`N = p - 1` is the total number of prediction nodes. A node represents a fixed zero-sum contrast direction `c_ν`, where `ν` is its index. Zero-sum means all coordinates of that vector sum to zero. The direction applies opposite corrections to the left and right halves of a contiguous group of variables. `ξ_ν` is a fixed two-dimensional node code containing relative depth and relative interval center. It is not a large learnable vector table per node.
 
-当前 `HaarTree` 使用广度优先的零起始节点编号。二次幂维数时，代码编号等于手册编号减一。非二次幂时实际保存 `children`、`parent` 和区间，不能套用 `2ν/2ν+1` 直接算子节点。
+The current `HaarTree` uses breadth-first, zero-based node indices. For power-of-two dimensions, code indices equal manual indices minus one. For non-power-of-two dimensions, actual `children`, `parent`, and intervals are stored; child indices cannot be calculated directly using `2ν/2ν+1`.
 
-| 原公式/要求 | 实现 | 核对点 |
+| Original equation/requirement | Implementation | Verification point |
 |---|---|---|
-| `eq:haar` 与非二次幂扩展 | [tree.py](../src/rememtree/tree.py) `HaarTree.__init__` | 左右组大小不同时使用相应归一权重；不补虚拟零变量 |
-| `eq:orthogonal` | `HaarTree.project`、`reconstruct`、`reconstruct_sparse` | 各方向正交；生产路径用前缀和/区间差分，线性规模 |
-| `eq:nodecode` | `tree.node_codes` | 实际深度归一化与区间中心；不读测试标签 |
-| `eq:actionset` | `HaarTree.validate_config`、`SpatialTreeDP.validate` | 每节点最多一个模式；祖先闭合；激活数不超过预算 |
+| `eq:haar` and the non-power-of-two extension | [tree.py](../src/rememtree/tree.py) `HaarTree.__init__` | Use appropriate normalized weights for unequal left/right group sizes; do not pad with artificial zero variables |
+| `eq:orthogonal` | `HaarTree.project`, `reconstruct`, `reconstruct_sparse` | Directions are orthogonal; production uses prefix sums/interval differences with linear scaling |
+| `eq:nodecode` | `tree.node_codes` | Normalized actual depth and interval center; no test labels |
+| `eq:actionset` | `HaarTree.validate_config`, `SpatialTreeDP.validate` | At most one mode per node; ancestor closure; activation count within budget |
 
-`K` 是一次最多激活的节点数。激活孩子必须激活它的全部祖先；允许空配置。节点状态具有 `d_s` 个坐标，`d_s` 对应 `state_dim`；共享特征有 `d_f` 个坐标，`d_f` 对应 `feature_dim`。状态是该节点过去信息的数值摘要，不是某个输入变量本身。
+`K` is the maximum number of nodes active at once. Activating a child requires all of its ancestors to be active. The empty configuration is allowed. A node state has `d_s` coordinates, where `d_s` corresponds to `state_dim`; shared features have `d_f` coordinates, where `d_f` corresponds to `feature_dim`. State is a numeric summary of the node's past information, not an input variable itself.
 
-生产代码不会永久保存 `p × N` 稠密方向矩阵。`tree.directions` 只在离线诊断/测试中显式构造；其内存单列在诊断账。训练的可微重构使用区间边界散加，不以一张稠密矩阵替代生产成本。
+Production code does not permanently retain a dense `p × N` direction matrix. `tree.directions` is explicitly constructed only for offline diagnostics/tests, and its memory is listed separately in the diagnostic ledger. Differentiable reconstruction during training uses scatter-add at interval boundaries rather than substituting a dense matrix for the production cost.
 
-所有修正方向都零和，因此树只能调整变量间的对比结构，共同均值方向由参考预测承担。这一限制在主模型里没有被隐含均值头、全局融合矩阵或额外专家网络绕过。输入编码器读取完整窗口；输出方向的分块不等于输入特征被分别独立处理，更不等于找到了真实物理独立子系统。
+All correction directions are zero-sum. The tree can therefore adjust only contrasts among variables, leaving the common-mean direction to the reference predictor. The main model does not bypass this restriction through a hidden mean head, global fusion matrix, or extra expert network. The input encoder reads the whole window. Partitioning output directions does not mean independent processing of input features, much less discovery of physically independent subsystems.
 
-## 3. 共享网络、监督目标与冻结
+## 3. Shared network, supervised objective, and freezing
 
-`Θ` 表示离线训练的自由参数集合。`W_f,b_f` 是输入编码权重和偏置；`W_e,V_e,b_e` 是状态写入参数；`U` 是循环矩阵的自由参数；`v̄,a_f,a_ξ,β_h` 是读出参数；`γ_ℓ` 是深度为 `ℓ` 的更新时间自由参数。`Θ_b` 是先用训练段岭回归拟合并冻结的参考矩阵。
+`Θ` is the set of free parameters trained offline. `W_f,b_f` are input-encoding weights and bias; `W_e,V_e,b_e` are state-write parameters; `U` is the free parameter for the recurrent matrix; `v̄,a_f,a_ξ,β_h` are readout parameters; and `γ_ℓ` is the free update-rate parameter at depth `ℓ`. `Θ_b` is the reference matrix first fitted by ridge regression on training and then frozen.
 
-受约束量 `A_s` 是实际循环矩阵，`v` 是实际读出向量，`α_ℓ` 是实际更新时间系数。它们由自由参数变换得到，不能当作无界变量直接优化。固定 `κ` 满足 `0 < κ < 1`，用于限制 `A_s` 的放大倍数；`V_max` 是读出向量长度上界。`B_ν` 是单个节点系数幅度预算，主版各节点都取总修正预算除以 `sqrt(N)`。
+The constrained quantities `A_s`, `v`, and `α_ℓ` are the actual recurrent matrix, readout vector, and update-rate coefficient. They are transformations of free parameters and must not be optimized directly as unconstrained variables. Fixed `κ` satisfies `0 < κ < 1` and limits amplification by `A_s`; `V_max` bounds the readout-vector length. `B_ν` is a single node's coefficient-amplitude budget. In the main version, every node uses the total correction budget divided by `sqrt(N)`.
 
-| 原公式标签 | 对应实现 | 不可更改的语义 |
+| Original equation label | Corresponding implementation | Required semantics |
 |---|---|---|
-| `eq:feature` | `ReMemTree.encode`、`FrozenModel.encode` | 对共享仿射编码逐坐标取双曲正切 |
-| `eq:psd` | `ReMemTree.effective_parameters` | `A_s = κ U Uᵀ / (1 + ||U||_F²)`，保留对称半正定约束 |
-| `eq:alpha` | `effective_parameters`、`FrozenModel.rho` | 层系数位于固定区间；`ρ_ν = 1 - α_ℓ(1 - κ)` 是收缩界 |
-| `eq:state` | `ReMemTree._update`、`FrozenModel.update` | 旧状态与新候选的凸组合；所有节点共享权重 |
-| `eq:readout` | `ReMemTree.readout`、`FrozenModel.readout` | 状态、当前特征、节点编码共同产生一个有界标量 |
-| `eq:output` | `FrozenExecutor.step`、`reconstruct_sparse` | 只重构被选节点方向；未选系数严格为零 |
-| `eq:parameters` | `ReMemTree` 的 `nn.Parameter` 字段 | 自由参数可训练；方向/编码/参考矩阵用固定缓冲 |
-| `eq:training-loss` | `forward_window`、`free_parameter_penalty`、`train` | 每个窗口从零跑前导段与计损段；密集节点监督训练 |
-| `eq:adam` | `torch.optim.Adam` | 一阶/二阶统计只用于离线；部署不携带 Adam 状态 |
+| `eq:feature` | `ReMemTree.encode`, `FrozenModel.encode` | Apply coordinate-wise tanh to shared affine encoding |
+| `eq:psd` | `ReMemTree.effective_parameters` | `A_s = κ U Uᵀ / (1 + ||U||_F²)` retains symmetry and positive semidefiniteness |
+| `eq:alpha` | `effective_parameters`, `FrozenModel.rho` | Depth coefficients stay in a fixed interval; `ρ_ν = 1 - α_ℓ(1 - κ)` bounds contraction |
+| `eq:state` | `ReMemTree._update`, `FrozenModel.update` | Convex combination of old state and new candidate; weights shared across all nodes |
+| `eq:readout` | `ReMemTree.readout`, `FrozenModel.readout` | State, current features, and node code jointly produce one bounded scalar |
+| `eq:output` | `FrozenExecutor.step`, `reconstruct_sparse` | Reconstruct selected directions only; unselected coefficients are exactly zero |
+| `eq:parameters` | `ReMemTree` fields of type `nn.Parameter` | Free parameters train; directions/codes/reference matrix are fixed buffers |
+| `eq:training-loss` | `forward_window`, `free_parameter_penalty`, `train` | Each window starts at zero and runs warm-up and scored segments; supervised training uses dense nodes |
+| `eq:adam` | `torch.optim.Adam` | First/second-moment statistics are offline only; deployment carries no Adam state |
 
-`s_{ν,t}` 表示节点 `ν` 在时刻 `t` 的状态。它在相同当前特征下的更新满足收缩性；`ρ_ν` 小于 1，表示不同旧初值的影响随共同后续输入衰减。原手册的能量函数、强凸性和上界优化解释见 `eq:energy/eq:strong-convex/eq:mm/eq:energy-descent`。代码实现的是一次显式递推，不会每个时刻完全求解能量最小点；不能把状态称为当期最优解。
+`s_{ν,t}` is node `ν`'s state at time `t`. Updates are contractive for the same current features. `ρ_ν` is below 1, so effects of different old initial states decay under a common subsequent input sequence. The original manual's energy function, strong convexity, and majorization-minimization interpretation appear in `eq:energy/eq:strong-convex/eq:mm/eq:energy-descent`. Code performs one explicit recurrence rather than fully solving for an energy minimum at each time. State must not be called the current optimal solution.
 
-监督损失使用密集预测：每个训练小序列在自己的起点清零，先运行 `burn_in` 个起点建立状态，再对 `score_length` 个起点计损。前导段不直接计监督误差，但仍参加计算图，因而其状态影响后续梯度。每个样本损失是全部变量平方误差的**和**，再对批量和计损起点平均，最后加自由参数平方和正则。`train_mse` 另除以变量数，所以不等于 `train_loss`。
+The supervised loss uses dense predictions. Each training subsequence resets at its own origin, runs `burn_in` origins to establish state, then scores `score_length` origins. Warm-up does not directly contribute supervised error but remains in the computation graph, so its states affect later gradients. Per-sample loss is the **sum** of squared errors across all variables, averaged over batch items and scored origins, with a squared-free-parameter regularizer added. `train_mse` additionally divides by variable count, so it differs from `train_loss`.
 
-验证时从分段起点清零，按完整验证流使用全部节点。保存验证最优权重；测试自适应稀疏执行可能与密集训练存在差异，不能假定稀疏部署必然达到密集验证精度。`U` 不能全零初始化，因为 `U Uᵀ` 在 `U=0` 时的自由参数导数为零。
+Validation resets at the segment start and uses all nodes over the complete validation stream. Validation-best weights are saved. Adaptive sparse test execution may differ from dense training; sparse deployment cannot be assumed to achieve dense validation accuracy. `U` must not be initialized entirely to zero because the derivative of `U Uᵀ` with respect to its free parameter is zero at `U=0`.
 
-训练主要使用 PyTorch 浮点张量，冻结导出为 NumPy `float64` 的有效权重。导出不保存训练自由矩阵 `U` 与优化器用于生产计算，但转换成 64 位并不会消除已经发生的 32 位舍入。检查点保存必要训练信息便于追溯，物理部署计费使用实际导出的有效矩阵。
+Training mainly uses PyTorch floating-point tensors; frozen effective weights are exported to NumPy `float64`. Production export does not retain the training free matrix `U` or optimizer for computation, but conversion to 64 bits does not undo previous 32-bit rounding. Checkpoints retain necessary training information for traceability, while deployment accounting uses the actual exported effective matrices.
 
-## 4. 三种状态行为与真正恢复
+## 4. Three state behaviors and actual recovery
 
-`W` 是公共特征缓冲最大长度，`w` 是这次选中的回放长度；`w` 属于二次幂加 `W` 组成的有限网格，并至少为 1。`R_w` 表示驻留模式，`P_w` 表示每起点从零回放后释放的临时模式；关闭通过配置中没有该节点表示。
+`W` is the maximum common-feature-buffer length and `w` the selected replay length. `w` belongs to a finite grid of powers of two plus `W` and is at least 1. `R_w` denotes resident mode; `P_w` denotes temporary mode, replayed from zero and released at every origin. A node is off when absent from the configuration.
 
-| 模式/动作 | `executor.py` 对应路径 | 实际计算与保留 |
+| Mode/action | Corresponding `executor.py` path | Actual computation and retention |
 |---|---|---|
-| 块切换删除 | `prepare_block` | 先删除不再驻留的旧状态，再运行新配置；`R→P` 也删除旧状态 |
-| 驻留可携带 | `step` 的 `can_carry` 分支 | 时间戳必须正好等于上一时刻；状态合格后只更新当前特征一次 |
-| 不合格或没有旧状态 | `_replay` | 从零顺序处理真实缓冲后缀；当前特征已在后缀内，不能再重复更新 |
-| 临时模式 | `step` 的非携带分支 | 每个预测起点都从零恢复；不借用其他模式的旧状态 |
-| 关闭 | 配置缺失节点 | 不更新、不读出、不保留影子状态 |
+| Deletion at a block switch | `prepare_block` | Delete old states that will no longer be resident before executing the new configuration; `R→P` also deletes the old state |
+| Eligible resident carry | `step` branch `can_carry` | Timestamp must equal the immediately previous time; eligible state updates on the current features exactly once |
+| Ineligible or absent old state | `_replay` | Process the actual buffer suffix sequentially from zero; current features are already in the suffix and must not be updated again |
+| Temporary mode | Non-carry branch of `step` | Recover from zero at every prediction origin; do not borrow old states from other modes |
+| Off | Node absent from configuration | No updates, readouts, or shadow-state retention |
 
-`age` 是从最近零初值连续处理的特征数，`exact` 表示覆盖了该分段从零开始的全部前缀。它们是结构性元数据，不是浮点误差被严格认证的标志。块首即将处理当前特征前，`exact` 为真或者 `age+1 >= w` 才能携带；原公式是 `eq:age-check`。
+`age` is the number of features processed continuously since the most recent zero initialization. `exact` means coverage of the segment's entire prefix starting from zero. These are structural metadata, not certification flags for floating-point error. Before current features are processed at block start, carry is allowed only if `exact` is true or `age+1 >= w`; the original formula is `eq:age-check`.
 
-令 `Q_s = sqrt(d_s)` 为状态盒子相对零点的最大欧氏长度，`s*` 为从分段起点处理全部历史的数学参考状态，`s̃` 为零后缀恢复状态。原 `eq:replay-bound` 给出 `||s̃-s*||₂ <= Q_s ρ_ν^w`；这里能用半径 `Q_s` 是因为恢复起点确实是零。若以任意旧状态作为恢复起点，一般要用直径或重新证明。覆盖全部前缀时，相同规范轨迹误差为零。
+Let `Q_s = sqrt(d_s)` be the maximum Euclidean length of the state box relative to zero, `s*` the mathematical reference state obtained by processing all history from the segment start, and `s̃` the state recovered from a zero-initialized suffix. Original `eq:replay-bound` gives `||s̃-s*||₂ <= Q_s ρ_ν^w`. Radius `Q_s` applies because recovery really starts at zero. Starting recovery from an arbitrary old state generally requires the diameter or a new proof. When the complete prefix is covered, identical specification trajectories have zero error.
 
-驻留后真实执行每次新特征会继续缩小初态误差，原式 `eq:carry-bound` 对应 `age` 递增。墙钟经过但没有实际更新，不能让 `age` 自动增长。公共缓冲的特征即使当前空配置也只写入一次，保证日后可恢复；缓冲保存特征，不保存所有节点的状态历史。
+After residency begins, actually processing each new feature continues to reduce initial-state error; original `eq:carry-bound` corresponds to increasing `age`. Wall-clock time without actual updates must not increase `age` automatically. Each feature is written to the common buffer once even under an empty configuration, allowing later recovery. The buffer stores features, not every node's state history.
 
-原 `eq:update-count` 给出完整块的更新次数上界：驻留至多先回放 `w` 次再做块内后续单次更新，临时至多每起点做 `w` 次。程序记录实际 `update_calls/readout_calls/rebuilds/carries/deletes`，历史不足时实际次数更少；上界不是冒充实测次数的填表公式。
+Original `eq:update-count` bounds updates in a full block. Resident mode replays at most `w` initial steps, then performs single updates for subsequent block origins; temporary mode performs at most `w` updates per origin. The program records actual `update_calls/readout_calls/rebuilds/carries/deletes`. Counts are smaller when history is insufficient. The upper bound is not a formula for filling tables while pretending those values were measured.
 
-## 5. 延迟标签怎样进入控制器
+## 5. How delayed labels enter the controller
 
-`H` 是一个控制块包含的预测起点数，块编号 `j` 在代码里从零开始；一块内节点/模式配置保持不变。`q = 1 + ceil(D/H)` 是交错控制通道数；主实现要求 `H >= D`，所以 `q = 2`。通道各有控制统计，但物理节点缓存只有一份，按全局时间顺序维护。
+`H` is the number of prediction origins in a control block. Block index `j` starts at zero in code, and node/mode configuration remains fixed within a block. `q = 1 + ceil(D/H)` is the number of interleaved control lanes. The main implementation requires `H >= D`, hence `q = 2`. Each lane owns controller statistics, but there is only one physical node cache maintained in global temporal order.
 
-每块独立抽取一个审计起点，保留当时**实际发出**的节点读出、参考投影、模式、发行概率及时间戳。实际审计位置不改变预测执行轨迹。真实标签到达后，才用其固定方向投影计算原预测误差；不得拿当前重新恢复后的系数替换旧预测。
+Each block independently samples one audit origin and retains the node readouts **actually issued** at that time, the reference projection, modes, issuance probabilities, and timestamp. The sampled audit position does not alter the prediction-execution trajectory. Only after the true label arrives is its fixed-direction projection used to calculate the original prediction error. Coefficients recovered now must not replace the old issued prediction.
 
-`g_{t,ν}` 表示节点在起点 `t` 对平方损失的增量，原 `eq:additive-loss` 把总误差拆成与配置无关的参考残差平方，加各节点增量。成立的原因是输出方向正交，并不是输入变量独立。`g` 可为负，表示该修正降低了参考误差。资源费用加入后得到节点净成本。
+`g_{t,ν}` is a node's increment to squared loss at origin `t`. Original `eq:additive-loss` decomposes total error into a configuration-independent squared reference residual plus node increments. This holds because output directions are orthogonal, not because input variables are independent. `g` may be negative, meaning the correction reduces reference error. Adding resource charges gives net node cost.
 
-| 原公式标签 | 代码位置 | 核对点 |
+| Original equation label | Code location | Verification point |
 |---|---|---|
-| `eq:additive-loss` | `evaluate.mature` | 保存的系数平方减两倍系数乘真实残差方向；用原参考投影 |
-| `eq:audit-sample/eq:audit-unbiased` | `evaluate` 的 `rng.integers(H)` 与 `archives` | 一个均匀审计位置；配置与审计随机流分离 |
-| `eq:lanes` | `TreeController.q` 与 `lanes`；`evaluate.settle` | 同通道上个决策先成熟结算再作新决策 |
-| `eq:G-bound` | `evaluate` 中 `G` | 同时覆盖审计增量和整块实际费用除以 `H`；不是仅均值界 |
-| `eq:dummy` | `PTWLane` 的静态权重归一化 | 未使用槽的半单位平移必须保留，避免系统性偏爱少选节点 |
-| `eq:mix-policy/eq:cover-marginal` | `TreeController` 的探索分布 | 目标模式均匀探索，祖先默认 `P_1`；祖先边际不是简单的均匀数 |
-| `eq:importance` | `choose` 归档概率；`feedback` 除以原概率 | 完整时间混合再加探索的无条件包含概率；估计可以大于 1，不裁剪 |
+| `eq:additive-loss` | `evaluate.mature` | Saved coefficient squared minus twice that coefficient times the true residual projection; use the original reference projection |
+| `eq:audit-sample/eq:audit-unbiased` | `evaluate` uses `rng.integers(H)` and `archives` | One uniform audit position; separate random streams for configuration and audit |
+| `eq:lanes` | `TreeController.q`, `lanes`; `evaluate.settle` | Mature and settle the previous decision in the same lane before making its next decision |
+| `eq:G-bound` | `G` in `evaluate` | Covers both audit increment and whole-block actual cost divided by `H`, not merely a mean bound |
+| `eq:dummy` | Static-weight normalization in `PTWLane` | Retain the half-unit shift for unused slots to avoid systematically favoring fewer selected nodes |
+| `eq:mix-policy/eq:cover-marginal` | Exploration distribution in `TreeController` | Uniform target-mode exploration, ancestors default to `P_1`; ancestor marginals are not simply uniform numbers |
+| `eq:importance` | `choose` archives probabilities; `feedback` divides by the original probability | Unconditional inclusion probability after the full temporal mixture and exploration; estimates may exceed 1 and are not clipped |
 
-`G` 是固定正数，用于把单节点审计净费用从 `[-G,G]` 平移缩放到 `[0,1]`。`π` 表示发行时的真实模式包含概率；重要性加权是将观测值除以被看到的概率，以补偿只观察所选模式的偏差。代码若归一化值越界就报错，不用裁剪掩盖范围错误。
+`G` is a fixed positive constant used to shift and scale single-node audited net cost from `[-G,G]` to `[0,1]`. `π` is the true mode-inclusion probability at issuance. Importance weighting divides an observation by its probability of being observed, compensating for observing selected modes only. Code raises an error if a normalized value is outside the valid interval instead of hiding a range error by clipping.
 
-一个局部时刻的执行顺序为：若在块首，先结算截至前一时刻成熟的该通道旧档案；处理当前真实观测并标记其他旧标签成熟；编码当前输入；在块首选新结构和独立审计位置；先删除旧状态再恢复/更新；发出预测；若为审计点保存原读出；累加实际资源费用；块末封存费用。当前观察到的标签可以先标记成熟，但不抢在既定通道协议之前影响已确定的当前配置。
+At a local time, execution proceeds as follows: at block start, first settle old archives of that lane that matured by the previous time; process the current real observation and mark other old labels mature; encode current input; at block start choose the new structure and independent audit position; delete old states before recovery/update; issue the prediction; at an audit origin save original readouts; accumulate actual resource charges; seal charges at block end. A currently observed label may be marked mature first, but does not influence an already determined current configuration ahead of the defined lane protocol.
 
-尾块仍从完整 `H` 个位置均匀抽样，抽到不存在位置时设预测增量为零，不重新抽样、不生成虚假预测、也不更新节点；真实费用仍除以原 `H`。最后真实目标到达后结算剩余档案，等待和清算费用单列。研究评测为所有起点保存预测，但这些完整记录不能进入只拥有抽样档案的在线控制器。
+The tail block still samples uniformly from all `H` positions. If it samples a nonexistent position, set the prediction increment to zero without resampling, generating fictitious predictions, or updating nodes. Actual cost is still divided by the original `H`. Settle remaining archives after the final true targets arrive, listing waiting and settlement costs separately. Research evaluation saves predictions for all origins, but these complete records must not enter an online controller that has only sampled archives.
 
-## 6. 空间动态规划与时间分段加权
+## 6. Spatial dynamic programming and temporal partition weighting
 
-空间树解决“选哪些方向和执行模式”，时间树解决“哪段历史的结构表现更适合当前”。时间树不再复制预测状态。`M` 是每节点可选模式数，`d = N M` 是全部节点模式数量；`E = 2^r` 是每条通道统计周期的本地块数，`r` 是该周期的二分深度。
+The spatial tree determines which directions and execution modes to choose; the temporal tree determines which historical interval's structural performance is more relevant now. The temporal tree does not duplicate predictor states. `M` is the number of modes per node, `d = N M` is the total node-mode count, `E = 2^r` is the number of local blocks per lane's statistical epoch, and `r` is that epoch's binary-partition depth.
 
-| 原公式标签 | 实现对象/方法 | 可复核行为 |
+| Original equation label | Implementation object/method | Verifiable behavior |
 |---|---|---|
-| `eq:spatial-weight` | `PTWLane` 的累计估计与静态权重 | 累计值减已反馈块数的一半；保存对数权重防下溢 |
-| `eq:tree-dp` | `SpatialTreeDP.evaluate` | 子树预算表含空配置；父激活占一个预算，余量在左右分配 |
-| `eq:reverse-node/eq:reverse-child/eq:dp-marginal` | `SpatialTreeDP.evaluate` 反向过程 | 求全部模式的包含概率；不是独立节点软门再投影 |
-| 空间抽样程序 | `SpatialTreeDP.sample` | 先抽总预算，再抽节点模式及子预算；产生真正合法硬配置 |
-| `eq:static-Z` | `PTWLane` 静态区间归一化 | 除以合法配置总数，并保留空槽常数 |
-| `eq:ptw/eq:ptw-stop` | `PTWLane.temporal_weights` | 停止共享与左右分段各半先验，叶强制停止 |
-| `eq:temporal-marginal` | `PTWLane.policy`、`TreeController.choose` | 沿活动路径混合全部空间边际，再混入探索 |
-| `eq:control-complexity` | 活动栈、复用 DP 工作表、二次计算抽样 | 结束子区间压成标量；不永久留所有时间节点数组 |
+| `eq:spatial-weight` | Cumulative estimates and static weights in `PTWLane` | Subtract half the number of feedback blocks from cumulative values; retain log-weights to avoid underflow |
+| `eq:tree-dp` | `SpatialTreeDP.evaluate` | Subtree budget tables include the empty configuration; activating a parent consumes one budget unit, with the remainder split left/right |
+| `eq:reverse-node/eq:reverse-child/eq:dp-marginal` | Reverse pass of `SpatialTreeDP.evaluate` | Calculate all mode-inclusion probabilities, rather than independent soft node gates followed by projection |
+| Spatial sampling procedure | `SpatialTreeDP.sample` | Sample total budget first, then node modes and child budgets, yielding genuinely legal hard configurations |
+| `eq:static-Z` | Static-interval normalization in `PTWLane` | Divide by the total number of legal configurations and retain the empty-slot constant |
+| `eq:ptw/eq:ptw-stop` | `PTWLane.temporal_weights` | Equal prior mass for stopping with a shared interval versus splitting left/right; leaves must stop |
+| `eq:temporal-marginal` | `PTWLane.policy`, `TreeController.choose` | Mix all spatial marginals along the active path, then mix in exploration |
+| `eq:control-complexity` | Active stack, reused DP workspace, second-pass sampling computation | Compress completed subintervals to scalars rather than permanently retaining all temporal-node arrays |
 
-`PTW` 是 Partition Tree Weighting，即在一组二分时间切割方案上分配权重；该工具本身是已有方法。模型不输入未来漂移次数，只按已成熟损失给不同历史长度分配概率。空间“拆分”是增加合法细方向；空间“合并”是关闭细方向并删除其状态，不平均两个非线性状态。时间“拆分/合并”是统计历史权重的变化，不是模型层数变化。
+`PTW` means Partition Tree Weighting: assigning weights to a family of binary temporal partitions. This tool itself is an existing method. The model does not receive a future drift count. It assigns probabilities to different history lengths using only matured losses. Spatial splitting adds legal fine directions; spatial merging turns off fine directions and deletes their states rather than averaging two nonlinear states. Temporal splitting/merging changes statistical-history weights, not the number of model layers.
 
-原手册的空间复杂度 `eq:dp-complexity` 依赖平衡树及截断子树预算表；任意退化树不能照搬。对数域动态规划在实数意义上描述精确目标分布，实际 `float64` 边际和随机抽样仍受舍入影响。小树枚举测试核对配分函数、模式边际、抽样与预算；测试不是对所有规模数值精度的形式证明。
+The original manual's spatial complexity `eq:dp-complexity` depends on a balanced tree and truncated subtree-budget tables; it cannot be directly applied to arbitrary degenerate trees. Log-domain dynamic programming describes the exact target distribution over real arithmetic. Actual `float64` marginals and random sampling remain subject to rounding. Small-tree enumeration tests verify partition functions, mode marginals, sampling, and budgets; they are not formal numerical-accuracy proofs for every scale.
 
-## 7. 系统定理与实现计费必须分开看
+## 7. The system theorem and implementation accounting must be distinguished
 
-原 [第 9 章](theory_source/09_system_theory.tex) 的 `thm:system-cost` 没有在此修改。它针对冻结映射、被动外生观测流、有界正交损失、准确审计与完整混合概率、可加节点核成本、正确延迟顺序以及**精确实数运算**。外生表示算法的随机选择不会反过来改变数据；任意非平稳被动流可以满足，依动作改变后续数据的对手不自动满足。
+Original `thm:system-cost` in [chapter 9](theory_source/09_system_theory.tex) is not modified here. It assumes frozen maps, a passive exogenous observation stream, bounded orthogonal loss, accurate audits and complete mixture probabilities, additive node-kernel costs, correct delay ordering, and **exact real arithmetic**. Exogenous means that the algorithm's random choices do not alter the data. Arbitrarily nonstationary passive streams can satisfy this; an adversary that changes later data in response to actions does not automatically satisfy it.
 
-定理比较对象使用自己的缓存历史与同一个冻结模型。算法的累计完整成本在对算法随机数取期望后，不超过独立参考的成本，加结构学习代价、独立缓存追赶代价和额外控制开销。参考结构变化次数只在事后复杂度中出现，不作为算法输入。这不是每次运行逐路径优于先知，也不是与任意网络、任意压缩算法的无约束比较。
+The theorem's comparator uses its own cache history and the same frozen model. In expectation over the algorithm's random choices, the algorithm's cumulative complete cost is at most the independent reference's cost plus structural-learning cost, independent-cache catch-up cost, and additional control overhead. The number of reference-structure changes appears only in retrospective complexity, not as algorithm input. This is neither pathwise superiority over an oracle on every run nor an unrestricted comparison against arbitrary networks or compression algorithms.
 
-以下三层账本不能混用：
+The following three accounting layers must not be conflated:
 
-1. **数学规范**：`eq:full-cost/eq:all-cost/eq:common-cost` 定义平方误差、存储字乘起点、运算单位以及共同与额外启动费用。`eq:hard-system-budget` 是峰值可执行条件，不可把每块控制成本除以 `H` 后冒充单起点峰值。
-2. **代码数值载荷与声明核**：`FrozenModel.cost_model`、执行器实际调用数、控制器数组字节与运算计数构成 `resource_cost`。一个数值载荷单位为 8 字节；点积按声明的标量工作量收费。`node_resource_cost` 是子项，不是完整算法成本。控制/审计数组、公共缓冲、临时工作区、初始化与收尾需在对应版本账本中明确记录。
-3. **物理运行测量**：Python 对象、分配器、库临时数组、评测输入/预测、日志与进程运行时使实际内存不同于数值载荷。报告 RSS（操作系统看到的进程常驻内存）、墙钟时间、日志写入和基线 GPU 显存，不能把理论字数称为整机峰值 RAM。上游模型尚无校准的一致完整标量费用核时，`resource_cost=null` 表示未知，不是零。
+1. **Mathematical specification:** `eq:full-cost/eq:all-cost/eq:common-cost` define squared error, stored words times prediction origins, operation units, and common/additional startup costs. `eq:hard-system-budget` is a peak-feasibility condition. Dividing block controller cost by `H` does not make it a single-origin peak.
+2. **Numeric payload and declared code kernels:** `FrozenModel.cost_model`, actual executor calls, controller-array bytes, and operation counts compose `resource_cost`. One numeric-payload unit is 8 bytes; dot products are charged by declared scalar work. `node_resource_cost` is a component, not the whole algorithm cost. Controller/audit arrays, common buffers, temporary workspace, initialization, and finalization must be explicitly recorded in the corresponding version's ledger.
+3. **Physical runtime measurements:** Python objects, allocators, library temporaries, evaluation inputs/predictions, logs, and process runtime make physical memory differ from numeric payload. Report RSS (process resident memory seen by the operating system), wall time, log writes, and baseline GPU memory. Theoretical word counts are not whole-machine peak RAM. When an upstream model lacks a calibrated, consistent, complete scalar-cost kernel, `resource_cost=null` means unknown, not zero.
 
-当前 `evaluate.py` 已为共同初始化和控制初始化分别建立工作代理，记录 `shared_initialization_cost` 及相关时间，并计入全部尾部等待载荷和审计工作。checkpoint 磁盘加载耗时与字节量另报，磁盘 I/O 未校准为相同标量价格。若某个旧运行仍未包含共同启动，它的 `resource_cost` 就不是原 `cost_T^all` 的完整数值实例，必须在报告里说明或重跑修正版；文档更新本身不会改变旧结果。数学共同启动的内容需与实际声明的运算核相匹配，不能把未校准 I/O 称为已证明的零费用。
+Current `evaluate.py` has separate work proxies for shared and controller initialization, records `shared_initialization_cost` and associated time, and includes all trailing-wait payload and audit work. Checkpoint disk-loading time and bytes are reported separately; disk I/O is not calibrated to the same scalar price. If an older run still omits common startup, its `resource_cost` is not a complete numerical instance of original `cost_T^all`. Disclose that limitation or rerun the corrected version; changing documentation alone does not change old results. Mathematical common-startup terms must match the actual declared operation kernel. Uncalibrated I/O must not be described as proven zero cost.
 
-原 `eq:controller-memory-budget/eq:controller-compute-budget` 的常数是一种具体布局上界，不能直接视为 Python 任意实现的硬保证。实际代码使用字典保存有限元数据、动态 NumPy 数组及复用工作表，日志中的载荷账和 RSS 必须共同展示。`K` 限制的是激活节点数，不自动限制全部 Python 运行时内存；当前没有操作系统级的内存封锁器。
+Constants in original `eq:controller-memory-budget/eq:controller-compute-budget` bound one concrete layout, not arbitrary Python implementations. Actual code uses dictionaries for limited metadata, dynamic NumPy arrays, and reusable workspaces. Logged payload ledgers and RSS must be shown together. `K` limits active-node count, not automatically all Python runtime memory; there is currently no operating-system-level memory limiter.
 
-## 8. 精确算术、浮点检查和训练重载
+## 8. Exact arithmetic, floating-point checks, and training reload
 
-`float64` 只是双精度表示，不是无限精度实数。原手册 `eq:float-cert` 需要每次更新的已验证数值误差界 `δ_F`，读出还需要 `δ_h`，并额外处理边际概率和抽样误差。当前未做区间算术，也没有把 `δ_F/δ_h` 验证成普遍有效常数。因此 `state_error_bound_real_arithmetic`、`coefficient_error_bound_real_arithmetic` 表示实数模型的数学界。
+`float64` is double precision, not infinite-precision real arithmetic. Original `eq:float-cert` requires a verified numerical-error bound `δ_F` for each update, and readout also requires `δ_h`, with additional treatment of marginal-probability and sampling errors. The current implementation uses no interval arithmetic and has not verified `δ_F/δ_h` as universally valid constants. Therefore `state_error_bound_real_arithmetic` and `coefficient_error_bound_real_arithmetic` denote mathematical bounds for the real-arithmetic model.
 
-执行器把最终节点标量限制在其已知幅度内，避免极小舍入超界；这不是将整个修正向量再投影，也不会在方向之间引入融合。`exact_prefix=true` 只表示同一零初值、同一前缀和冻结映射的规范轨迹身份，不表示没有浮点舍入。
+The executor constrains final node scalars to their known amplitude bounds to prevent tiny rounding excursions. This is not a second projection of the whole correction vector and introduces no cross-direction fusion. `exact_prefix=true` means only specification-trajectory identity for the same zero initial state, prefix, and frozen map; it does not mean absence of floating-point rounding.
 
-[diagnostics.py](../src/rememtree/diagnostics.py) 在真实输入上另外运行全历史参考与后缀恢复，保存实际差和数学界。单节点损失检查固定其他节点为全历史系数，只替换一个节点；不能把它直接当成全部节点同时变化后的精确损失差。诊断选固定均匀时间点，记录容差与违反次数，并把全历史影子更新、反事实回放、稠密基检查的成本单列。
+[diagnostics.py](../src/rememtree/diagnostics.py) separately runs full-history reference states and suffix recovery on real inputs, saving actual differences and mathematical bounds. A single-node loss check holds all other nodes at their full-history coefficients and replaces only one node. It must not be treated as the exact loss difference when all nodes change simultaneously. Diagnostics select fixed uniformly spaced times, record tolerances and violation counts, and separately account for full-history shadow updates, counterfactual replay, and dense-basis checks.
 
-训练目录的 `reload_check.json` 验证两次从文件重建后的验证预测一致；当前 ReMemTree 评测目录的同名文件是实际测试预测重载核对。独立上游基线用 `evaluation_reload_check.json` 保存真实测试重载证据，并保留训练验证报告副本。必须看文件所在目录和 `verified_on/split`。重载一致只说明保存与载入可靠，不证明模型准确、没有过拟合或获得逐比特定理认证。
+The training directory's `reload_check.json` verifies matching validation predictions after two independent reconstructions from file. The identically named file in a current ReMemTree evaluation directory checks actual test-prediction reload. Independent upstream baselines use `evaluation_reload_check.json` for actual test-reload evidence and retain a copy of the training-validation report. Inspect both the containing directory and `verified_on/split`. Reload agreement establishes reliable saving/loading, not accuracy, absence of overfitting, or bitwise theorem certification.
 
-## 9. 可验证的约束与剩余研究问题
+## 9. Verifiable constraints and remaining research questions
 
-| 要求 | 主要核对位置 | 不应过度外推 |
+| Requirement | Main verification locations | Limits on interpretation |
 |---|---|---|
-| 输入/标签时间无泄漏 | `tests/test_data.py`、`data_manifest.json`、`feedback.csv` | 时间外推难度仍可能很高 |
-| 更新与读出一致 | `tests/test_model.py`、`tests/test_executor.py` | 有限案例一致不等于所有浮点输入认证 |
-| 真删除和后缀恢复 | 执行器状态字典、调用计数、恢复诊断 | 删除后重建可能有真实精度损失 |
-| 合法树、边际和时间先验 | `tests/test_controller.py`、[控制器审计](controller_audit.md) | 不能把短测试的经验频率当精确概率证明 |
-| 保存、载入、测试 | checkpoint 哈希、reload 检查、测试档案 | 同设备一致不等于跨硬件逐位一致 |
-| 完整经验费用 | 载荷账、控制/档案、初始化/尾账、RSS/墙钟 | 代理工作量不等于电费、FLOPs 或用户时延 |
+| No input/target temporal leakage | `tests/test_data.py`, `data_manifest.json`, `feedback.csv` | Temporal extrapolation may remain very difficult |
+| Update/readout agreement | `tests/test_model.py`, `tests/test_executor.py` | Agreement on finite cases does not certify all floating-point inputs |
+| Actual deletion and suffix recovery | Executor-state dictionary, call counts, recovery diagnostics | Reconstruction after deletion can cause real accuracy loss |
+| Legal trees, marginals, and temporal priors | `tests/test_controller.py`, [controller audit](controller_audit.md) | Short-run empirical frequencies are not proofs of exact probabilities |
+| Saving, loading, and testing | Checkpoint hashes, reload checks, test archives | Same-device agreement does not imply bitwise agreement across hardware |
+| Complete empirical cost | Payload ledger, controller/archives, initialization/tail charges, RSS/wall time | Proxy work is not electricity cost, FLOPs, or user latency |
 
-剩余实证问题包括：密集训练与稀疏部署差异、固定方向与变量顺序的影响、慢收缩时的恢复代价、低维时控制器开销、参考均值方向不足、长延迟反馈和非平稳数据上的表现。把这些局限写出并按计划实验，比增加未经证明的模块更有助于确认当前模型的实际贡献。
+Remaining empirical questions include dense-training versus sparse-deployment differences, fixed directions and variable order, recovery cost under slow contraction, controller overhead in low dimensions, an insufficient reference common-mean direction, long feedback delays, and nonstationary data. Explicitly reporting these limitations and testing them as planned helps establish the current model's actual contribution more than adding unproved modules.

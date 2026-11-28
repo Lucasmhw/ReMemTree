@@ -1,34 +1,34 @@
-# ReMemTree-FullBasis：显式完整正交基扩展
+# ReMemTree-FullBasis: an explicit complete orthogonal basis extension
 
-此扩展与原始 ReMemTree 分别命名、分别训练、分别保存结果。原始默认 `basis: contrast` 保留原来的 p−1 个对比方向；新增 `basis: complete` 使用 p 个完整正交方向。改动目标是解除“共同方向完全由冻结参考预测决定”的结构限制，不保证预测更准确，也不构成 SOTA 结论。
+This extension is named, trained, and saved separately from the original ReMemTree. The original default `basis: contrast` retains the p−1 contrast directions; the new `basis: complete` uses p complete orthogonal directions. The change removes the structural restriction that the common direction is determined entirely by the frozen reference predictor. It guarantees neither better prediction accuracy nor a SOTA result.
 
-## 1. 原限制与新增方向
+## 1. Original restriction and the added direction
 
-令 p≥2 为预测变量数，`1_p` 为 p 维全一向量，`c_1,…,c_{p-1}` 为原模型的 Haar 对比方向。它们两两正交、范数为 1，并满足 `1_pᵀc_j=0`。原残差修正只能位于零均值子空间。
+Let p≥2 be the number of prediction variables, `1_p` the p-dimensional all-ones vector, and `c_1,…,c_{p-1}` the original model's Haar contrast directions. They are pairwise orthogonal, have unit norm, and satisfy `1_pᵀc_j=0`. The original residual correction is confined to the zero-mean subspace.
 
-定义新的常量方向
+Define a new constant direction:
 
 ```text
 c_0 = 1_p / √p.
 ```
 
-新方向与所有原方向正交：`c_0ᵀc_j=(1/√p)1_pᵀc_j=0`；它自身的平方范数为 `p/p=1`。因此以这些方向为行的矩阵 `C∈R^(p×p)` 满足
+It is orthogonal to all original directions: `c_0ᵀc_j=(1/√p)1_pᵀc_j=0`. Its own squared norm is `p/p=1`. Thus the matrix `C∈R^(p×p)` with these directions as rows satisfies
 
 ```text
 C Cᵀ = I_p,
 Cᵀ C = I_p,
-z = Cᵀ(Cz)  对每一个 z∈R^p 成立。
+z = Cᵀ(Cz)  for every z∈R^p.
 ```
 
-`I_p` 是 p 阶单位矩阵，`z` 是任意 p 维向量。第二个恒等式由方阵行正交、可逆直接得到。原模型对应 `C_oldᵀC_old=I_p−1_p1_pᵀ/p`，即去掉共同方向的投影；新模型可以完整重构任意向量。
+`I_p` is the p-dimensional identity matrix and `z` is any p-dimensional vector. The second identity follows directly from row orthogonality and invertibility of the square matrix. The original model has `C_oldᵀC_old=I_p−1_p1_pᵀ/p`, the projection that removes the common direction. The new model can reconstruct any vector completely.
 
-代码按零起点编号：节点 0 就是 `c_0`；旧对比节点 j 的新编号为 j+1。`CompleteHaarTree` 的根只有一个子节点，即旧对比树的根。其余父子关系原样平移。旧预测节点的深度增加 1，新的最大深度也增加 1。该节点是可执行的记忆节点，不是只用来连接图形的虚拟节点。
+Code indices start at zero: node 0 is `c_0`, and old contrast node j becomes node j+1. The root of `CompleteHaarTree` has only one child: the old contrast-tree root. All other parent/child relationships are shifted unchanged. Old prediction-node depths increase by 1, as does the new maximum depth. This is an executable memory node, not a dummy node used only to connect a diagram.
 
-这仍是输出方向分解，不是输入信号分解。共同方向指训练标准化坐标中的同向变化；回到原单位后，不同变量仍乘各自训练标准差，因此不能将它解释为任意物理量的无量纲总和。
+This is still a decomposition of output directions, not input signals. The common direction represents changes with the same sign in training-standardized coordinates. Returning to raw units multiplies each variable by its own training standard deviation, so this must not be interpreted as a dimensionless sum of arbitrary physical quantities.
 
-## 2. 状态、读出和融合的精确定义
+## 2. Exact definitions of state, readout, and fusion
 
-共享特征、状态更新、读出公式与原模型相同。令 t 为预测起点，n 为节点编号，`s_{n,t}` 为状态，`f_t` 为共享因果特征，`ξ_n` 为固定二维节点位置编码，`ℓ_n` 为节点深度。定义
+Shared features, state updates, and readout formulas remain the same as in the original model. Let t be the prediction origin, n the node index, `s_{n,t}` the state, `f_t` the shared causal features, `ξ_n` the fixed two-dimensional node-position code, and `ℓ_n` the node depth. Define
 
 ```text
 A_s = κ U Uᵀ / (1 + ||U||_F²),
@@ -42,38 +42,38 @@ r_t = Σ_{n∈A_t} m_{n,t} c_n,
 ŷ_t = b_t + r_t.
 ```
 
-`U,W_e,V_e,b_e,γ,v_bar,a_f,a_ξ,β` 是离线学习的共享参数；`κ∈(0,1)` 限制状态循环矩阵的谱范数，`α_min,α_max` 限制更新时间系数，`V_max` 限制读出向量范数，`R_c` 是总修正幅度预算。`||·||_F` 是矩阵元素平方和的平方根，`||·||₂` 是向量欧氏范数。`A_t` 是当前激活的祖先闭合节点集合，`b_t` 是独立拟合后冻结的参考预测，`r_t` 是总修正，`ŷ_t` 是最终预测。
+`U,W_e,V_e,b_e,γ,v_bar,a_f,a_ξ,β` are shared parameters learned offline. `κ∈(0,1)` bounds the spectral norm of the recurrent state matrix; `α_min,α_max` bound update-rate coefficients; `V_max` bounds the readout-vector norm; and `R_c` is the total correction-amplitude budget. `||·||_F` is the square root of the sum of squared matrix entries, and `||·||₂` is the Euclidean vector norm. `A_t` is the current ancestor-closed set of active nodes, `b_t` the independently fitted and then frozen reference prediction, `r_t` the total correction, and `ŷ_t` the final prediction.
 
-新根使用位置编码 `(0,1/2)`。旧节点平移后的深度按新的最大深度归一化；区间中心坐标保持原定义。完整基模型因此需要独立训练，不应把原 checkpoint 的旧节点状态和参数数组直接解释成完整基模型。
+The new root uses position code `(0,1/2)`. Shifted depths of old nodes are normalized by the new maximum depth; interval-center coordinates retain their original definition. The complete-basis model therefore requires independent training. Old node states and parameter arrays in an original checkpoint must not simply be reinterpreted as a complete-basis model.
 
-共同方向系数的贡献是 `m_{0,t}1_p/√p`，于是
+The common-direction coefficient contributes `m_{0,t}1_p/√p`, hence
 
 ```text
 mean(ŷ_t) = mean(b_t) + m_{0,t}/√p
 ```
 
-当根激活时，模型能够改变参考预测的共同偏移；当配置为空时，仍只输出参考预测。所有非空合法配置都包含新的均值根，增加一个细对比方向必须支付它的祖先成本。
+When the root is active, the model can change the common offset of the reference prediction. An empty configuration still outputs only the reference. Every nonempty legal configuration contains the new mean root, and adding a fine contrast direction must pay its ancestor costs.
 
-注意：完整基方向张成整个空间，并不意味着在固定 K、R_c 和共享参数结构下，它严格包含旧模型的所有预测函数。N 从 p−1 变成 p，每个方向的幅度上限相应变小；共同根占用一个激活名额，位置编码及深度也变化。因此改进是否有用必须通过独立验证比较，不能只从“完整”一词推出精度单调提高。
+Although the complete directions span the whole space, this does not mean that, with fixed K, R_c, and shared-parameter structure, the new model strictly contains every prediction function of the old model. N increases from p−1 to p, reducing the amplitude limit per direction. The common root consumes one activation slot, and position codes and depths change. Whether the extension helps must therefore be assessed by independent validation comparisons; the word "complete" does not imply monotonically improving accuracy.
 
-## 3. 哪些数学结论仍成立
+## 3. Mathematical conclusions that remain valid
 
-### 3.1 平方损失仍严格逐节点可加
+### 3.1 Squared loss remains exactly additive across nodes
 
-令真实未来目标为 Y_t，残差 `z_t=Y_t−b_t`。利用新基的正交性，任意合法激活集合满足
+Let the true future target be Y_t and the residual be `z_t=Y_t−b_t`. By orthogonality of the new basis, every legal active set satisfies
 
 ```text
 ||Y_t−ŷ_t||₂²
 = ||z_t||₂² + Σ_{n∈A_t}(m_{n,t}²−2m_{n,t}c_nᵀz_t).
 ```
 
-证明：展开 `||z_t−Σ_n m_nc_n||²`；二次项中的交叉积 `m_nm_j c_nᵀc_j` 对 n≠j 为零，剩下 `Σ_n m_n²`。这里不要求各输入变量、特征或节点系数统计独立。因此原审计增量、逐节点费用、重要性加权及空槽校正仍适用。
+Proof: expand `||z_t−Σ_n m_nc_n||²`. Cross terms `m_nm_j c_nᵀc_j` in the quadratic term vanish for n≠j, leaving `Σ_n m_n²`. Input variables, features, and node coefficients need not be statistically independent. The original audit increments, per-node costs, importance weighting, and empty-slot correction therefore still apply.
 
-变化是原来的“共同方向不可修正下界”不再适用。诊断图 F49 只允许原 contrast 模型使用该下界；完整基跳过该图并明确标为不适用，不能显示为理论失败，也不能沿用旧的零和结论。
+The original lower bound caused by an uncorrectable common direction no longer applies. Diagnostic figure F49 permits that bound only for the original contrast model. The complete-basis model skips the figure and explicitly marks it inapplicable; it must neither be shown as a theoretical failure nor retain the old zero-sum conclusion.
 
-### 3.2 收缩与恢复界不依赖方向是否零均值
+### 3.2 Contraction and recovery bounds do not depend on zero-mean directions
 
-令两个旧状态为 s 和 s′，当前特征相同。因为 tanh 的 Lipschitz 常数不大于 1，且 `||A_s||₂≤κ`，同一节点更新映射 F_n 满足
+Let s and s′ be two old states with the same current features. Since tanh has Lipschitz constant at most 1 and `||A_s||₂≤κ`, the same-node update map F_n satisfies
 
 ```text
 ||F_n(s,f)−F_n(s′,f)||₂
@@ -82,71 +82,71 @@ mean(ŷ_t) = mean(b_t) + m_{0,t}/√p
 ρ_n = 1−α_{ℓ_n}(1−κ) < 1.
 ```
 
-`ρ_n` 是该节点的收缩上界。若状态从零开始并始终在 `[−1,1]^{d_s}` 中，`d_s` 为状态维数，将一个旧合法状态替换为零并回放 w 步的误差至多 `√d_s ρ_n^w`。读出误差再乘 `B||v||₂` 即可。新根同样满足这些条件；恢复执行规则完全不变。
+`ρ_n` is that node's contraction upper bound. If states start at zero and stay in `[−1,1]^{d_s}`, where `d_s` is state dimension, replacing a valid old state by zero and replaying w steps incurs error at most `√d_s ρ_n^w`. Multiplying by `B||v||₂` bounds readout error. The new root satisfies the same conditions, and recovery execution rules are completely unchanged.
 
-### 3.3 总幅度与损失差界继续有效
+### 3.3 Total-amplitude and loss-difference bounds remain valid
 
-因为每个 `|m_{n,t}|≤R_c/√N`，有
+Since each `|m_{n,t}|≤R_c/√N`,
 
 ```text
 ||r_t||₂² = Σ_{n∈A_t} m_{n,t}² ≤ |A_t|R_c²/N ≤ R_c².
 ```
 
-有界目标半径 `R_y`、参考预测半径 `R_b`、以及约束 `R_c≤R_y+R_b` 保持不变。令 `R=R_y+R_b`，单分量替换的平方损失差仍有 `4R·|Δm|` 上界。这个界的证明只需要单位正交方向与幅度约束，不需要方向元素和为零。
+The bounded-target radius `R_y`, reference-prediction radius `R_b`, and constraint `R_c≤R_y+R_b` are unchanged. Let `R=R_y+R_b`. The squared-loss difference from replacing one component remains bounded by `4R·|Δm|`. Its proof requires only orthogonal unit directions and amplitude constraints, not zero-sum direction entries.
 
-### 3.4 空间控制与延迟反馈条件的变化
+### 3.4 Changes to spatial-control and delayed-feedback conditions
 
-树形动态规划支持至多两个子节点，包括新根的单子节点情形。缺失子树使用只有零节点预算的单位表，不应把新根看成有两个真实子树。原控制器、resident/per-origin replay 执行、单点审计、ghost 尾块和延迟通道沿用同一实现。
+Tree dynamic programming supports at most two children, including the new root's one-child case. A missing subtree uses a unit table with only zero-node budget; the new root must not be treated as having two real subtrees. The original controller, resident/per-origin replay execution, one-point audit, ghost tail block, and delayed-feedback lanes retain the same implementation.
 
-必须重新代入以下量：候选节点数 `N=p`；节点模式总数 `d=NM`，M 是每个节点的执行模式数；各节点子树大小；最大祖先链长度；完整模型参数/树元数据字节；每块实际更新、读出与控制费用。若原对比树最大深度为 L_old，新树最大祖先链长度为 `L_old+2`，探索覆盖要求 `K≥L_old+2`。不能沿用较小 K 后仍声称每个节点都有正选择概率。
+The following quantities must be updated: candidate-node count `N=p`; node-mode count `d=NM`, where M is the number of execution modes per node; node subtree sizes; maximum ancestor-chain length; full-model parameter/tree-metadata bytes; and actual updates, readouts, and controller charges per block. If the original contrast tree's maximum depth is L_old, the new tree's maximum ancestor-chain length is `L_old+2`, and exploration coverage requires `K≥L_old+2`. A smaller old K cannot be retained while claiming positive selection probability for every node.
 
-本实现会拒绝不满足覆盖要求的自适应配置。固定子树参考可以使用更小 K，因为它没有声称探索覆盖全部候选节点。p=2 时完整树已经有两个预测节点，至少 K=2 才能探索全部节点。
+The implementation rejects adaptive configurations that fail coverage. A fixed-subtree reference may use a smaller K because it does not claim to explore every candidate node. At p=2, the complete tree already has two prediction nodes; exploring all nodes requires at least K=2.
 
-系统定理可在这些更新后的数量与成本下重新实例化：正交可加、冻结共享映射、条件模式独立、严格收缩、有界目标、独立审计、真实发行边际、延迟成熟和实际计价等条件均保留。旧版具体数值、固定树计数例子、N=p−1 的代入值与零均值误差下界不能原封不动引用。该论证没有添加在线参数更新，也没有把有限精度检查提升为实数证明。
+The system theorem can be instantiated with the updated quantities and costs: orthogonal additivity, frozen shared maps, conditional mode independence, strict contraction, bounded targets, independent auditing, true issuance marginals, delayed maturity, and actual pricing are retained. Old numerical constants, fixed-tree counting examples, substitutions using N=p−1, and the zero-mean error lower bound cannot be cited unchanged. This argument introduces no online parameter updates and does not elevate finite-precision checks into a real-arithmetic proof.
 
-## 4. 如何保持 O(p) 变换和旧模型兼容
+## 4. Retaining O(p) transforms and old-model compatibility
 
-新根表示为区间 `[start,mid,stop]=[0,p,p]`，左权为 `1/√p`、右权为 0。投影时直接取全部坐标前缀和乘 `1/√p`；合成时在差分数组第 0 项加 `m_0/√p`、第 p 项减同一值，再做前缀和。现有批量 PyTorch、NumPy 与稀疏重构内核由相同区间定义工作，不保存 p×p 的常驻矩阵。
+The new root is represented by interval `[start,mid,stop]=[0,p,p]`, left weight `1/√p`, and right weight 0. Projection takes the prefix sum of all coordinates and multiplies it by `1/√p`. Synthesis adds `m_0/√p` at difference-array entry 0, subtracts the same value at entry p, and then takes a prefix sum. Existing batched PyTorch, NumPy, and sparse-reconstruction kernels use the same interval definition and do not retain a resident p×p matrix.
 
-`HaarTree` 的原构造、权重计算和默认数值路径不变。`make_tree(p,basis)` 只在显式指定 `complete` 时创建 `CompleteHaarTree`。旧 checkpoint 没有 `basis` 字段时由 `ModelConfig` 默认解释为 `contrast`；不会自动插入新节点。
+Original `HaarTree` construction, weight calculation, and default numerical paths are unchanged. `make_tree(p,basis)` creates `CompleteHaarTree` only when `complete` is explicitly specified. Old checkpoints without a `basis` field default to `contrast` through `ModelConfig`; no new node is inserted automatically.
 
-评估记录 `basis`、`predictor_name`、`model_variant`、`basis_node_count` 和 `mean_direction_node`。`graph_zero_sum` 在完整基模型中为 false。纯展示覆盖 `model_label` 可以使用 `FullBasis/adaptive` 等名称；`execution_variant` 和 `config.variant` 仍保存实际执行方式，不改变预测或成本。不同模型族必须使用独立 checkpoint 和独立结果目录，禁止按同名 adaptive 混合聚合。
+Evaluation records `basis`, `predictor_name`, `model_variant`, `basis_node_count`, and `mean_direction_node`. `graph_zero_sum` is false for the complete-basis model. A display-only `model_label` override may use names such as `FullBasis/adaptive`; `execution_variant` and `config.variant` still retain the actual execution method without changing predictions or costs. Different model families must use separate checkpoints and result directories and must not be pooled under the same adaptive label.
 
-## 5. 可选的零读出初始化
+## 5. Optional zero-readout initialization
 
-训练配置 `zero_readout_init: true` 调用 `model.zero_readout()`，只把 `v_bar,a_f,a_ξ,β` 设为零，保持状态更新和编码器参数的原始非零初始化，特别不把 U 设为零。于是初始所有修正系数严格为零，训练从参考预测出发。
+Training configuration `zero_readout_init: true` calls `model.zero_readout()`, setting only `v_bar,a_f,a_ξ,β` to zero. State-update and encoder parameters keep their original nonzero initialization; in particular, U is not set to zero. All initial correction coefficients are then exactly zero, so training starts from the reference prediction.
 
-该设置只改变优化起点，不改变模型类别、参数约束或部署理论。第一步监督损失对状态/编码器参数的梯度为零，因为读出的相关权重为零；读出参数通常已经能收到非零梯度。一次更新后读出打开，后续步骤可将监督梯度传入状态和编码器。显式 L2 正则仍可能在第一步更新这些参数，不能把“监督梯度为零”说成“所有参数绝不变化”。
+This changes only the optimization starting point, not the model class, parameter constraints, or deployment theory. On the first step, supervised-loss gradients to state/encoder parameters are zero because the corresponding readout weights are zero; readout parameters can usually already receive nonzero gradients. After one update, the readout opens, allowing subsequent supervised gradients into the state and encoder. Explicit L2 regularization may still update these parameters on the first step, so zero supervised gradient does not mean that no parameters can change.
 
-默认 false 保持原初始化和旧训练行为。checkpoint 重载不会重新执行零读出操作，而是恢复保存的全部学习参数。
+The default false preserves original initialization and training behavior. Reloading a checkpoint does not apply zero-readout initialization again; it restores all saved learned parameters.
 
-## 6. 跨裁剪阈值的验证选择
+## 6. Validation selection across clipping thresholds
 
-不同 clip 候选改变了有界目标，不能直接比较它们的 `best_val_mse_model_scale` 来挑选最优裁剪阈值。新增
+Different clip candidates change the bounded target, so their `best_val_mse_model_scale` values cannot be compared directly to choose the best clipping threshold. The new setting is
 
 ```yaml
 selection_metric: standardized_unclipped_mse
 ```
 
-在每次验证时，将模型输出乘 `√p` 恢复到训练标准化尺度，对使用同一训练均值/标准差、但**未裁剪**的真实验证标签计算均方误差。该选择指标不使用测试标签。它并不改变训练监督损失，也不扩大有界理论的适用范围。
+At each validation, multiply model outputs by `√p` to restore training-standardized scale and calculate mean squared error against true validation targets using the same training means/standard deviations but **without clipping**. This selection metric uses no test targets. It changes neither the training supervised loss nor the scope of the bounded theory.
 
-新模式的日志同时记录 `val_mse`（有界模型尺度）与 `val_selection_mse`（选择指标）。checkpoint 中 `val_mse` 与 `val_selection_mse` 对应同一个被选 step；摘要中的 `best_val_mse_model_scale` 是该 step 的有界误差，`best_val_selection_mse` 是该 step 的选择值，不能把前者误读为所有 step 中单独最小的有界误差。`selection_metric` 字段明确记录选择规则。
+Logs in the new mode contain both `val_mse` (bounded model scale) and `val_selection_mse` (selection metric). A checkpoint's `val_mse` and `val_selection_mse` correspond to the same selected step. In the summary, `best_val_mse_model_scale` is that step's bounded error and `best_val_selection_mse` its selection value. The former must not be mistaken for the separate minimum bounded error over all steps. The `selection_metric` field explicitly records the selection rule.
 
-默认 `selection_metric: model_scale` 保持旧 checkpoint 选择逻辑和旧日志列。旧 suite 不因此自动改变已有模型。外层候选选择必须读取 `best_val_selection_mse` 并核对 `selection_metric`；仅修改内层训练而外层仍按 bounded 值挑候选是不够的。
+The default `selection_metric: model_scale` preserves old checkpoint selection and log columns. Existing models in old suites do not change automatically. Outer candidate selection must read `best_val_selection_mse` and verify `selection_metric`; changing only inner training while the outer loop still selects by bounded values is insufficient.
 
-正式报告也不能把不同 clip 的 `total_objective=model_sse_sum+resource_cost` 混成同一个任务的总目标排名，因为其中的真实有界标签不同。跨 clip 应比较共同的未裁剪标准化 `mse/mae` 与资源成本；若另外定义 `n_origins*mse+resource_cost` 作为共同经验总分，须明确这是未裁剪任务的经验代理，原有界系统定理不适用。同 checkpoint 的资源 variants 仍可以直接比较原 `total_objective`。
+Formal reports also must not pool `total_objective=model_sse_sum+resource_cost` across different clip values into a single task ranking, because the bounded true targets differ. Across clip values, compare the common unclipped standardized `mse/mae` and resource cost. If `n_origins*mse+resource_cost` is separately defined as a common empirical score, explicitly identify it as a proxy for the unclipped task to which the original bounded system theorem does not apply. Resource variants of the same checkpoint may still directly compare the original `total_objective`.
 
-## 7. 建议预先固定的验证候选
+## 7. Suggested validation candidates to fix in advance
 
-应先运行同原配置的完整基参考，分开检验 basis 与初始化变化，再开展有限验证调参。一个可控的候选集合是：完整基、lookback=32、clip=3 下比较两个既有学习率 `1e−3` 与 `3e−4`；另比较 `zero_readout_init=false/true`；若需要改变 clip，再加入 `clip=6, zero_readout_init=true` 的同两个学习率。所有候选统一按未裁剪验证指标选择，完整记录预算与失败结果。
+First run a complete-basis reference with the original configuration, separately testing basis and initialization changes before limited validation tuning. A manageable candidate set compares the two existing learning rates `1e−3` and `3e−4` with a complete basis, lookback=32, and clip=3; separately compare `zero_readout_init=false/true`. If changing clip is necessary, add the same two learning rates with `clip=6, zero_readout_init=true`. Select every candidate by the same unclipped validation metric and record complete budgets and failures.
 
-不要把所有参数随意组成很大的笛卡尔积，也不要根据测试排名继续增加候选。lookback、state_dim、训练步数和控制周期的扩展应另外预先声明，并与增加的训练/选择成本一起报告。clip 候选必须同时满足 `R_c≤R_y+R_b`；例如 clip=2、R_b=3、R_c=6 不合法。
+Do not arbitrarily form a large Cartesian product of all parameters or keep adding candidates based on test rankings. Extensions to lookback, state_dim, training steps, and controller period should be separately declared in advance and reported with their additional training/selection costs. Clip candidates must also satisfy `R_c≤R_y+R_b`; for example, clip=2, R_b=3, R_c=6 is invalid.
 
-控制器的资源选择应在最终冻结 checkpoint 上做独立的验证集评估，同时纳入控制成本；较长 E 仍然需要更多控制存储。换完整基不会自动修复固定 E 与 eta 调度的渐近遗憾限制。最终应并列原始 contrast、FullBasis、两者各自同 checkpoint 的 full/fixed/uniform/adaptive，以及预先固定的外部模型参考。
+Controller resource selection should be evaluated independently on validation using the final frozen checkpoint, including controller costs. Larger E still requires more controller storage. Switching to a complete basis does not automatically resolve asymptotic-regret limitations of fixed E and the eta schedule. Final reporting should show original contrast, FullBasis, full/fixed/uniform/adaptive variants within each checkpoint, and the external model references fixed in advance.
 
-## 8. 代码入口与验证
+## 8. Code entry points and verification
 
-相关文件：[tree.py](../src/rememtree/tree.py)、[model.py](../src/rememtree/model.py)、[train.py](../src/rememtree/train.py)、[evaluate.py](../src/rememtree/evaluate.py)、[diagnostics.py](../src/rememtree/diagnostics.py)。单模型配置加入 `basis: complete` 即训练独立完整基模型，例如：
+Relevant files: [tree.py](../src/rememtree/tree.py), [model.py](../src/rememtree/model.py), [train.py](../src/rememtree/train.py), [evaluate.py](../src/rememtree/evaluate.py), and [diagnostics.py](../src/rememtree/diagnostics.py). Adding `basis: complete` to a single-model configuration trains a separate complete-basis model, for example:
 
 ```yaml
 basis: complete
@@ -154,8 +154,8 @@ zero_readout_init: true
 selection_metric: standardized_unclipped_mse
 ```
 
-其余数据、随机种子、lookback、horizon、预算与设备配置仍须显式提供。使用新目录运行 `python -m rememtree.train --config <new_config.yaml> --output <new_training_dir>`，随后 `python -m rememtree.evaluate --checkpoint <new_training_dir>/checkpoint.pt --output <new_evaluation_dir> --variant adaptive`。不能把这些命令指向原实验的已完成输出目录。
+Data, random seed, lookback, horizon, budgets, and device settings must still be supplied explicitly. Use new directories for `python -m rememtree.train --config <new_config.yaml> --output <new_training_dir>`, followed by `python -m rememtree.evaluate --checkpoint <new_training_dir>/checkpoint.pt --output <new_evaluation_dir> --variant adaptive`. Do not point these commands to completed output directories from the original experiments.
 
-新增测试覆盖任意非二次幂 p 的完整正交性与完全重构、旧对比方向身份、旧 checkpoint 兼容、共享参数 Torch/NumPy 一致、共同偏移可修正、零初始化梯度阶段、单子树延迟执行与成本、测试重载、诊断适用性，以及两种验证指标故意排序相反时的 checkpoint 选择。测试数据明确是合成单元测试夹具，不能计入真实数据集实证成绩。
+New tests cover complete orthogonality and reconstruction for arbitrary non-power-of-two p, old contrast-direction identity, old-checkpoint compatibility, shared-parameter Torch/NumPy agreement, correction of common offsets, zero-initialization gradient stages, one-child-tree delayed execution and cost, test reload, diagnostic applicability, and checkpoint selection when two validation metrics deliberately rank steps in opposite orders. Test data are explicitly synthetic unit-test fixtures and must not count as empirical results on real datasets.
 
-诊断文件在完整基下使用 `zero_sum_applicable=false`、`zero_sum_max_abs_error=null`；另记录仍需零和的对比方向误差、常量根误差、`reconstruction_target=identity` 和完整重构误差。数值通过是实现证据，不是无条件性能或浮点认证。
+For the complete basis, diagnostic files use `zero_sum_applicable=false` and `zero_sum_max_abs_error=null`. They separately record errors for contrast directions that must remain zero-sum, the constant root, `reconstruction_target=identity`, and full reconstruction. Passing numerical checks is implementation evidence, not unconditional performance or floating-point certification.

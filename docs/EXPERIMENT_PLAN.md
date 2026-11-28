@@ -1,249 +1,249 @@
-# ReMemTree 实验方案与判定标准
+# ReMemTree Experiment Plan and Decision Criteria
 
-方案日期：2026-11-28。本文记录分阶段固定的实验设计与解释边界，**不是完成结果表，也不表示已经做过公开平台预注册**。原套件、用户追加的 TimeMixer、FullBasis 和官方基础模型分别保留配置身份，不能把后续方案写成从最初就完全相同的实验。已执行的实验以 `results/**/metrics.json`、原始预测、运行日志及汇总报告为准。某个数据集或 baseline 被列在本文件中，不表示已经下载、适配或成功运行。本次公平性审查只读取源码、配置和协议文档，没有读取真实测试分数。
+Plan date: 2026-11-28. This document records experimental designs fixed in stages and their interpretation boundaries. **It is not a table of completed results and does not imply preregistration on a public platform.** The original suite, user-requested TimeMixer addition, FullBasis, and official foundation model retain separate configuration identities. Later designs must not be presented as experiments that were identical from the outset. Executed experiments are established by `results/**/metrics.json`, original predictions, run logs, and summary reports. Listing a dataset or baseline here does not mean it has been downloaded, adapted, or successfully run. This fairness review read only source code, configurations, and protocol documents, not actual test scores.
 
-## 1. 要验证什么
+## 1. What is being tested
 
-本模型离线监督训练共享编码、记忆写入和读出参数；部署时参数冻结。每次新观测更新当前被选择的记忆状态，成熟的延迟反馈更新结构控制统计。研究对象是“固定可恢复预测记忆在预算下如何执行”，不能写成已经实现持续在线梯度训练、任意 MoE 或无约束的通用基础模型。
+The model learns shared encoding, memory-write, and readout parameters through offline supervised training; parameters are frozen at deployment. Each new observation updates currently selected memory states, while mature delayed feedback updates structural-control statistics. The research question is “how to execute fixed recoverable forecasting memories under a budget.” It must not be described as an implementation of continual online gradient training, arbitrary MoE, or an unconstrained general-purpose foundation model.
 
-| 研究问题 | 可证伪的预测 | 必须展示的反面结果 |
+| Research question | Falsifiable prediction | Negative results that must be shown |
 |---|---|---|
-| H1：恢复与任务关联 | 同一冻结模型下，有些节点可用短回放接近全历史状态；选择性驻留/回放可在一些资源价格区间改善总目标 | 收缩慢或公共缓冲不足时，恢复误差和重算费用可能过高 |
-| H2：结构需要选择 | 预测方向的重要性随真实时间变化，固定保留同一小树可能不够 | 若选择器不胜固定小树，应如实说明控制器没有带来收益 |
-| H3：完整计费必要 | 只看节点状态会高估节约，计入控制器和档案后可行区域会缩小 | 控制器耗时/内存可能支配全系统，尤其小型预测任务 |
-| H4：延迟审计有效但有代价 | 原概率归档和正确延迟时序可得到无泄漏学习，抽样减少档案但增加估计波动 | 更大延迟、低探索概率和少量块数可能显著损害控制表现 |
-| H5：跨领域适用 | 相同算法与一套预注册的搜索规则在金融、公共卫生、工业、天气等领域均能运行 | 不要求每域都胜出；跨域分别训练不等于零样本泛化 |
+| H1: Recovery is task-related | For the same frozen model, some nodes can approximate full-history states with short replay; selective residency/replay can improve the total objective over some resource-price regions | Slow contraction or an insufficient shared buffer may cause excessive recovery error and recomputation cost |
+| H2: Structure needs selection | The importance of forecast directions varies over real time, so permanently retaining the same small tree may be insufficient | If the selector does not beat a fixed small tree, report that the controller provided no benefit |
+| H3: Complete accounting is necessary | Counting node states alone overstates savings; including the controller and archives narrows the feasible region | Controller time/memory may dominate the system, especially on small forecasting tasks |
+| H4: Delayed auditing is effective but costly | Archiving original probabilities and respecting feedback timing enables leakage-free learning; sampling reduces archive size but increases estimation variability | Greater delay, low exploration probability, and few blocks may substantially impair control |
+| H5: Applicability across domains | The same algorithm and a set of search rules specified in advance can run in finance, public health, industry, weather, and other domains | Winning in every domain is not required; separate training across domains is not zero-shot generalization |
 
-预测精度、理论正确性、实际资源收益是三个不同的问题。图示可以检查定理条件是否被代码满足，不能替代证明。数学上允许的最坏情形界不等于真实数据上一定有优势。
+Forecast accuracy, theoretical correctness, and actual resource benefits are distinct questions. Figures can check whether code satisfies theorem assumptions; they cannot replace proofs. A mathematically permitted worst-case bound does not guarantee an advantage on real data.
 
-## 2. 任务定义与严格时序协议
+## 2. Task definition and strict temporal protocol
 
-对每个预测起点 `t`，输入只含截至 `t` 的观测窗口，真实标签是单个未来时刻 `t + D` 的多变量向量。`D` 是提前量，**不是自动输出未来 D 个时刻**。在一个不同提前量的实验中应单独训练/选择对应任务，不能把 direct single-target 结果直接贴到多步轨迹 benchmark 表上。
+At each forecast origin `t`, the input contains only an observation window ending at `t`. The true label is the multivariate vector at the single future time `t + D`. `D` is the lead, **not an automatic request to output all D future times**. An experiment with a different lead should train/select its corresponding task separately. Direct single-target results must not be placed directly into a multistep-trajectory benchmark table.
 
-1. 先按时间确定训练、验证、测试边界，再构造合法样本。任一训练目标的时间不得越过训练边界；验证目标不得越过验证边界。
-2. 标准化均值、尺度、缺失值初始常量和任何排序规则，只在训练段估计。禁止双向插值、向后填充或用完整测试段估计尺度。
-3. 主版各时间段的记忆、公共缓冲、控制器和待反馈档案独立从零初始化。是否允许输入原始窗口跨入前一个分段必须在 config 明确；本仓库主协议使用独立段和零填充，不能与允许热启动的 baseline 混报。
-4. 构造输入和发出预测时，标签未到达。标签成熟后只能影响之后尚未发出的预测。块内结构固定，待整块资源计数完整后提交反馈。
-5. 两条交错反馈通道只复制控制统计，不复制两套物理节点状态。`H >= D` 的主版使用两条通道；每条通道周期按本地块数计。
-6. 已删除状态不允许在后台更新。恢复直接使用实际缓冲中的已编码特征，从零按正序处理后缀；当前特征不能再重复更新。
-7. 全量评测日志与控制器的抽样监督档案要分开。前者用于研究复核，不是控制器的免费训练信息；其写盘耗时、缓冲和文件字节应另报。
+1. Set chronological training, validation, and test boundaries before constructing valid samples. No training target may cross the training boundary, and no validation target may cross the validation boundary.
+2. Estimate normalization means, scales, missing-value initial constants, and any ordering rules using training data only. Bidirectional interpolation, backward filling, or scale estimation from the whole test segment is prohibited.
+3. In the main version, each segment independently initializes memory, shared buffers, controllers, and pending-feedback archives to zero. Whether a raw input window may extend into the previous segment must be explicit in the config. This repository's main protocol uses independent segments and zero-padding; it must not be mixed with warm-start baselines without disclosure.
+4. Labels are unavailable when constructing inputs and issuing predictions. Once mature, labels may affect only predictions not yet issued. Structure stays fixed within a block; feedback is submitted once resource counts for the whole block are complete.
+5. Two interleaved feedback lanes duplicate only control statistics, not two sets of physical node states. The main version with `H >= D` uses two lanes; each lane's period is measured in its own local block count.
+6. Deleted states must not be updated in the background. Recovery directly processes a suffix of encoded features actually present in the buffer, in chronological order from zero. The current feature must not be consumed twice.
+7. Full evaluation logs must remain separate from the controller's sampled supervision archive. The former support research auditing and are not free training information for the controller; their disk-write time, buffers, and file bytes should be reported separately.
 
-**尺度口径：**训练的向量平方误差和是每个目标向量所有分量平方差的和；坐标 MSE 还要除以变量数。训练损失中的正则项不能直接与验证 MSE 相减。主结果 `metrics.json` 的 `mse/mae` 对照**标准化但未经裁剪的真实标签**；`model_mse/model_sse` 对照有界模型尺度标签，是理论损失口径；`raw_mse/raw_mae` 对照未裁剪原始标签。`predictions.npz` 中 `y_true/y_pred/baseline/persistence` 使用标准化预测尺度，`model_y_true/model_y_pred` 使用有界模型尺度，`raw_y_true/raw_y_pred` 使用原单位。`trace.loss` 是控制用有界向量 SSE，不能与主结果 MSE 直接混同。另报告裁剪比例和分位数误差。不同单位变量的原始平方误差相加不一定具有领域含义，应另给各变量误差。
+**Scale conventions:** training vector SSE sums squared differences over all components of each target vector; coordinate MSE additionally divides by the number of variables. Regularization in training loss cannot be directly subtracted from validation MSE. Main `metrics.json` fields `mse/mae` compare against **standardized but unclipped ground truth**. `model_mse/model_sse` compare against bounded model-scale targets and use the theoretical loss convention; `raw_mse/raw_mae` compare against unclipped raw targets. In `predictions.npz`, `y_true/y_pred/baseline/persistence` use the standardized forecasting scale, `model_y_true/model_y_pred` use the bounded model scale, and `raw_y_true/raw_y_pred` use original units. `trace.loss` is bounded vector SSE for control and must not be confused with main-result MSE. Also report clipping fractions and quantile errors. Summing raw squared errors for variables with different units may lack a domain interpretation; report per-variable errors separately.
 
-## 3. 数据集矩阵：可复现经典集 + 更新快照 + 临床扩展
+## 3. Dataset matrix: reproducible classics, updated snapshots, and clinical extensions
 
-### 3.1 初始真实数据套件
+### 3.1 Initial real-data suite
 
-| 数据 | 领域与作用 | 基本任务 | 解释边界 |
+| Data | Domain and purpose | Basic task | Interpretation boundary |
 |---|---|---|---|
-| ETTh1 / ETTh2 | 工业变压器负载与油温 | 小规模多变量小时预测，验证非 2 次幂维数的平衡树实现 | 经典基准；不能称为最新采集数据 |
-| Exchange Rate | 金融外汇 | 8 变量历史汇率预测，检验高持久性序列中的弱增益 | 应保留 persistence baseline；误差改善不是投资收益 |
-| ILI / national illness | 公共卫生监测 | 周度多变量疾病相关指标预测 | 是群体监测，不是患者级临床诊断验证 |
-| Weather / `weather_clean` | 气象 | 同一 10 分钟气象序列的原快照与用户指定缺失处理版本 | 最终主比较只用 `weather_clean`，原 `weather` 仅历史档案；二者尺度不同，不混排名或计为两份独立任务 |
-| Electricity | 电力需求 | 小时多用户负荷预测，增加维度/资源压力 | 若只用前 16 个通道，必须命名 `electricity16` 并记通道清单；不能当全量结果 |
-| Traffic | 道路占用率 | 高维跨传感器预测、控制器规模测量 | 全量运行与任何通道子集分开报告 |
-| `fred_fx8` | 近期外汇官方快照 | 截止固定日期的 8 条 FRED 日度外汇序列 | `retrieved_utc`、截止日期、来源 URL、SHA256 必须保存；快照不等于历史实时可见版本 |
-| `ecb_fx8` | 近期外汇官方快照 | 8 种货币相对 1 欧元的日度参考汇率 | 已取得 2000-01-03 至 2026-11-27 的 6,887 个观测日；这是价格水平、不是收益；不补周末 |
+| ETTh1 / ETTh2 | Industrial transformer load and oil temperature | Small multivariate hourly forecasts; check balanced-tree implementation when dimension is not a power of 2 | Classic benchmarks, not newly collected data |
+| Exchange Rate | Financial exchange rates | Forecast 8 historical exchange-rate variables; test small gains in highly persistent series | Retain a persistence baseline; error reductions are not investment returns |
+| ILI / national illness | Public-health surveillance | Weekly multivariate disease-related indicator forecasts | Population surveillance, not patient-level clinical diagnosis validation |
+| Weather / `weather_clean` | Meteorology | Original snapshot and user-requested missing-value version of the same 10-minute series | Final main comparisons use only `weather_clean`; original `weather` is historical only. Scales differ, so do not mix rankings or count them as two independent tasks |
+| Electricity | Electricity demand | Hourly multiclient load forecasts with greater dimensional/resource pressure | If only the first 16 channels are used, name it `electricity16` and record the channel list; do not present it as a full-data result |
+| Traffic | Road occupancy | High-dimensional cross-sensor forecasts and controller scaling measurements | Report full-data runs separately from any channel subsets |
+| `fred_fx8` | Recent official foreign-exchange snapshot | 8 FRED daily exchange-rate series through a fixed cutoff date | Preserve `retrieved_utc`, cutoff date, source URL, and SHA256; a snapshot is not a historical real-time vintage |
+| `ecb_fx8` | Recent official foreign-exchange snapshot | Daily reference rates for 8 currencies per 1 euro | 6,887 observed days from 2000-01-03 through 2026-11-27 have been obtained; these are price levels, not returns; weekends are not inserted |
 
-ETT 原作者仓库明确给出历史时段和变量来源：[ETDataset](https://github.com/zhouhaoyi/ETDataset)。Exchange Rate、Electricity、Traffic、Solar 等经典数据的作者维护仓库：[LSTNet 数据](https://github.com/laiguokun/multivariate-time-series-data)。多模型常用数据及脚本：[TSLib](https://github.com/thuml/Time-Series-Library)。代码下载如使用固定 Hugging Face revision 镜像，应同时保留镜像版本和原始来源说明。
+The ETT authors' repository specifies historical periods and variable sources: [ETDataset](https://github.com/zhouhaoyi/ETDataset). The authors maintain classic Exchange Rate, Electricity, Traffic, Solar, and related datasets in [LSTNet data](https://github.com/laiguokun/multivariate-time-series-data). Common datasets and scripts for multiple models are available from [TSLib](https://github.com/thuml/Time-Series-Library). When downloading through a pinned Hugging Face revision mirror, preserve both the mirror revision and original-source description.
 
-CDC 的 ILINet 监测流感样症状门诊情况，不能把这些指标等同于实验室确诊或个体患者结果：[CDC 监测说明](https://www.cdc.gov/fluview/overview/)。近期 FRED 快照属于新增实验，不是旧 Exchange Rate 数据集的最新版本；FRED 对宏观数据库的修订与 vintage 提供单独入口：[FRED-MD / FRED-QD](https://www.stlouisfed.org/research/economists/mccracken/fred-databases)。
+CDC ILINet monitors outpatient influenza-like illness; these indicators must not be equated with laboratory-confirmed disease or individual patient outcomes: [CDC surveillance overview](https://www.cdc.gov/fluview/overview/). A recent FRED snapshot is an additional experiment, not the latest version of the old Exchange Rate dataset. FRED provides separate resources for macroeconomic database revisions and vintages: [FRED-MD / FRED-QD](https://www.stlouisfed.org/research/economists/mccracken/fred-databases).
 
-ECB 扩展使用[欧洲中央银行官方参考汇率](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)的历史 ZIP，保存原 ZIP、成员 CSV 和派生表的摘要。八个变量共同采用 EUR 基准，相关性受共同计价货币影响；不能把它误述为八份独立资产收益。该扩展用独立 `ecb_suite.yaml`，不在主套件开始后偷偷改动其配置。下载完成与训练/测试完成分开报告。
+The ECB extension uses the historical ZIP from the [European Central Bank's official reference exchange rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), preserving hashes for the original ZIP, member CSV, and derived table. All eight variables share the EUR reference, so their correlations are affected by a common quote currency. They must not be described as eight independent asset-return series. This extension uses a separate `ecb_suite.yaml`; the main suite's configuration must not be silently changed after execution begins. Report download completion separately from training/test completion.
 
-**覆盖范围的准确计数：**最终主比较清单是 ETTh1、Exchange Rate、ILI、`weather_clean`、ECB FX8 五个任务；原始设计中的 Weather 已由清洗版本替代，旧快照只保留为历史档案，覆盖工业、金融、公共卫生、气象四类广义应用领域。两份外汇数据不能计为两个彼此独立的领域，也不应把它们的排名当成五次独立领域抽样。ReMemTree、FullBasis 和监督基线在每个数据集分别训练；这种跨数据集可运行性与结果复现，不是一个固定模型从金融零样本迁移到医疗的实验。
+**Accurate coverage count:** the final main-comparison list contains five tasks: ETTh1, Exchange Rate, ILI, `weather_clean`, and ECB FX8. The cleaned version replaces Weather in the original design, with the old snapshot retained only historically. These span four broad application domains: industry, finance, public health, and meteorology. Two foreign-exchange datasets do not constitute two independent domains, and their rankings should not be treated as five independent domain samples. ReMemTree, FullBasis, and supervised baselines train separately on each dataset. Running and reproducing results across datasets is not an experiment in zero-shot transfer of one fixed model from finance to medicine.
 
-### 3.2 用户指定的 Weather 修订与最终展示范围
+### 3.2 User-requested Weather revision and final presentation scope
 
-用户明确要求忽略原 Weather 中 81 个精确的 `-9999`。这项修订由数据质量事实和用户请求触发，不依据任何测试成绩。原主套件 Weather 已完整评估，其 CSV、训练、预测和日志保持原样；最终主表和主图使用独立 `weather_clean`，不把旧结果改名或删除。完整规则、真实数据摘要与四个独立配置见 [WEATHER_CLEAN_PROTOCOL.md](WEATHER_CLEAN_PROTOCOL.md)。
+The user explicitly requested ignoring the 81 exact `-9999` values in original Weather. This revision follows data-quality facts and the user's request, not any test scores. Original main-suite Weather was fully evaluated; its CSV, training runs, predictions, and logs remain unchanged. Final main tables and figures use separate `weather_clean` results without renaming or deleting old results. Full rules, real-data summaries, and four separate configurations are in [WEATHER_CLEAN_PROTOCOL.md](WEATHER_CLEAN_PROTOCOL.md).
 
-清洗只将精确的 `-9999` 记为缺失，保留全部时间行、列序和其余数值；训练尺度只拟合训练段有效观测。输入因果向前填补，监督排除原始缺失坐标，标签掩码仍按预测目标 `t+D` 对齐。81 个缺失都在训练段，验证/测试原单位真值不变；loader 明确拒绝清洗版验证/测试缺失，不把训练掩码扩展冒充任意缺失反馈下的新系统定理。
+Cleaning marks only exact `-9999` values as missing while preserving every time row, column order, and other value. Training scales are fitted only to valid training observations. Inputs are causally forward-filled; supervision excludes originally missing coordinates, with the label mask aligned to target `t+D`. All 81 missing coordinates occur in training; validation/test ground truth in original units is unchanged. The loader explicitly rejects missing cleaned-version validation/test labels. This training-mask extension is not presented as a new system theorem under arbitrary missing feedback.
 
-清洗原 ReMemTree 用 CPU，DLinear、PatchTST、iTransformer、TSMixer、TimeMixer 用 GPU，均保留两个学习率、三个种子、每次 300 步，共 24 次真实训练；FullBasis 另按 CPU 四候选训练 6 次，Chronos 两协议没有任务训练。这些是按冻结规则计算的工作量，不是完成证明。原 ReMemTree 的 Weather GPU 与清洗 CPU 的设备差异必须披露；新旧变化同时包含尺度、监督、重训与设备，不能当作隔离清洗因素的因果消融。
+Cleaned original ReMemTree uses CPU, while DLinear, PatchTST, iTransformer, TSMixer, and TimeMixer use GPU. Each retains two learning rates, three seeds, and 300 steps per run, totaling 24 actual training runs. FullBasis adds 6 CPU training runs under four candidates, and neither Chronos protocol performs task training. These counts follow the frozen rules; they do not prove completion. The difference between GPU for original ReMemTree on old Weather and CPU on cleaned Weather must be disclosed. The old/new change jointly includes scales, supervision, retraining, and device, so it is not a causal ablation isolating cleaning.
 
-训练均值/标准差变化，所以原 `weather` 与 `weather_clean` 的标准化 MSE 不在同一尺度；不得据其直接计算改善率。只在日期、列序和未裁剪原单位真值完全配对时，另表比较原单位误差，并说明多项改变。主结论来自清洗协议内部的模型比较。
+Because training means/standard deviations change, standardized MSE for original `weather` and `weather_clean` is on different scales. Do not directly compute improvement percentages between them. A separate original-unit error comparison is allowed only with exactly paired dates, column order, and unclipped original-unit ground truth, and must disclose the multiple changes. Main conclusions come from model comparisons within the cleaned protocol.
 
-当汇总根目录包含旧 Weather 档案时，性能表、资源表、主图显式传入 `--exclude-datasets weather`，并记录排除名、源路径/哈希、数量和用户修订理由。默认仍不排除任何任务，未知排除名报错；仅含清洗版的根目录无需该参数。全部旧产物仍由 `verify_artifacts.py` 核验，报告过滤不能隐藏损坏档案或改写指标。
+When a summary root contains old Weather archives, performance tables, resource tables, and main figures explicitly use `--exclude-datasets weather`, recording the excluded name, source paths/hashes, counts, and user-requested revision rationale. The default still excludes nothing; unknown exclusion names are errors. A root containing only the cleaned version needs no such argument. `verify_artifacts.py` still checks all old artifacts. Report filtering must not hide damaged archives or rewrite metrics.
 
-### 3.3 完整论文的外部扩展
+### 3.3 External extensions for a full paper
 
-- **临床：PhysioNet/CinC 2019。** 使用公开医院 A/B 的患者轨迹，预测连续生命体征；按患者划分训练/验证，按医院作额外外部测试。每名患者开始时重置全部状态。不能把不同患者直接拼成一条连续生理轨迹。此任务是新建的生命体征回归，不是原挑战的脓毒症分类 leaderboard 复现。[官方数据与原任务](https://physionet.org/content/challenge-2019/1.0.0/)
-- **临床缺失标签处理。** 当前正交平方损失分解以完整目标向量为前提。不要直接使用逐坐标掩码损失后仍宣称相同定理：掩码会改变内积，通常重新引入方向交叉项。先做一套预注册的少量连续生命体征、完整目标向量可见的队列实验，并报告保留比例与缺失选择偏差；输入可以因果前向填充并携带可见性特征，但这属于显式命名的扩展。任何改动都需要对应测试和理论适用边界。
-- **更广泛的任务集合：GIFT-Eval。** 选取交通、能源、自然环境、零售等预先列明子集；其原生评测包含另一套预测长度/窗口协议，适配后的 single-target 结果不能冒充完整 leaderboard 成绩。预训练基础模型必须披露预训练数据重叠和适配方式。[官方 GIFT-Eval](https://github.com/SalesforceAIResearch/gift-eval)
-- **更新气象流：Jena 官方固定快照。** 按指定年份冻结下载、保留来源和文件哈希，用独立未来年份检验时间外推；该扩展不应与常用 Weather CSV 混称。[官方气象数据](https://www.bgc-jena.mpg.de/wetter/weather_data.html)
+- **Clinical: PhysioNet/CinC 2019.** Use public hospital A/B patient trajectories to forecast continuous vital signs, split training/validation by patient, and use hospitals for an additional external test. Reset every state at each patient's start. Do not concatenate different patients into one continuous physiological trajectory. This is a newly defined vital-sign regression task, not a reproduction of the original sepsis-classification leaderboard. [Official data and original task](https://physionet.org/content/challenge-2019/1.0.0/)
+- **Missing clinical labels.** The current orthogonal squared-loss decomposition assumes complete target vectors. Do not apply a coordinate-masked loss and still claim the same theorem: masking changes the inner product and generally reintroduces cross-direction terms. First use a cohort experiment specified in advance with a small number of continuous vital signs and fully observed target vectors, reporting retention fractions and missingness-selection bias. Inputs may use causal forward filling and availability features, but that is an explicitly named extension. Every change requires corresponding tests and theoretical scope limits.
+- **Broader task collection: GIFT-Eval.** Use subsets specified in advance from traffic, energy, natural environments, retail, and other domains. Native evaluation uses different horizon/window protocols; adapted single-target results cannot be presented as full leaderboard scores. Pretrained foundation models must disclose pretraining overlap and adaptation. [Official GIFT-Eval](https://github.com/SalesforceAIResearch/gift-eval)
+- **Updated weather stream: pinned official Jena snapshot.** Freeze downloads for specified years, preserve sources and file hashes, and test temporal extrapolation on separate future years. Do not conflate this extension with the common Weather CSV. [Official weather data](https://www.bgc-jena.mpg.de/wetter/weather_data.html)
 
-扩展数据只有在许可、标签处理、实际执行和复核完成后才能进入“已完成实验”表。
+Extended datasets enter a “completed experiments” table only after licensing, label handling, actual execution, and auditing are complete.
 
-## 4. 比较组与公平性
+## 4. Comparison groups and fairness
 
-### A. 相同预测参数、不同执行方式（同 checkpoint 机制比较）
+### A. Identical forecasting parameters, different execution modes: same-checkpoint mechanism comparisons
 
-所有组从同一已选 checkpoint 载入同一冻结参数，使用相同数据、分段、输出方向和初始状态。
+All groups load the same frozen parameters from the same selected checkpoint and use identical data, segments, output directions, and initial states.
 
-1. `reference`：只有已训练线性参考预测器。
-2. `persistence`：最后一次已观察向量直接作未来预测，尤其金融不可省略。
-3. `full_resident`：保留所有节点、每个新特征恰更新一次；此组不需要完整控制器，因此不能虚加该控制器开销。
-4. `uniform_replay_w`：固定同一合法节点树，每起点从零回放同长 `w`；同时跑多个 `w`。不要让此组免费保持影子状态。
-5. `fixed_subtree_resident`：固定祖先闭合的预算树，排除“更少节点本来就够用”的解释。
-6. `ReMemTree`：完整 PTW + 树预算动态规划 + 探索 + 延迟审计 + 真正删除恢复。
+1. `reference`: the trained linear reference forecaster alone.
+2. `persistence`: use the last observed vector directly as the future forecast; especially indispensable in finance.
+3. `full_resident`: retain all nodes, updating each new feature exactly once. This group does not need the full controller, so its cost must not be artificially added.
+4. `uniform_replay_w`: fix the same valid node tree and replay the same length `w` from zero at each origin, running multiple `w` values. Do not allow free shadow states.
+5. `fixed_subtree_resident`: fix an ancestor-closed budget tree to test the explanation that fewer nodes were already sufficient.
+6. `ReMemTree`: full PTW + tree-budget dynamic programming + exploration + delayed auditing + actual deletion and recovery.
 
-同树比较与所有节点比较回答不同问题，应分别标注。比较总费用时，按各方法真实所需缓冲、档案、选择计算和工作存储收费；不能只比较两个名义上界的差。
+Same-tree comparisons and all-node comparisons answer different questions and should be labeled separately. Total-cost comparisons charge each method for its actual required buffers, archives, selection computation, and workspace. They must not merely subtract two nominal upper bounds.
 
-### B. 独立训练的预测基线
+### B. Independently trained forecasting baselines
 
-当前冻结的独立监督比较为 DLinear (2023)、PatchTST (2023)、iTransformer (2024)、TSMixer (2023) 和用户追加的 TimeMixer (2024)。TimesNet (2023) 已有适配入口，但未因入口存在就列为当前正式套件已执行方法；完整论文可再加入它以及 N-HiTS (2022 预印本，AAAI 2023) 或 TFT (2021)。使用作者实现或明确标注简化实现，固定 upstream commit、训练参数数目和调参预算。**缩小版适配器不能在结果中只写原论文模型名**，否则无法分辨差距来自模型本身还是适配不足。具体来源见 `RELATED_BASELINES.md`。
+The currently frozen independent supervised comparisons are DLinear (2023), PatchTST (2023), iTransformer (2024), TSMixer (2023), and the user-requested TimeMixer (2024). TimesNet (2023) has an adapter, but that alone does not make it an executed method in the current formal suite. A full paper may add it, N-HiTS (2022 preprint, AAAI 2023), or TFT (2021). Use authors' implementations or explicitly label simplified versions, pinning upstream commits, trainable parameter counts, and tuning budgets. **Compact adapters must not appear in results under only the original paper's model name**; otherwise model differences cannot be distinguished from inadequate adaptation. See `RELATED_BASELINES.md` for sources.
 
-### C. 最接近的在线适配方法
+### C. Closest online-adaptation methods
 
-PADRE、AURA、PROCEED 等应在第二阶段开展经复核的官方实现适配。AURA 原报告任务并非这个时间序列回归协议，移植必须另做验证；不能用普通在线 SGD 代替 AURA 并给它冠同名。允许在线改权重的对手与冻结权重的 ReMemTree 可比较，但必须报告全部在线反向传播、优化器状态、标签队列及预训练适配成本。没有成功执行时保留“未执行”，不填估算成绩。
+PADRE, AURA, PROCEED, and similar methods should undergo audited official-implementation adaptation in a second stage. AURA's originally reported tasks do not use this time-series regression protocol; transfer requires separate validation. Ordinary online SGD must not be substituted and labeled AURA. Methods allowed to update weights online may be compared with frozen-weight ReMemTree, but all online backward passes, optimizer states, label queues, and pretraining/adaptation costs must be reported. Without successful execution, retain “not executed” rather than filling in estimated scores.
 
-### D. 官方预训练 Chronos-2：两个不同输入协议
+### D. Official pretrained Chronos-2: two distinct input protocols
 
-原 `configs/foundation_suite.yaml` 固定五任务设计，保留用于追溯。用户清洗修订后，正式执行分别采用 `configs/foundation_nonweather_suite.yaml` 的四个非气象任务及 `configs/weather_clean_foundation_suite.yaml` 的清洗气象任务；合计仍是五任务，`D=4`、一个标识种子 `20261127`，每任务同时运行 `Chronos2ZS_matched32` 和 `Chronos2ZS_native_raw512`。它不做任务特定训练或学习率搜索。重复相同权重与输入的零样本推理不计为多个独立训练种子；两个协议都报告，不能看测试成绩后只保留较好的名字。来源、资产、隔离依赖和运行入口见 [FOUNDATION.md](FOUNDATION.md)。
+Original `configs/foundation_suite.yaml` fixes a five-task design and is retained for traceability. After the user-requested cleaning revision, formal execution uses the four non-weather tasks in `configs/foundation_nonweather_suite.yaml` and the cleaned-weather task in `configs/weather_clean_foundation_suite.yaml`. The total remains five tasks with `D=4` and one identifying seed `20261127`. Each task runs both `Chronos2ZS_matched32` and `Chronos2ZS_native_raw512`. Neither task-specific training nor learning-rate search is performed. Repeating zero-shot inference with identical weights and inputs does not count as multiple independent training seeds. Report both protocols rather than retaining only the better name after seeing test scores. Sources, assets, isolated dependencies, and commands are in [FOUNDATION.md](FOUNDATION.md).
 
-- `matched32` 使用原监督套件的训练均值/标准差、clip=3、32 个历史位置与段首补零。输入值对齐并不意味着外部预训练预算、参数数目或预训练数据访问相同；FullBasis 若选择另一窗口/clip，也不再与它严格输入匹配。
-- `native_raw512` 使用当前分段内最多 512 个已经观测的原始值，无外部裁剪或虚构零历史；Chronos 内部原生尺度处理保持不变。更长上下文、不同预处理和预训练同时改变，因此是独立的性能比较，不能把差异单归因模型架构。数据 manifest 的 `lookback` 可能仍为共同标签构造的 32，实际上下文必须读取 `protocol.context_length=512`。
-- 两者都从已知历史预测第 1 至 D 步，只评分第 D 步；不读取真实中间未来值。点预测预先固定为 0.5 分位数，即中位数。平方损失在条件均值处最小，绝对损失在条件中位数处最小；对偏斜分布二者可能不同，所以对中位数计算 MSE 是合法的既定点预测评分，但不能称为“Chronos 条件均值的最优 MSE”。同时报告 MAE 和适当的分位数诊断；不能在测试集上挑使 MSE 最小的分位数、事后切换均值估算、或者用 21 个分位数简单平均冒充精确条件均值。[固定官方预测管线](https://github.com/amazon-science/chronos-forecasting/blob/1224fafa91e1ecd6674f5204066b159e40b5e4a1/src/chronos/chronos2/pipeline.py)
-- 官方技术报告包含真实与合成预训练数据；本仓库尚未逐序列、逐日期证明与五个测试任务完全无重叠。源权重发布日期早于快照结束日期，不等于整个测试段都在预训练时间之后。报告明确保留污染不确定性，不能使用“认证无污染零样本 benchmark”这一表述。[官方训练数据说明](https://arxiv.org/html/2510.15821v1#A1)
+- `matched32` uses the original supervised suite's training mean/standard deviation, clip=3, 32 historical positions, and segment-start zero-padding. Matching input values does not equalize external pretraining budgets, parameter counts, or pretraining data access. If FullBasis selects another window/clip, its inputs are no longer strictly matched to this protocol either.
+- `native_raw512` uses up to 512 already observed raw values within the current segment, without external clipping or invented zero history. Chronos's native internal scaling is unchanged. Longer context, different preprocessing, and pretraining change together, making this a separate performance comparison whose differences cannot be attributed solely to architecture. The data manifest's `lookback` may remain 32 for shared label construction; read actual context from `protocol.context_length=512`.
+- Both predict steps 1 through D from known history and score only step D; neither reads actual intermediate future values. The point forecast is fixed in advance at quantile 0.5, the median. Squared loss is minimized by the conditional mean, and absolute loss by the conditional median; these may differ for skewed distributions. MSE of the median is therefore a valid score for the prescribed point forecast, but must not be called “optimal MSE of Chronos's conditional mean.” Also report MAE and appropriate quantile diagnostics. Do not choose a quantile by minimum test MSE, switch to a mean estimator after the fact, or present the simple average of 21 quantiles as an exact conditional mean. [Pinned official prediction pipeline](https://github.com/amazon-science/chronos-forecasting/blob/1224fafa91e1ecd6674f5204066b159e40b5e4a1/src/chronos/chronos2/pipeline.py)
+- The official technical report includes real and synthetic pretraining data. This repository has not established complete nonoverlap with the five test tasks for every sequence and date. A weight-release date before the snapshot end date does not imply that the whole test segment postdates pretraining. Reports explicitly retain contamination uncertainty and must not call this a “certified contamination-free zero-shot benchmark.” [Official training-data description](https://arxiv.org/html/2510.15821v1#A1)
 
-### E. 相同预测任务与相同输入不是同一概念
+### E. A common forecast task is not the same as identical inputs
 
-默认 `scripts/summarize_results.py` 使用 `matched_inputs`：在真实目标和标准化核验之外，还要求输入窗口、实际上下文、裁剪及预处理相同。追加 FullBasis/Chronos 的合并性能表必须显式使用 `--comparison-scope forecast_task`。原套件若含 `persistence`/`persistence_raw`，也使用此显式模式：固定规则实际只读当前 1 个观测，后者不裁剪，不能用来源 checkpoint 的 lookback/clip 冒充其实际输入或神经选模过程。`persistence_raw` 与 `FullBasis/persistence_raw` 是相同固定规则的来源标签，不是两份独立方法证据。后者仅放宽输入协议，仍逐运行重算误差并核验同数据 SHA256、列序、分段边界、训练均值/标准差、未裁剪原始与标准化真值、预测起点、目标索引和日期完全一致。
+By default, `scripts/summarize_results.py` uses `matched_inputs`: besides verifying true targets and normalization, it requires matching input windows, actual context, clipping, and preprocessing. Combined performance tables with additional FullBasis/Chronos runs must explicitly use `--comparison-scope forecast_task`. The original suite also needs this explicit mode when including `persistence`/`persistence_raw`: these fixed rules actually read only the current 1 observation, and the latter does not clip. A source checkpoint's lookback/clip must not be substituted for their actual inputs or treated as evidence of neural model selection. `persistence_raw` and `FullBasis/persistence_raw` are provenance labels for the same fixed rule, not two independent methods. The relaxed scope changes only input-protocol requirements; it still recomputes errors for every run and verifies identical data SHA256, column order, split boundaries, training means/standard deviations, unclipped raw and standardized truths, forecast origins, target indices, and dates.
 
-逐运行 CSV 与 Markdown 披露 `lookback/context_length/clip/input_clip/basis/zero_shot/selection_metric`。`forecast_task` 中不能用不同 clip 的 `model_mse` 或 `total_objective` 宣称跨模型优势，因为其有界目标本身已改变；跨协议主表只使用共同未裁剪标准化目标。完整有界费用比仍限于同 checkpoint、相同目标/价格/工作量定义、完整种子配对的执行对照。外部神经基线没有已校准的共同费用核，空值不是零费用。
+Per-run CSV and Markdown disclose `lookback/context_length/clip/input_clip/basis/zero_shot/selection_metric`. Under `forecast_task`, different clips change the bounded target itself, so `model_mse` or `total_objective` cannot establish cross-model superiority. Cross-protocol main tables use only the common unclipped standardized target. Complete bounded-cost ratios remain restricted to execution controls with the same checkpoint, target/prices/work definition, and complete seed pairing. External neural baselines have no calibrated common cost kernel; missing values do not mean zero cost.
 
-原版及 FullBasis 各自的 `adaptive/adaptive_tuned` 费用对照由 [compare_execution_costs.py](../scripts/compare_execution_costs.py) 另行生成，参考分别为同一命名家族的 `full_retain/uniform_4/uniform_16`。该报告允许控制器周期/学习率/执行预算不同，但要求同 checkpoint、完整目标身份、价格和计费定义，并重建存储字时、初始化/反馈尾部在内的工作账单。默认完整种子为 `20261127/28/29`，任何缺失、空成本或跨种子 clip/目标定义变化都不产生该组平均值；逐对原始值及拒绝原因仍保存。资源比与总目标比是完整预定种子集合上的逐种子比值均值，不是从有利种子子集中选择。
+Cost comparisons for each original/FullBasis family's `adaptive/adaptive_tuned` are generated separately by [compare_execution_costs.py](../scripts/compare_execution_costs.py), with `full_retain/uniform_4/uniform_16` from the same named family as references. This report permits different controller periods/learning rates/execution budgets but requires the same checkpoint, complete target identity, prices, and accounting definitions. It reconstructs storage word-time and work bills including initialization and the feedback tail. Default complete seeds are `20261127/28/29`. Missing evidence, null costs, or changed clip/target definitions across seeds prevent a group average; raw pairwise values and rejection reasons remain saved. Resource and total-objective ratios are means of per-seed ratios over the complete predetermined seed set, not a favorable seed subset.
 
-## 5. 训练、调参、测试与复现实验
+## 5. Training, tuning, testing, and reproduction experiments
 
-### 阶段 0：debug 正确性
+### Stage 0: Debug correctness
 
-固定随机流并打开有限值、形状、时戳、预算、概率和祖先闭合检查。先用小数据验证基变换正交性、收缩不等式、Torch/NumPy 数值一致性、驻留/删除/恢复分支、PTW 先验归一化、重要性概率是否等于完整混合边际。小树将动态规划结果与显式枚举比对。不能把这些检查视作真实数据性能结果。
+Fix random streams and enable checks for finite values, shapes, timestamps, budgets, probabilities, and ancestor closure. First use small data to check basis orthogonality, contraction inequalities, Torch/NumPy numerical agreement, residency/deletion/recovery branches, PTW prior normalization, and whether importance probabilities equal full mixture marginals. Compare dynamic programming with explicit enumeration on small trees. These checks are not real-data performance results.
 
-### 阶段 1：快速真实数据可运行性
+### Stage 1: Fast real-data operability checks
 
-每个初始数据集至少一个小型 debug run，少量训练步数；保存 checkpoint 后，在新模型实例中重新加载，再对测试段预测。检查载入前后的同一合法输入是否在规定数值容差内一致。快速试运行只检查整条管线；其分数不作为最终性能结论。
+Run at least one small debug job per initial dataset with few training steps. Save the checkpoint, reload it into a new model instance, then forecast the test segment. Check agreement on the same valid inputs before and after loading within specified numerical tolerances. These quick trials check the entire pipeline; their scores are not final performance conclusions.
 
-### 阶段 2：验证集上的有限搜索
+### Stage 2: Limited search on validation data
 
-更完整论文可另行固定搜索清单，例如 `lookback={32,64,96}`、`feature_dim={8,16}`、`state_dim={16,32,64}`、`kappa={0.25,0.5,0.75}`、学习率 `{3e-4,1e-3}`。容量 `W={8,16,32,64}`，节点预算从合法树深度下限到全部节点。**这些是扩展建议，不是当前已执行的笛卡尔积搜索。** `H` 满足 `H>=D`。不能未经重新推导在线学习网络权重或加入任意融合矩阵。
+A fuller paper may separately fix a search list, such as `lookback={32,64,96}`, `feature_dim={8,16}`, `state_dim={16,32,64}`, `kappa={0.25,0.5,0.75}`, and learning rates `{3e-4,1e-3}`. Capacities may be `W={8,16,32,64}`, with node budgets ranging from the valid tree-depth lower limit to all nodes. **These are extension suggestions, not a Cartesian-product search already executed.** `H` must satisfy `H>=D`. Do not learn network weights online or add arbitrary fusion matrices without a new derivation.
 
-若要研究同算力下的模型比较，应另行给各方法分配相同的可度量总预算；**当前追加套件不满足这种等算力条件**。当前搜索结果与失败配置均保存，选择标准按各配置显式记录。修改选择标准要产生新的配置版本，不得因测试结果事后切换指标。
+A comparison at equal compute requires separately assigning each method the same measurable total budget. **The current additional suites do not satisfy that equal-compute condition.** Preserve all current search outcomes and failed configurations, with the selection criterion explicitly recorded in each configuration. A changed criterion requires a new configuration version; it must not be switched after seeing test results.
 
-`eta`、探索概率、时间树统计周期也在训练/验证上确定，不能依赖未来真实变化次数。默认公式与调参值同时记录。缓冲长度由控制器从允许网格选择，不能把观察到的未来最优长度回填成在线决策。
+Determine `eta`, exploration probability, and temporal-tree statistical periods on training/validation data, without access to the true future number of changes. Record both default formulas and tuned values. The controller chooses buffer lengths from the allowed grid; a future-optimal length observed afterward must not be substituted for an online decision.
 
-#### 本轮冻结配置的实际搜索预算
+#### Actual search budgets in the current frozen configurations
 
-超参数搜索（HPO）指在训练设置候选中依据验证集选取一个设置。FullBasis 的四组候选是整组搭配，不是单因素实验；同时改变多个设置不能分解各自贡献。
+Hyperparameter optimization (HPO) selects one training setting from candidates using validation data. FullBasis's four candidates are bundled combinations, not single-factor experiments; jointly changing settings does not separate their individual contributions.
 
-| 组别 | 每任务首种子搜索 | 主要输入/容量 | 验证 checkpoint 选择 | 后续种子 |
+| Group | First-seed search per task | Main input/capacity | Validation checkpoint selection | Subsequent seeds |
 |---|---|---|---|---|
-| 原 ReMemTree 与原监督基线 | 两个学习率 0.001、0.0003 | lookback=32、clip=3；各骨干容量按其配置 | 原有有界尺度 MSE；每 50 步及第 1/末步验证 | 复用首种子获胜训练，再以相同获胜设置训练其余两个种子 |
-| 用户追加 TimeMixer | 两个学习率 0.001、0.0003 | lookback=32、clip=3、d_model=64、d_ff=128、两层混合；三次平均下采样 | 有界尺度 MSE；每 50 步及第 1/末步验证 | 同上 |
-| ReMemTree-FullBasis | 下表四组搭配 | 完整正交基、零读出初始化；窗口/clip/容量可变 | **未裁剪标准化验证 MSE**；每 25 步及第 1/末步验证 | 复用首种子赢家，再独立训练其余两个种子 |
-| Chronos-2 | 无任务 HPO；两个固定协议均保留 | 外部预训练权重；32 个有界值或最多 512 个原始值 | 无任务 checkpoint 选择；固定中位数输出 | 单次固定权重运行，重载复验不计额外种子 |
+| Original ReMemTree and original supervised baselines | Two learning rates, 0.001 and 0.0003 | lookback=32, clip=3; backbone capacities follow their configurations | Original bounded-scale MSE; validation every 50 steps and at step 1/final step | Reuse the winning first-seed training run, then train the other two seeds with the same winning settings |
+| User-requested TimeMixer | Two learning rates, 0.001 and 0.0003 | lookback=32, clip=3, d_model=64, d_ff=128, two mixing layers; three average-downsampling stages | Bounded-scale MSE; validation every 50 steps and at step 1/final step | Same as above |
+| ReMemTree-FullBasis | Four combinations below | Complete orthogonal basis, zero-readout initialization; variable window/clip/capacity | **Unclipped standardized validation MSE**; validation every 25 steps and at step 1/final step | Reuse the first-seed winner, then independently train the other two seeds |
+| Chronos-2 | No task HPO; retain both fixed protocols | External pretrained weights; 32 bounded values or up to 512 raw values | No task checkpoint selection; fixed median output | One fixed-weight run; reload verification adds no seeds |
 
-FullBasis 正式候选来自 [full_basis_cpu_suite.yaml](../configs/full_basis_cpu_suite.yaml)，清洗气象的相同候选独立保存在 [weather_clean_full_basis_suite.yaml](../configs/weather_clean_full_basis_suite.yaml)；各行均训练 300 步；`feature_dim` 是公共编码维数，`state_dim` 是每个节点状态维数，`r_b/r_c` 分别限制参考与修正半径，`ridge` 是参考岭回归的正则系数：
+Formal FullBasis candidates come from [full_basis_cpu_suite.yaml](../configs/full_basis_cpu_suite.yaml); identical candidates for cleaned weather are separately preserved in [weather_clean_full_basis_suite.yaml](../configs/weather_clean_full_basis_suite.yaml). Every row trains for 300 steps. `feature_dim` is the shared encoding dimension; `state_dim` is each node's state dimension; `r_b/r_c` bound the reference/correction radii; and `ridge` is the reference ridge-regression regularization coefficient:
 
-| 候选 | lookback | feature_dim | state_dim | clip | r_b | r_c | ridge | lr |
+| Candidate | lookback | feature_dim | state_dim | clip | r_b | r_c | ridge | lr |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | 32 | 8 | 32 | 3 | 3 | 1 | 0.1 | 0.001 |
 | 2 | 64 | 16 | 32 | 6 | 6 | 2 | 1 | 0.001 |
 | 3 | 64 | 16 | 64 | 6 | 6 | 2 | 1 | 0.0003 |
 | 4 | 96 | 16 | 64 | 6 | 6 | 1 | 10 | 0.001 |
 
-FullBasis 还固定 `zero_readout_init=true`、`epoch_blocks=128`、`eta=0.01`、`epsilon=0.1`。原主版本的统计周期为 8；另行选择的 `adaptive_tuned` 又有四组控制器验证搜索，结果保留不同名字。因而 FullBasis 对原版的比较同时涉及完整基、初始化、正则/边界、可能更长窗口、更大容量、验证选择口径/频率以及控制器设置，不能称为“只加一个均值方向”的消融。
+FullBasis also fixes `zero_readout_init=true`, `epoch_blocks=128`, `eta=0.01`, and `epsilon=0.1`. The original main version has a statistical period of 8. Separately selected `adaptive_tuned` adds another four controller-validation candidates and retains a distinct name. FullBasis versus original therefore jointly changes the complete basis, initialization, regularization/bounds, possibly longer windows and greater capacity, validation-selection scale/frequency, and controller settings. It is not an ablation that “only adds one mean direction.”
 
-**执行设备修订：**在不读取正式测试误差的吞吐检查后，FullBasis 改用 [full_basis_cpu_suite.yaml](../configs/full_basis_cpu_suite.yaml) 从头运行到 `results/full_basis_cpu`。同一个较大候选开启 debug 的 20 步检查在服务器 CPU 上约为 3.18 秒；同步 CUDA 与异常检测使原 GPU 检查更慢。这是该具体调试实现的吞吐观察，不是 CPU 普遍优于 GPU 的结论。CPU 配置只改执行设备与行政名称，四组候选、步数与选择规则不变；数值优化路径仍可能因设备而不同，须保留各自环境。
+**Execution-device revision:** after throughput checks without reading formal test errors, FullBasis was rerun from scratch using [full_basis_cpu_suite.yaml](../configs/full_basis_cpu_suite.yaml) into `results/full_basis_cpu`. A 20-step debug check of the same larger candidate took about 3.18 seconds on server CPU; synchronous CUDA and anomaly detection made the original GPU check slower. This is a throughput observation for that specific debug implementation, not a general conclusion that CPU outperforms GPU. The CPU configuration changes only device and administrative name, retaining all four candidates, step counts, and selection rules. Numerical optimization paths may still differ by device, so preserve each environment.
 
-原 GPU `results/full_basis` 的四个已完成候选 trial 与部分后续训练均保留并由 `suite_superseded.json` 标注，停止时没有正式测试结果。它们属于被替代的执行试验，不能与新 CPU 的正式三种子合并；已花费的探索算力也应在总项目成本中保留记录。原主套件和 TimeMixer 的 GPU 运行不因该调整被替换。匹配 basis 消融的正式来源相应采用 `results/full_basis_cpu`。
+The four completed candidate trials and partial subsequent training in original GPU `results/full_basis` remain preserved and marked by `suite_superseded.json`. There were no formal test results when they stopped. They are superseded execution trials and must not be combined with the new CPU suite's formal three seeds. Compute already spent exploring them should remain recorded in total project cost. This revision does not replace original main-suite or TimeMixer GPU runs. The formal source for matched-basis ablation correspondingly becomes `results/full_basis_cpu`.
 
-按无失败、首种子赢家复用计算，每任务每方法的两学习率方案共 4 次训练、1,200 个优化步；四候选 FullBasis 共 6 次训练、1,800 个优化步。每次都说“300 steps”会隐藏总搜索预算差异。当前每步 TimeMixer 计分 256 个抽样起点；ReMemTree 计分 16 个片段 × 每片段 16 个连续目标，名义计分向量数也为 256，但另外执行每片段 32 个预热时刻，且输入窗口重叠、状态递推、节点数和参数维度不同。**名义每次计分样本数恰好相等，也不代表独立样本数、前后向计算、岭拟合成本或总 HPO 样本访问量相同。** 配置变动后应重新据实计数，不推广这个巧合。
+Assuming no failures and reuse of the first-seed winner, the two-learning-rate design requires 4 training runs and 1,200 optimizer steps per method/task; four-candidate FullBasis requires 6 runs and 1,800 optimizer steps. Saying only “300 steps” hides the total search-budget difference. Currently, each TimeMixer step scores 256 sampled origins. ReMemTree scores 16 segments × 16 consecutive targets, also nominally 256 target vectors, but additionally executes 32 warmup positions per segment. Overlapping input windows, recurrent state updates, node counts, and parameter dimensions differ. **Equal nominal scored samples per step do not imply equal independent samples, forward/backward computation, ridge-fitting cost, or total HPO sample access.** Recount after configuration changes rather than generalizing this coincidence.
 
-报告必须列出全部候选与失败、总训练/验证时间、参数量、有效计分目标数、预热/上下文访问和峰值资源。当前小规模结果可以说明这些明确预算下的表现，不能宣称公平等算力下优于 TimeMixer 或更宽泛的架构最优性。
+Reports must list every candidate and failure, total training/validation time, parameter count, effective scored targets, warmup/context access, and peak resources. Current small-scale results can describe performance at these explicit budgets; they cannot establish superiority over TimeMixer at fair equal compute or broader architectural optimality.
 
-### 阶段 3：冻结配置，独立测试
+### Stage 3: Freeze configurations and test independently
 
-每任务至少 3 个独立种子，正式论文优先 5 个。建议种子清单 `20261127, 20261128, 20261129, 20261130, 20261201`。同数据同种子各方法共享输入和目标索引；随机初始化、配置探索、树抽样和审计抽样使用分离随机流。
+Use at least 3 independent seeds per task; a formal paper should preferably use 5. Suggested seeds are `20261127, 20261128, 20261129, 20261130, 20261201`. Methods share input and target indices for the same data/seed. Separate random streams handle initialization, configuration exploration, tree sampling, and audit sampling.
 
-多提前量须反映数据频率：小时数据可用 `D={1,4,24,96}`，周度 ILI 用 `{1,2,4,8}`，日度汇率用 `{1,5,20}`。这些是协议选择，不应称作现有长序列 benchmark 的官方 horizon 表。记录每个段的合法起点数量和数据摘要。
+Multiple leads must reflect data frequency: hourly data may use `D={1,4,24,96}`, weekly ILI `{1,2,4,8}`, and daily exchange rates `{1,5,20}`. These are protocol choices, not the official horizon table of an existing long-sequence benchmark. Record valid origin counts and data summaries for each segment.
 
-测试只执行选定配置；若发现程序错误，修复后明确标记旧结果无效并重跑所有受影响方法。不得靠测试误差调参后把同一测试集继续称为独立最终评估。
+Only selected configurations are tested. If a software bug is found, explicitly invalidate old results and rerun all affected methods after fixing it. Do not tune using test error and continue calling that same test set an independent final evaluation.
 
-结果顶层记录 `suite_role`：`debug/benchmark/sensitivity/ablation`。主比较只使用 `benchmark`；敏感性和消融分开绘制。不能把不同资源配置的试验平均成额外随机种子；相同任务、方法、种子出现多条主结果时，先明确配置身份再汇总。
+Result-level `suite_role` is `debug/benchmark/sensitivity/ablation`. Main comparisons use only `benchmark`; sensitivity and ablation are plotted separately. Different resource configurations must not be averaged as extra random seeds. If multiple main results exist for the same task, method, and seed, resolve configuration identity before aggregation.
 
-## 6. 指标、置信区间与统计比较
+## 6. Metrics, confidence intervals, and statistical comparisons
 
-- 主预测指标：按变量平均 MSE/MAE，以及各变量分项；同时给相对 persistence 与同参数 reference 的误差比。
-- 机制指标：恢复次数、回放步数、持续驻留比例、节点占用率、切换次数、选择概率分布、证书违例数。
-- 资源指标：节点状态字节、公共特征缓冲、工作区、控制器数组、待反馈档案、进程峰值 RAM/VRAM、实际状态更新数、读出数、每起点延迟 p50/p95/p99、控制器耗时。
-- 完整目标：预测平方误差和 + 存储时间积分费用 + 实际计算费用 + 初始化费用；单独报告参数存储、训练总成本和评测日志 I/O。若只对数值数组字节计费，应明确 Python 对象和解释器开销未包含，并提供 RSS 实测补充。
-- 至少报告一个明确资源价格配置，并额外展示预先指定价格范围下的固定策略成本重计。重计费用不是在这些价格上重新训练/运行最优控制器，二者不能混同。
-- 种子均值和标准差按独立训练种子计算。只重复同一 checkpoint 的控制器随机种子不是独立训练重复。
-- 对同一测试轨迹的成对损失差，用移动时间块 bootstrap 展示稳健性；默认块长至少为预测提前量，另查 0.5/1/2 倍块长。这个置信区间的覆盖需要依赖条件；任意非平稳情况下不能承诺严格覆盖。
-- 跨任务平均排名只使用所有待比较模型都具备的共同任务，不把缺失成绩当最后一名，也不将不同单位原始 MSE 直接平均。报告所有比较和失败，不只筛选显著结果。
+- Main forecasting metrics: MSE/MAE averaged over variables, plus per-variable components; also give error ratios relative to persistence and the reference with the same parameters.
+- Mechanism metrics: recovery counts, replay steps, continuous-residency fraction, node utilization, switch counts, selection-probability distributions, and certificate violation counts.
+- Resource metrics: node-state bytes, shared feature buffer, workspace, controller arrays, pending-feedback archive, peak process RAM/VRAM, actual state-update and readout counts, per-origin p50/p95/p99 latency, and controller time.
+- Complete objective: sum of squared prediction error + storage-time-integral cost + actual computation cost + initialization cost. Report parameter storage, total training cost, and evaluation-log I/O separately. If charging only numeric-array bytes, explicitly exclude Python-object/interpreter overhead and supplement with measured RSS.
+- Report at least one explicit resource-price configuration, plus fixed-policy repricing over a range specified in advance. Repricing is not equivalent to retraining/rerunning an optimal controller at those prices.
+- Compute seed means and standard deviations over independent training seeds. Repeating controller random seeds for the same checkpoint is not independent training replication.
+- For paired loss differences on one test trajectory, use a moving temporal-block bootstrap to show robustness. Default block length is at least the forecast lead; also examine 0.5/1/2 times that length. Coverage depends on assumptions; strict coverage cannot be promised under arbitrary nonstationarity.
+- Cross-task average ranks use only tasks shared by all compared models. Do not treat missing scores as last place or directly average raw MSE values with different units. Report all comparisons and failures, not only significant results.
 
-### 三个种子的统计边界
+### Statistical limits of three seeds
 
-当前主性能表的“均值 ± 标准差”不是 95% 置信区间。若在三个独立、同分布且近似正态的重复训练结果上使用 Student-t 均值区间，形式是 `均值 ± 4.303 × 样本标准差 / sqrt(3)`；4.303 是自由度 2 的双侧 95% 临界值，不能用大样本 1.96 替代。三个结果无法充分检验正态性或稳定方差，因此这种区间即使展示，也必须标为依赖这些假设的探索性区间。
+“Mean ± standard deviation” in current main performance tables is not a 95% confidence interval. Under three independent, identically distributed, approximately normal training repetitions, a Student-t interval for the mean takes the form `mean ± 4.303 × sample standard deviation / sqrt(3)`. Here 4.303 is the two-sided 95% critical value for 2 degrees of freedom; it must not be replaced by the large-sample value 1.96. Three results cannot adequately test normality or variance stability, so any such interval must be labeled exploratory and conditional on those assumptions.
 
-本套件还用第一个种子选择超参数并复用其赢家；它与两个在冻结选择后训练的种子不具有完全相同的选择历史。因此不能自动把三个结果当作“与选模完全独立的三个同分布重复”，也不能声称它们覆盖 HPO、数据划分和跨领域不确定性。更正式的推断需冻结选模后追加多个未参与选择的种子，并预先规定配对比较与多重检验处理。重载两次结果完全一致说明复现性，不增加统计样本量。
+The suite also uses the first seed for hyperparameter selection and reuses its winning run. It does not have exactly the same selection history as the two seeds trained after selection was frozen. The three results therefore cannot automatically be called “three identically distributed repetitions fully independent of model selection,” nor claimed to cover HPO, data-split, or cross-domain uncertainty. More formal inference requires multiple new seeds after freezing selection, with paired comparisons and multiplicity treatment specified in advance. Identical results from two reloads establish reproducibility without increasing statistical sample size.
 
-F40 的 95% 百分位区间来自**单个冻结模型、同一测试轨迹上成对损失差的循环时间块重采样**；默认块长为 `max(D, round(T^(1/3)))`，其中 `T` 为实际预测起点数，重复 1,200 次。这是明确的显示规则，不是已证明最优块长，更不能保证捕获所有长程依赖。它没有重新训练模型，也没有重做 HPO；在强非平稳、长期依赖或结构突变下，95% 名义水平不保证真实覆盖率。应另查块长与分时段稳定性，把区间当经验稳健性诊断，不能用区间未跨零宣称系统定理或普遍显著优胜。
+F40's 95% percentile interval comes from **circular temporal-block resampling of paired loss differences for one frozen model on the same test trajectory**. Its default block length is `max(D, round(T^(1/3)))`, where `T` is the number of actual forecast origins, with 1,200 repetitions. This is an explicit display rule, not a proven optimal block length or a guarantee of capturing all long-range dependence. It does not retrain the model or repeat HPO. Under strong nonstationarity, long-range dependence, or structural breaks, the nominal 95% level does not guarantee actual coverage. Check block-length and subperiod stability separately, treating intervals as empirical robustness diagnostics. An interval excluding zero does not establish a system theorem or universally significant superiority.
 
-五个数据集不是对所有行业的随机样本，其中两套金融数据有关联；不把测试时间点当独立训练重复，不把图中变量间标准差带、种子最小—最大范围、时间块区间混为同一种误差条。未经预先定义的多重比较修正，不能从众多方法/图/时间段中挑几个“显著”结果作为整体结论。
+The five datasets are not random samples from all industries, and two financial datasets are related. Do not treat test time points as independent training repetitions or conflate standard-deviation bands across variables, seed min–max ranges, and temporal-block intervals. Without multiplicity correction specified in advance, a few “significant” findings selected from many methods/figures/periods cannot serve as an overall conclusion.
 
-## 7. 消融与压力测试
+## 7. Ablations and stress tests
 
-| 实验 | 保持不变 | 改变量 | 判定目的 |
+| Experiment | Held fixed | Changed | Purpose |
 |---|---|---|---|
-| full vs fixed K vs adaptive K | 同一 checkpoint/目标 | 结构选择 | 是否需要控制 |
-| resident vs per-step replay | 同一方向、同一写入规则 | 保存/重算 | 验证计算换存储 |
-| 多个统一 w vs adaptive w | 同一候选树/价格 | 恢复长度 | 是否需要精度分配 |
-| PTW vs 单区间统计 | 树DP、反馈和探索 | 统计历史分段 | 非平稳历史权重作用 |
-| 不同延迟与块长 | 不提前读标签 | D 与 H | 反馈滞后代价 |
-| 不同缓冲容量 | 固定预测参数 | W | 恢复能力边界 |
-| 不同通道排列 | 训练/验证确定排序 | 固定 Haar 方向组织 | 人工架构偏置敏感性 |
-| 共模残差案例 | 同一输出方向 | 全变量同向变化 | 暴露零和修正分支限制 |
-| 浮点精度 | 同输入与更新次序 | float32/float64 | 理论实数与实现误差区分 |
-| 收缩强弱 | 同类训练预算 | kappa/层步长 | 表达能力与可恢复性取舍 |
+| full vs fixed K vs adaptive K | Same checkpoint/target | Structure selection | Whether control is needed |
+| resident vs per-step replay | Same directions and write rule | Storage/recomputation | Verify exchanging computation for storage |
+| Multiple uniform w vs adaptive w | Same candidate tree/prices | Recovery length | Whether precision allocation is needed |
+| PTW vs single-interval statistics | Tree DP, feedback, and exploration | Segmentation of statistical history | Effect of history weighting under nonstationarity |
+| Different delays and block lengths | No early label access | D and H | Cost of delayed feedback |
+| Different buffer capacities | Fixed forecasting parameters | W | Recovery-capacity limits |
+| Different channel permutations | Ordering determined on training/validation | Organization of fixed Haar directions | Sensitivity to imposed architectural bias |
+| Common-mode residual case | Same output directions | All variables move in the same direction | Expose limitations of the zero-sum correction branch |
+| Floating-point precision | Same inputs and update order | float32/float64 | Separate real-arithmetic theory from implementation error |
+| Contraction strength | Comparable training budgets | kappa/layer step sizes | Expressiveness–recoverability tradeoff |
 
-改变收缩约束、移除探索、改变损失归一化或加共同均值节点的变体，必须单独命名；不能继续无条件套原主定理。任何“无缓冲但可恢复”的版本都必须说明历史材料从哪里来。
+Variants changing contraction constraints, removing exploration, changing loss normalization, or adding a common-mean node must receive separate names; the original main theorem cannot be applied unconditionally. Any “recoverable without a buffer” variant must explain the source of historical material.
 
-新增的 `scripts/run_matched_basis.py` 只复制 FullBasis 每任务首种子验证选中的训练设置，再将 `basis=complete` 改为 `contrast` 后从头训练；两种执行方式均固定为 `full_retain/adaptive`。它不读取来源测试成绩来挑任务，且角色为 `ablation`，不放入 F43 的同 checkpoint 执行消融。完整说明见 [MATCHED_BASIS_ABLATION.md](MATCHED_BASIS_ABLATION.md)。
+The additional `scripts/run_matched_basis.py` copies only the first-seed training settings selected by validation for each FullBasis task, changes `basis=complete` to `contrast`, and trains from scratch. Both execution modes stay fixed as `full_retain/adaptive`. It does not read source test scores to select tasks. Its role is `ablation`, and it does not enter F43's same-checkpoint execution ablation. See [MATCHED_BASIS_ABLATION.md](MATCHED_BASIS_ABLATION.md) for full details.
 
-这个比较控制窗口、clip、学习率、容量设置和选择尺度，但完整基变成对比基时，节点数、均值根、深度结构、位置码和每节点幅度归一化也相应改变，参数重新训练。它只说明“在 FullBasis 选定设置下，两种基定义的表现差异”，不证明一个孤立均值参数的因果贡献，也不是分别充分优化两种模型之后的比较。每任务一个匹配种子仅提供案例证据，不能给出可靠种子置信区间。
+This comparison controls window, clip, learning rate, capacity settings, and selection scale. However, replacing the complete basis with a contrast basis also changes node count, mean root, depth structure, positional codes, and per-node amplitude normalization, with parameters retrained. It establishes only “performance differences between the two basis definitions under settings selected for FullBasis.” It does not prove the causal contribution of an isolated mean parameter or compare two separately fully optimized models. One matched seed per task supplies case evidence, not a reliable seed confidence interval.
 
-## 8. 必须被代码捕获的失败
+## 8. Failures the code must catch
 
-1. 原始标签与目标时间错一位；训练标签越过分段。
-2. 恢复后重复消费当前特征；关闭节点仍更新；两条延迟通道复制物理状态。
-3. 用被选时间区间的条件概率替代完整混合概率，或用当前概率替代审计时概率。
-4. PTW 静态权重忘记除以合法配置数；忽略空槽常数；周期重置丢掉最后反馈。
-5. 把节点误差增量当整条预测完整误差；把负增量裁为零；只数审计时刻的资源。
-6. 为了让曲线“更好看”删除失败种子、修改 y 轴含义、插入未运行 baseline 分数。
-7. 用状态误差上界直接证明实际预测准确；用两个费用上界相减声称严格优势。
-8. 把公共卫生数据结果宣称为个体临床验证，或把跨数据集重训宣称为零样本泛化。
+1. Off-by-one alignment of raw labels and target times; training labels crossing segment boundaries.
+2. Consuming the current feature twice after recovery; updating closed nodes; duplicating physical states for two delayed-feedback lanes.
+3. Replacing the full mixture probability with a probability conditional on the selected time interval, or replacing the archived audit-time probability with a current probability.
+4. Failing to divide PTW static weights by the number of valid configurations; ignoring empty-slot constants; losing final feedback during period resets.
+5. Treating a node's error increment as the full forecast error; clipping negative increments to zero; counting resources only at audit times.
+6. Removing failed seeds, changing y-axis meanings, or inserting scores for unexecuted baselines to make curves look better.
+7. Using a state-error upper bound to directly prove actual forecast accuracy; subtracting two cost upper bounds to claim a strict advantage.
+8. Presenting public-health results as individual clinical validation, or retraining across datasets as zero-shot generalization.
 
-## 9. 图示、论文结论和完成标准
+## 9. Figures, paper conclusions, and completion standards
 
-`python -m rememtree.plots --results results --output figures --exclude-datasets weather --strict` 从包含旧档案的完整结果根目录生成最终主图与来源哈希清单，明确使用清洗气象替代原快照。若根目录本来不含原 `weather`，不应传入该不存在的排除名。具体 50 类图见 `FIGURE_CATALOG.md`。生成少于预期图时先检查 `figure_manifest.json` 的缺失原因，不能凭空填补。
+`python -m rememtree.plots --results results --output figures --exclude-datasets weather --strict` generates final main figures and source-hash manifests from the complete result root containing old archives, explicitly replacing the original weather snapshot with the cleaned version. If the root does not contain original `weather`, do not pass a nonexistent exclusion name. See `FIGURE_CATALOG.md` for the 50 figure types. When fewer than expected are generated, inspect missing-evidence reasons in `figure_manifest.json`; do not invent data to fill gaps.
 
-完成的研究级复现至少需要：本地/服务器同一源码提交、依赖和硬件记录、数据哈希与分段索引、全部配置与随机种子、训练/验证日志、真实 checkpoint、重新加载的独立测试预测、各基线完整成本、图示原数据及失败记录。初始真实数据套件的成功执行仍不等于 ICML 录用标准，也不等于已证明新颖性或普遍优越性。
+A completed research-level reproduction requires at least: the same source commit locally and on the server, dependencies and hardware records, data hashes and split indices, all configurations and random seeds, training/validation logs, real checkpoints, independent test predictions after reload, complete costs for each baseline, original plotting data, and failure records. Successfully executing the initial real-data suite does not establish ICML acceptance standards, novelty, or universal superiority.
 
-## 10. 最终允许与不允许的结论
+## 10. Final permitted and unsupported conclusions
 
-下面的“允许”仍以相应真实实验完成、所有配对检查通过且结果确实支持为前提；本节不预报结果方向。
+Every permitted statement below still requires that the corresponding real experiment is complete, all pairing checks pass, and the results actually support it. This section does not predict result directions.
 
-| 可以据实陈述 | 必须同时披露 | 不能由此推出 |
+| What may be stated from evidence | Required disclosures | What does not follow |
 |---|---|---|
-| 某方法在指定数据、D、种子和预算下的未裁剪标准化 MSE/MAE 较低 | 完整成绩、失败、协议、选择预算与样本量 | 普遍 SOTA、完整论文 benchmark 复现、所有条件下更优 |
-| FullBasis 在其四组验证搜索方案下得到某种预测表现 | 与两学习率 TimeMixer/原版的搜索量、窗口、clip、初始化和控制差异 | 优势由完整基单独导致；总算力、输入信息或调参预算完全公平 |
-| 同 checkpoint 下自适应执行在明确价格区间的已实现总目标较低 | 真实全账本、相同目标/价格、初始化与尾部、未定价 I/O 边界 | 物理内存/FLOPs/美元必然更省；换价格重跑控制器仍选同轨迹 |
-| 五任务、四类广义领域上分别训练的可运行性与经验结果 | 气象仅计清洗版；各任务独立训练和选择，两个外汇任务的相关性 | 同一权重的跨域零样本泛化、患者级临床有效性、金融收益 |
-| 两个官方 Chronos 协议的固定权重结果 | 上下文差别、median 点预测、外部预训练预算和污染未知 | 无污染认证、同预算架构优胜、条件均值最优 MSE |
-| 数值实现通过有限输入的收缩/恢复/正交检查 | 浮点容差、诊断计算费用、定理适用条件 | 数值图代替完整证明；有限样本证明任意非平稳性能保证 |
-| 保存 checkpoint 后重新加载可重现全部指定测试预测 | 固定源/权重/数据哈希、硬件和依赖、核对数量 | 任意硬件逐位相同、重载次数形成更多独立种子 |
-| 匹配 basis 消融在被选设置下出现差异 | 重新训练、结构伴随变化、选择偏向和单种子限制 | 孤立均值方向因果效应、最优 contrast 与最优 FullBasis 的结论 |
+| A method has lower unclipped standardized MSE/MAE on specified data, D, seeds, and budgets | Complete scores, failures, protocols, selection budgets, and sample sizes | Universal SOTA, full reproduction of a paper benchmark, or superiority in every condition |
+| FullBasis achieves a particular forecasting result under its four-candidate validation search | Search volume, window, clip, initialization, and controller differences relative to two-learning-rate TimeMixer/original ReMemTree | The complete basis alone causes the advantage; total compute, input information, or tuning budgets are fully equal |
+| Adaptive execution has a lower realized total objective at explicit prices for the same checkpoint | Actual complete ledgers, same targets/prices, initialization and tail, unpriced I/O boundaries | Necessarily lower physical memory/FLOPs/dollars; the controller would choose the same trajectory if rerun at different prices |
+| Operability and empirical results from separate training on five tasks in four broad domains | Weather counted only once using its cleaned version; independent task training/selection; dependence between the two exchange-rate tasks | Cross-domain zero-shot generalization of one weight set, patient-level clinical efficacy, or financial returns |
+| Fixed-weight results for two official Chronos protocols | Context differences, median point forecast, external pretraining budget, and unknown contamination | Certified noncontamination, architecture superiority at equal budgets, or optimal conditional-mean MSE |
+| The numerical implementation passes contraction/recovery/orthogonality checks on finite inputs | Floating-point tolerances, diagnostic computation cost, and theorem assumptions | Numerical plots replacing complete proofs; finite samples proving arbitrary-nonstationarity performance guarantees |
+| Reloading saved checkpoints reproduces all specified test predictions | Fixed source/weight/data hashes, hardware and dependencies, and verification counts | Bitwise agreement on any hardware; reload repetitions creating more independent seeds |
+| Matched-basis ablation shows differences under selected settings | Retraining, accompanying structural changes, selection bias, and single-seed limits | An isolated causal mean-direction effect or a conclusion about optimal contrast versus optimal FullBasis |
 
-准确性、完整资源收益、新颖性和顶会发表水平分别需要不同证据。现阶段模型和代码一致、图示丰富或有限数据胜出，都不构成对 ICML Oral 或任何发表等级的保证。
+Accuracy, complete resource benefits, novelty, and top-conference publication standards each require different evidence. Model/code consistency, rich figures, or wins on limited data do not guarantee an ICML Oral or any publication tier.

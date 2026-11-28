@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "scope": "Current README, root result overview and all Markdown user guides; original generated research evidence and immutable tags are preserved.",
+  "guide_count": 20,
+  "guides": [
+    {
+      "path": "README.md",
+      "sha256": "50b33e1b3bfe7dd9e88851c4192ec2d70e3abcab24baa7537dd90134db9b434f",
+      "chinese_characters": 0
+    },
+    {
+      "path": "RESULTS.md",
+      "sha256": "ed4d02ee3f80fc1e32dc561d097f0120b8166b75e3f159c045e62c9fe22b224a",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/ARTIFACT_MIGRATION.md",
+      "sha256": "59fcf5af633813800f8d8f521d33c7525d6330ec082d95dc85ada6dc4b0a101a",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/controller_audit.md",
+      "sha256": "2c6251c243137f336209e046dd70cb93fb0d010c367da4b258898118b3f99c5a",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/CONTROLLER_COST_DIAGNOSIS.md",
+      "sha256": "6f1382d103927f362827939f28e823f567c2ca06197208a9131dd895af9811f0",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/EXPERIMENT_PLAN.md",
+      "sha256": "821e7811d581d081dcc915970478d4658f89f4f4c4146b69b343211bf1a35762",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/FIGURE_CATALOG.md",
+      "sha256": "1efd10e6f0bab0a41d602ee4c8aa8344357a69064a150ad5f1766d4cd40331d0",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/FOUNDATION.md",
+      "sha256": "1d580026a4864959564a8eb513bc1b80e1362272c3baab7b20f8e2433ef41b17",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/FULL_BASIS_EXTENSION.md",
+      "sha256": "f1ca7d9aed32b0caa1066b2648cc11225a67ece0b963c1e211d19b32b206c320",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/MATCHED_BASIS_ABLATION.md",
+      "sha256": "a162fd9e8c1047d9f59ac192b051ac93e8d7c2e5e6f06acea0d6f9c78fc8bcc3",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/MODEL_IMPLEMENTATION.md",
+      "sha256": "72f9b2ec53ca5194a0b4d158de95324c97aed985c990d764778d6cc88e0fdfdf",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "sha256": "5f2628feef61993f48c36ec3ab4d76f7fe45f4c40270e915de441cb99d586ba7",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/REFINEMENT_PROTOCOL.md",
+      "sha256": "b3c05142567dd9bacf1d64ae4ff509845335eadc92315771aa776f036ec0bd00",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/REFINEMENT_REPRODUCTION.md",
+      "sha256": "e8cf85b1cbcd430d6ba6137f1f30def0594fa08f332d52cc0266260484ae7fc7",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/RELATED_BASELINES.md",
+      "sha256": "94af9f489a17d3624c19edddbe6dc10dcd8d23de42ca30ce88e65e7da4ff8ff1",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/REPRESENTATION_DIAGNOSIS.md",
+      "sha256": "4431d2cd6eaa159bac3ef7a15391bdf50656cb873413aa164d048297921f82d8",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/REVIEW_NOTES.md",
+      "sha256": "a169dd81fb57f99088ce97d7511dde2affd34712abebe2cd15c1e817ee9aabff",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/theory_source/README.md",
+      "sha256": "ce9c18c1055396033891d4156ad7832009f37d5fb4e773a7088a1231095de456",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/TRAINING_DEVICE_PROFILE.md",
+      "sha256": "e713547624436b3592f5d9868fa1b8ee22f2f5b92425930da95c840265b7cd7b",
+      "chinese_characters": 0
+    },
+    {
+      "path": "docs/WEATHER_CLEAN_PROTOCOL.md",
+      "sha256": "fb26bbfda6c84807509324d077575d2459f6a93e01b171e09d700d24d29e39a6",
+      "chinese_characters": 0
+    }
+  ],
+  "prediction_code_identical_to": "phase2-2026-11-29",
+  "missing_nonartifact_links": [],
+  "local_artifact_links": [
+    {
+      "document": "RESULTS.md",
+      "target": "figures/refinement/R01.pdf",
+      "requires_local_artifacts": true
+    },
+    {
+      "document": "RESULTS.md",
+      "target": "figures/refinement/R02.pdf",
+      "requires_local_artifacts": true
+    },
+    {
+      "document": "RESULTS.md",
+      "target": "figures/refinement/R03.pdf",
+      "requires_local_artifacts": true
+    },
+    {
+      "document": "RESULTS.md",
+      "target": "figures/refinement/R04.pdf",
+      "requires_local_artifacts": true
+    },
+    {
+      "document": "RESULTS.md",
+      "target": "figures/refinement/R05.pdf",
+      "requires_local_artifacts": true
+    },
+    {
+      "document": "RESULTS.md",
+      "target": "figures/refinement/R06.pdf",
+      "requires_local_artifacts": true
+    }
+  ],
+  "checks": [
+    "No Chinese characters in current guides",
+    "Balanced fenced code blocks",
+    "No merge markers",
+    "Relative documentation targets exist",
+    "Prediction source/config/test Git content unchanged"
+  ],
+  "editorial_clarifications": [
+    "Historical contrast/shared and MSE scope distinguished from optional complete/directional and phase-three loss modes",
+    "Report-writing CLI must not overwrite sealed artifact verification",
+    "Fresh-run and historical raw-byte audit procedures separated"
+  ]
+}

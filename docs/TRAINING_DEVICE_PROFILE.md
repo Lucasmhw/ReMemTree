@@ -1,39 +1,39 @@
-# 一个固定配置的 CPU／CUDA 与 debug 开关计时
+# CPU/CUDA and debug-switch timing for one fixed configuration
 
-本工具回答：**当前实现中，固定 ETTh1 FullBasis candidate0 的完整短训练工作流，在这台机器上使用 CPU 或 CUDA、开启或关闭 debug，分别耗时多少。**它不回答所有模型规模、所有数据集、线上预测或论文整体资源效率的问题，也不把 TimeMixer 的不同实验耗时作为比较基准。
+This tool answers: **In the current implementation, how long does the complete short training workflow for fixed ETTh1 FullBasis candidate0 take on this machine, on CPU or CUDA, with debug enabled or disabled?** It does not answer questions about every model size, every dataset, online prediction, or the paper's overall resource efficiency. Nor does it use the runtime of a different TimeMixer experiment as its comparison baseline.
 
-必须等正式实验流水线结束后运行。脚本按顺序启动子进程，绝不并发安排这些计时任务；每次训练前后检查已知本仓库实验入口进程和 NVIDIA compute 进程，发现其他作业即失败。检查覆盖范围写入报告；系统服务、磁盘缓存、温度、CPU 调度及两次检查之间的活动仍可能影响时间，因此结果不能称为完全隔离的整机性能测量。
+Run it only after the formal experimental pipeline has finished. The script starts subprocesses sequentially and never schedules these timing jobs concurrently. Before and after each training run, it checks known experiment-entry processes from this repository and NVIDIA compute processes, failing if another job is detected. The report records the checks' scope. System services, disk caches, temperature, CPU scheduling, and activity between checks can still affect timing, so the result is not a fully isolated whole-machine performance measurement.
 
 ```bash
 python scripts/profile_training_device.py --data-root data --output results/device_profile --steps 20 --repeats 3
 ```
 
-也允许预先选择 `--steps 30`，所有条件采用同一个步数。不能根据结果选择20或30中有利的一组。已有非空输出目录一律拒绝覆盖；失败后保留所有日志与部分工件，调查后用新的输出目录重做完整比较。
+You may instead preselect `--steps 30`, using the same step count for every condition. Do not select whichever of 20 or 30 produces favorable results after observing them. Existing nonempty output directories are never overwritten. After a failure, retain every log and partial artifact, investigate the cause, and repeat the complete comparison in a new output directory.
 
-## 固定内容与实际比较的内容
+## Fixed settings and factors being compared
 
-- 数据：固定官方 ETTh1 CSV，SHA256 为 `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066`，按原 ratio 划分，预测距离 D=4。
-- 模型：FullBasis，L=32、特征维数8、状态维数32、clip=3、Rb=3、Rc=1、ridge=0.1、学习率0.001、初始readout为0。
-- 训练：burn-in=32、score_length=16、batch_size=16、L2=0.00001、验证间隔25；保持原训练函数第1步、每25步和最后一步验证的规则。以训练标准化但未截断的验证MSE选checkpoint。
-- 四个条件：CPU/debug开、CUDA/debug开、CPU/debug关、CUDA/debug关。每个条件默认重复3次，所有重复使用同一个种子20261127，完整重置模型和优化器；这不是三个独立统计种子。
-- Python/PyTorch/BLAS线程固定1，PyTorch inter-op线程也固定1；环境变量在新子进程导入PyTorch前设置。
-- `debug=True` 对应异常梯度检测与 `CUDA_LAUNCH_BLOCKING=1`；`debug=False` 对应关闭异常梯度检测、显式设置 `CUDA_LAUNCH_BLOCKING=0`，避免继承终端旧值。两者都继续使用确定性算法、cuDNN确定性及同一CUBLAS工作空间配置。因此“debug关”不等于解除全部确定性约束。
-- 第 r 次重复将四条件列表轮转 r−1 位，形成预先固定的顺序以分散部分次序效应；默认3次并不是完全平衡的硬件实验设计。
+- Data: the fixed official ETTh1 CSV, SHA256 `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066`, using the original ratio split and prediction distance D=4.
+- Model: FullBasis, L=32, feature dimension 8, state dimension 32, clip=3, Rb=3, Rc=1, ridge=0.1, learning rate 0.001, and initial readout 0.
+- Training: burn-in=32, score_length=16, batch_size=16, L2=0.00001, validation interval 25. Preserve the original training function's validation rule: step 1, every 25 steps, and the last step. Select the checkpoint by validation MSE on training-standardized but unclipped targets.
+- Four conditions: CPU/debug on, CUDA/debug on, CPU/debug off, and CUDA/debug off. Each condition repeats 3 times by default. All repetitions use the same seed 20261127 and fully reset the model and optimizer; these are not three independent statistical seeds.
+- Python/PyTorch/BLAS threads are fixed at 1, as are PyTorch inter-op threads. Environment variables are set before the fresh subprocess imports PyTorch.
+- `debug=True` enables gradient anomaly detection and `CUDA_LAUNCH_BLOCKING=1`; `debug=False` disables anomaly detection and explicitly sets `CUDA_LAUNCH_BLOCKING=0` to avoid inheriting an old terminal setting. Both retain deterministic algorithms, deterministic cuDNN, and the same CUBLAS workspace configuration. Thus, "debug off" does not remove all determinism constraints.
+- Repetition r rotates the four-condition list by r−1 positions, giving a prespecified order that distributes some order effects. The default 3 repetitions are not a fully balanced hardware experimental design.
 
-现有数据加载器会读取完整CSV、构造三个划分并检查掩码。因此不能声称没有读取测试文件中的字节。工具只调用原 `train()`：不进行测试预测，不计算测试损失，不使用测试表现选参数或checkpoint。
+The existing loader reads the complete CSV, constructs all three splits, and checks masks. Therefore, this tool does not claim that no bytes belonging to test data are read. It calls only the original `train()`: no test predictions, no test loss, and no selection of parameters or checkpoints using test performance.
 
-## 时间的含义
+## Meaning of the timings
 
-主指标是 **`process_wall_seconds`**：从启动一个全新Python子进程到其退出的总墙钟时间。包括导入依赖、读取和缩放数据、Ridge拟合、初始化、优化步骤、验证、保存checkpoint、加载两个新的模型并验证验证集预测一致。它不是纯GPU内核时间，也不是稳态吞吐量。
+The primary metric, **`process_wall_seconds`**, is total wall-clock time from starting a fresh Python subprocess until it exits. It includes dependency imports, data loading and scaling, Ridge fitting, initialization, optimization steps, validation, checkpoint saving, and loading two fresh models to verify identical validation predictions. It is neither pure GPU kernel time nor steady-state throughput.
 
-`train_call_wall_seconds` 是调用现有训练函数及最后设备同步的时间，排除子进程导入开销，但仍包含Ridge、验证、保存和重新加载。现有验证/重载预测走NumPy CPU实现，即使训练神经网络位于CUDA，该完整工作流也包含CPU阶段。
+`train_call_wall_seconds` measures the existing training-function call and final device synchronization. It excludes subprocess import overhead but still includes Ridge, validation, saving, and reloading. Existing validation/reload prediction uses the NumPy CPU implementation, so the complete workflow contains CPU stages even when neural training runs on CUDA.
 
-另附 `step_interval_estimate`，仅作辅助：训练日志的累计秒数在当前步验证之前取值，因此相邻差值可能包含**上一**步验证。脚本检查字段、连续步数和时间单调性，排除前3个训练步以及任一端带验证记录的区间，再报告剩余差值及中位数。这些区间仍含Python、优化器、传输与日志开销，绝不能称为GPU内核吞吐或线上延迟。
+`step_interval_estimate` is an auxiliary diagnostic only. Cumulative seconds in the training log are recorded before validation at the current step, so adjacent differences may include validation from the **previous** step. The script checks fields, consecutive step numbers, and monotonic time; excludes the first 3 training steps and intervals with a validation record at either endpoint; and reports the remaining differences and their median. These intervals still include Python, optimizer, transfer, and logging overhead. They must not be called GPU kernel throughput or online latency.
 
-## 保存和读取结果
+## Saving and reading results
 
-`profile_manifest.json` 保存固定配置、源码哈希、数据哈希、硬件信息、CUDA可用性、调度顺序及检查边界。`profile_runs.csv` 和 `profile_summary.json` 列出每次总时间、每条件三次的中位数和辅助时间。无CUDA或CUDA能力探测失败的条件明确记录 `skipped`、原因和空时间，不生成伪造结果或改用CPU替代。CUDA被发现但进程占用查询不可用时拒绝开始。
+`profile_manifest.json` records the fixed configuration, source and data hashes, hardware information, CUDA availability, scheduling order, and check boundaries. `profile_runs.csv` and `profile_summary.json` list every total runtime, the median of the three repetitions per condition, and auxiliary timings. Conditions with unavailable CUDA or a failed CUDA capability probe explicitly record `skipped`, a reason, and null times; results are neither fabricated nor replaced with CPU runs. If CUDA is detected but GPU process-occupancy queries are unavailable, execution refuses to start.
 
-每个 `runs/repeatXX_<device>_debug_<on|off>/` 内保存请求配置、启动环境、完整stdout/stderr、前后空闲快照、进程时间与工作函数时间；`training/` 内保留原训练的配置、数据清单、环境、逐步日志、checkpoint、验证重载检查和训练汇总。完成前严格验证训练步数、验证选模证据、checkpoint哈希和debug/线程设置。发现源码或数据在比较期间改变，则不发布完成报告。
+Each `runs/repeatXX_<device>_debug_<on|off>/` retains the requested configuration, launch environment, complete stdout/stderr, before/after idle snapshots, process time, and work-function time. Its `training/` directory retains the original training configuration, data manifest, environment, per-step log, checkpoint, validation reload check, and training summary. Before completion, the tool strictly verifies training steps, validation-selection evidence, checkpoint hashes, and debug/thread settings. If source code or data change during the comparison, no completion report is published.
 
-比较时首先报告四条件的每次值和中位数，并说明机器、步数及上述工作流范围。即使某条件CPU更快，也只能说明这一配置与实现的短训练工作流耗时较低；不能据此证明模型在GPU上普遍更慢，更不能用它推断NumPy线上执行器的GPU性能或论文中的总资源优势。
+Report all four conditions' individual values and medians first, along with the machine, step count, and workflow scope above. Even if CPU is faster in a condition, that supports only a shorter runtime for this configuration and implementation's short training workflow. It does not prove that the model is generally slower on GPU, and cannot establish GPU performance of the NumPy online executor or the paper's total resource advantage.

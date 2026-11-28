@@ -1,44 +1,44 @@
-# 第二阶段：表示诊断与未查看测试成绩的确认任务
+# Phase 2: representation diagnosis and a confirmation task with unseen test results
 
-协议于2026-11-28制定，在第二阶段候选训练及ETTh2测试预测之前冻结。第一阶段已查看五个任务的测试成绩；据此发起后续研发属于探索，不能重新宣称这些任务从未用于研究决策。原始代码和全部结果保留，第二阶段使用独立目录、配置与模型名称。
+This protocol was prepared on 2026-11-28 and frozen before phase-2 candidate training and ETTh2 test prediction. The test results of five phase-1 tasks had already been viewed. Follow-up development motivated by those results is exploration; those tasks cannot again be claimed never to have informed research decisions. The original code and all results are retained. Phase 2 uses separate directories, configurations, and model names.
 
-## 1. 可检验的机制问题
+## 1. Testable mechanism questions
 
-第一阶段训练／验证诊断发现，共享特征的时序变化很小；各节点修正的时序变化高度相关，接近共同模式。该发现不等于证明原因，下面的对照用于检验两个具体原因。
+Phase-1 training/validation diagnostics found very little temporal variation in the shared features. Temporal changes in node corrections were highly correlated, close to a common pattern. This observation does not establish a cause; the following comparisons test two specific possible causes.
 
-1. 输入已按维度归一化，而编码器再用按输入维度缩小的初始权重，可能使初始非线性接近线性。`encoder_init=unit_norm` 将初始编码权重乘以输入维数的平方根；旧配置为`legacy`。这只改变初始化，不改变输入数据或预测标签。
-2. 各方向共用同一个读出函数可能限制方向差异。`readout_mode=directional` 为固定正交方向提供各自的有界状态读出权重与特征读出；旧配置为`shared`。状态更新仍共享且收缩，输出系数幅度约束和正交重构保留。新增权重的字节数、初始化与推理运算必须计入账本。
+1. Inputs are already normalized by dimension, while the encoder's initial weights are scaled down by input dimension again. This may keep the initial nonlinearity close to linear. `encoder_init=unit_norm` multiplies initial encoder weights by the square root of the input dimension; the old setting is `legacy`. This changes only initialization, not the input data or prediction targets.
+2. A shared readout function across directions may limit differences between directions. `readout_mode=directional` gives each fixed orthogonal direction its own bounded state-readout weights and feature readout; the old setting is `shared`. State updates remain shared and contractive, and coefficient-amplitude constraints and orthogonal reconstruction are retained. The additional weight bytes, initialization, and inference operations must be included in the ledger.
 
-这些是结构诊断与改进候选，尚不能称为新的理论突破、SOTA或已证实的普遍优越性。
+These are structural diagnoses and improvement candidates, not yet a new theoretical breakthrough, SOTA, or established universal superiority.
 
-## 2. 五个探索任务上的2×2验证研究
+## 2. A 2×2 validation study on five exploratory tasks
 
-预声明候选顺序：legacy/shared、unit_norm/shared、legacy/directional、unit_norm/directional。同分时按此顺序取最前者。
+The declared candidate order is legacy/shared, unit_norm/shared, legacy/directional, unit_norm/directional. Ties select the earliest candidate in this order.
 
-数据为ETTh1、ExchangeRate、ILI、ECB_FX8、Weather_clean。每项继承第一阶段FullBasis通过验证集选中的首种子训练配置，重新从头训练；不读取该检查点权重继续训练。只改变上述两个机制、独立输出身份以及可移植数据路径。固定种子20261127、300步、CPU、debug开启、线程1。所有候选保留完整训练、验证、保存与独立重载记录。
+The datasets are ETTh1, ExchangeRate, ILI, ECB_FX8, and Weather_clean. Each task inherits the first-seed training configuration selected by validation for phase-1 FullBasis and trains again from scratch; checkpoint weights are not loaded to continue training. Only the two mechanisms above, separate output identity, and portable data paths change. The seed is fixed to 20261127, with 300 steps, CPU, debug enabled, and one thread. All candidates retain complete training, validation, saving, and independent reload records.
 
-每任务列出全部四项未裁剪标准化验证MSE。跨任务选择一个共同机制：对每任务将候选MSE除以该任务legacy/shared对照MSE，再对五个比值作等权平均；取平均比值最小者，同分按预声明顺序。每个对照MSE必须严格为正，所有任务与候选完整后才允许产生共同选择。若选择仍是原版本，也如实保留，不补做有利候选。此阶段不运行测试预测。
+All four unclipped standardized validation MSEs are listed for each task. One common mechanism is selected across tasks: divide each candidate's MSE by that task's legacy/shared control MSE, then take an equally weighted mean of the five ratios. Select the smallest mean ratio, using the declared order for ties. Every control MSE must be strictly positive, and all tasks and candidates must be complete before a common selection can be produced. If the original version is selected, retain that result rather than adding favorable candidates. No test predictions are run at this stage.
 
-现有加载器读取完整CSV并构造各划分／检查掩码；“不使用测试”在本研究中具体指不做测试前向预测、不计算测试损失、不依测试选参数，不能写成未读取任何测试文件字节。独立诊断探针另行只读取训练与验证行。
+The existing loader reads the complete CSV and constructs splits/checks masks. In this study, "not using test" specifically means no test forward prediction, no test-loss calculation, and no test-based parameter selection. It must not be described as reading no test-file bytes. The separate diagnostic probe reads only training and validation rows.
 
-## 3. ETTh2确认任务
+## 3. ETTh2 confirmation task
 
-ETTh2是本项目尚未生成或查看测试预测成绩的确认任务。使用现有固定来源的数据下载规则，完整7变量，时间顺序70%/10%/20%，每划分状态重置及输入左补零。提前量D=4，预测单个t+D观测向量；这不同于常见论文一次输出96/192/336/720整段轨迹的任务，不能直接套用其表中数值或声称其排行榜SOTA。
+ETTh2 is a confirmation task for which this project has not yet generated or viewed test prediction results. It uses the existing fixed-source download rule, all 7 variables, chronological 70%/10%/20% splits, state reset within each split, and left-zero-padded inputs. The horizon is D=4, predicting one observation vector at t+D. This differs from the common paper task of outputting a complete 96/192/336/720-step trajectory, so published table values cannot be imported directly and leaderboard SOTA cannot be claimed.
 
-共同输入窗口64，clip=6，训练均值／标准差只从训练段拟合。全部监督方法以相同未裁剪标准化验证MSE选择检查点，报告测试MSE与MAE。所有方法继续使用各自明确的训练损失，记录这一差别。
+The common input window is 64 and clip=6. Training means/standard deviations are fitted only on the training segment. All supervised methods select checkpoints using the same unclipped standardized validation MSE and report test MSE and MAE. Each method retains its own explicitly stated training loss, and this difference is recorded.
 
-监督比较包括：上述五任务选出的一个共同表示机制、legacy/shared对照、DLinear、PatchTST、iTransformer、TSMixer、TimeMixer。自有模型固定complete基、feature_dim=16、state_dim=32、r_b=6、r_c=2、ridge=1、零读出初始化、burn_in=32、score_length=16、batch_size=16；五个基线batch_size=256，使每个优化步两类方法均监督256个未来目标向量，但不声称上下文访问量、参数数目或总计算相等。
+Supervised comparisons include the common representation mechanism selected on the five tasks above, the legacy/shared control, DLinear, PatchTST, iTransformer, TSMixer, and TimeMixer. The proposed models use a complete basis, feature_dim=16, state_dim=32, r_b=6, r_c=2, ridge=1, zero-readout initialization, burn_in=32, score_length=16, and batch_size=16. The five baselines use batch_size=256, so both categories supervise 256 future target vectors per optimization step. This does not imply equal context access, parameter counts, or total computation.
 
-各模型均预声明4个学习率候选：0.0001、0.0003、0.001、0.003。每候选1000步、验证间隔50，保留原第1步及最后一步验证规则。首种子20261127只根据验证指标选择学习率；固定选择后，再从头训练20261128、20261129两种子，均完成1000步。监督骨干仍使用本仓库固定版本官方实现与其已声明适配参数，不能以“1000步”冒充原论文完整训练配方。
+Every model has four declared learning-rate candidates: 0.0001, 0.0003, 0.001, and 0.003. Each candidate runs for 1000 steps with validation every 50 steps, retaining the original first-step and final-step validation rules. The first seed, 20261127, selects the learning rate using validation alone. Once fixed, seeds 20261128 and 20261129 are trained from scratch, each completing 1000 steps. The supervised backbones continue to use the repository's pinned official implementations and their declared adaptation parameters. "1000 steps" must not be presented as the original papers' complete training recipes.
 
-在所有模型的选模记录、检查点注册与源码哈希冻结后，一次性执行预定测试。自有模型分别报告full_retain、adaptive、uniform_4、uniform_16、base、persistence_raw；树控制参数沿用第一阶段FullBasis固定默认值，不再针对ETTh2测试调节。主要预测比较使用full_retain，控制策略单独比较费用，不以其中测试最优策略冒充预选主模型。若共同表示选择就是legacy/shared，只训练和报告同一方法一次，清楚披露退化为原对照。
+Once every model's selection records, checkpoint registry, and source hashes are frozen, run the scheduled tests once. Each proposed model reports full_retain, adaptive, uniform_4, uniform_16, base, and persistence_raw. Tree-controller parameters retain the fixed phase-1 FullBasis defaults and are not retuned against ETTh2 test. The primary prediction comparison uses full_retain. Controller-policy costs are compared separately; the best test policy must not be substituted for the preselected primary model. If the common representation selection is legacy/shared, train and report the same method only once and explicitly disclose that it reduces to the original control.
 
-可另报告固定官方Chronos-2 native_raw512作为补充外部预训练参考；它不参加上述监督预算排名，其输入、预训练和数据重叠风险必须单列。原值持久预测为固定规则，种子和来源标签不算独立重新训练。
+The fixed official Chronos-2 native_raw512 may also be reported as a supplementary externally pretrained reference. It does not enter the supervised-budget ranking above; its inputs, pretraining, and data-overlap risks must be listed separately. Raw-value persistence is a fixed rule; seeds and source labels do not count as independent retraining.
 
-## 4. 结果解释与停止规则
+## 4. Interpretation and stopping rule
 
-完整报告所有候选的验证成绩、选中配置和全部预声明测试方法。三种子标准差不是时间独立置信区间。确认任务只提供一个新增数据集的证据，不证明跨领域普遍泛化。
+Report every candidate's validation results, the selected configurations, and all declared test methods. Three-seed standard deviations are not confidence intervals based on temporally independent observations. The confirmation task supplies evidence from just one additional dataset, not proof of universal generalization across domains.
 
-若改进没有通过验证或确认，保留负结果；不得删除难的数据集、隐藏MAE、修改测试区间或反复看确认测试调参。下一轮研究应另行制定协议并明确哪些测试成绩已经可见。
+If the improvement fails validation or confirmation, retain the negative results. Do not delete difficult datasets, hide MAE, change test intervals, or repeatedly tune against confirmation test results. A subsequent research round requires a separate protocol and a clear statement of which test results are already visible.
 
-当前控制器费用诊断表明，在第一阶段默认配置与收费方式下，永久统计等开销可使纯资源成本必然高于全保留。表示改进不解决这一独立问题，不应将预测改善解释为资源机制已被证实；若之后压缩控制统计或改变策略，需另行核算和验证。
+The current controller-cost diagnosis indicates that persistent statistics and other overhead under the phase-1 defaults and pricing can make pure resource cost necessarily higher than full retention. Representation improvements do not solve this separate problem, and prediction improvements must not be interpreted as validation of the resource mechanism. Any later compression of controller statistics or policy change requires separate accounting and validation.
