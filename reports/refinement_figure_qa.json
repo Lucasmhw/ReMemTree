@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "figure_types": 6,
+  "records": [
+    {
+      "id": "R01",
+      "png_size": [
+        2257,
+        1108
+      ],
+      "pdf_rendered": true
+    },
+    {
+      "id": "R02",
+      "png_size": [
+        2395,
+        1108
+      ],
+      "pdf_rendered": true
+    },
+    {
+      "id": "R03",
+      "png_size": [
+        3056,
+        1335
+      ],
+      "pdf_rendered": true
+    },
+    {
+      "id": "R04",
+      "png_size": [
+        2616,
+        1108
+      ],
+      "pdf_rendered": true
+    },
+    {
+      "id": "R05",
+      "png_size": [
+        3492,
+        1764
+      ],
+      "pdf_rendered": true
+    },
+    {
+      "id": "R06",
+      "png_size": [
+        2106,
+        1546
+      ],
+      "pdf_rendered": true
+    }
+  ],
+  "source_manifest_sha256": "18d22497cd1863cf4acf51c6569a303be742b253730ced0387f1cebd05432ca5",
+  "scope": "All twelve PNG/PDF hashes verified; all six PNGs decoded and six PDF first pages rendered; manual view covers R01,R03,R05 PNG and R02,R04,R06 PDF renders."
+}
