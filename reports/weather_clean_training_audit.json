@@ -1,0 +1,409 @@
+{
+  "passed": true,
+  "completed_training_count": 30,
+  "all_missing_target_counts_equal_81": true,
+  "all_validation_reload_exact": true,
+  "evaluations_not_claimed_complete": true,
+  "training": [
+    {
+      "suite": "main",
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/seed20261128/training_summary.json",
+      "summary_sha256": "2d94eb236546b087fa8375221956915979d2f50ccea5976a33cf647a8e9f6712",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "main",
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/seed20261129/training_summary.json",
+      "summary_sha256": "a0b5dcf460245a12dad5199d0be7050be6f1aaf6c1098613b04ff4279f0fe031",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "main",
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "745b3b811cc9feca7747712cf87ef526b4b67341e54d1eec241e19c325d94195",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "main",
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "d12d0689d4c09e0dd6a6610854d4e507482330cdbccdf59a73de6fa55fbbaa7d",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/seed20261128/training_summary.json",
+      "summary_sha256": "5783e447cfa41bab8b0df970dee7e0da3ce8e4db6eb4445af6e688b50b406b87",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/seed20261129/training_summary.json",
+      "summary_sha256": "6d1bd7de6f6662701ebd8d7d34e73d7e6e4101289dc69ceeed7bf07d3da4716f",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "c30593392f584d904d1cd7b4899da618ce18d77efed40b33d1c2c1e820570429",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "d3ab162791716bf8de3c0d668ea838a5d79b2aace1f5f093ed387ee88936285b",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/seed20261128/training_summary.json",
+      "summary_sha256": "0cd0ef4751df6a85b89da57339d14c7f0cdcc219c8be65b7937589215024a230",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/seed20261129/training_summary.json",
+      "summary_sha256": "744b7d6414179e237508368218e3b5332eedfc54efd2cb7ebccc57335391e8cc",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "25fa1eb911d92ef90c0b193d1a26cd672bad7b053e6910f1719115f93b275c67",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "496e1242e712f48746a9f639eb880714859ca00a619edad282b0a7ad38456d62",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/seed20261128/training_summary.json",
+      "summary_sha256": "a3f50323bd5688d80e7e27bb964c0723ac62a0a3d8039fb229dd5e0ea688fb80",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/seed20261129/training_summary.json",
+      "summary_sha256": "18359c9430bcd6cde9ab448a28aa9eaeaf84b27475555f0416d2b414df04f82c",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "646c14c421e91577ffcce0129b2a5ec2e146d8952979fd06dec0104998780be9",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "ccff8e6884195b2f4a8c2471bcba1b6e37dfa8de0e801b9ba32ad277e8ba09c3",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/seed20261128/training_summary.json",
+      "summary_sha256": "080476edb26a5db99c4b1c24745376445490b9bb353c6ec720e1e1876e4aaeab",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/seed20261129/training_summary.json",
+      "summary_sha256": "ab13d5b2cb6e4297eb80ced791619a12abea3f2210ff3b27afa91f25b7bd8212",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "6fd6e38985cba15254dd5b9d4a6bade4dff6c32b259738c3e62feac91b5f4edd",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "dbeda6991ef5ae4d1ab7c3dbaf6888c78e0c3456b37444264480c84f0be35b0b",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/seed20261128/training_summary.json",
+      "summary_sha256": "a77c5e342d9d187a38fc7aa26170bd400d905ad02d7df0de7b46e6dda41beac5",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/seed20261129/training_summary.json",
+      "summary_sha256": "88cc4bb3224a4fb6d65115074115db4bb023ca75f39688b504041d3b299931ac",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "d2ddae4df13ff16705707c3da68e0dd977bcb61773a998e5c626d6c17c15be0e",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "baselines",
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "f3abfcc6d297c9596ddd970eb0c6834eafa880f80c0795a397e363bee9589013",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "full_basis",
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/seed20261128/training_summary.json",
+      "summary_sha256": "7f3581c3307e18c0dc790ac29d667e975d1ded6db800f8536b49405d8ee642ac",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "full_basis",
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/seed20261129/training_summary.json",
+      "summary_sha256": "6cd58a3a3587e7fd528a5db14b5499b9b4213e47dd2c63a80cb4a7c5d692a9b9",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "full_basis",
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "summary_sha256": "c4d9a5fe2195b72c3a0a9b72f00f3d37a3239acb6bdba2232e950179302f6960",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "full_basis",
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "summary_sha256": "fc22ad51f632cad3f94c5ad5e092cd31619bad524604f18d94b79052b0505a9f",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "full_basis",
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "summary_sha256": "43d35778d5946d7a10c13bde20662941e250ac121e37ac28be53feb5a7dedb9b",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    },
+    {
+      "suite": "full_basis",
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "summary_sha256": "7e88ee909847bb1e91d3f0a8a0a510fbc8b75e1ef6d35ee09f1966d93fd99cd0",
+      "missing_label_training": {
+        "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+        "missing_target_coordinates": 81,
+        "all_missing_target_vectors": 0,
+        "ridge_normalization": "per output: sum of observed squared errors + ridge * penalized weights including intercept",
+        "loss_normalization": "mean over nonempty vectors of p / observed_count * observed squared-error sum; train_mse = supervised / p",
+        "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+      },
+      "reload_passed": true
+    }
+  ]
+}

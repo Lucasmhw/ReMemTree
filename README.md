@@ -240,14 +240,15 @@ python scripts/compare_execution_costs.py --results results --output reports/fin
 
 当前主套件的选择规则是：每个数据/提前量/方法仅在首个种子上比较两个学习率，以有界模型尺度验证 MSE 选胜者；首种子直接复用胜者 checkpoint，其他种子用选定学习率独立训练。这不是每个种子重新独立调参。选择报告保存全部候选和胜者；测试分数不参与选择。
 
-可另执行预先声明的控制器验证选择和执行消融。以下 `--suite` 指向原主套件的注册表；原始 Weather 已有完整历史评估，后续执行范围显式排除它，并在独立清洗套件上补充对应实验。该排除只跳过指定数据集的执行，不修改原训练注册表、候选选择或已有产物：
+完成相应套件训练后，可执行预先声明的控制器验证选择和执行消融；其中 FullBasis 控制命令需先完成本节下方的 CPU FullBasis 训练。以下 `--suite` 指向原套件的注册表；原始 Weather 已有完整历史评估，后续执行范围显式排除它，并在独立清洗套件上补充对应实验。该排除只跳过指定数据集的执行，不修改原训练注册表、候选选择或已有产物：
 
 ```bash
 python scripts/run_control_selection.py --suite results/main --output results/control_main --exclude-datasets weather
 python scripts/run_control_selection.py --suite results/ecb --output results/control_ecb
 python scripts/run_control_selection.py --suite results/full_basis_cpu --output results/control_full_basis --exclude-datasets weather
-python scripts/run_ablations.py --suite results/main --output results/ablations --exclude-datasets weather
-python scripts/run_suite.py --config configs/horizon_suite.yaml --output results/horizons
+python scripts/run_ablations.py --suite results/main --output results/ablations_main --exclude-datasets weather
+python scripts/run_ablations.py --suite results/ecb --output results/ablations_ecb
+python scripts/run_suite.py --config configs/horizon_suite.yaml --output results/horizon
 ```
 
 控制器候选固定为统计周期 `E ∈ {8,128}` 与结构学习率 `eta ∈ {0.01,0.05}` 的四种组合，探索概率固定为 `0.1`。只使用每任务首种子的验证集完整数值代理总目标选取，随后对所有测试种子固定同一设置。结果另命名 `adaptive_tuned`，原 `adaptive` 保留。这给 ReMemTree 增加了控制器选择预算，而独立神经骨干仍只有两个学习率候选，因此**不能声称各方法的总调参预算完全相等**。默认固定 `E=8` 会不断重启先验，原理论界并不自动保证渐近次线性完整成本。
@@ -259,7 +260,8 @@ FullBasis 的四组搭配搜索与 TimeMixer 的两个学习率搜索并不等�
 FullBasis 正式运行现采用 [configs/full_basis_cpu_suite.yaml](configs/full_basis_cpu_suite.yaml)，独立从头输出到 `results/full_basis_cpu`。它与原 GPU 配置保持相同四候选、300 步和验证选择规则，仅改变执行设备与行政名称：
 
 ```bash
-python scripts/run_suite.py --config configs/full_basis_cpu_suite.yaml --output results/full_basis_cpu
+python scripts/run_suite.py --config configs/full_basis_cpu_suite.yaml --output results/full_basis_cpu --stage train
+python scripts/run_suite.py --config configs/full_basis_cpu_suite.yaml --output results/full_basis_cpu --stage evaluate --exclude-evaluation-datasets weather
 ```
 
 该设备调整仅依据开启 debug 后的吞吐测试决定，未依据测试误差。旧 GPU 的未完成试验保存在 `results/full_basis`，并以 `suite_superseded.json` 标注；不得与 CPU 正式运行混合，也不当成额外随机种子。原主套件与 TimeMixer 的 GPU 运行保持各自身份。不同设备的训练耗时须连同硬件与 debug 设置解释，不能直接归因于模型速度优势。
@@ -293,7 +295,8 @@ python -m rememtree.evaluate_baseline --checkpoint results/debug/dlinear_train/c
 
 ```bash
 python -m pytest tests/test_timemixer.py -q
-python scripts/run_suite.py --config configs/timemixer_suite.yaml --output results/timemixer
+python scripts/run_suite.py --config configs/timemixer_suite.yaml --output results/timemixer --stage train
+python scripts/run_suite.py --config configs/timemixer_suite.yaml --output results/timemixer --stage evaluate --exclude-evaluation-datasets weather
 ```
 
 该原始追加套件覆盖 ETTh1、Exchange Rate、ILI、原 Weather、ECB FX8，每任务三个种子、两个首种子学习率候选、每次训练 300 步。最终气象比较采用 `configs/weather_clean_baselines_suite.yaml` 内的 TimeMixer 独立训练；原 Weather 记录仅归档，不能与清洗结果混合。以验证集选择学习率，之后沿用选定值训练其余种子；保留原套件配置与结果。前后向、不同批次起点隔离和 checkpoint 重载的单元检查使用明确标注的合成测试数据，**不代表真实数据的 TimeMixer 成绩已经完成**；实际训练与测试完成状态以套件日志、重载证据和 [RESULTS.md](RESULTS.md) 为准。

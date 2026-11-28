@@ -1,22 +1,22 @@
 {
   "date": "2026-11-28",
-  "implementation_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
-  "full_suite_source_commit": "30274bad401bcb4643ed910b8b43ddb03760d134",
+  "implementation_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
+  "full_suite_source_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
   "local_full_suite": {
-    "passed": 175,
+    "passed": 221,
     "skipped": 1,
     "subtests_passed": 24,
-    "seconds": 88.46,
-    "log": "reports/pytest_local.txt",
-    "skip_reason": "Windows host cannot create the directory symlink used by one path-security test"
+    "seconds": 108.45,
+    "log": "reports/pytest_local_weather_clean_final.txt",
+    "skip_reason": "Windows directory symlink permission"
   },
   "server_full_suite": {
-    "passed": 174,
+    "passed": 220,
     "skipped": 2,
     "subtests_passed": 24,
-    "seconds": 27.08,
-    "log": "reports/pytest_server.txt",
-    "skip_reason": "Two optional checks require separately generated local ILI debug artifacts that were not copied into server results; real official-weight tests ran on the server"
+    "seconds": 30.83,
+    "log": "reports/pytest_server_weather_clean_final.txt",
+    "skip_reason": "Two optional tests depend on local ILI debug artifacts absent on server; real-weight checks ran"
   },
   "fixture_only_followup": {
     "passed": 7,
@@ -25,10 +25,10 @@
     "reason": "Make nonexistent source path independent of /root access; predictor/auditor semantics unchanged"
   },
   "github_actions": {
-    "run_id": 46146337964,
+    "run_id": 46150271621,
     "conclusion": "success",
-    "source_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
-    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46146337964"
+    "source_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
+    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46150271621"
   },
   "prior_failed_ci": {
     "run_id": 46145819701,
@@ -80,6 +80,32 @@
       "seconds": 30.83,
       "log": "reports/pytest_server_weather_clean_final.txt",
       "skip_reason": "Two optional tests depend on local ILI debug artifacts absent on server; real-weight checks ran"
+    }
+  },
+  "pre_weather_clean_snapshot": {
+    "implementation_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
+    "full_suite_source_commit": "30274bad401bcb4643ed910b8b43ddb03760d134",
+    "local_full_suite": {
+      "passed": 175,
+      "skipped": 1,
+      "subtests_passed": 24,
+      "seconds": 88.46,
+      "log": "reports/pytest_local.txt",
+      "skip_reason": "Windows host cannot create the directory symlink used by one path-security test"
+    },
+    "server_full_suite": {
+      "passed": 174,
+      "skipped": 2,
+      "subtests_passed": 24,
+      "seconds": 27.08,
+      "log": "reports/pytest_server.txt",
+      "skip_reason": "Two optional checks require separately generated local ILI debug artifacts that were not copied into server results; real official-weight tests ran on the server"
+    },
+    "github_actions": {
+      "run_id": 46146337964,
+      "conclusion": "success",
+      "source_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
+      "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46146337964"
     }
   }
 }

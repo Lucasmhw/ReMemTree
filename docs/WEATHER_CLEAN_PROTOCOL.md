@@ -151,3 +151,27 @@ python scripts/compare_execution_costs.py --results results/weather_clean --outp
 - 旧新结果分别展示，标准化尺度不混用；任何 raw MSE 对照另做原单位目标与时间配对检查。
 
 这些条件用于验证协议实现。它们本身不预告清洗后预测误差一定变好，也不提供临床、金融收益或会议发表等级的保证。
+
+
+## 7. 独立清洗前后报告：只比较逐变量原单位误差
+
+全部评估完成后，可以对保留旧档案的完整结果根目录运行：
+
+```bash
+python scripts/compare_weather_cleaning.py --results results --output reports/weather_cleaning
+```
+
+该入口只读已保存的 `weather` 与 `weather_clean` benchmark，不训练、不预测、不改变现有产物，也**不排除旧 Weather**，因为旧档案正是这份单独对照的必要来源。每条记录先经过 `verify_evaluation`，然后使用同一 loader 和已验证的源 CSV 重建预测起点日期；严格逐元素匹配全部起点/目标索引、两类日期、列序和未裁剪原单位真值。现有 NPZ 只有目标日期时，不凭目标日期猜起点日期。源数据必须可用；迁移路径继续继承 `REMEMTREE_ARTIFACT_PATH_MAP`。
+
+默认预期种子为 `20261127 20261128 20261129`。每个方法保留全部共同种子的逐变量 MSE、MAE 和“新减旧”差值，不按误差好坏删种子。**方法级均值仅在两侧都恰好具有完整预期种子集合时给出**；缺少或多出种子时只保留逐种子记录，列明缺失/额外种子，不做部分种子平均。只有另行预声明不同集合时才使用 `--expected-seeds`，不能为了完成均值而事后挑有利种子；零样本方法若另做单种子报告，应明确只有固定权重推理，没有新增训练重复。
+
+输出包括：
+
+- `weather_cleaning_per_variable.csv`：每方法、种子、变量的原/新 MSE 与 MAE，以及各自差值。
+- `weather_cleaning_aggregate.csv`：仅完整预期种子组的逐变量均值和成对差值标准差；标准差不是置信区间。
+- `weather_cleaning_pairs.csv`：所有配对与未配对项，原/新 checkpoint、协议差异，以及仅供审计的整体 `raw_mse/raw_mae`。
+- `weather_cleaning_report.json` 与 `WEATHER_CLEANING.md`：完整来源和哈希、全部方法缺失情况、训练设备/窗口/clip/选择指标差异、原/新训练尺度及解释限制。
+
+MSE 的单位是该变量原单位的平方，MAE 是原单位。不同变量可能使用不同物理单位，所以整体 `raw_mse/raw_mae` 只作为混合单位审计值保存；不计算通用整体改善百分比，不跨变量汇总成物理意义统一的收益。新旧标准化 MSE 和有界总目标不用于本报告的变化比较。原 TimeMixer、FullBasis 等方法若没有原 Weather 的已完成评估，报告明确记为无法配对，不能复制或推测旧成绩。
+
+这份报告描述的是缺失处理、重新拟合训练尺度、重训、验证集重选和可能不同设备/配置共同形成的端到端流程变化。即使某个变量误差降低，也不证明清洗这一个因素的孤立因果效应，更不证明普遍泛化。新脚本的合成夹具测试只验证核验和统计逻辑，不是实际 Weather 结果。
