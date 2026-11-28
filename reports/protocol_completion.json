@@ -1,0 +1,1003 @@
+{
+  "passed": true,
+  "primary_datasets": [
+    "ecb_fx8",
+    "etth1",
+    "exchange_rate",
+    "illness",
+    "weather_clean"
+  ],
+  "primary_test_evaluations": 376,
+  "primary_roles": {
+    "ablation": 35,
+    "benchmark": 326,
+    "sensitivity": 15
+  },
+  "retained_test_evaluations_including_superseded_weather": 414,
+  "original_weather_test_records_retained": 38,
+  "primary_training_jobs": 163,
+  "retained_formal_training_jobs": 194,
+  "weather_clean_training_jobs_including_matched_ablation": 31,
+  "all_clean_training_jobs_mask_81_targets": true,
+  "figure_counts": {
+    "generated": 50,
+    "skipped": 0,
+    "error": 0
+  },
+  "artifact_verification_sha256": "e77cd9afb8724b10ab3793cf5ba491463f8e90167cf6af1d41c7031b5b72e68b",
+  "figure_manifest_sha256": "021b29fe57d375a7a33f1ac4bec66a213204ac1d73afe663ddab34751459b187",
+  "training": [
+    {
+      "path": "results/main/training/etth1_D4/DLinear/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "7781691d8473385aab6d40c4e6f4ba171b045094dd45ca2687013fec786a97ee"
+    },
+    {
+      "path": "results/main/training/etth1_D4/DLinear/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "f0992b75cb4587797d33d7bbd582c6ec918c21201dc85e163912e8963fae7081"
+    },
+    {
+      "path": "results/main/training/etth1_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "5849673a5888f6fe7c22234330e01f03a59153a0cec6a6b94e093b84bffd5dfb"
+    },
+    {
+      "path": "results/main/training/etth1_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "ca96251ca37ba10281575d5e80e13ebacedcd311e2c22f4f5ad08358051cc0a3"
+    },
+    {
+      "path": "results/main/training/etth1_D4/PatchTST/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "19aa5491e4ee29170f17ef7aab50968bb8926a8a9983898f876494cc63dacab4"
+    },
+    {
+      "path": "results/main/training/etth1_D4/PatchTST/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "150c232729142b315ff45f03412b51a1cddf6ede7948fb50e3e60c85744ecea8"
+    },
+    {
+      "path": "results/main/training/etth1_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "7227214dabc31ab0f5ad0c980a569e51457b67d35539ea6e3eeefd20c7d4236a"
+    },
+    {
+      "path": "results/main/training/etth1_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "facbb5c4eb97af808c701aa4941df7795b09c8ddf32d91c603b0d7eb080d6648"
+    },
+    {
+      "path": "results/main/training/etth1_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "2b45e4c2408aa36052666151fe2cab981f3a1fc7813a3c6292edb551ecd79dbd"
+    },
+    {
+      "path": "results/main/training/etth1_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "fd79c62438baba5d70ef8406f2b2387cb2d52000eedde59561aa7e58341e63f7"
+    },
+    {
+      "path": "results/main/training/etth1_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "dd0458a242f7bfd9458b20bc8e7f0be498f6b87a6558fa0824b78811dab6e943"
+    },
+    {
+      "path": "results/main/training/etth1_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "e0ecf7128184ed50063d3b7ec48d0173d0f33a4d375f4bea2e71a355c594ee87"
+    },
+    {
+      "path": "results/main/training/etth1_D4/TSMixer/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "451838b87f76f73877aae33ca04b119f025904781edd1608785e89e103a7e1c9"
+    },
+    {
+      "path": "results/main/training/etth1_D4/TSMixer/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "45426eadf4144f921518465f04fc3d068e13c2fa531f874e41451107cbcb18df"
+    },
+    {
+      "path": "results/main/training/etth1_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "92f997bf12abf13ef79d35ad48d3bc3d0a4f19ef92c4a759404a095c0560d49e"
+    },
+    {
+      "path": "results/main/training/etth1_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "68396c7b4ba3050b4d339db2701a93169122cd1cec80ff23f87a87b8dabad6e4"
+    },
+    {
+      "path": "results/main/training/etth1_D4/iTransformer/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "868e6902c1bba40a120fd14f9ae37af2aebae3f456b2ac3ad056d235f5f4651d"
+    },
+    {
+      "path": "results/main/training/etth1_D4/iTransformer/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "a894d4a38ea858c114bd1cfce17baba4bbf9156b1d2d92b9d4987150548531ab"
+    },
+    {
+      "path": "results/main/training/etth1_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "18da423b1381722d564cdf574d7eafc7b5dec27022aa37d7cb74d1680eb5c668"
+    },
+    {
+      "path": "results/main/training/etth1_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "49c87f6f19d80c251faff6ca68abe317db5cdf95ae45a501edbb68805f8ab7a0"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/DLinear/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "400ff1de2cb2a4b1d3e1d26c23b5525354da350be5b1e9dcd4e67504eac7e885"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/DLinear/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "ecc896510980d82bf37bd7fedec2e8e0052c0d0bd5354be5d080c070a7b4519f"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "a4463cbc5df656719f4c7854216b3892585500bd0c4c0e21930e04e0aad823c4"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "f7a815297e17fc002e477254eeee37cb6b3018def397876b4ebe53c56a14657e"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/PatchTST/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "dc530b922ee2a5f0b95620531461c230dbeedc30fce2fa0c011d0c90290808f4"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/PatchTST/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "933bb819ff127c98c4a0c836af6c7807bba3a0638955ba80e55eb79c32eaa25f"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "17e6e0d5ce54852a406f0343cf03704b4b9552c1416f2c5f29fb347749ee8908"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "67ddbf4b6cbd981c314f3e11e4f735b70bb88ce3af2b42f40f6d8be0adf1e2d2"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "2f23c26b381799b16f85a09cc37ff2bfbacaffacb443c67b2981c62f9105bc36"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "81d411c32c8f0f35770df56f79a37a703ac4cecdaf6c483d2fb85d4e3c574cbc"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "f5730c31e20c36f939c93681c536aec9a7fffaf4069152b6bfe0d69ec7a40772"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "a000cc6fb05997300f72ca3c3b70f0034d59c05c8e9830387e1aa612467fc5f9"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/TSMixer/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "1b7848955796a240fdedf4e27cb8c7ffb9583f214dac6796ec19e0bef3034959"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/TSMixer/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "b43cf180c4919d312613594205e739411a6c2ba7799b7cb90863ae0da717f18d"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "a4c7e55e35edf74130503f884edbae427c661be08f9845022833a10003bb8a3a"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "0bf4db8a77b4f32e09148b5d095d0d25e6d2b9276cfd0f312c5ba6055e136a1d"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/iTransformer/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "29b52932e8319c3390873cd8ba2543203e54f5c5f6ba02bd4094b574e7b755b0"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/iTransformer/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "057cea47ca3016b234983993f9e8155e90fd06f3949650500f2b551c164d6ec0"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "e1ec3d8072dda17247ba51d294e9c31d4b00fbe5e24a8c4592a652ce0c998fa7"
+    },
+    {
+      "path": "results/main/training/exchange_rate_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "fb64be447b88ab0c54221e4cad80e387957f00b16f264d9f2b5636e545ca122c"
+    },
+    {
+      "path": "results/main/training/illness_D4/DLinear/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "76fa7726b466269ecab2daf812f0213f4b018e9df8d1111a7a40818718c864b1"
+    },
+    {
+      "path": "results/main/training/illness_D4/DLinear/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "dca3822ece76b57fb0e2c2da8a38ab1435332e21d8471f1bd1abdaf5417c046d"
+    },
+    {
+      "path": "results/main/training/illness_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "251856a91452897de96c501b10299c65dd21adf60f7e9776aba8d8ca5b3c29b4"
+    },
+    {
+      "path": "results/main/training/illness_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "049e9fc2d297f2424c53f05fbb7eef62913c85d7383248b1015bfdaa2a48fe6d"
+    },
+    {
+      "path": "results/main/training/illness_D4/PatchTST/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "7c0e56db6aff09efa38b78d3df838e67211ad8a0a14634231ad65a046c778cc4"
+    },
+    {
+      "path": "results/main/training/illness_D4/PatchTST/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "565fb3179e7e853a5231a511b473519b355f5171b757783d17c8028769149b30"
+    },
+    {
+      "path": "results/main/training/illness_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "fcdd69e750ecd49534682a8245d5c322860f0312357d6c25148e417a7f5aaa73"
+    },
+    {
+      "path": "results/main/training/illness_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "baaa03032d17f932afed0369f7e79f508667bc5e986fd438f6f0d95f7321b133"
+    },
+    {
+      "path": "results/main/training/illness_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "c442414d528e7bd6d3586e1acb826600108db732078e3840378c44f3e3cfa321"
+    },
+    {
+      "path": "results/main/training/illness_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "512e3c0607760427dd104a5ec55b741441038e5249c61c463cf71f0238157eb1"
+    },
+    {
+      "path": "results/main/training/illness_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "d49b648fbd580381f74b96320ea57b4bc3fb28f51f441f6537501b75ff51c1b8"
+    },
+    {
+      "path": "results/main/training/illness_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "91a4c723a24da3331be4dfbf75be1847548a602b568591138a3cb712a02bc1d6"
+    },
+    {
+      "path": "results/main/training/illness_D4/TSMixer/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "03579050e4b8cae8c7b87d32621ead9211614e65572280e4a3a0cacc85129753"
+    },
+    {
+      "path": "results/main/training/illness_D4/TSMixer/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "c59fc29865a2ec80507855d0ccb11074a1ff7e93a37809f2ac63fb4d9a1b6825"
+    },
+    {
+      "path": "results/main/training/illness_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "ec177154f0c07dfe88b456aa20c2722a7661aef1fe7f22cc439458fa057a1b3a"
+    },
+    {
+      "path": "results/main/training/illness_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "7c6f660d90cb14ef759d3394f7d379eae0bffb76daa136c34fdad5eda1cac2ba"
+    },
+    {
+      "path": "results/main/training/illness_D4/iTransformer/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "31863d376c6320b80cab391cfff5e23914882881489ccb982e72e8b422813274"
+    },
+    {
+      "path": "results/main/training/illness_D4/iTransformer/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "9abfffad3c8b55e7c4251689ee67c4086695010e0a8cc924522833fa35afee62"
+    },
+    {
+      "path": "results/main/training/illness_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "57261a50dbeca3f4cb4b33a3cff99ebf847e76e58e1ca18f30cdc378f9756786"
+    },
+    {
+      "path": "results/main/training/illness_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "c73424eeec0fbdc710a1c404842234a998a60bc5d5e5f9f12fc16e5aa2d19ee7"
+    },
+    {
+      "path": "results/main/training/weather_D4/DLinear/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "f341382821b9eac91f4fb6fdbaea561f3c55f710e50d1bc05f381cbce341a14c"
+    },
+    {
+      "path": "results/main/training/weather_D4/DLinear/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "c440bb5cceef89184fccd3b4e6c8a14e8f31e5748dbf53eeddc949ce4efe3bc9"
+    },
+    {
+      "path": "results/main/training/weather_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "51b62308a53153eb95b071a3d829a0d75179815ac7cb952b48879926d3c1eb07"
+    },
+    {
+      "path": "results/main/training/weather_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "24d0cf3016bb8158903c80c29f10574fe0a911cca56021593571f9a926e1dbcf"
+    },
+    {
+      "path": "results/main/training/weather_D4/PatchTST/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "a1baa0eebca089fb26cdac209924c3d691e2d4c9ec17eb3864848ad6ef8acf76"
+    },
+    {
+      "path": "results/main/training/weather_D4/PatchTST/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "965fe88b2f16bad68d62e503366b242b319f23d8d3ef83b9b0230173e3f491a8"
+    },
+    {
+      "path": "results/main/training/weather_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "f26c21cc15e13806bc25aaebb8c4462345f94c5e885ab8fd5054f72326b15667"
+    },
+    {
+      "path": "results/main/training/weather_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "9e95367d418a3370f793993d408b16666885d4a063adb886c05fad98088cb303"
+    },
+    {
+      "path": "results/main/training/weather_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "ecc5bb085457b5fb0fb5c2e70aec40952de6e6be620c13bd462356e072f45d7c"
+    },
+    {
+      "path": "results/main/training/weather_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "cf7f8a1f3e0b1468933f01f065337fe4a4c5656c30dacb66446817051e3cf7ec"
+    },
+    {
+      "path": "results/main/training/weather_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "b5e03971a87d27f78a78e8061bbe5eb76c410e51b65291bcd9e1653227cc4bd1"
+    },
+    {
+      "path": "results/main/training/weather_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "54c3b3a207a0066d7a51ed62ae3dd20d3e29a613a7cebf05c0ebebe40ed07bef"
+    },
+    {
+      "path": "results/main/training/weather_D4/TSMixer/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "2cfe060b0a4a85b595a560b6186c08bba6da7186070a636d99054af8a840d884"
+    },
+    {
+      "path": "results/main/training/weather_D4/TSMixer/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "a1ab8a1ff202181a84ff648dbd595b79df9e77d72d94e3c4ee8f2be4b5a5d721"
+    },
+    {
+      "path": "results/main/training/weather_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "0616696e2d2827a0f47a3137aeaf9b8ef97d50917c06aa54e457a4aff3b168ca"
+    },
+    {
+      "path": "results/main/training/weather_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "645599c8742cf888977a53a618ce002852ccfe017b57df4bbdf69716d3fa8f84"
+    },
+    {
+      "path": "results/main/training/weather_D4/iTransformer/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "d7577dec554979f8daa7c102934142a225eb5b04ac5bb1b4d463966826d5227c"
+    },
+    {
+      "path": "results/main/training/weather_D4/iTransformer/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "4a0a155b5804e2b8af4517d2e89d9c8b72765baf12904c50e8340dd2bae60254"
+    },
+    {
+      "path": "results/main/training/weather_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "b74edd4417aa4dc3d8c3244228c4b3995fba4fbf06b8e394b01e2edc7e0bce63"
+    },
+    {
+      "path": "results/main/training/weather_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "ebafc98a6ec373ec124bb3cbeb9e8e9f48fffc16c5e46672b42eccb84fa88f70"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/DLinear/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "bbbc5d5f9c7fe6bff0506cf48d43f88b013973956505b2db982a21979740a4ba"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/DLinear/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "b00b96f1bbb557329255958b5555680c783c3d8fa27eeff89a21320569dd9d65"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "3a4dc0cb63b4019e2c8bc2b3b98316c0c7fcf3b315f293e6da80a8d07888cd33"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "18b31567338e3ed7feda3d042b9ff2be1e7a8a32e0eb0ecb8ca35617d740639b"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/PatchTST/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "d6159533c50cf9768f41ba8f1f09b02ea89826e13ebcf5e9f899c34273bf35bf"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/PatchTST/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "25bad9e28e48cfc341a3b19d50c02162959ab4e59ba6edd6c361e8647a22d1c4"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "0afd16d8655110d88b2f14fded5c43361c67915d8092f64fe8b31bba09f45e21"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "8468565d54add5735fe230a55b001f969981575dd411d53cdb18b26c9ed7322b"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "96c7e00a0341887d943af83e12ae31e322c3b881cae1b68cc1d3d00545265f11"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "9f4fa153ab965395f862c59e9792742f4003fe43152cc9c44c5072394907dc49"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "fd403b059871c87a3c1c3a70fb89e8562480cc00b09957634bed068904991b16"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "a78a49edf8a346f97d1ab075c75279db947fb33467ad02e0652b56b0f2aeb091"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/TSMixer/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "6aacf3ec11e740fcfb3d1c8c33b3af0df1ad21e68e1a9b37c0c86b1ecfe6c344"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/TSMixer/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "99ac2a95f66d69fb8d9ece2c5f44cfc19d364b5f9ef8bfebbfc03fa41afe3d6c"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "72a322cbfc9aab1ec710019b42c57db7400c0a7639ffdafdfd784f8548733b02"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "53cc4d6e99a3ad69d19199f0d6a3ab2d7a496710a60db3a98e00dbc2a62d1975"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/iTransformer/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "c8fedb941f26fcd607034bf6b6996fff78fec1dac55958f55e8aa477378245b0"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/iTransformer/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "7fc541d9e337c0ddb22b0780345145736d19a588b113f231f95a014c83dadd5d"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "b9e01aeb67fbaa0011fd6ebf5e0612f6a44315ddddfa2f0311cb2623bcb8fd5b"
+    },
+    {
+      "path": "results/ecb/training/ecb_fx8_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "0bd5c098d65517274de651c3fb3dab2140756f290689ba2ade071339678cb7ac"
+    },
+    {
+      "path": "results/horizon/training/etth1_D1/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "2c396ff3d2b9b3f75da6c04340e080bea73c8ad805c9fa49903e080f5c627a2a"
+    },
+    {
+      "path": "results/horizon/training/etth1_D1/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "4941b3330882a509d3a2e33cf1b7902d54e7050ea0a394a2058ba35950e12ada"
+    },
+    {
+      "path": "results/horizon/training/etth1_D1/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "122a20d010c3f3678285ed60b6210a84813ffe3d72bc35058ff95208268e20de"
+    },
+    {
+      "path": "results/horizon/training/etth1_D1/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "94d131397613689aa4f1c0f82422f375e76052854b105ca472942347cdacf86f"
+    },
+    {
+      "path": "results/horizon/training/etth1_D12/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "0c1d355fccc866bb520fefe739b007bc202b32dd1e03374675a402245a70a425"
+    },
+    {
+      "path": "results/horizon/training/etth1_D12/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "d50820edd925be7943ce73de9464a611097de1b15ec6f6e51874b73780c70c8e"
+    },
+    {
+      "path": "results/horizon/training/etth1_D12/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "74da55d9f0c1cefa954944161f86299f5130baa0409454f32613391cfa30a3bf"
+    },
+    {
+      "path": "results/horizon/training/etth1_D12/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "6697251191307e995cc8a7f3be4bd105d0e6e103748095cbaef5f3e1eae761b6"
+    },
+    {
+      "path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "fff4db0ad36a8ab2054cd92734eddcaeb3434f9fbd3b8575f9d8209f1a6ea679"
+    },
+    {
+      "path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "e7acbae652457f42071214df1918841fd464f1bccdc979b0ab8e3bc3983691d2"
+    },
+    {
+      "path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "fffc3c92799c48acc773ef24e927956c66a20766dcf2cbfb6e6110724dbdb343"
+    },
+    {
+      "path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "2709f018785c93a83dc0c8b9e8ff36666e469178db06d4df1b77e7e72585f4b3"
+    },
+    {
+      "path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "c7a775169cc7c7b2e9f1159de03d907047796886f6316d6bb6950d0e2c51476c"
+    },
+    {
+      "path": "results/full_basis_cpu/training/ecb_fx8_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "ab0e0484231e3e362309ccd1cc54869d4d4f03fbfcfd986e77bda09bd8cccaae"
+    },
+    {
+      "path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "18fc812284fbde549a6ff30ae74dc44bb8fe47134bfb903928aca63a688a6570"
+    },
+    {
+      "path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "5b36f97de0ddcf674d58ae17b7b2e94a6d64d5babbb072b77620fe9590eb35be"
+    },
+    {
+      "path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "0eb683bd47214b1439fb1a1e4d47039f8f7384b6df7a779dd4a376b8285fdf0d"
+    },
+    {
+      "path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "81bc27f69dd0a8c512553f578212370a989251a842e654ab59a535fd4cbfe4c7"
+    },
+    {
+      "path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "d0ea33aabc03457a92fb908f0664908a67e959268871507fbcf11e38431edf5e"
+    },
+    {
+      "path": "results/full_basis_cpu/training/etth1_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "a09e8e2ea762557bc1b9db5c3eed9bf8733692e93d29456cf7b665aa2d8239fd"
+    },
+    {
+      "path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "33453dc7135da0eb4bfca84e18d85738b17985b71f0b8b8f70d01deef2973626"
+    },
+    {
+      "path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "2e9874ab73929fd6b9f40a046ab190ea07764d5566f2f2d7c8f1b564e5898b45"
+    },
+    {
+      "path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "dcf4c4302e7487f6dd619ab8b3ffff0df014eba7d2858901c309cd6161ccdeb0"
+    },
+    {
+      "path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "52d4bca13a66a976961436d72591b2a31dcd8b5a336faf18f9b8c716028d25ad"
+    },
+    {
+      "path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "07c5d12dcf64849478d2232cb7fdd84a6368bd1f6d1e5ed0dd4f114967d1582d"
+    },
+    {
+      "path": "results/full_basis_cpu/training/exchange_rate_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "a2836c42eda4d445da3be049fe0b449969d7c214438eb5b58a8e86e7b2bc86b2"
+    },
+    {
+      "path": "results/full_basis_cpu/training/illness_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "4f8cfba9c9159bd6c4cbc970feaf735e5c5c0d7d3fecac83af463749bf517a53"
+    },
+    {
+      "path": "results/full_basis_cpu/training/illness_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "f87755fd0d5c45d2aa92f874eccf8cf51462f31f5d6f0e7c0e8fbcf9aa4fd10e"
+    },
+    {
+      "path": "results/full_basis_cpu/training/illness_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "ea9e5a9ca6cb8ee8771c457d7fd589d2f9b48dffa498d222e5de3a364273f55d"
+    },
+    {
+      "path": "results/full_basis_cpu/training/illness_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "a3da2ded47f8cd8ede548935e8f8e9b5282105066ca4b049a684587782e946e2"
+    },
+    {
+      "path": "results/full_basis_cpu/training/illness_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "081d9bd16b9f90dc0f3568851913337818cfbc93c41026129d2481abac6c4bf5"
+    },
+    {
+      "path": "results/full_basis_cpu/training/illness_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "3782984620b688a1e2f790230d45b0624affb8a146e182d5eb26a3aae1e7bff9"
+    },
+    {
+      "path": "results/full_basis_cpu/training/weather_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "70e121a4968eeafabc35bdb5e257dc4c549c72875c00ccc25285da7f6eb9cb00"
+    },
+    {
+      "path": "results/full_basis_cpu/training/weather_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "70cb7c2a805080df4c8a6997a474bab169c7ee160f41798094a14aaec4cd48be"
+    },
+    {
+      "path": "results/full_basis_cpu/training/weather_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "68b6dca4b7a5a489596e1342034dfcc51ea9e9c4226537de09f3e66621b5f274"
+    },
+    {
+      "path": "results/full_basis_cpu/training/weather_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "2ea2a9b27021454c5f276088d8e73d12044152a2382ec501a6e7389bf0895430"
+    },
+    {
+      "path": "results/full_basis_cpu/training/weather_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "9512b3543993bcb81eaec0c56475d1e5cc2aa3ca0b302a07aa5df9d988126733"
+    },
+    {
+      "path": "results/full_basis_cpu/training/weather_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "45d8cd3b709766a18f602eabd72dc6bf33e068883c596829ce608830908da49f"
+    },
+    {
+      "path": "results/timemixer/training/ecb_fx8_D4/TimeMixer/seed20261128/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "ce18d5d298fd70900902f4131790e3bf736c80d16bae7ff0ba326ea695a957ea"
+    },
+    {
+      "path": "results/timemixer/training/ecb_fx8_D4/TimeMixer/seed20261129/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "6fd0e6c5cd1c48b6e74c2224a5ff9785a7a13a18af4b245676fe9dfcf52f3fb2"
+    },
+    {
+      "path": "results/timemixer/training/ecb_fx8_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "f7cb3fee8dd3581297919907ee0b5039bd0a52af464cc4be481282281511940e"
+    },
+    {
+      "path": "results/timemixer/training/ecb_fx8_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "c392df4b8d61f4b97321ed2648f30544eb5262117b545672feb865f8b8e15c20"
+    },
+    {
+      "path": "results/timemixer/training/etth1_D4/TimeMixer/seed20261128/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "b90b8659e895af10bd8174fafa99e394dcd61243d5daee648aa02f994a52b247"
+    },
+    {
+      "path": "results/timemixer/training/etth1_D4/TimeMixer/seed20261129/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "81f4f436f742d0c8e82f8a7ffd213159c8cfa55ff7b2a7c247e635ab455ab250"
+    },
+    {
+      "path": "results/timemixer/training/etth1_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "71cf35327854ca4bcf7e3762ff1aac6ea2be912e456aada87b65e1a7600331bc"
+    },
+    {
+      "path": "results/timemixer/training/etth1_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "c85e747f6ce203a3740026ee5a61a61ae775a99bd30bd5fca72859793eaa3b91"
+    },
+    {
+      "path": "results/timemixer/training/exchange_rate_D4/TimeMixer/seed20261128/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "c0f7db0110d5d16fcb90fa07049c750fb2aaf0f5e80a173e64045d34e5806de4"
+    },
+    {
+      "path": "results/timemixer/training/exchange_rate_D4/TimeMixer/seed20261129/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "177214c2235b8b2378274260030506ff1c21ccac4e0bb3f0078587213021d160"
+    },
+    {
+      "path": "results/timemixer/training/exchange_rate_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "673943b5f7594f17fd27c93795a48814a93fa0cf57bd576960fa5f9ca7a838de"
+    },
+    {
+      "path": "results/timemixer/training/exchange_rate_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "d92e745f5df72fe629676900c2dce668a8100d6029d4e4893ec55bf97bdf14c7"
+    },
+    {
+      "path": "results/timemixer/training/illness_D4/TimeMixer/seed20261128/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "3133dce7f42a5e74c18211f2996063aed25cd8778c05d58fc8b972c34ca28112"
+    },
+    {
+      "path": "results/timemixer/training/illness_D4/TimeMixer/seed20261129/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "3626e21f931c483bde3aedfd10fee282b72adb5daa630dd8798a82663b7cb1c9"
+    },
+    {
+      "path": "results/timemixer/training/illness_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "9f4e29debf1b7564792710208ce075dcfa3ed516c56aedb601388ccb38e5d8ab"
+    },
+    {
+      "path": "results/timemixer/training/illness_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "ce516b8757c0708fd95fd71eb1958730b6c2dd2790106810170250c62f079f0b"
+    },
+    {
+      "path": "results/timemixer/training/weather_D4/TimeMixer/seed20261128/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "5e901bdadaa95f2570e8c198c58586702f5e95369fcf1c6379818779e2500473"
+    },
+    {
+      "path": "results/timemixer/training/weather_D4/TimeMixer/seed20261129/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "842990de35c36371e76e82fdb494672ff7dba0fca12be576939c719740917199"
+    },
+    {
+      "path": "results/timemixer/training/weather_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "13b745a7d93fbb43bf09a679d97ef98a725a1a54fb17ff7e6f6518c31625a258"
+    },
+    {
+      "path": "results/timemixer/training/weather_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "d7f50ba884dbab4cc3058607fea83f83e87054b4e959b32534df966508de033c"
+    },
+    {
+      "path": "results/matched_basis/ecb_fx8_D4_s20261127/training/training_summary.json",
+      "dataset": "ecb_fx8",
+      "checkpoint_sha256": "f41282e80a51beec37886a813b68008d677afd41be2e5381f71b27a385aa54d9"
+    },
+    {
+      "path": "results/matched_basis/etth1_D4_s20261127/training/training_summary.json",
+      "dataset": "etth1",
+      "checkpoint_sha256": "2a89a80070f04b199989a13e57a3e36e20680cadcd47f2e0a542e3ab8f06655e"
+    },
+    {
+      "path": "results/matched_basis/exchange_rate_D4_s20261127/training/training_summary.json",
+      "dataset": "exchange_rate",
+      "checkpoint_sha256": "ad3b2e429990ae919e4416bddafb6deb6341a96e20fef70160963a9fa5ee232a"
+    },
+    {
+      "path": "results/matched_basis/illness_D4_s20261127/training/training_summary.json",
+      "dataset": "illness",
+      "checkpoint_sha256": "059fc8976c076f34450f56500dd6291bdb8f888ca52791269033a953bab9d857"
+    },
+    {
+      "path": "results/matched_basis/weather_D4_s20261127/training/training_summary.json",
+      "dataset": "weather",
+      "checkpoint_sha256": "3ea9c72762d8646d2ff1ee04d671ca9ddf869da919ffce02c94e6c7309e940e1"
+    },
+    {
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "031b495cb5d7295143b3c4af871b2f93f9b13628e3b0f03d949e1d232df7506a"
+    },
+    {
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "b416f8f05c5a3fe869a5b99ded5b9a762291c6652835381c3d976b97699707ac"
+    },
+    {
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "84601ed60f909f634803a8668eca4e177274024ec99d717879d32829f2c0ff01"
+    },
+    {
+      "path": "results/weather_clean/main/training/weather_clean_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "c5aa6cdb6bf7f61c45efee995ae37cae5374fed347a58304d51cf51e37e3efb9"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "36cd8ff4769f57d166311d4f4fb6fffee2365303fdb5db5b0dfc1db5949122c7"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "cd7a44a1eb537f07daad32f4b0bff599ddf45c06f3eb1ab8b4229533d5b09d90"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "721d0debbd6f8e819568b0b1ac7102f5f536663068114a1ae5beda4059c7bbcb"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/DLinear/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "38a07d46c173b4ed043f333adeb7cf06c6b8c341d818c721aac4226ceab85465"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "061bb05c60ceeaad8337ed2b718bc2cfb95ec0d981cd974454b0f4d3a4603730"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "035c51af6d93f6205bf98f88d0299cc75ba3c0b0f494199adad2e6cea6e63280"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "ddaa1e4bc0adb7b374a91315b3d0bc4df876246a107a837b9b7b426f779fa47a"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/PatchTST/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "787c8dfa3aa8aedf806cc98b7a6948e35812a2016a2e168f238491fdfc9e84f9"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "7a6622505692d3473987a9a142ab4ee5233e3dcfcf580ba7b443361e912b6799"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "ac307c5e234a745421747edf0b3749ba32eb18cbc3b4a071e11751f41657a0cb"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "d134964655738c02abab2fa0fa9ff74739ae5c6669ee3f818b448d24dce9ff6d"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TSMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "1228d178d2237549532f45c313e9c04c81a5c7779b10df496ce1ce53e7ec396f"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "1138d401e19d8bd3b3fd56fe7f55d94af000bc4a35404078ff9236fab7222b6b"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "574014062b8f7cec09aa2ed21e9963b3a4fa1679705315b364e7eb58adc6eb40"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "468e99219364ea5ee97b9179b44126861b2c4fe492ac478f7523b029903daf9a"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/TimeMixer/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "0bc1e3c459797cd574e353d1ad030ac588de3cc1d37c780884d948aef4f57636"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "23c15e85dc216bba428a60ea9ce5a6df60db8f5e738b7e5dfaba7065df055275"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "cc1081cc41fdbdf147729ba79b38416ae73aadf870e382b0dd32687607eed444"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "17511ec627403216e9c2c28ea6dd03f647c6183cdf8e75c98b21cf66fed4f146"
+    },
+    {
+      "path": "results/weather_clean/baselines/training/weather_clean_D4/iTransformer/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "14ca3380d27f54629a806698dfcff92a217b3038c8e5afad517909496aab9370"
+    },
+    {
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/seed20261128/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "7d185b2c1797a8a6e854c760a8b18a4f2cc7e8631591023451d363925216aaeb"
+    },
+    {
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/seed20261129/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "56573c3df5fe44d82942ff6d83caf0b88aa0828f6a8b21007fd85582936d729b"
+    },
+    {
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial0_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "e6420ef4b9aa05163a199e184c154cbd57a5cd53579b1f60a01ea470f0fce519"
+    },
+    {
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial1_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "4f984b77d62c22647047ecf893ba335db205a2d9c7f12919eff0156f5d742a7d"
+    },
+    {
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial2_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "562b2a203ed1bf426cf9ad3227b2e28f252120f3618a0bb40da0d80effb272ad"
+    },
+    {
+      "path": "results/weather_clean/full_basis/training/weather_clean_D4/ReMemTree/trial3_seed20261127/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "70bb44fe3eab2b9bd0924f302cc42e9e91959d5ab888fed226602e739791414f"
+    },
+    {
+      "path": "results/weather_clean/matched_basis/weather_clean_D4_s20261127/training/training_summary.json",
+      "dataset": "weather_clean",
+      "checkpoint_sha256": "7d3938b5b5d2ea701dc00284adcb878dae87c03f16890a778396881d0bafc68d"
+    }
+  ],
+  "scope": "Frozen named protocol coverage. Debug/device probes, incomplete superseded GPU exploration, and controller-validation runs are not extra test evaluations or formal training replicates.",
+  "limitations": "Coverage and artifact checks do not establish SOTA, universal cost advantages, statistical significance or theorem validity."
+}

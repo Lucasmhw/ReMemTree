@@ -1,22 +1,24 @@
 {
   "date": "2026-11-28",
-  "implementation_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
-  "full_suite_source_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
+  "implementation_commit": "e8c86ec548d7a6fe22e80a48453abd67b8f33aa5",
+  "full_suite_source_commit": "e8c86ec548d7a6fe22e80a48453abd67b8f33aa5",
   "local_full_suite": {
-    "passed": 221,
+    "passed": 267,
     "skipped": 1,
     "subtests_passed": 24,
-    "seconds": 108.45,
-    "log": "reports/pytest_local_weather_clean_final.txt",
+    "seconds": 89.39,
+    "source_commit": "e8c86ec548d7a6fe22e80a48453abd67b8f33aa5",
+    "subsequent_change": "No source changes after this local full suite; server suite independently checks the same final source.",
+    "log": "reports/pytest_local_delivery.txt",
     "skip_reason": "Windows directory symlink permission"
   },
   "server_full_suite": {
-    "passed": 220,
+    "passed": 266,
     "skipped": 2,
     "subtests_passed": 24,
-    "seconds": 30.83,
-    "log": "reports/pytest_server_weather_clean_final.txt",
-    "skip_reason": "Two optional tests depend on local ILI debug artifacts absent on server; real-weight checks ran"
+    "seconds": 32.58,
+    "log": "reports/pytest_server_delivery.txt",
+    "skip_reason": "Two optional tests require separately generated local ILI debug artifacts"
   },
   "fixture_only_followup": {
     "passed": 7,
@@ -25,10 +27,10 @@
     "reason": "Make nonexistent source path independent of /root access; predictor/auditor semantics unchanged"
   },
   "github_actions": {
-    "run_id": 46150271621,
+    "run_id": 46156768392,
     "conclusion": "success",
-    "source_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
-    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46150271621"
+    "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46156768392",
+    "source_commit": "e8c86ec548d7a6fe22e80a48453abd67b8f33aa5"
   },
   "prior_failed_ci": {
     "run_id": 46145819701,
@@ -106,6 +108,32 @@
       "conclusion": "success",
       "source_commit": "395ae9b5b6b4cbecd9fba59a4e220582148ac4f0",
       "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46146337964"
+    }
+  },
+  "pre_reporting_tools_snapshot": {
+    "implementation_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
+    "full_suite_source_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
+    "local_full_suite": {
+      "passed": 221,
+      "skipped": 1,
+      "subtests_passed": 24,
+      "seconds": 108.45,
+      "log": "reports/pytest_local_weather_clean_final.txt",
+      "skip_reason": "Windows directory symlink permission"
+    },
+    "server_full_suite": {
+      "passed": 220,
+      "skipped": 2,
+      "subtests_passed": 24,
+      "seconds": 30.83,
+      "log": "reports/pytest_server_weather_clean_final.txt",
+      "skip_reason": "Two optional tests depend on local ILI debug artifacts absent on server; real-weight checks ran"
+    },
+    "github_actions": {
+      "run_id": 46150271621,
+      "conclusion": "success",
+      "source_commit": "fd16fa8109a2bf7f12c00e03b16cb1dd4969c982",
+      "url": "https://github.com/Lucasmhw/ReMemTree/actions/runs/46150271621"
     }
   }
 }
