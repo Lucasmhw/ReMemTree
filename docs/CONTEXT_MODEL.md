@@ -1,0 +1,137 @@
+# The context forecasting extension
+
+The purpose of this extension is to learn a forecast correction after accounting
+for the recent level and scale of each signal. It uses the existing ReMemTree
+encoder, state transition and output tree. The original controller experiments
+are separate. This extension does not train a new controller or update network
+weights after deployment begins.
+
+## Causal coordinates
+
+Let t be the current observation index, p the number of channels, L the history
+length and H the direct prediction distance (H=4 in this study). Let x_t be the
+observed p-vector, mu the training-only channel means and sigma the training-only
+positive standard deviations. Division and multiplication between vectors below
+are elementwise. The globally standardized input is z_t=(x_t-mu)/sigma. Actual
+inputs have a safety cap of 1000 in absolute standardized units. The supervised
+future truth z_(t+H) is never clipped when computing the context loss or metrics.
+
+Each origin has an offset c_t and positive scale vector s_t, obtained only from
+the available part of its own L-step history. Identity mode uses c_t=0,s_t=1;
+last mode uses c_t=z_t,s_t=1; mean mode uses the window mean and unit scale;
+revin mode uses the window mean and population standard deviation, with each
+scale restricted to [0.1,10]. The name revin identifies a local reversible
+normalization option, an established idea rather than a new contribution.
+Window statistics exclude padded observations at the beginning of each split.
+
+For lag l from 0 to L-1, the local input is
+
+    u_(t,l) = clip((z_(t-l)-c_t)/s_t, -6, 6) / sqrt(p*L).
+
+Missing pre-split lags are zero in local coordinates. Stack these vectors in
+current-to-oldest order to obtain u_t of dimension pL. The code computes c_t and
+s_t for every origin without reading future observations. In particular, an old
+forecast must be inverted with its own origin statistics, not statistics at the
+future target time.
+
+## Reference and contracting correction
+
+Let B be a fitted p-by-(pL+1) reference matrix, including an intercept. Its
+unprojected local output is B[u_t;1]. The function Pi_R(v)=v/max(1,||v||_2/R)
+projects a vector v onto the radius-R Euclidean ball. The reference output is
+b_t=Pi_6(B[u_t;1]). References fit a persistence-centered ridge deviation using
+training labels only. A full reference uses all channels; a diagonal reference
+uses each target channel's own history. The diagonal Huber option uses exactly
+12 iteratively reweighted least-squares updates with threshold 0.5. It is a
+specified finite numerical procedure, not a claim of an exact robust optimum.
+
+Let W_f and b_f be learned encoder weights and bias, and f_t=tanh(W_f u_t+b_f)
+the shared feature vector. Each fixed tree direction has an index i, a fixed
+two-coordinate node code xi_i, a depth d_i, and a state h_(t,i) with 32 coordinates.
+The state equation is the existing implementation:
+
+    A = kappa U U^T / (1 + ||U||_F^2)
+    alpha_d = alpha_min + (alpha_max-alpha_min) sigmoid(gamma_d)
+    h_(t,i) = (1-alpha_(d_i)) h_(t-1,i)
+              + alpha_(d_i) tanh(A h_(t-1,i) + W_e f_t + V_e xi_i + b_e).
+
+Here U, gamma, W_e, V_e and b_e are learned; kappa=0.5, alpha_min=0.05 and
+alpha_max=0.5 are fixed. The symbol ||.||_F is the square root of the sum of
+squared matrix entries. All histories and states reset at chronological split
+boundaries. During training, randomly sampled windows also reset, and the first
+32 updates are burn-in: they contribute to later states and their gradients,
+but their forecast errors are not scored.
+
+The complete tree basis has N=p fixed orthonormal directions q_i, including the
+mean direction. Each direction reads a bounded scalar
+
+    a_(t,i) = (2/sqrt(N)) tanh(v_i^T h_(t,i) + w_i^T f_t + a_xi^T xi_i + beta_i).
+
+The learned v_i is constrained by v_i=bar_v_i/sqrt(1+||bar_v_i||_2^2); w_i,
+a_xi and beta_i are learned. Thus each coefficient has magnitude at most
+2/sqrt(N), and their reconstructed correction has Euclidean norm at most 2.
+The full local prediction and restored standardized prediction are
+
+    local_hat_z_t = b_t + sum_i q_i a_(t,i)
+    hat_z_(t+H) = c_t + s_t * sqrt(p) * local_hat_z_t.
+
+The forecast in raw dataset units is mu + sigma * hat_z_(t+H). The notation
+local_hat_z_t describes a forecast issued at t, whose target is t+H; it is not
+an estimate of the already observed current signal. The factor sqrt(p) reverses
+the coordinate scaling in the reference target. Reference targets are
+(z_(t+H)-c_t)/(s_t sqrt(p)); all neural supervision is computed after restoration.
+
+## Loss, fitting and ablations
+
+For each observed target coordinate let e be restored prediction minus true
+standardized target. Let M and A0 be the training persistence MSE and MAE,
+respectively, floored at 1e-12. The MSE loss is mean(e^2)/M. The balanced loss is
+
+    0.5 mean(e^2)/M + 0.5 mean(sqrt(e^2+0.01^2)-0.01)/A0.
+
+Means include only genuinely observed target coordinates. Missing Weather values
+never become ground-truth labels after input filling. The optimizer objective
+adds 1e-6 times the sum of squares of all free neural parameters. B is a fitted
+buffer and receives no neural gradient. The local normalization rules, tree,
+caps, radii, split and horizon are fixed; context mode, reference type/penalty,
+history length, feature width and loss choice are selected offline on validation.
+The parameters of the shared encoder, state update and readout are trained.
+
+The readout starts at zero, so step zero exactly exposes the fitted reference
+up to its saved float32 matrix precision. This checkpoint is eligible for
+validation selection. A selected step-zero model has no useful learned residual;
+it must not be reported as evidence that memory improved forecasting. The
+reference-only ablation removes the correction from the same saved checkpoint.
+The stateless ablation resets states at every origin, then applies one current
+feature update; it still has the L-step input window and is not history-free.
+
+## What remains true mathematically
+
+Consider two states driven by identical features and parameters, differing only
+in their initial state. Let delta_(t,i) be their Euclidean distance. Because
+tanh is 1-Lipschitz and ||A||_2 < kappa, the triangle inequality gives
+
+    delta_(t,i) <= [1-alpha_(d_i)(1-kappa)] delta_(t-1,i).
+
+Let rho_i=1-alpha_(d_i)(1-kappa). Iterating yields delta_(t,i)<=rho_i^K
+delta_(t-K,i) after K equal-feature updates. This is the same state contraction
+as before; changing input coordinates does not invalidate it when both copies
+receive the identical transformed feature sequence.
+
+Let S_t be the diagonal matrix with diagonal s_t, and let epsilon_i be a
+difference in readout coefficients between two executions at origin t. Let Q
+have columns q_i. The restored prediction difference is sqrt(p) S_t Q epsilon.
+Since Q has orthonormal columns and each scale is at most 10,
+
+    ||sqrt(p) S_t Q epsilon||_2 <= 10 sqrt(p) ||epsilon||_2.
+
+Combining this with the readout's state Lipschitz bound gives a conservative
+state-recovery sensitivity bound. It does not establish a prediction improvement
+over any baseline. Also, the exact squared norm uses Q^T S_t^2 Q, which generally
+has off-diagonal terms. Therefore directional losses no longer add independently
+in restored units. The legacy sparse-controller resource theorem cannot simply
+be cited unchanged. The context transform has a real computational/storage cost
+and these experiments use full retention; no new controller cost advantage is
+claimed. Strict translation equivariance also assumes the global safety cap is
+inactive. This bounded implementation is not globally scale-equivariant because
+of its fixed scale floor/ceiling.

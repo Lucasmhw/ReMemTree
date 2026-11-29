@@ -4,6 +4,13 @@
 
 This is an inspectable, retrainable research implementation. See [RESULTS.md](RESULTS.md) for completed experiments, execution environments, and scores. Planned datasets or comparisons are not completed results. Theoretical diagnostic figures are finite numerical checks, not theorem proofs or evidence of any conference acceptance level.
 
+Phase five is in progress on ILI, Weather-clean, ETTh1 and Exchange Rate. It adds
+a separately identified causal context forecasting extension, masked supervision
+in restored output units, and fresh input-matched training of all five supervised
+baselines. Follow the [phase-five reproduction guide](docs/CONTEXT_REPRODUCTION.md),
+[frozen protocol](docs/CONTEXT_PROTOCOL.md), and [model specification](docs/CONTEXT_MODEL.md).
+No phase-five test improvement is claimed before the frozen evaluation completes.
+
 Phase four is complete: **36 own-model trainings, 36 derived calibration checkpoints, 180 baseline trainings and 216 new test evaluations**. The fixed primary model improves mean MSE over all five input-matched supervised baselines on 3/6 tasks, mean MAE on 2/6, and both on ECB FX8 and ETTh2. These are continued-development results on previously examined test sets, not independent confirmation or a SOTA claim. Follow [CALIBRATION_REPRODUCTION.md](docs/CALIBRATION_REPRODUCTION.md), its [frozen protocol](docs/CALIBRATION_PROTOCOL.md), and the [full results with six figures](docs/CALIBRATION_RESULTS.md).
 
 The historical phase-three study selected reference priors and offline training losses per dataset using validation MSE and MAE. Phase one is archived under `phase1-2026-11-28`, phase two under `phase2-2026-11-29`, and phase three under `phase3-2026-11-29`; all old results are retained. Phase three was also follow-up exploration on six previously examined tasks. Its run instructions remain in [DATASET_REFINEMENT_REPRODUCTION.md](docs/DATASET_REFINEMENT_REPRODUCTION.md), and its original tables remain below phase four in [RESULTS.md](RESULTS.md).
