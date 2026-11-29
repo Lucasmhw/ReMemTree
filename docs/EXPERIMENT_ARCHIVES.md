@@ -69,3 +69,11 @@ The exact delivery source archive is `phase4_source_exact.tar.gz`, with a `.mani
 For an existing-run audit, restore the original result artifacts and use `scripts/verify_calibration_delivery.py` with the explicit path map in the reproduction guide. The six exact phase-four server sidecars are in `reports/phase4_source_sidecars/`. Preserve the older `reports/source_sidecars/` copies: equal parsed JSON may still have different line-ending bytes. The portable auditor checks the frozen training, calibration, source-label/prediction and figure identities without rewriting records or rerunning inference. Keep its new report outside `results/calibration_evaluation/`, where the original completion-bound report must remain unchanged.
 
 For a fresh rerun, use new output directories and the original phase-three source artifacts. From the phase-four result archive, extract the exact `reports/phase4_diagnosis/` companions before launching; a Git checkout alone omits these NPZ files. Use the recorded Linux/CUDA dependency closure for the formal baseline run. Reproducing a fresh numerical result is different from checking hashes of an existing archived experiment.
+
+### Captured phase-four source identity
+
+| Exact source archive | Files | Bytes | SHA256 |
+|---|---:|---:|---|
+| `phase4_source_exact.tar.gz` | 371 | 28514832 | `6a9c5bfd4a7e51120550aa70f0a3b7898bf4ae9511180034f5718b5c1210d7cb` |
+
+The snapshot was captured at `bef81f6ed4d94b6f5e7ae47528bae230ac416179`. Its full `.manifest.json` sidecar travels with the archive; the [published identity](../reports/phase4_source_archive.json) also binds that sidecar. This identity section was added after capture. The scientific implementation, frozen protocol and experiment artifacts were not changed by that metadata publication.
