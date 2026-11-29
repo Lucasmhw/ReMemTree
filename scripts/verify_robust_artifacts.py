@@ -18,7 +18,7 @@ def verify(project, data_root, output):
         raise FileExistsError(output)
     counts = {'training_runs': 0, 'evaluations': 0, 'forecast_vectors': 0, 'sample_pools': 0}
     identities = {}
-    for phase, expected in ((6, 60), (7, 84)):
+    for phase, expected in ((8, 84),):
         directory = project/f'results/phase{phase}'
         plan = read(directory/'study/plan.json')
         identities[str(phase)] = {'training': sha256(directory/'study/plan.json'), 'evaluation': sha256(directory/'evaluation/plan.json')}
@@ -34,7 +34,7 @@ def verify(project, data_root, output):
             for path, digest in result['source_sha256'].items():
                 if sha256(project/path) != digest:
                     raise ValueError('Run source differs')
-            if phase == 7:
+            if phase == 8:
                 pool = np.load(summary.parent/'training_origin_ids.npy')
                 coverage = read(summary.parent/'sample_coverage.json')
                 expected_pool = temporal_pool(coverage['origins'], cfg['sample_fraction'], cfg['sample_seed'])
