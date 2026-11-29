@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "repository": "https://github.com/Lucasmhw/ReMemTree",
+  "private": true,
+  "draft": true,
+  "release_id": 462325986,
+  "release_url": "https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-d4d50c908afbeec20710",
+  "tag": "phase8-artifacts-2026-11-29-ed1e8689",
+  "assets": [
+    {
+      "id": 808280663,
+      "name": "phase8_artifact_receipt.json",
+      "size": 3185,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808280663",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-d4d50c908afbeec20710/phase8_artifact_receipt.json",
+      "digest": "sha256:ccae888c4a7aca60bac9d7674a597b1ce6028e0578df011c098d5535a21b46b9"
+    },
+    {
+      "id": 808279355,
+      "name": "ReMemTree-fidelity-artifacts.tar.gz",
+      "size": 205753418,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808279355",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-d4d50c908afbeec20710/ReMemTree-fidelity-artifacts.tar.gz",
+      "digest": "sha256:ed1e8689240d20bfbe72b59142cd3699bef2073d23b9395cb8b4db71bddc49ce"
+    }
+  ],
+  "download_bytes": 205753418,
+  "archive_sha256": "ed1e8689240d20bfbe72b59142cd3699bef2073d23b9395cb8b4db71bddc49ce",
+  "local_file": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\server_ops\\ReMemTree-fidelity-artifacts.github.tar.gz"
+}

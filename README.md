@@ -4,6 +4,26 @@
 
 This is an inspectable, retrainable research implementation. See [RESULTS.md](RESULTS.md) for completed experiments, execution environments, and scores. Planned datasets or comparisons are not completed results. Theoretical diagnostic figures are finite numerical checks, not theorem proofs or evidence of any conference acceptance level.
 
+The latest **ReMemTree-Spectrum** results are available in
+[the current task summary](docs/CURRENT_RESULTS.md). On Weather-clean, ETTh1,
+ETTh2 and ECB FX8, its three-seed mean MSE and MAE are below all five compared
+official baselines. Exchange Rate beats PatchTST, TimeMixer, iTransformer and
+TSMixer on both means, while DLinear remains stronger. Solar Energy is being
+prepared and has no completed accuracy result yet. These comparisons use the
+single future vector at `t + 4`, full test origins, and historical baseline
+runs; they are not a standard long-horizon SOTA claim.
+
+The completed CPU staged search contains **84 training jobs and 54 checkpoint
+test evaluations**, plus eight figure families. Follow the
+[reproduction commands](docs/FIDELITY_REPRODUCTION.md),
+[complete study record](docs/FIDELITY_RESULTS.md), and
+[architecture specification](docs/SPECTRUM_PROTOCOL.md). Its fixed exponential
+memory features support exact chronological caching before sampling training
+origins. It is a separately identified full-retention architecture. All 2,252
+archive files were restored and verified locally; independent arithmetic/data
+checks passed, and fresh Windows test inference agreed with the server within
+7.11e-15 on the first predeclared seed for each task.
+
 Phase five is complete: **40 own-model trainings, 120 baseline trainings, 252
 reference diagnostics, and 96 saved-checkpoint test evaluations** on ILI,
 Weather-clean, ETTh1 and Exchange Rate. ReMemTree-Context improves both three-seed

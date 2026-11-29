@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "scope": "First predeclared seed; fresh Windows CPU test inference against sealed server results",
+  "prediction_tolerance": {
+    "rtol": 1e-06,
+    "atol": 1e-07
+  },
+  "checks": [
+    {
+      "dataset": "illness",
+      "forecast_vectors": 190,
+      "max_abs_difference": 7.105427357601002e-15,
+      "checkpoint_sha256": "6ccde64cdfa85419eab7a63a1e59be58555467f6ef4d8e93d8be62b81f98be1a",
+      "server_predictions_sha256": "d58cfdb3a2b0bb602332a2b85fd4ea3e0acf64683159fe2dbcfbc54fb0598e01",
+      "local_predictions_sha256": "4ed74029156e93d619aa4b094493dc1ddeefadec959c98bedf3a2437aecdc6b4"
+    },
+    {
+      "dataset": "weather_clean",
+      "forecast_vectors": 10536,
+      "max_abs_difference": 2.220446049250313e-15,
+      "checkpoint_sha256": "a29434aca7b4c61c5e641c8a78130f0b933c099dad12453af0fb0268fe0029c2",
+      "server_predictions_sha256": "d6b5389b5e3d51347b76c4bab7d989c5295191dfe89bfb8ba4d6968f5717e690",
+      "local_predictions_sha256": "e4288ab363f1cb2f3014bff27dea0153b0d23f6bdb08eef6c55004529a57a4ad"
+    },
+    {
+      "dataset": "etth1",
+      "forecast_vectors": 3480,
+      "max_abs_difference": 2.6645352591003757e-15,
+      "checkpoint_sha256": "d90d9eea260580678d7fb582539fbfcd6225e3df9546f43bc1b4d5754ec3db72",
+      "server_predictions_sha256": "8587f5aa1689a4d03832f5b6dbf662fb4647d958e19101054c14d7498c2a2bb8",
+      "local_predictions_sha256": "5f88f512bb5b6caee2f2bd465ebf51be5a956ffd541c097d6b39ef5c4e38bf92"
+    },
+    {
+      "dataset": "exchange_rate",
+      "forecast_vectors": 1514,
+      "max_abs_difference": 2.220446049250313e-15,
+      "checkpoint_sha256": "8ff6d96b17d26d1233d84d9384daa4684cc508da2d421a24b0fa15861f0da3d0",
+      "server_predictions_sha256": "a7884d3c91e78cecc9862619b38a577b4d0ebb97b85a5b62cfcfe966e86c4b91",
+      "local_predictions_sha256": "c9191e5d953a2eefa52416772eb32eb73757934e3397bc46aad94cae0a8f6f69"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "forecast_vectors": 1374,
+      "max_abs_difference": 8.881784197001252e-16,
+      "checkpoint_sha256": "eb3b2d90c9a156e8ea9a6ffae98072f2c49f746b5ef3d222a286ef4a1bcfa6e0",
+      "server_predictions_sha256": "4746b51dae64f4e812082cb69e7d61e820e13d423b2e95917b0b736bed432ada",
+      "local_predictions_sha256": "2b4f11b636264c90722fc302fbacd35e57839d7b6d200308a9bd728ffdb00217"
+    },
+    {
+      "dataset": "etth2",
+      "forecast_vectors": 3480,
+      "max_abs_difference": 1.5543122344752192e-15,
+      "checkpoint_sha256": "8c1865fd7595eccc286db717ca8d5b286e641163bd4088051813c16e4ae54558",
+      "server_predictions_sha256": "905ed50a458b411fae55f147282cb0c214406ee6f7d781fd68e000ccd5901933",
+      "local_predictions_sha256": "91915673a90ce88e98612ff5379954cc20e84465cdbfe7455602d208b0260beb"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "einops": "0.8.2"
+    },
+    "torch_cuda": null,
+    "cuda_available": false,
+    "gpu": null,
+    "git_commit": "06e2b574b3eec724faa6ada550fd38f4c0fe7eab",
+    "cuda_launch_blocking": "1",
+    "cublas_workspace_config": ":4096:8",
+    "blas_thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "threads": 1
+  },
+  "source_sha256": "7c1d4f13b783d9026445a478c6376e66f081095d557f88afabb34674d32dacc8"
+}

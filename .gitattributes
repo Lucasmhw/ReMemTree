@@ -14,3 +14,4 @@
 /reports/phase5_*.json -text whitespace=cr-at-eol
 /reports/context_results/** -text whitespace=cr-at-eol
 /reports/fidelity_results/** -text whitespace=cr-at-eol
+/reports/phase8_*.json -text whitespace=cr-at-eol

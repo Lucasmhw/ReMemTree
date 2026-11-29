@@ -1,0 +1,1871 @@
+{
+  "study": "temporal_multifidelity_cpu_v1",
+  "tasks": {
+    "illness": [
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "anchor"
+      },
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 32,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width32"
+      },
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 128,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width128"
+      },
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr0003"
+      },
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr003"
+      },
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "tree",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "tree_view"
+      },
+      {
+        "lookback": 16,
+        "context": {
+          "mode": "identity",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        },
+        "dataset": "illness",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0,
+          256.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "long_memory"
+      }
+    ],
+    "etth1": [
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "anchor"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 32,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width32"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 128,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width128"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr0003"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr003"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "tree",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "tree_view"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        },
+        "dataset": "etth1",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0,
+          256.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "long_memory"
+      }
+    ],
+    "weather_clean": [
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "anchor"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 32,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width32"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 128,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width128"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr0003"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr003"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "tree",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "tree_view"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "dataset": "weather_clean",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0,
+          256.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "long_memory"
+      }
+    ],
+    "exchange_rate": [
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "anchor"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 32,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width32"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 128,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width128"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr0003"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr003"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "tree",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "tree_view"
+      },
+      {
+        "lookback": 32,
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "dataset": "exchange_rate",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0,
+          256.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "long_memory"
+      }
+    ],
+    "ecb_fx8": [
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "anchor"
+      },
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 32,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width32"
+      },
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 128,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width128"
+      },
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr0003"
+      },
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr003"
+      },
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "tree",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "tree_view"
+      },
+      {
+        "lookback": 128,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 100.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.013248728380897766,
+          "mae": 0.07113637826841288
+        },
+        "dataset": "ecb_fx8",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0,
+          256.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "long_memory"
+      }
+    ],
+    "etth2": [
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "anchor"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 32,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width32"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 128,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "width128"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr0003"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "lr003"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "tree",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "tree_view"
+      },
+      {
+        "lookback": 64,
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "selection_normalizers": {
+          "mse": 0.16387964668049781,
+          "mae": 0.26239577254614666
+        },
+        "dataset": "etth2",
+        "data_root": "/root/autodl-tmp/ReMemTree/data",
+        "horizon": 4,
+        "split": "ratio",
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0,
+          256.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "seed": 20261130,
+        "device": "cpu",
+        "debug": true,
+        "threads": 1,
+        "name": "long_memory"
+      }
+    ]
+  },
+  "datasets": [
+    "illness",
+    "etth1",
+    "weather_clean",
+    "exchange_rate",
+    "ecb_fx8",
+    "etth2"
+  ],
+  "seeds": [
+    20261130,
+    20261201,
+    20261202
+  ],
+  "execution_amendment": "Fresh CPU-only restart; GPU attempts in phases 6/7 retained, not silently resumed or claimed complete.",
+  "source_sha256": {
+    "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+    "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+    "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+    "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+    "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+    "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+    "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+    "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+    "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d",
+    "src/rememtree/train_spectrum.py": "4b2e2152fb07608bbdcf5bbf76ebfca1063c194ed72304e526b27757f72ed68e",
+    "scripts/run_fidelity_search.py": "2ff202ea32494ee4d8134b1559b81701162adff255cd560851ab69d6b20a829e",
+    "scripts/run_fidelity_cpu.py": "4a2f3b6085aaaf6aa47c865351f34436b9b6fe2d753f7d17a50a3a2f7fbdc995",
+    "docs/FIDELITY_PROTOCOL.md": "d6e4ca668e20e90514384cba25add0ef2cdd415ff8826ed4024f16a161b4b3a8",
+    "docs/FIDELITY_CPU_PROTOCOL.md": "a835687bd23b3defaf78749cfe62d2df578a6c0e4d337469bc11b02e4439e457"
+  },
+  "evidence_sha256": {
+    "/root/autodl-tmp/ReMemTree-robust/reports/context_results/selections/own_illness.json": "688f8fc4269f4ae597e0d5c107dfb67b3406032d774ba28a57ddb12b7aa2799b",
+    "/root/autodl-tmp/ReMemTree/data/illness.csv": "93601f64d2566dc796ca4305adad8b8560c2db1a1ff04543c3bd813a7263570a",
+    "/root/autodl-tmp/ReMemTree/data/illness.source.json": "14d9ef3787104dd2578c3adbbb6100d3c2342bd3b9d0325ba9d43a18c806af87",
+    "/root/autodl-tmp/ReMemTree-robust/reports/context_results/selections/own_etth1.json": "e5809768319d76cad648f3cb76b31bea0e70158eeec4619862991b7c7be8f2e2",
+    "/root/autodl-tmp/ReMemTree/data/etth1.csv": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+    "/root/autodl-tmp/ReMemTree/data/etth1.source.json": "fcc682af4dc99223f8f4ab78349f1bfe93c103f140b79297641c58403f0d4800",
+    "/root/autodl-tmp/ReMemTree-robust/reports/context_results/selections/own_weather_clean.json": "c3bd9ab044d33d4f36c45bd1c763d464db09b4e69f44961edf9ed9ff053a0543",
+    "/root/autodl-tmp/ReMemTree/data/weather_clean.csv": "76d3d74b2ab2c213681b078182d8699cb5cb0dc44ddf13760496dc86bc4f9731",
+    "/root/autodl-tmp/ReMemTree/data/weather_clean.source.json": "8ad7066bbac918d3401e3a4253ac9b3d3460e36fb2432e16df9cd8aa6f67e437",
+    "/root/autodl-tmp/ReMemTree-robust/reports/context_results/selections/own_exchange_rate.json": "a1e8c60b714db37ca953af4dc9029c742a53c85aeca2028821cddf2a97eebada",
+    "/root/autodl-tmp/ReMemTree/data/exchange_rate.csv": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+    "/root/autodl-tmp/ReMemTree/data/exchange_rate.source.json": "69503f0891f90c9e04a700596afc31aa559c57151ee71681628e2b575f1344dc",
+    "/root/autodl-tmp/ReMemTree/data/ecb_fx8.csv": "e725dd2a0d520e370a43687a7f5b7e3e2f46014c9dac00e015441f64e9fc91a6",
+    "/root/autodl-tmp/ReMemTree/data/ecb_fx8.source.json": "22882a8177107035d13cfb9a9dce97aad7d0febebbfe6d8877e8c4522c14d784",
+    "/root/autodl-tmp/ReMemTree/data/etth2.csv": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+    "/root/autodl-tmp/ReMemTree/data/etth2.source.json": "1c347472891c2cf8fec8c25ca665cabccdd8de09de45493df8e3e7b2aafd1459"
+  },
+  "stage1": {
+    "fraction": 0.125,
+    "steps": 128,
+    "batch_size": 128,
+    "sample_seeds": [
+      20261203
+    ],
+    "survivors": 2
+  },
+  "stage2": {
+    "fraction": 0.25,
+    "steps": 256,
+    "batch_size": 128,
+    "sample_seeds": [
+      20261204,
+      20261205
+    ],
+    "survivors": 1
+  },
+  "stage3": {
+    "fraction": 1.0,
+    "steps": 800,
+    "batch_size": 256,
+    "sample_seeds": [
+      20261206
+    ]
+  },
+  "selection": "earliest validation minimax checkpoint; stage1 best two; stage2 smallest mean score+0.25*sample SD; ties by candidate",
+  "stage_restart": "fresh model and reference fitting at each fidelity, no weight warm-start",
+  "expected_jobs": 84,
+  "total_optimizer_steps": 25920,
+  "flat_seven_candidates_plus_two_replicas_steps": 43200,
+  "scored_origin_presentations": 5160960,
+  "flat_origin_presentations": 11059200,
+  "scope": "continued development; not an unbiased low-label benchmark or a guaranteed optimum; no test decisions",
+  "test_predictions": false
+}

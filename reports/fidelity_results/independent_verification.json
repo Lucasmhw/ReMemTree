@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "training_runs": 84,
+  "evaluations": 54,
+  "forecast_vectors": 185166,
+  "sample_pools": 84,
+  "plans": {
+    "8": {
+      "training": "f1d3fd3adff4adb1817116bcfeadeab8a33d09179318687c840cdecc85c3772d",
+      "evaluation": "1784b2ce7031d67cfc3caf675c15de2bdd48ac29d7e4f43eb2b42f91eb3b37f7"
+    }
+  },
+  "scope": "Independent read-only artifact arithmetic, source/pool checks and dataset-derived target/date checks"
+}

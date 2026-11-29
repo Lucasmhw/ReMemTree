@@ -1,0 +1,86 @@
+{
+  "families": 8,
+  "files": [
+    {
+      "file": "01_historical_comparison.png",
+      "sha256": "def2bd895aad2ece80f8c9d4eed4b1371ba0b2130bb0d3591cc255b3bb041529",
+      "caption": "Full-data winners after screening vs historical comparators; negative means worse"
+    },
+    {
+      "file": "01_historical_comparison.pdf",
+      "sha256": "5829694a61bc798e2767d88e10d5e00debc82daac57a1904473c9d3e9385fd1d",
+      "caption": "Full-data winners after screening vs historical comparators; negative means worse"
+    },
+    {
+      "file": "02_screening_trajectories.png",
+      "sha256": "894df88a149de6ae70c55b9d5cac7fd9bdcdf5d5bc42bbd81eb4d67741b96691",
+      "caption": "Candidate IDs and validation outcomes; pruned trials remain visible"
+    },
+    {
+      "file": "02_screening_trajectories.pdf",
+      "sha256": "e256f1c3163faeeb367ae0dc5897b64a5e6127dd35c87bb090c9b594cc95e786",
+      "caption": "Candidate IDs and validation outcomes; pruned trials remain visible"
+    },
+    {
+      "file": "03_sampled_origins.png",
+      "sha256": "04ebe18d6a69624fc3b8cf1cd52c3d8a7b695cf8d15f2eec40994e55c3b8f51d",
+      "caption": "Temporal block samples select supervision; complete input histories remain available"
+    },
+    {
+      "file": "03_sampled_origins.pdf",
+      "sha256": "8e18ccbd4dbfb5c2d4aa411ea7f7a6b774ffe0658342b81d5d09dfa7d7ae740f",
+      "caption": "Temporal block samples select supervision; complete input histories remain available"
+    },
+    {
+      "file": "04_screening_cost.png",
+      "sha256": "8570e7ad61f27237007bdb081e8c81a483b332b7159a10134b5a67aafb224cb5",
+      "caption": "Budget savings and measured staged-job time; flat-budget runtime was not measured"
+    },
+    {
+      "file": "04_screening_cost.pdf",
+      "sha256": "7386c6fd6ba891900db31aed57d05840dd9c9a44785cae483ddc7c39d9623104",
+      "caption": "Budget savings and measured staged-job time; flat-budget runtime was not measured"
+    },
+    {
+      "file": "05_selected_learning_curves.png",
+      "sha256": "a6a78c6fdc20f1b762a9023b71e21fad3cc2cceaad78c2cb70269cafea0a8e46",
+      "caption": "Every selected full-data seed; lower validation score is better"
+    },
+    {
+      "file": "05_selected_learning_curves.pdf",
+      "sha256": "396ac4230900e219ae9a8807c4c6711db34ac533b474ac9c9718f2392f93b1d2",
+      "caption": "Every selected full-data seed; lower validation score is better"
+    },
+    {
+      "file": "06_memory_contributions.png",
+      "sha256": "1899547594adc6ce5c4f93fce38e1ec3b08fbd0b62cc928a748ee8d1439fcf63",
+      "caption": "Reference and instant-memory interventions; negative means the full model is worse"
+    },
+    {
+      "file": "06_memory_contributions.pdf",
+      "sha256": "94994a5113582cfe47c2a91ea8e0082ae2be97c203529efb09b02d4210fa4c6d",
+      "caption": "Reference and instant-memory interventions; negative means the full model is worse"
+    },
+    {
+      "file": "07_channel_errors.png",
+      "sha256": "34778e7d1dd041404a1ffd119ac6e80d240ffd0748e7720d56516fdcb18eadce",
+      "caption": "Errors in every original channel; all channels retain their dataset order"
+    },
+    {
+      "file": "07_channel_errors.pdf",
+      "sha256": "dd40758d9dae81a595aeb3e0b089283fff966e7e2b44a312c884748f073ec83c",
+      "caption": "Errors in every original channel; all channels retain their dataset order"
+    },
+    {
+      "file": "08_replay_sensitivity.png",
+      "sha256": "905f154a0892169a4d70ab1a7395b356d5e5efe761b8a1e63415e9a433e5b377",
+      "caption": "Validation replay differences and conservative sensitivity bounds; no accuracy guarantee"
+    },
+    {
+      "file": "08_replay_sensitivity.pdf",
+      "sha256": "9c2a73f5d8673890911e61e6b0038dc723ef2bb44576af5960591b8c60558006",
+      "caption": "Validation replay differences and conservative sensitivity bounds; no accuracy guarantee"
+    }
+  ],
+  "scope": "All six tasks in the CPU multi-fidelity study; earlier GPU attempts are retained separately"
+}
