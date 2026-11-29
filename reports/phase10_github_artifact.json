@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "repository": "https://github.com/Lucasmhw/ReMemTree",
+  "private": true,
+  "draft": true,
+  "release_id": 462387355,
+  "release_url": "https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-8bb71e48a772d3f37039",
+  "tag": "phase10-exchange-artifacts-2026-11-29-106311bb",
+  "archive_sha256": "106311bb636fd82a0ce52281f60ff241cb7e3f56537c02cdcb7d26dc84a4c474",
+  "roundtrip_bytes": 32160562,
+  "assets": [
+    {
+      "id": 808576530,
+      "name": "phase10_artifact_receipt.json",
+      "size": 3786,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808576530",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-8bb71e48a772d3f37039/phase10_artifact_receipt.json",
+      "digest": "sha256:44a40baa2b57bff7e7d01d34ae6a0d8d8fc02a0582ef34e1abc2103966001628"
+    },
+    {
+      "id": 808559727,
+      "name": "ReMemTree-exchange-pooling-artifacts.tar.gz",
+      "size": 32160562,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808559727",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-8bb71e48a772d3f37039/ReMemTree-exchange-pooling-artifacts.tar.gz",
+      "digest": "sha256:106311bb636fd82a0ce52281f60ff241cb7e3f56537c02cdcb7d26dc84a4c474"
+    }
+  ]
+}
