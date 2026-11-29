@@ -34,9 +34,9 @@ def verify(project,phase_root,mapping):
     if complete['completed']!=96 or complete['plan_sha256']!=sha256(evaluation/'plan.json'):raise ValueError('Completion identity differs')
     for name,digest in complete['metric_files'].items():
         if sha256(evaluation/name)!=digest:raise ValueError('Completed metric file changed: '+name)
-    training=list((study/'training').rglob('training_summary.json'))
-    if len(training)!=160:raise ValueError('Expected 160 complete optimizer runs')
-    for summary_path in training:
+    training_summaries=list((study/'training').rglob('training_summary.json'))
+    if len(training_summaries)!=160:raise ValueError('Expected 160 complete optimizer runs')
+    for summary_path in training_summaries:
         summary=read(summary_path);folder=summary_path.parent
         if sha256(folder/'checkpoint.pt')!=summary['checkpoint_sha256']:raise ValueError('Unselected or selected checkpoint changed')
         cfg=read(folder/'config.json');log=pd.read_csv(folder/'train_log.csv',float_precision='round_trip')
@@ -61,11 +61,11 @@ def verify(project,phase_root,mapping):
             raw_truth=raw.iloc[cuts[2]+cfg['horizon']:cuts[3],1:].to_numpy(dtype=np.float64)
             if not np.isfinite(raw_truth).all():raise ValueError('Unobserved test truth')
             mean=np.array(manifest['scaler']['mean']);std=np.array(manifest['scaler']['std'])
-            training=raw.iloc[:cuts[1],1:].to_numpy(dtype=np.float64)
-            if ds!='weather_clean' and not np.isfinite(training).all():raise ValueError('Unexpected missing training input')
-            close(np.nanmean(training,axis=0),mean,'training-only scaler mean')
-            close(np.maximum(np.nanstd(training,axis=0),1e-6),std,'training-only scaler std')
-            if ds=='weather_clean' and int(np.isnan(training).sum())!=81:raise ValueError('Weather missing-mask count differs')
+            training_values=raw.iloc[:cuts[1],1:].to_numpy(dtype=np.float64)
+            if ds!='weather_clean' and not np.isfinite(training_values).all():raise ValueError('Unexpected missing training input')
+            close(np.nanmean(training_values,axis=0),mean,'training-only scaler mean')
+            close(np.maximum(np.nanstd(training_values,axis=0),1e-6),std,'training-only scaler std')
+            if ds=='weather_clean' and int(np.isnan(training_values).sum())!=81:raise ValueError('Weather missing-mask count differs')
             truth=(raw_truth-mean)/std
             dates=raw.iloc[cuts[2]+cfg['horizon']:cuts[3],0].astype(str).to_numpy()
             truth_cache[ds]=(truth,raw_truth,dates,mean,std)
@@ -88,7 +88,7 @@ def verify(project,phase_root,mapping):
         for metric in ['mse','mae']:
             values=[r['metrics'][metric] for r in items]
             close(np.mean(values),row[metric],'mean '+metric);close(np.std(values,ddof=1),row[metric+'_std'],'SD '+metric)
-    return {'passed':True,'training_runs':len(training),'model_evaluations':len(records),'forecast_vectors':total,
+    return {'passed':True,'training_runs':len(training_summaries),'model_evaluations':len(records),'forecast_vectors':total,
         'datasets':list(truth_cache),'raw_labels_dates_and_order_checked':True,'training_only_scalers_checked':True,
         'training_plan_sha256':sha256(study/'plan.json'),'evaluation_plan_sha256':sha256(evaluation/'plan.json'),
         'numeric_tolerance':{'rtol':1e-12,'atol':1e-14},'path_mapping':mapping,'verifier_sha256':sha256(__file__)}

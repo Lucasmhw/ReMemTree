@@ -148,3 +148,39 @@ and these experiments use full retention; no new controller cost advantage is
 claimed. Strict translation equivariance also assumes the global safety cap is
 inactive. This bounded implementation is not globally scale-equivariant because
 of its fixed scale floor/ceiling.
+
+## The finite replay check
+
+The diagnostic reuses identical cached feature vectors and fixed saved weights.
+It does not recompute a shortened input window: changing that window would change
+the features and invalidate the equal-input contraction argument. Let d_s=32 be
+the state width, K the number of cached updates replayed from a zero state, and
+C_i=(2/sqrt(N))||v_i||_2 the readout's state Lipschitz constant for node i. Both
+the full state and the replay state remain in [-1,1] in every coordinate, because
+each update is a convex combination of the old state and a tanh output. Their
+initial distance is therefore at most 2 sqrt(d_s). Contraction and the scalar
+readout's Lipschitz inequality give
+
+    |epsilon_i| <= 2 sqrt(d_s) C_i rho_i^K.
+
+The current direct-feature term in the readout is identical in both executions.
+Combining the coordinatewise bounds with the orthonormal reconstruction and the
+current diagonal scaling gives the checked bound
+
+    ||hat_z_full - hat_z_replay||_2
+      <= sqrt(p) max_j(s_(t,j))
+         sqrt(sum_i [2 sqrt(d_s) C_i rho_i^K]^2).
+
+Here j indexes the original channels, and both forecasts refer to the same
+target and origin. The factor 2 is conservative for a zero replay state but also
+covers any two admissible initial states. If the suffix covers the entire prefix
+since the split reset, both executions start at the same zero state and receive
+the same updates, so their difference is exactly zero in real arithmetic.
+
+`scripts/check_context_recovery.py` checks nine fixed validation origins and five
+predeclared suffix lengths for each of the twelve selected models. It verifies
+the saved state-matrix spectral norm and update-rate bounds before comparing
+forecast differences. Float64 evaluation and explicit tolerances test 540 finite
+examples; they are not interval-arithmetic certificates. The diagnostic measures
+prediction sensitivity only. It does not account for the cost of retaining the
+feature buffer or show that any particular suffix minimizes prediction error.
