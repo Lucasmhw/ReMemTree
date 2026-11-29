@@ -13,3 +13,4 @@
 /reports/local_archive_verification.json -text whitespace=cr-at-eol
 /reports/phase5_*.json -text whitespace=cr-at-eol
 /reports/context_results/** -text whitespace=cr-at-eol
+/reports/fidelity_results/** -text whitespace=cr-at-eol
