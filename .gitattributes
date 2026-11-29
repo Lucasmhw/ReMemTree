@@ -29,3 +29,11 @@
 /reports/phase11_*.json -text whitespace=cr-at-eol
 /reports/phase12_*.json -text whitespace=cr-at-eol
 /reports/phase11_12_*.json -text whitespace=cr-at-eol
+/reports/exchange_feedback_phase*/** -text whitespace=cr-at-eol
+/reports/solar_refinement/** -text whitespace=cr-at-eol
+/reports/phase13_*.json -text whitespace=cr-at-eol
+/reports/phase14_*.json -text whitespace=cr-at-eol
+/reports/phase15_*.json -text whitespace=cr-at-eol
+/reports/phase13_15_*.json -text whitespace=cr-at-eol
+# Preserve the archived generated report's final blank line.
+/docs/SOLAR_RESULTS.md whitespace=-blank-at-eof

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "repository": "https://github.com/Lucasmhw/ReMemTree",
+  "private": true,
+  "draft": true,
+  "release_id": 462419386,
+  "release_url": "https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-dc444aab65b834f1b6b5",
+  "tag": "phase11_12-readout-artifacts-2026-11-29-4aa0a58a",
+  "assets": [
+    {
+      "id": 808710516,
+      "name": "phase11_12_artifact_receipt.json",
+      "size": 3982,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808710516",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-dc444aab65b834f1b6b5/phase11_12_artifact_receipt.json",
+      "digest": "sha256:0cb16b298c9315342295dfe352de2d07e73b29e822d8e0d3e8ad3220b7112987"
+    },
+    {
+      "id": 808709983,
+      "name": "ReMemTree-exchange-readout-artifacts.tar.gz",
+      "size": 81868979,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808709983",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-dc444aab65b834f1b6b5/ReMemTree-exchange-readout-artifacts.tar.gz",
+      "digest": "sha256:4aa0a58ab5ab27ddcf7279444d9a4717efbf859dec208303bff290eeb30b4921"
+    }
+  ],
+  "archive_sha256": "4aa0a58ab5ab27ddcf7279444d9a4717efbf859dec208303bff290eeb30b4921",
+  "download_bytes": 81868979,
+  "local_file": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\server_ops\\ReMemTree-exchange-readout-artifacts.tar.gz",
+  "verified_ranges": 8
+}

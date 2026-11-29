@@ -4,20 +4,32 @@
 
 This is an inspectable, retrainable research implementation. See [RESULTS.md](RESULTS.md) for completed experiments, execution environments, and scores. Planned datasets or comparisons are not completed results. Theoretical diagnostic figures are finite numerical checks, not theorem proofs or evidence of any conference acceptance level.
 
-The latest **ReMemTree-Spectrum** results are available in
-[the current task summary](docs/CURRENT_RESULTS.md). On Weather-clean, ETTh1,
-ETTh2 and ECB FX8, its three-seed mean MSE and MAE are below all five compared
-official baselines. The [Exchange Rate refinement](docs/EXCHANGE_POOLING_RESULTS.md)
-also beats all five historical learned comparators, including DLinear by 3.33%
-MSE and 1.29% MAE, and beats a fresh DLinear search. Solar Energy is running
-and has no completed accuracy result yet. These comparisons use the
-single future vector at `t + 4`, full test origins, and historical baseline
-runs; they are not a standard long-horizon SOTA claim.
+The latest results are in [the current task summary](docs/CURRENT_RESULTS.md).
+Weather-clean, ETTh1, ETTh2 and ECB FX8 have lower three-seed mean MSE and MAE
+than all five compared official baseline configurations. The
+[Exchange causal-feedback extension](docs/EXCHANGE_FEEDBACK_PHASE15_RESULTS.md)
+now scores **0.008915853527 MSE / 0.058707096021 MAE**: reductions of 0.0115% /
+0.0443% relative to its exact fixed reference, and 3.38% / 1.36% relative to
+historical DLinear. It also beats the separately retained fresh DLinear search.
+The reference improvement is small, is not present in every seed's MSE, and
+its descriptive time-block uncertainty intervals cross zero.
 
-The Exchange refinement retains 256 rolling-reference candidates, 23 new
-training runs and 12 checkpoint evaluations. Its gains come from the reference
-prediction path; the memory intervention does not add accuracy on this task.
-Use [these reproduction commands](docs/EXCHANGE_POOLING_REPRODUCTION.md).
+The [original Solar study](docs/SOLAR_RESULTS.md) is complete with 46 trainings
+and 24 checkpoint tests. It beats four of five configured baselines on both
+means; TSMixer retains lower MSE while Spectrum has lower MAE. An additional
+12-run Solar refinement is in progress. These are single-vector `t+4` results
+on previously observed tests, with differing search budgets and effective
+historical context; they are not a standard long-horizon SOTA claim.
+
+Use the [artifact restoration guide](docs/ARTIFACT_RESTORE_GUIDE.md),
+[verified private archive inventory](docs/RECENT_ARTIFACTS.md),
+[Exchange reproduction commands](docs/EXCHANGE_FEEDBACK_REPRODUCTION.md), and
+[Solar reproduction commands](docs/SOLAR_REPRODUCTION.md). The signed gate
+uses only matured observations to weight a frozen correction. It is a separately
+identified causal adaptation mechanism, not a newly proved online-learning
+algorithm. The earlier [readout](docs/EXCHANGE_READOUT_PHASE11_RESULTS.md),
+[robust readout](docs/EXCHANGE_READOUT_PHASE12_RESULTS.md) and
+[innovation](docs/EXCHANGE_FEEDBACK_PHASE13_RESULTS.md) outcomes remain visible.
 
 The completed CPU staged search contains **84 training jobs and 54 checkpoint
 test evaluations**, plus eight figure families. Follow the

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "repository": "https://github.com/Lucasmhw/ReMemTree",
+  "private": true,
+  "draft": true,
+  "release_id": 462408266,
+  "release_url": "https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-fdbe6f07816cddd2ced5",
+  "tag": "phase9-solar-artifacts-2026-11-29-b6ad9740",
+  "assets": [
+    {
+      "id": 808665666,
+      "name": "phase9_artifact_receipt.json",
+      "size": 3383,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808665666",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-fdbe6f07816cddd2ced5/phase9_artifact_receipt.json",
+      "digest": "sha256:3562e0b987e0c6d9b3374ac22f0959ec1a095126018baab01323ad309b148d84"
+    },
+    {
+      "id": 808659928,
+      "name": "ReMemTree-solar-artifacts.tar.gz",
+      "size": 1025902981,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808659928",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-fdbe6f07816cddd2ced5/ReMemTree-solar-artifacts.tar.gz",
+      "digest": "sha256:b6ad9740ab687fc8f827759e15199c4a005655863be4322409e3691533ff2bee"
+    }
+  ],
+  "archive_sha256": "b6ad9740ab687fc8f827759e15199c4a005655863be4322409e3691533ff2bee",
+  "download_bytes": 1025902981,
+  "local_file": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\server_ops\\ReMemTree-solar-artifacts-fast.tar.gz",
+  "verified_ranges": 12
+}

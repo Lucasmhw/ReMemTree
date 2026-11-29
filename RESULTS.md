@@ -1,19 +1,27 @@
-# Current results: ReMemTree-Spectrum
+# Current results: ReMemTree-Spectrum and identified extensions
 
-The latest summary covers Weather-clean, ETTh1, ETTh2, ECB FX8 and Exchange Rate.
-Both three-seed mean metrics are below all five compared historical learned
-baselines on these five tasks. The new Exchange Rate refinement scores
-MSE 0.008920543 and MAE 0.058752588, beating both historical and freshly tuned
-DLinear. Solar Energy has no completed result yet.
+See [the current six-task table](docs/CURRENT_RESULTS.md) for exact scope.
+Weather-clean, ETTh1, ETTh2, ECB FX8 and Exchange Rate have both three-seed mean
+errors below all five historical baseline configurations. Exchange's signed
+feedback extension now also improves both means over its fixed reference:
+**MSE 0.008915853527, MAE 0.058707096021**. The reference improvements are small
+(0.0115% / 0.0443%), not present in every seed, and not statistically established.
 
-See [the current table and comparison scope](docs/CURRENT_RESULTS.md),
-[the complete CPU staged-search record](docs/FIDELITY_RESULTS.md), and
-[the Exchange refinement and diagnostics](docs/EXCHANGE_POOLING_RESULTS.md).
-Reproduction commands are provided for [the staged search](docs/FIDELITY_REPRODUCTION.md)
-and [Exchange](docs/EXCHANGE_POOLING_REPRODUCTION.md). These are continued
-development results for the single vector at `t + 4`; historical baseline budgets
-are unchanged and no statistical-significance or SOTA percentage is asserted.
-Original completed studies follow below without rewriting their outcomes.
+The original Solar study is complete: **MSE 0.040927956, MAE 0.100260189**.
+It beats four of five baselines on both metrics; TSMixer remains stronger on
+MSE. Its added 12-run refinement is still running.
+
+Complete reports retain all candidates and interventions:
+[original Solar](docs/SOLAR_RESULTS.md),
+[Exchange squared readout](docs/EXCHANGE_READOUT_PHASE11_RESULTS.md),
+[robust readout](docs/EXCHANGE_READOUT_PHASE12_RESULTS.md),
+[innovation](docs/EXCHANGE_FEEDBACK_PHASE13_RESULTS.md), and
+[signed feedback](docs/EXCHANGE_FEEDBACK_PHASE15_RESULTS.md).
+Use [the restoration guide](docs/ARTIFACT_RESTORE_GUIDE.md) and
+[verified archive inventory](docs/RECENT_ARTIFACTS.md) to reload results locally.
+These are continued-development results on previously observed tests, for the
+single vector at `t+4`; total search budgets differ. Original completed studies
+follow below without rewriting their outcomes.
 
 # Phase 5: causal context forecasting
 

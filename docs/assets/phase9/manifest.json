@@ -1,0 +1,137 @@
+{
+  "families": 13,
+  "files": [
+    {
+      "file": "01_primary_scores.png",
+      "sha256": "0adb4d8703dd5703cc21a99dfbeca6545d1baffe25c2822405e400a8fe422549",
+      "caption": "All six primary methods, complete test split and all channels; seed SD is not a confidence interval."
+    },
+    {
+      "file": "01_primary_scores.pdf",
+      "sha256": "f0e61390a0535e4ec355377ebf0520014832c04663f282f012623fd16040b2a5",
+      "caption": "All six primary methods, complete test split and all channels; seed SD is not a confidence interval."
+    },
+    {
+      "file": "02_validation_learning.png",
+      "sha256": "027499a3e66376432cea523af6a4fc7959180dd8c6043101bc6f616666d1d2d8",
+      "caption": "Every selected full-data seed, including late-step behavior and validation minima."
+    },
+    {
+      "file": "02_validation_learning.pdf",
+      "sha256": "7fdd59f3883d4d759f2b510d1f2bb9240e5177026b3f5a1be053d6014a9621a2",
+      "caption": "Every selected full-data seed, including late-step behavior and validation minima."
+    },
+    {
+      "file": "03_temporal_excess_error.png",
+      "sha256": "2cdbe325577126f0c1b31f7b022721c8c1005e60099fe79ca8fc28868350d13a",
+      "caption": "Negative values favor Spectrum; all five comparators are shown over the complete test timeline."
+    },
+    {
+      "file": "03_temporal_excess_error.pdf",
+      "sha256": "476828a6f3c7c71c1b2050202b1221f47bd3b1acf76dacb8a0bb7479d99874b3",
+      "caption": "Negative values favor Spectrum; all five comparators are shown over the complete test timeline."
+    },
+    {
+      "file": "04_all_channel_comparisons.png",
+      "sha256": "c3615f3023736f7c227bf33a612005f93b29b758ca2ea1c9067a9e28ff10d481",
+      "caption": "All 137 channels in original order, no channel selection; each metric uses its full color range."
+    },
+    {
+      "file": "04_all_channel_comparisons.pdf",
+      "sha256": "0c108af13fa35e1396c999fd4cbd564d7dc4b280bd83152aab6b876705026c9c",
+      "caption": "All 137 channels in original order, no channel selection; each metric uses its full color range."
+    },
+    {
+      "file": "05_power_regimes.png",
+      "sha256": "20d4a01a8d96a0bd7ac93536e999e89ee9642c403ad2504c7bf131451357d695",
+      "caption": "Descriptive strata use actual future power for evaluation only; zero-power cells are retained in the primary metrics."
+    },
+    {
+      "file": "05_power_regimes.pdf",
+      "sha256": "f14df76deeb232e25c7dea5bb98e51ab3a088db577d04f9396ca565068d78a6f",
+      "caption": "Descriptive strata use actual future power for evaluation only; zero-power cells are retained in the primary metrics."
+    },
+    {
+      "file": "06_memory_interventions.png",
+      "sha256": "3273c745baa1f2c4eb589c2230ead7b42d6ac14037ef5769f87a61f8b21d9f1f",
+      "caption": "Fixed-checkpoint interventions; instant memory retains the 64-step input window. These are not retrained ablations."
+    },
+    {
+      "file": "06_memory_interventions.pdf",
+      "sha256": "fd5c401400aaa72200c2f11a3a272c4ce0a79434d76b7399dd21689f39c29872",
+      "caption": "Fixed-checkpoint interventions; instant memory retains the 64-step input window. These are not retrained ablations."
+    },
+    {
+      "file": "07_metric_tradeoffs.png",
+      "sha256": "cfef6ee59bd508d20d6f0fe73f2a80a46e6ca6654ac7886f3738dab8c2dab587",
+      "caption": "Joint error objectives without hiding tradeoffs; no significance interpretation of marker separation."
+    },
+    {
+      "file": "07_metric_tradeoffs.pdf",
+      "sha256": "1c9cc7aa8f80d612a8e4032d9e2f1d796370c1df0f7d75560b151a1a11840218",
+      "caption": "Joint error objectives without hiding tradeoffs; no significance interpretation of marker separation."
+    },
+    {
+      "file": "08_cycle_phase_error.png",
+      "sha256": "2d8728d6da866a090ca6014576fa10f4d6bacda0784430828b2d0057fd20ddbe",
+      "caption": "Relative 144-sample phase at the stated ten-minute frequency; not asserted civil time or timezone."
+    },
+    {
+      "file": "08_cycle_phase_error.pdf",
+      "sha256": "e5aa15f942ec3239b9a8e5e561a963ad0f48d3df85badc29186ff954bff29643",
+      "caption": "Relative 144-sample phase at the stated ten-minute frequency; not asserted civil time or timezone."
+    },
+    {
+      "file": "09_prediction_examples.png",
+      "sha256": "fbc9068e6310a9efa59821e4baba9fbc4ebf9bda622f9ac1008af09e1d9cbc4c",
+      "caption": "Fixed plant indices 0, 68, 136 and first 720 test origins; displayed seed-average predictions are not used for primary scoring."
+    },
+    {
+      "file": "09_prediction_examples.pdf",
+      "sha256": "74fefc0442d0b5c19071cd030dc16280daa2cac838a42ec07834bfe8e54e33fe",
+      "caption": "Fixed plant indices 0, 68, 136 and first 720 test origins; displayed seed-average predictions are not used for primary scoring."
+    },
+    {
+      "file": "10_screening_decisions.png",
+      "sha256": "bed413e957c8f6b9a27b9f8e0ed59a978a07d910369e6100bd8a12b347752971",
+      "caption": "Complete early grid, both survivors and all full-data seeds; full-data performance of pruned candidates is unknown."
+    },
+    {
+      "file": "10_screening_decisions.pdf",
+      "sha256": "02be77208f035bf28661919411384a90787857c03eb274685f52c3fe92163e42",
+      "caption": "Complete early grid, both survivors and all full-data seeds; full-data performance of pruned candidates is unknown."
+    },
+    {
+      "file": "11_error_tails.png",
+      "sha256": "2f5b8c329127a5dc4b52b9ed49befdff8ebec457fc374efcb755c3b4293b3f5b",
+      "caption": "Distribution over every test origin/channel; seed-average absolute losses, not errors of averaged predictions."
+    },
+    {
+      "file": "11_error_tails.pdf",
+      "sha256": "bcc17815f38b4db4e9e304ddfbc74bf183d8c51f2815bf95861125940b4b8f93",
+      "caption": "Distribution over every test origin/channel; seed-average absolute losses, not errors of averaged predictions."
+    },
+    {
+      "file": "12_execution_accounting.png",
+      "sha256": "d6cdfa25099d56264ae7df6b017bf7b3d844e3fa29de4473fb01c98e59d0d98e",
+      "caption": "Own jobs use CPU, baselines CUDA. Checkpoint sizes include frozen reference and optimizer state; parameter counts exclude frozen buffers."
+    },
+    {
+      "file": "12_execution_accounting.pdf",
+      "sha256": "34278dbb514c88088d2b3e51981de96130b03458a7a177b6baf8c68f9f2c1770",
+      "caption": "Own jobs use CPU, baselines CUDA. Checkpoint sizes include frozen reference and optimizer state; parameter counts exclude frozen buffers."
+    },
+    {
+      "file": "13_replay_diagnostics.png",
+      "sha256": "8dcba46231d5c0937f3d4322acc9c8e0f18865642c2cdce313b25d704a0b8ed9",
+      "caption": "The deterministic memory identity and forecast perturbation bound are checked on validation inputs; zeros use a 1e-14 display floor."
+    },
+    {
+      "file": "13_replay_diagnostics.pdf",
+      "sha256": "429192cd7dee450244a759207395e6bbcc99361dc4177c175982fe430d58b7a1",
+      "caption": "The deterministic memory identity and forecast perturbation bound are checked on validation inputs; zeros use a 1e-14 display floor."
+    }
+  ],
+  "plotter_sha256": "23ec26b6f4ba2ca22ddd6be0a3ccf7f40474dff4092495cc7f84ed831beac5f8",
+  "evaluation_plan_sha256": "fe6ca290a10c938436b91e356bb64de143edee9fd799143c701e8e562c02803c"
+}

@@ -1,0 +1,86 @@
+{
+  "families": 8,
+  "files": [
+    {
+      "file": "01_all_metrics.png",
+      "sha256": "f24e26ca05489a77ac6f1ef5735b67fb8e5b49b2ffbb53c31172a8e5367fbc69",
+      "caption": "Three-seed metric means. Historical and fresh DLinear retain their previously frozen checkpoints."
+    },
+    {
+      "file": "01_all_metrics.pdf",
+      "sha256": "ab6f112d70be56fa6d92afef9ce259ed7eedfa19d08e2b9ae7f7fec784409558",
+      "caption": "Three-seed metric means. Historical and fresh DLinear retain their previously frozen checkpoints."
+    },
+    {
+      "file": "02_complete_comparisons.png",
+      "sha256": "55ac28f606e583defdbc3e8214550f10c2574a8256d5a148f2d9bb7398a7a83c",
+      "caption": "Positive values favor full readout refinement; negative values retain every unfavorable comparison."
+    },
+    {
+      "file": "02_complete_comparisons.pdf",
+      "sha256": "f196e731ebab2b54c829aad33fb3f29451f5b4c1744522de5735776475973e63",
+      "caption": "Positive values favor full readout refinement; negative values retain every unfavorable comparison."
+    },
+    {
+      "file": "03_all_validation_candidates.png",
+      "sha256": "15c5de1ad0d3419ab1a93d85547b6d3cdf06f85921a915e43c80ec32c3ebdfe7",
+      "caption": "All candidates, including controls and worse configurations. No test metric enters the selection score."
+    },
+    {
+      "file": "03_all_validation_candidates.pdf",
+      "sha256": "65db7491e8ec3432cdc23ba444779a815e4c6bb83dac4ec9b456837d215b0a44",
+      "caption": "All candidates, including controls and worse configurations. No test metric enters the selection score."
+    },
+    {
+      "file": "04_cumulative_excess_error.png",
+      "sha256": "0f3fb62f27ccd9b2f85fffe0ad0bd46caf7d688e66cd632a9ccf183a25e0d58f",
+      "caption": "All test origins contribute. Negative values favor full over the byte-identical fixed reference."
+    },
+    {
+      "file": "04_cumulative_excess_error.pdf",
+      "sha256": "c5c94be75907f00eb7659f2aaa7e15a77d6d3bca5f05f560831a393d18325640",
+      "caption": "All test origins contribute. Negative values favor full over the byte-identical fixed reference."
+    },
+    {
+      "file": "05_all_channel_effects.png",
+      "sha256": "b5d41989b52e8ff0666d2e66d14e47efa208e0abe1251cb495fd500d20b0b76c",
+      "caption": "The eight original currencies are all retained; aggregate improvement need not hold for each currency."
+    },
+    {
+      "file": "05_all_channel_effects.pdf",
+      "sha256": "5e54b3b60c0be9b53c0676d2c6a1f1071cc795d25edcd23480a1a06661ca6dba",
+      "caption": "The eight original currencies are all retained; aggregate improvement need not hold for each currency."
+    },
+    {
+      "file": "06_seed_and_memory_interventions.png",
+      "sha256": "68b1c177f89c93494e490fe8001b506597346aa864eee77c68473411f03d8e0c",
+      "caption": "Full and instant share the selected weights. Removing memory can change performance; no universal memory benefit is presumed."
+    },
+    {
+      "file": "06_seed_and_memory_interventions.pdf",
+      "sha256": "b8ea808f0676ad08d85e976db0178b85b16cd74c2661cac4a0a8bd7525824174",
+      "caption": "Full and instant share the selected weights. Removing memory can change performance; no universal memory benefit is presumed."
+    },
+    {
+      "file": "07_time_block_uncertainty.png",
+      "sha256": "4ac8bb7c6fcdebf53f18c0c8d09016c6c70e40a642feed1ba1ceb16445f5b515",
+      "caption": "Circular-block bootstrap sensitivity at lengths 32 and 64. These intervals do not account for research-selection bias or training uncertainty."
+    },
+    {
+      "file": "07_time_block_uncertainty.pdf",
+      "sha256": "fa835578af5b05850cc0d1b5f5d72a5c2679bdc5c88bfe295e46dd39b0db9984",
+      "caption": "Circular-block bootstrap sensitivity at lengths 32 and 64. These intervals do not account for research-selection bias or training uncertainty."
+    },
+    {
+      "file": "08_fixed_location_forecasts.png",
+      "sha256": "c036add793ddff41a87a86d9a3287c2054b2ae5e98d4b66bb46f14ccd5dae242",
+      "caption": "First predeclared seed and channel zero at four fixed quarter-start locations; these traces are not selected for visual superiority."
+    },
+    {
+      "file": "08_fixed_location_forecasts.pdf",
+      "sha256": "920bf7837238a754d2a2b22865a429431347c063ea3655f5d217ab30bfb555fe",
+      "caption": "First predeclared seed and channel zero at four fixed quarter-start locations; these traces are not selected for visual superiority."
+    }
+  ],
+  "producer_sha256": "fbe9675b2386a19a2f0e1f6bc8c3b2eae0dd0c052369fc104749e6c9e2c29f2f"
+}

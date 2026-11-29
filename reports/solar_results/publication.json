@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "training_jobs": 46,
+  "evaluations": 24,
+  "primary_baselines_both_lower": [
+    "DLinear",
+    "PatchTST",
+    "iTransformer",
+    "TimeMixer"
+  ],
+  "figure_families": 13,
+  "report_sha256": "43b5bf26118d5e8411b31172f5a924e87478447d5f266525e281c3fe302fd05d",
+  "producer_sha256": "0206e1c6bbc96259f6a3b0ed267fbd50c664ccaa69ef76df297bb0211699f1e1"
+}

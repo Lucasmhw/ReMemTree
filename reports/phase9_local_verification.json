@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "training_runs": 46,
+  "evaluations": 24,
+  "forecast_vectors": 252192,
+  "channels": 137,
+  "sample_pools": 16,
+  "training_plan_sha256": "d07e14fa62e3f846bb77130fda05b88a0a968314417f7fa376c9dee78e40e399",
+  "evaluation_plan_sha256": "fe6ca290a10c938436b91e356bb64de143edee9fd799143c701e8e562c02803c",
+  "verifier_sha256": "5335db4b57f3ff86de9141fb4a2fcb2ee2bbfdd79d58607bab3e80f10c7e4b9e",
+  "scope": "Read-only source, all training/promotions, fresh-load records, actual raw labels/scalers/dates and aggregate arithmetic"
+}

@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "comparator": "reference",
+      "metric": "mse",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 2.1087133269085444e-05,
+      "lower": -2.140118644393556e-05,
+      "upper": 5.482175157775367e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mse",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 2.1087133269085444e-05,
+      "lower": -1.738015179362161e-05,
+      "upper": 5.236326269882527e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mae",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 0.0001885604466001852,
+      "lower": 4.795086435759635e-05,
+      "upper": 0.00031422922731957334
+    },
+    {
+      "comparator": "reference",
+      "metric": "mae",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 0.0001885604466001852,
+      "lower": 5.041106267808492e-05,
+      "upper": 0.0003138066774695323
+    },
+    {
+      "comparator": "no_feedback",
+      "metric": "mse",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "comparator": "no_feedback",
+      "metric": "mse",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "comparator": "no_feedback",
+      "metric": "mae",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "comparator": "no_feedback",
+      "metric": "mae",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    }
+  ],
+  "scope": "Descriptive conditional circular-block bootstrap on this observed test; not independent confirmation. Training uncertainty and repeated research selection are not covered."
+}

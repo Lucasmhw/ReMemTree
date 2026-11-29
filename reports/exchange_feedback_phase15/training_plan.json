@@ -1,0 +1,1251 @@
+{
+  "study": "signed_delayed_feedback_gate_v1",
+  "parents": [
+    {
+      "seed": 20261130,
+      "providers": [
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase10/study/training/own/stage2/candidate_01/checkpoint.pt",
+          "checkpoint_sha256": "0a4eea7738b287b91f862e2149a3877c989c7700485a4eb68f5fa1c27539a90e"
+        },
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase11/evaluation/sealed/seed_20261130/checkpoint.pt",
+          "checkpoint_sha256": "731be17e956daa80dec35a63cd27e309a15cf4b9f2dba00ac75d370551c73a75"
+        },
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase12/evaluation/sealed/seed_20261130/checkpoint.pt",
+          "checkpoint_sha256": "14ca907488b543ad03f9ab3952f188068f09f3bb9100e7fffeb7f5fe68b5de37"
+        }
+      ]
+    },
+    {
+      "seed": 20261201,
+      "providers": [
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase10/study/training/own/replicate_20261201/checkpoint.pt",
+          "checkpoint_sha256": "a071facbbe16cb8222278f85ab7ab8fcbc4340447cd35c37659b73103364d001"
+        },
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase11/evaluation/sealed/seed_20261201/checkpoint.pt",
+          "checkpoint_sha256": "a0e422dc70f1e4477a57ca455fa5d830eebb307bba0c717113982e3f08588f55"
+        },
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase12/evaluation/sealed/seed_20261201/checkpoint.pt",
+          "checkpoint_sha256": "ca20c731568a52062a31e6d217aabb399243051cfb9eeda652006860780f73f1"
+        }
+      ]
+    },
+    {
+      "seed": 20261202,
+      "providers": [
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase10/study/training/own/replicate_20261202/checkpoint.pt",
+          "checkpoint_sha256": "056aa85852911e8f94cf75bc968c57b142fbdcf85834e06c61c7d36dc66b8b21"
+        },
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase11/evaluation/sealed/seed_20261202/checkpoint.pt",
+          "checkpoint_sha256": "4eef4081f2955b2dc57ba11e7546f2849d0e891b12b40557c35d429673b9bbdc"
+        },
+        {
+          "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase12/evaluation/sealed/seed_20261202/checkpoint.pt",
+          "checkpoint_sha256": "29ee467bdaa47969685e635b7884fc4af73d912d6965fe8cd9c221f5431dfc13"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "kind": "reference",
+      "provider": 0
+    },
+    {
+      "kind": "static",
+      "provider": 0
+    },
+    {
+      "kind": "static",
+      "provider": 1
+    },
+    {
+      "kind": "static",
+      "provider": 2
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 0,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 16.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": 256.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 0.1,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 1.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 0.5,
+      "scope": "channel"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "global"
+    },
+    {
+      "kind": "gate",
+      "provider": 2,
+      "half_life": null,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    }
+  ],
+  "source_sha256": {
+    "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+    "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+    "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+    "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+    "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+    "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+    "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+    "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+    "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d",
+    "src/rememtree/train_spectrum.py": "4b2e2152fb07608bbdcf5bbf76ebfca1063c194ed72304e526b27757f72ed68e",
+    "src/rememtree/feedback_gate.py": "ad0b367b18bf0eabae549086c12bb56c85defdd9515d9fe9db1c7c4529e5cfa2",
+    "scripts/run_exchange_feedback_gate.py": "9a5d3c484627282302017dcace4d765cbadba1924cd2087cc6b0d077c97faac4",
+    "scripts/audit_exchange_innovation.py": "50ac9dcb33e3c32fcaa781f58b95fce1a969f41191124366efc335aa427d6cc7",
+    "docs/EXCHANGE_FEEDBACK_GATE_PROTOCOL.md": "2d71ae82259e5b9ec5c7bdbf23547d84566306e38f365dc2c20661f3f0b12db3"
+  },
+  "seeds": [
+    20261130,
+    20261201,
+    20261202
+  ],
+  "expected_candidates": 148,
+  "test_predictions": false,
+  "selection": "Gate-family configurations must lower both global and both-half validation means. Minimize worse-half minimax; tie by candidate ID. Zero fallback at score one. Static controls diagnostic only.",
+  "scope": "Previously observed historical test; no untouched confirmation claim"
+}

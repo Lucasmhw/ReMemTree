@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "candidates": 147,
+  "seed_candidate_artifacts": 441,
+  "winner": {
+    "candidate": 143,
+    "config": {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    "mean_validation": {
+      "mse": 0.012111548150564073,
+      "mae": 0.07653809807700629
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.996160437144222,
+      1.0003636676359338
+    ],
+    "score": 0.9988772154292399,
+    "both_validation_lower": true
+  },
+  "fixed_parameters_unchanged": true,
+  "fixed_references_identical": true,
+  "validation_prediction_max_abs_difference": 0.0,
+  "training_plan_sha256": "00c2e13de37237f6f133a76fbcd00df5a8cc3a2587087c5ca56a9a49c4fe8776"
+}

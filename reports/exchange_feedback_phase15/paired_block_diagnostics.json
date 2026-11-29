@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "comparator": "reference",
+      "metric": "mse",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": -1.0225603767440168e-06,
+      "lower": -1.1544899316715635e-05,
+      "upper": 1.0911923952383488e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mse",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": -1.0225603767440168e-06,
+      "lower": -1.0667316640166731e-05,
+      "upper": 9.51331849651706e-06
+    },
+    {
+      "comparator": "reference",
+      "metric": "mae",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": -2.602376186941927e-05,
+      "lower": -8.35213968643459e-05,
+      "upper": 2.2630650629958742e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mae",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": -2.602376186941927e-05,
+      "lower": -8.11158165998405e-05,
+      "upper": 1.852725419895862e-05
+    },
+    {
+      "comparator": "static_parent",
+      "metric": "mse",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 1.2091748370600007e-06,
+      "lower": -1.9014302227550018e-05,
+      "upper": 2.9036203722474062e-05
+    },
+    {
+      "comparator": "static_parent",
+      "metric": "mse",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 1.2091748370600007e-06,
+      "lower": -1.959451006540414e-05,
+      "upper": 2.9015535999047947e-05
+    },
+    {
+      "comparator": "static_parent",
+      "metric": "mae",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": -5.8875911432099174e-05,
+      "lower": -0.00012694285934775553,
+      "upper": 8.129750307004936e-06
+    },
+    {
+      "comparator": "static_parent",
+      "metric": "mae",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": -5.8875911432099174e-05,
+      "lower": -0.0001242071645497015,
+      "upper": 1.0949489974038914e-06
+    }
+  ],
+  "scope": "Descriptive conditional circular-block bootstrap on this observed test; not independent confirmation. Training uncertainty and repeated research selection are not covered."
+}
