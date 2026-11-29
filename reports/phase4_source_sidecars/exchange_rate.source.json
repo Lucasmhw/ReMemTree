@@ -1,0 +1,29 @@
+{
+  "dataset": "exchange_rate",
+  "domain": "financial_fx",
+  "frequency": "daily",
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a/exchange_rate/exchange_rate.csv?download=true",
+      "repository_revision": "ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a"
+    }
+  ],
+  "retrieved_utc": "2026-11-28T11:08:34.224727+00:00",
+  "sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+  "rows": 7588,
+  "columns": [
+    "date",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "OT"
+  ],
+  "first_date": "1990/1/1 0:00",
+  "last_date": "2010/10/10 0:00",
+  "fred_cutoff": null,
+  "license_note": "Retain source attribution; source dataset licensing applies. Raw data are not committed."
+}

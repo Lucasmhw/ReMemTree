@@ -1,0 +1,28 @@
+{
+  "dataset": "illness",
+  "domain": "public_health_surveillance",
+  "frequency": "weekly",
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a/illness/national_illness.csv?download=true",
+      "repository_revision": "ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a"
+    }
+  ],
+  "retrieved_utc": "2026-11-28T11:08:35.053222+00:00",
+  "sha256": "93601f64d2566dc796ca4305adad8b8560c2db1a1ff04543c3bd813a7263570a",
+  "rows": 966,
+  "columns": [
+    "date",
+    "% WEIGHTED ILI",
+    "%UNWEIGHTED ILI",
+    "AGE 0-4",
+    "AGE 5-24",
+    "ILITOTAL",
+    "NUM. OF PROVIDERS",
+    "OT"
+  ],
+  "first_date": "2002-01-01 00:00:00",
+  "last_date": "2020-06-30 00:00:00",
+  "fred_cutoff": null,
+  "license_note": "Retain source attribution; source dataset licensing applies. Raw data are not committed."
+}

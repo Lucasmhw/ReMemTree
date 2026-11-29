@@ -8,11 +8,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
-data/
-third_party/
+/data
+/third_party
 checkpoints/
-results/
-logs/
+/results
+/logs
 *.pt
 *.pth
 results/**/checkpoint.pt
@@ -24,7 +24,7 @@ results/**/theory_checks.csv
 results/**/events.*
 results/**/stdout.log
 results/**/stderr.log
-figures/
+/figures
 *.tar.gz
 *.zip
 *password*

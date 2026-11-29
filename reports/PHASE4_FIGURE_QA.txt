@@ -1,0 +1,103 @@
+Phase-four actual-figure QA
+
+Decision: PASS with a nonblocking T03 caption clarification. No scientific
+source, result, figure, or frozen manifest was edited during this review.
+
+Scope
+All six actual PNGs in work/phase4_review/figures/calibration were opened with
+view_image and inspected individually. This was the actual experimental
+delivery, not the earlier synthetic plotting fixture. All 22 output hashes
+match figure_manifest.json: 6 PNGs, 6 PDFs, 9 CSVs and interpretation.txt.
+The manifest itself is a separate file and is correctly excluded from its own
+output hash inventory. Its pre-test freeze hash matches the delivered freeze.
+PDF contents were not separately rendered in this PNG-focused QA; their
+delivered bytes were checked against the frozen manifest.
+
+T01 - primary/baseline heatmap
+PASS. All twelve labels match primary_table.csv after displayed rounding.
+Positive and negative values are both visible with a symmetric, zero-centered
+color scale. The strongest comparator is labelled separately for each metric.
+The footnote explicitly discloses retrospective comparator identification and
+validation-based primary selection. No clipping or truncated labels observed.
+The actual result is three of six MSE wins and two of six MAE wins. In
+particular, Weather MSE +0.45% and MAE -14.56% are both shown, without hiding the
+tradeoff. No significance or general SOTA claim is implied by these numbers.
+
+T02 - paired within-parent contribution
+PASS. Six tasks, two metrics and all three seeds are visible. The comparison
+against the unscaled parent full model is distinct from the comparison against
+the same parent's reference-only prediction. Negative contributions remain
+visible, including ExchangeRate and ECB. All 144 table rows were independently
+checked against seed_metrics.csv and the corresponding actual metric JSONs.
+Panels have different explicitly labelled y-axis ranges; their visual heights
+must not be compared as if they shared a scale. No clipping observed.
+
+T03 - fitted and transferred gains
+PASS with caption clarification. Axes clearly distinguish first-seed fitted
+validation improvement from subsequent validation/test behavior. Negative
+transfer outcomes and both arms remain present. All 72 rows were checked
+against actual calibration.json files and actual test metrics; the first-seed
+gains are identical in the two transfer seeds.
+Nonblocking limitation: the title's dark-refined/pale-control opacity encoding
+applies to triangular and cross-shaped test markers. Hollow validation circles
+use the same opacity in both arms. Several near-origin points overlap, so
+individual counts/arm/seed values cannot reliably be read by counting visible
+markers. The complete gain_transfer.csv retains them.
+Recommended publication caption sentence:
+"Arm opacity applies to test markers; hollow circles denote repeated-seed
+validation, with exact arm/seed values in gain_transfer.csv."
+No frozen figure edit is requested by this review.
+
+T04 - direction gains and depth
+PASS. Both arms and all six tasks appear, including all 21 Weather directions.
+Node/depth labels remain legible at original size and the global color scale
+is fixed to [0,1]. All 116 node gain rows, depths and support boundaries match
+the complete Haar tree and actual saved gain vectors. A numerically tiny gain
+can appear indistinguishable from zero; the CSV preserves its exact value.
+The caption correctly identifies node zero as the mean direction. No clipping.
+
+T05 - baseline learning-rate landscape
+PASS. All 120 trials (4 rates x 5 models x 6 tasks) match the frozen baseline
+training registry. Every displayed winning star follows the declared
+validation-score/earliest-trial selection rule and matches the selected
+checkpoint. The logarithmic horizontal axis is appropriate for learning rates.
+ExchangeRate and Weather retain large bad-trial values, which compress the
+good trials on the linear vertical scale; this preserves the full range.
+Precise comparisons should use baseline_validation_trials.csv. The four rates
+are 0.0001, 0.0003, 0.001 and 0.003. No outlier removal or clipping observed.
+
+T06 - complete chronological cumulative differences
+PASS. All six tasks and both metrics contain all three seeds and the mean.
+Every origin is retained in the 123,444-row table. All 36 seed/metric time
+sequences are contiguous and span the complete legal test-origin interval.
+Every endpoint equals the corresponding full-split mean-loss difference
+multiplied by its number of origins, within CSV arithmetic tolerance.
+The sign is correct: negative favors primary, unlike the positive-improvement
+convention of T01/T02. The caption explicitly states this difference.
+The comparator is the post-hoc mean-MSE baseline for BOTH columns. Therefore
+ETTh1 MAE here uses TimeMixer, while T01 MAE uses PatchTST; this is intentional
+and explicitly labelled. Independent vertical panel scales are clearly shown.
+No selectively favorable segment, confidence band or clipped curve observed.
+
+Independent tabular checks
+216 seed metric rows match their actual archived metric JSONs, with checkpoint
+hashes preserved. The 72 means/seed standard deviations and 12 primary table
+rows were recomputed. All paired contributions, transferred-gain summaries,
+direction/depth data, baseline trial winners and temporal endpoints match.
+Gain cost statistics retain the added 8N frozen bytes and greater counted
+operation units, rather than presenting calibration as free computation.
+CSV arithmetic comparisons used rtol=1e-12 and atol=1e-12; these were only QA
+comparison tolerances and did not change selection or any metric.
+The read-only checker and machine-readable result are stored alongside this
+file as check_actual_plot_data.py and actual_plot_data_qa.json.
+
+Limitations
+This review authenticates plots against delivered tables, actual metric JSONs,
+calibration JSONs and the freeze. It did not repeat inference or independently
+recompute every chronological loss from prediction NPZ arrays. The complete
+native prediction/source audit was a separate prerequisite reported by root.
+The data remain retrospective development evidence on previously observed
+tasks; a correct plot does not establish independent confirmation, universal
+generalization, theoretical assumptions, or statistical significance.
+
+Blocking issues: none.

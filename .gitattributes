@@ -3,3 +3,11 @@
 # Diagnostic reports are original byte-hashed evidence, not editable prose.
 /reports/phase4_diagnosis/** -text whitespace=cr-at-eol
 /configs/calibration_reference_selection.json -text whitespace=cr-at-eol
+/reports/calibration_results/** -text whitespace=cr-at-eol
+/reports/*calibration*.json -text whitespace=cr-at-eol
+/reports/phase4_* -text whitespace=cr-at-eol
+/reports/phase4_source_sidecars/** -text whitespace=cr-at-eol
+/reports/PHASE4_* -text whitespace=cr-at-eol
+/reports/CALIBRATION*.md -text whitespace=cr-at-eol
+/reports/requirements-phase4-*.lock -text whitespace=cr-at-eol
+/reports/local_archive_verification.json -text whitespace=cr-at-eol

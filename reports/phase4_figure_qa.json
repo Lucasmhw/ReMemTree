@@ -1,0 +1,614 @@
+{
+  "status": "passed",
+  "input_directory": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\phase4_review\\figures\\calibration",
+  "figure_types": 6,
+  "manifest_output_files": 22,
+  "all_output_hashes_match": true,
+  "source_files_modified": false,
+  "visual_pngs_inspected": [
+    "T01_primary_baseline_heatmap.png",
+    "T02_paired_memory_contribution.png",
+    "T03_gain_transfer_scatter.png",
+    "T04_direction_gain_depth.png",
+    "T05_baseline_validation_landscape.png",
+    "T06_full_temporal_loss_difference.png"
+  ],
+  "png_pixel_sizes": {
+    "T01_primary_baseline_heatmap.png": [
+      1458,
+      1100
+    ],
+    "T02_paired_memory_contribution.png": [
+      2000,
+      2540
+    ],
+    "T03_gain_transfer_scatter.png": [
+      2360,
+      1010
+    ],
+    "T04_direction_gain_depth.png": [
+      2355,
+      1640
+    ],
+    "T05_baseline_validation_landscape.png": [
+      2180,
+      1820
+    ],
+    "T06_full_temporal_loss_difference.png": [
+      2360,
+      2900
+    ]
+  },
+  "table_counts": {
+    "seed_metrics": 216,
+    "all_method_summary": 72,
+    "primary_table": 12,
+    "own_contributions": 144,
+    "gain_transfer": 72,
+    "direction_gains": 116,
+    "cost_gain_stats": 36,
+    "baseline_validation_trials": 120,
+    "temporal_loss_difference": 123444
+  },
+  "primary_win_counts": {
+    "mse": 3,
+    "mae": 2
+  },
+  "numeric_comparison_tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-12,
+    "purpose": "CSV arithmetic audit only; no selection or metric changes"
+  },
+  "data_coverage": "216 archived metric JSONs; 36 actual calibration JSONs; all baseline first-seed trials; complete temporal CSV endpoints/coverage. Prediction NPZ arrays were not re-read in this QA; native full audit was a separate prerequisite.",
+  "baseline_trial_winners": [
+    {
+      "dataset": "ecb_fx8",
+      "model": "DLinear",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "ecb_fx8",
+      "model": "PatchTST",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "ecb_fx8",
+      "model": "TSMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "ecb_fx8",
+      "model": "TimeMixer",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "ecb_fx8",
+      "model": "iTransformer",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "etth1",
+      "model": "DLinear",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "etth1",
+      "model": "PatchTST",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "etth1",
+      "model": "TSMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "etth1",
+      "model": "TimeMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "etth1",
+      "model": "iTransformer",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "etth2",
+      "model": "DLinear",
+      "trial": 1,
+      "learning_rate": 0.0003
+    },
+    {
+      "dataset": "etth2",
+      "model": "PatchTST",
+      "trial": 1,
+      "learning_rate": 0.0003
+    },
+    {
+      "dataset": "etth2",
+      "model": "TSMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "etth2",
+      "model": "TimeMixer",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "etth2",
+      "model": "iTransformer",
+      "trial": 1,
+      "learning_rate": 0.0003
+    },
+    {
+      "dataset": "exchange_rate",
+      "model": "DLinear",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "exchange_rate",
+      "model": "PatchTST",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "exchange_rate",
+      "model": "TSMixer",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "exchange_rate",
+      "model": "TimeMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "exchange_rate",
+      "model": "iTransformer",
+      "trial": 1,
+      "learning_rate": 0.0003
+    },
+    {
+      "dataset": "illness",
+      "model": "DLinear",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "illness",
+      "model": "PatchTST",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "illness",
+      "model": "TSMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "illness",
+      "model": "TimeMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "illness",
+      "model": "iTransformer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "weather_clean",
+      "model": "DLinear",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "weather_clean",
+      "model": "PatchTST",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "weather_clean",
+      "model": "TSMixer",
+      "trial": 3,
+      "learning_rate": 0.003
+    },
+    {
+      "dataset": "weather_clean",
+      "model": "TimeMixer",
+      "trial": 2,
+      "learning_rate": 0.001
+    },
+    {
+      "dataset": "weather_clean",
+      "model": "iTransformer",
+      "trial": 3,
+      "learning_rate": 0.003
+    }
+  ],
+  "temporal_endpoints": [
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261130,
+      "metric": "mae",
+      "n_origins": 1374,
+      "start": 5509,
+      "stop": 6882,
+      "comparator": "DLinear",
+      "cumulative_final": -0.93018212223185
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261130,
+      "metric": "mse",
+      "n_origins": 1374,
+      "start": 5509,
+      "stop": 6882,
+      "comparator": "DLinear",
+      "cumulative_final": -0.4332848284700422
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261201,
+      "metric": "mae",
+      "n_origins": 1374,
+      "start": 5509,
+      "stop": 6882,
+      "comparator": "DLinear",
+      "cumulative_final": -0.4813671336882107
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261201,
+      "metric": "mse",
+      "n_origins": 1374,
+      "start": 5509,
+      "stop": 6882,
+      "comparator": "DLinear",
+      "cumulative_final": -0.3572578321252877
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261202,
+      "metric": "mae",
+      "n_origins": 1374,
+      "start": 5509,
+      "stop": 6882,
+      "comparator": "DLinear",
+      "cumulative_final": -3.230725707220177
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261202,
+      "metric": "mse",
+      "n_origins": 1374,
+      "start": 5509,
+      "stop": 6882,
+      "comparator": "DLinear",
+      "cumulative_final": -1.2482814544727066
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261130,
+      "metric": "mae",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "TimeMixer",
+      "cumulative_final": 47.03996902367024
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261130,
+      "metric": "mse",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "TimeMixer",
+      "cumulative_final": 44.24961874323932
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261201,
+      "metric": "mae",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "TimeMixer",
+      "cumulative_final": 31.253254028301654
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261201,
+      "metric": "mse",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "TimeMixer",
+      "cumulative_final": 31.66953152832575
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261202,
+      "metric": "mae",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "TimeMixer",
+      "cumulative_final": 56.228749365129175
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261202,
+      "metric": "mse",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "TimeMixer",
+      "cumulative_final": 30.38448960151026
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261130,
+      "metric": "mae",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "PatchTST",
+      "cumulative_final": 0.43274949420048403
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261130,
+      "metric": "mse",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "PatchTST",
+      "cumulative_final": -6.488913176771499
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261201,
+      "metric": "mae",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "PatchTST",
+      "cumulative_final": -4.928390473804971
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261201,
+      "metric": "mse",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "PatchTST",
+      "cumulative_final": -9.140117876090944
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261202,
+      "metric": "mae",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "PatchTST",
+      "cumulative_final": 0.7919306795646907
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261202,
+      "metric": "mse",
+      "n_origins": 3480,
+      "start": 13936,
+      "stop": 17415,
+      "comparator": "PatchTST",
+      "cumulative_final": -6.48800993953351
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261130,
+      "metric": "mae",
+      "n_origins": 1514,
+      "start": 6070,
+      "stop": 7583,
+      "comparator": "DLinear",
+      "cumulative_final": 3.9214147658233753
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261130,
+      "metric": "mse",
+      "n_origins": 1514,
+      "start": 6070,
+      "stop": 7583,
+      "comparator": "DLinear",
+      "cumulative_final": 0.9590724063120202
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261201,
+      "metric": "mae",
+      "n_origins": 1514,
+      "start": 6070,
+      "stop": 7583,
+      "comparator": "DLinear",
+      "cumulative_final": 3.3978804158372506
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261201,
+      "metric": "mse",
+      "n_origins": 1514,
+      "start": 6070,
+      "stop": 7583,
+      "comparator": "DLinear",
+      "cumulative_final": 0.7700086739023644
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261202,
+      "metric": "mae",
+      "n_origins": 1514,
+      "start": 6070,
+      "stop": 7583,
+      "comparator": "DLinear",
+      "cumulative_final": 4.104896886381806
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261202,
+      "metric": "mse",
+      "n_origins": 1514,
+      "start": 6070,
+      "stop": 7583,
+      "comparator": "DLinear",
+      "cumulative_final": 0.9272730450036091
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261130,
+      "metric": "mae",
+      "n_origins": 190,
+      "start": 772,
+      "stop": 961,
+      "comparator": "iTransformer",
+      "cumulative_final": 22.695989482331733
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261130,
+      "metric": "mse",
+      "n_origins": 190,
+      "start": 772,
+      "stop": 961,
+      "comparator": "iTransformer",
+      "cumulative_final": 56.131408265646904
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261201,
+      "metric": "mae",
+      "n_origins": 190,
+      "start": 772,
+      "stop": 961,
+      "comparator": "iTransformer",
+      "cumulative_final": 19.009650285028037
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261201,
+      "metric": "mse",
+      "n_origins": 190,
+      "start": 772,
+      "stop": 961,
+      "comparator": "iTransformer",
+      "cumulative_final": 35.87488024382353
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261202,
+      "metric": "mae",
+      "n_origins": 190,
+      "start": 772,
+      "stop": 961,
+      "comparator": "iTransformer",
+      "cumulative_final": 21.38505469489945
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261202,
+      "metric": "mse",
+      "n_origins": 190,
+      "start": 772,
+      "stop": 961,
+      "comparator": "iTransformer",
+      "cumulative_final": 74.17641642583537
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261130,
+      "metric": "mae",
+      "n_origins": 10536,
+      "start": 42156,
+      "stop": 52691,
+      "comparator": "TimeMixer",
+      "cumulative_final": 149.5730407929398
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261130,
+      "metric": "mse",
+      "n_origins": 10536,
+      "start": 42156,
+      "stop": 52691,
+      "comparator": "TimeMixer",
+      "cumulative_final": -9.533191772168927
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261201,
+      "metric": "mae",
+      "n_origins": 10536,
+      "start": 42156,
+      "stop": 52691,
+      "comparator": "TimeMixer",
+      "cumulative_final": 158.75682028106334
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261201,
+      "metric": "mse",
+      "n_origins": 10536,
+      "start": 42156,
+      "stop": 52691,
+      "comparator": "TimeMixer",
+      "cumulative_final": -1.4017279126752742
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261202,
+      "metric": "mae",
+      "n_origins": 10536,
+      "start": 42156,
+      "stop": 52691,
+      "comparator": "TimeMixer",
+      "cumulative_final": 156.1516823884577
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261202,
+      "metric": "mse",
+      "n_origins": 10536,
+      "start": 42156,
+      "stop": 52691,
+      "comparator": "TimeMixer",
+      "cumulative_final": -0.15872808555516485
+    }
+  ],
+  "nonblocking_notes": [
+    "T03 opacity distinguishes test triangle/cross markers; hollow repeated-seed validation circles use the same opacity in both arms. Publish an explicit caption clarification and link gain_transfer.csv.",
+    "T03 near-origin points overlap; complete arm/seed observations remain in gain_transfer.csv. Do not infer counts or individual seed identity by counting visible markers.",
+    "T02/T05/T06 panels use their own clearly labelled y-axis ranges. Compare numeric values, not raw visual height between datasets.",
+    "T05 retains very poor low-learning-rate trials, compressing good trials in ExchangeRate/Weather. This is full-range disclosure, not clipping; use the complete CSV for precise comparison."
+  ],
+  "blocking_issues": []
+}

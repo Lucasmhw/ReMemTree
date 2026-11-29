@@ -1,0 +1,3106 @@
+{
+  "scope": "Validation-only description of fixed phase-four artifacts. No new fitting, checkpoint/gain selection, model change, test metric access or test prediction.",
+  "input_file": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-calibration\\reports\\calibration_validation_summary.json",
+  "input_sha256": "6e1c0c6c87857d895cc94ab226923f47ab6e3293255cfa6392e3c4975c0dd2a0",
+  "test_metrics_read": false,
+  "test_predictions_performed": false,
+  "new_tuning_performed": false,
+  "frozen_repository_modified": false,
+  "evidence_checks": {
+    "records": 36,
+    "unique_dataset_arm_seed_combinations": 36,
+    "embedded_calibration_json_hashes_matched": 36,
+    "embedded_parent_summary_json_hashes_matched": 36,
+    "parent_checkpoint_binding_and_parent_metrics_matched": 36,
+    "fixed_gain_transfer_source_hash_and_exact_vector_matches": 24,
+    "limitation": "Checks use the downloaded embedded JSON records; this description does not independently reload weights or recompute prediction arrays."
+  },
+  "definitions": {
+    "strict_both_better": "Both calibrated MSE and MAE are strictly smaller than the same frozen parent metrics, using exact stored float comparisons, without tolerance.",
+    "relative_improvement_percent": "100 * (1 - calibrated_error / same_parent_error); positive is improvement and negative is regression.",
+    "arm_mean_relative_improvement_percent": "100 * (1 - mean(calibrated error over 3 seeds) / mean(parent error over the same 3 seeds)); not the average of percentages.",
+    "near_zero_display_threshold": 1e-08,
+    "near_zero_scope": "Display-only description; values are not rounded to zero in inference and no threshold was tuned.",
+    "unique_gain_vectors": "12 first-seed fitted vectors; the other 24 are exact copies, not independent gain fits.",
+    "standard_deviation": "Sample standard deviation over the three fixed training seeds, not a confidence interval for time-series generalization."
+  },
+  "groups": {
+    "first_seed_fitted": {
+      "record_count": 12,
+      "strict_both_better": 12,
+      "joint_nonworse_one_strict": 0,
+      "unchanged": 0,
+      "strict_both_worse": 0,
+      "tradeoff_or_one_worse": 0,
+      "joint_nonworse_count": 12,
+      "at_least_one_metric_worse": 0,
+      "mse_strictly_better": 12,
+      "mae_strictly_better": 12,
+      "median_same_parent_improvement_percent": {
+        "mse": 0.2414915862090694,
+        "mae": 0.23957019312724204
+      },
+      "mean_same_parent_improvement_percent": {
+        "mse": 0.40076319526878107,
+        "mae": 0.5017160785513638
+      }
+    },
+    "later_seed_fixed_transfer": {
+      "record_count": 24,
+      "strict_both_better": 18,
+      "joint_nonworse_one_strict": 0,
+      "unchanged": 0,
+      "strict_both_worse": 4,
+      "tradeoff_or_one_worse": 2,
+      "joint_nonworse_count": 18,
+      "at_least_one_metric_worse": 6,
+      "mse_strictly_better": 19,
+      "mae_strictly_better": 19,
+      "median_same_parent_improvement_percent": {
+        "mse": 0.06656304155064907,
+        "mae": 0.09129776701117809
+      },
+      "mean_same_parent_improvement_percent": {
+        "mse": 0.2317517902146455,
+        "mae": 0.2531748761032159
+      }
+    },
+    "all_records": {
+      "record_count": 36,
+      "strict_both_better": 30,
+      "joint_nonworse_one_strict": 0,
+      "unchanged": 0,
+      "strict_both_worse": 4,
+      "tradeoff_or_one_worse": 2,
+      "joint_nonworse_count": 30,
+      "at_least_one_metric_worse": 6,
+      "mse_strictly_better": 31,
+      "mae_strictly_better": 31,
+      "median_same_parent_improvement_percent": {
+        "mse": 0.09947265903665348,
+        "mae": 0.10719193674203487
+      },
+      "mean_same_parent_improvement_percent": {
+        "mse": 0.2880889252326907,
+        "mae": 0.33602194358593185
+      }
+    }
+  },
+  "solver": {
+    "fitted_vectors": 12,
+    "attempts": 24,
+    "successes": 24,
+    "eligible_attempts": 24,
+    "full_fallbacks": 0,
+    "transferred_vector_refits": 0
+  },
+  "unique_gains": {
+    "vectors": 12,
+    "coefficients": 116,
+    "exact_zero_coefficients": 10,
+    "coefficients_le_1e_minus8": 30,
+    "exact_one_coefficients": 37,
+    "vectors_with_any_exact_zero": 3,
+    "all_zero_vectors": 0,
+    "all_one_vectors": 0,
+    "execution_note": "A zero readout gain suppresses a correction; full_retain still executes the configured states, so these counts do not establish node-deletion or resource savings."
+  },
+  "stability": {
+    "arms_both_repeats_strictly_better": 8,
+    "arms_one_repeat_strictly_better": 2,
+    "arms_neither_repeat_strictly_better": 2,
+    "arms_three_seed_means_jointly_better": 10
+  },
+  "arms": [
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.22465884099232297,
+        "mae": 0.3199174866785692
+      },
+      "calibrated_mean": {
+        "mse": 0.22452694702414014,
+        "mae": 0.3197587133173454
+      },
+      "parent_sample_std": {
+        "mse": 0.0010145956352639643,
+        "mae": 0.00032855630919568157
+      },
+      "calibrated_sample_std": {
+        "mse": 0.0009148925871163807,
+        "mae": 0.00040072050363910614
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.05870855898670868,
+        "mae": 0.049629472546863784
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.20176005677083886,
+        "mae": 0.08972443290172771
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 1,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 1,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 1,
+        "at_least_one_metric_worse": 1,
+        "mse_strictly_better": 1,
+        "mae_strictly_better": 1,
+        "median_same_parent_improvement_percent": {
+          "mse": -0.01308892100523873,
+          "mae": 0.029587880941600586
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": -0.01308892100523873,
+          "mae": 0.029587880941600586
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.22426349869123224,
+        "mae": 0.3197692345054888
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.22429309128437253,
+        "mae": 0.3196747295574126
+      },
+      "unique_gain_vector": [
+        1.0,
+        1.0,
+        2.7268319912720877e-16,
+        1.0,
+        1.0,
+        0.487606406211853,
+        1.0
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "gain_count": 7
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.22399493388149003,
+        "mae": 0.31913483257817776
+      },
+      "calibrated_mean": {
+        "mse": 0.22395938655365025,
+        "mae": 0.3190696189327349
+      },
+      "parent_sample_std": {
+        "mse": 0.0011139164039661203,
+        "mae": 0.0004419184394444897
+      },
+      "calibrated_sample_std": {
+        "mse": 0.0010813284882234449,
+        "mae": 0.0004196351812373108
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.015869701704318562,
+        "mae": 0.020434511932165833
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.03440887233525647,
+        "mae": 0.02596433218997607
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.006527594995314745,
+          "mae": 0.017659902321814913
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.006527594995314745,
+          "mae": 0.017659902321814913
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.2235996544514084,
+        "mae": 0.3190829312809439
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.22358500653626154,
+        "mae": 0.319026554902637
+      },
+      "unique_gain_vector": [
+        1.0,
+        1.0,
+        0.26895850896835327,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "gain_count": 7
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.012458992360094647,
+        "mae": 0.07785665243144656
+      },
+      "calibrated_mean": {
+        "mse": 0.012336631769072197,
+        "mae": 0.07738685044488688
+      },
+      "parent_sample_std": {
+        "mse": 6.674508187230762e-05,
+        "mae": 0.0005366352543387779
+      },
+      "calibrated_sample_std": {
+        "mse": 2.4226317309090744e-05,
+        "mae": 5.524716148063827e-05
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.9821066382090682,
+        "mae": 0.6034191965462954
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 1.7766692208720292,
+        "mae": 1.4339449808375315
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.581137958680128,
+          "mae": 0.18315727327921638
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.581137958680128,
+          "mae": 0.18315727327921638
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.012420463676509846,
+        "mae": 0.07754711362198194
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.01234828485848493,
+        "mae": 0.07740506003825892
+      },
+      "unique_gain_vector": [
+        1.8360654094620678e-16,
+        2.4182459771865253e-16,
+        0.0,
+        1.0,
+        7.8051444281402435e-19,
+        0.19663429260253906,
+        0.13662400841712952,
+        6.58248824773773e-19
+      ],
+      "exact_zero_gains": 1,
+      "gains_le_1e_minus8": 5,
+      "gain_count": 8
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.012210176235286557,
+        "mae": 0.07689381052452858
+      },
+      "calibrated_mean": {
+        "mse": 0.012069050035990864,
+        "mae": 0.07613663318623584
+      },
+      "parent_sample_std": {
+        "mse": 9.228008064031038e-05,
+        "mae": 0.000252097667270162
+      },
+      "calibrated_sample_std": {
+        "mse": 5.703070961537686e-05,
+        "mae": 0.0002919426447998521
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 1.1558080454878938,
+        "mae": 0.9847051838472787
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.9226322912359919,
+        "mae": 1.0274388901674314
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 1.2671951019331662,
+          "mae": 0.9617824796986252
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 1.2671951019331662,
+          "mae": 0.9617824796986252
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.012249638454836466,
+        "mae": 0.07697230341608595
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.012093912579094309,
+        "mae": 0.0762307493988833
+      },
+      "unique_gain_vector": [
+        1.0,
+        0.4342554211616516,
+        0.0,
+        1.0,
+        5.789310317014349e-16,
+        0.33575841784477234,
+        0.0,
+        0.25437939167022705
+      ],
+      "exact_zero_gains": 2,
+      "gains_le_1e_minus8": 3,
+      "gain_count": 8
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.1349644874653091,
+        "mae": 0.2605961832494872
+      },
+      "calibrated_mean": {
+        "mse": 0.13456230073370673,
+        "mae": 0.2603869509552742
+      },
+      "parent_sample_std": {
+        "mse": 0.0017079864595527007,
+        "mae": 0.0013728786150691242
+      },
+      "calibrated_sample_std": {
+        "mse": 0.0016401635527881454,
+        "mae": 0.0014267448900491296
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.297994486665043,
+        "mae": 0.08028985367475316
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.16338634255046447,
+        "mae": 0.09733669445272097
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.364661697254659,
+          "mae": 0.071877102572937
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.364661697254659,
+          "mae": 0.071877102572937
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.13525111192284978,
+        "mae": 0.2609871153619548
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.13475762029013394,
+        "mae": 0.260799714255562
+      },
+      "unique_gain_vector": [
+        1.0,
+        2.8899130974915303e-16,
+        1.0,
+        1.0,
+        1.0,
+        0.671592116355896,
+        1.0
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "gain_count": 7
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.12823494328550744,
+        "mae": 0.250005843475158
+      },
+      "calibrated_mean": {
+        "mse": 0.12823899783058137,
+        "mae": 0.25006456300129115
+      },
+      "parent_sample_std": {
+        "mse": 0.0018057092301064978,
+        "mae": 0.0007640341200557171
+      },
+      "calibrated_sample_std": {
+        "mse": 0.0017935896143799473,
+        "mae": 0.0006979109300765979
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": -0.003161809854668185,
+        "mae": -0.023487261464349984
+      },
+      "mean_metric_comparison": "strict_both_worse",
+      "first_seed_improvement_percent": {
+        "mse": 0.023468476223509338,
+        "mae": 0.023468476440424713
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 0,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 2,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 0,
+        "at_least_one_metric_worse": 2,
+        "mse_strictly_better": 0,
+        "mae_strictly_better": 0,
+        "median_same_parent_improvement_percent": {
+          "mse": -0.016615439205525107,
+          "mae": -0.04705139211179654
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": -0.016615439205525107,
+          "mae": -0.04705139211179654
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.12794819067788354,
+        "mae": 0.24977154694155534
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.12796938718554962,
+        "mae": 0.24988901749781972
+      },
+      "unique_gain_vector": [
+        1.0,
+        0.856859028339386,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.3787117232150069e-17
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "gain_count": 7
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.013606693525164347,
+        "mae": 0.07282266311305073
+      },
+      "calibrated_mean": {
+        "mse": 0.013612144782578906,
+        "mae": 0.07270791706592665
+      },
+      "parent_sample_std": {
+        "mse": 6.383057729649685e-05,
+        "mae": 0.00021300911759241376
+      },
+      "calibrated_sample_std": {
+        "mse": 4.376266625714533e-05,
+        "mae": 5.058058042825623e-05
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": -0.04006305723338599,
+        "mae": 0.15756914430051783
+      },
+      "mean_metric_comparison": "tradeoff_or_one_worse",
+      "first_seed_improvement_percent": {
+        "mse": 0.28122311564729996,
+        "mae": 0.281223116565843
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 0,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 1,
+        "tradeoff_or_one_worse": 1,
+        "joint_nonworse_count": 0,
+        "at_least_one_metric_worse": 2,
+        "mse_strictly_better": 0,
+        "mae_strictly_better": 1,
+        "median_same_parent_improvement_percent": {
+          "mse": -0.2017539092598497,
+          "mae": 0.09506345269132965
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": -0.2017539092598497,
+          "mae": 0.09506345269132965
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.013591760382470659,
+        "mae": 0.0727830145666547
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.013619111847775669,
+        "mae": 0.07271340407823279
+      },
+      "unique_gain_vector": [
+        0.8842524886131287,
+        1.0,
+        0.6271801590919495,
+        0.34719720482826233,
+        7.298397847779105e-17,
+        0.16709835827350616,
+        0.4426283538341522,
+        3.418496927559533e-17
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 2,
+      "gain_count": 8
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.013052368151494124,
+        "mae": 0.07140742377143978
+      },
+      "calibrated_mean": {
+        "mse": 0.012983458462723403,
+        "mae": 0.07098402013027218
+      },
+      "parent_sample_std": {
+        "mse": 5.910740532489943e-05,
+        "mae": 0.0001870206845241105
+      },
+      "calibrated_sample_std": {
+        "mse": 5.157572390760623e-05,
+        "mae": 0.00018687990428432552
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.5279477867227711,
+        "mae": 0.5929406479119548
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.5216682028733266,
+        "mae": 0.6825890968366721
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.5307033608880296,
+          "mae": 0.5480388313593654
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.5307033608880296,
+          "mae": 0.5480388313593654
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.013082587884560789,
+        "mae": 0.07147534143133734
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.013013110731850458,
+        "mae": 0.07108348201554253
+      },
+      "unique_gain_vector": [
+        0.8425905108451843,
+        0.8690750002861023,
+        0.5113875269889832,
+        1.20335898728984e-18,
+        0.3169398307800293,
+        0.010121867060661316,
+        1.0,
+        1.0
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "gain_count": 8
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.20616963056791676,
+        "mae": 0.14610158320069294
+      },
+      "calibrated_mean": {
+        "mse": 0.20587505163817704,
+        "mae": 0.14491457812197614
+      },
+      "parent_sample_std": {
+        "mse": 9.888913272787435e-05,
+        "mae": 0.0006063042099686666
+      },
+      "calibrated_sample_std": {
+        "mse": 0.0003860684545942248,
+        "mae": 0.00046032419708987623
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.1428818245093999,
+        "mae": 0.8124518932052016
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.3040415721590972,
+        "mae": 1.0437498270474577
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.06236760512435269,
+          "mae": 0.6960566763607345
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.06236760512435269,
+          "mae": 0.6960566763607345
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.2062263284195911,
+        "mae": 0.14575335678427653
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.20609770833298857,
+        "mae": 0.1447389512898058
+      },
+      "unique_gain_vector": [
+        1.0,
+        1.0,
+        6.643608159978131e-16,
+        1.1568831897773753e-14,
+        0.1790335327386856,
+        0.44565916061401367,
+        0.8146853446960449,
+        1.0,
+        2.337964247385322e-15,
+        0.16546188294887543,
+        0.2160799354314804,
+        0.17139630019664764,
+        0.14516578614711761,
+        1.0,
+        0.2449103593826294,
+        1.0,
+        0.1338679939508438,
+        0.48209136724472046,
+        2.0549899420561083e-16,
+        8.522733018709463e-18,
+        0.6283358335494995
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 5,
+      "gain_count": 21
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.20397535442842715,
+        "mae": 0.1434967802302552
+      },
+      "calibrated_mean": {
+        "mse": 0.20370632765668706,
+        "mae": 0.14259064567654567
+      },
+      "parent_sample_std": {
+        "mse": 0.00037631264965932434,
+        "mae": 0.0009217919721233524
+      },
+      "calibrated_sample_std": {
+        "mse": 3.2539171785797536e-05,
+        "mae": 0.00023496276302059882
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.13189180256308886,
+        "mae": 0.6314668191547801
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.3273430752190998,
+        "mae": 1.0688988128177201
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.033850732583406984,
+          "mae": 0.4096819971780963
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.033850732583406984,
+          "mae": 0.4096819971780963
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.20375897989437425,
+        "mae": 0.14305350955195434
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.20368999762275541,
+        "mae": 0.14246596352656443
+      },
+      "unique_gain_vector": [
+        6.79274697153687e-17,
+        1.6429517872077922e-20,
+        0.6793477535247803,
+        0.27716657519340515,
+        0.3366880416870117,
+        0.0,
+        0.0,
+        0.0,
+        0.17430278658866882,
+        0.4699415862560272,
+        0.0,
+        0.0,
+        0.19187986850738525,
+        4.890230065984985e-20,
+        0.5952572822570801,
+        0.0,
+        0.7776631116867065,
+        0.0001630239567020908,
+        0.0,
+        0.010046792216598988,
+        3.9188341796277356e-24
+      ],
+      "exact_zero_gains": 7,
+      "gains_le_1e_minus8": 11,
+      "gain_count": 21
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.09786618982934396,
+        "mae": 0.2146031583985848
+      },
+      "calibrated_mean": {
+        "mse": 0.09774642486696963,
+        "mae": 0.21438243729198922
+      },
+      "parent_sample_std": {
+        "mse": 0.0005609033802562356,
+        "mae": 0.000502722673208789
+      },
+      "calibrated_sample_std": {
+        "mse": 0.0006191077406643168,
+        "mae": 0.0007225693177600836
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.12237623900875905,
+        "mae": 0.10285081927154938
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.1979172743331814,
+        "mae": 0.1979172696886411
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 1,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 1,
+        "joint_nonworse_count": 1,
+        "at_least_one_metric_worse": 1,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 1,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.08494612166714544,
+          "mae": 0.05555802650394903
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.08494612166714544,
+          "mae": 0.05555802650394903
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.09810954833107075,
+        "mae": 0.21483799915982982
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.09802626628669775,
+        "mae": 0.21471882106539772
+      },
+      "unique_gain_vector": [
+        0.9957045316696167,
+        0.7726152539253235,
+        1.0,
+        0.4768028259277344,
+        0.7261232733726501,
+        0.7749149203300476,
+        0.7665377855300903
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "gain_count": 7
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seeds": [
+        20261130,
+        20261201,
+        20261202
+      ],
+      "parent_mean": {
+        "mse": 0.09751458146531841,
+        "mae": 0.21448767124293402
+      },
+      "calibrated_mean": {
+        "mse": 0.09744410713581568,
+        "mae": 0.214429187307373
+      },
+      "parent_sample_std": {
+        "mse": 0.00019673317330750064,
+        "mae": 0.0004494112891648533
+      },
+      "calibrated_sample_std": {
+        "mse": 0.00019964273012078624,
+        "mae": 0.0004034762318759799
+      },
+      "mean_metric_relative_improvement_percent": {
+        "mse": 0.07227055527874171,
+        "mae": 0.02726680523039704
+      },
+      "mean_metric_comparison": "strict_both_better",
+      "first_seed_improvement_percent": {
+        "mse": 0.054639843005277466,
+        "mae": 0.048337012670218726
+      },
+      "repeat_counts": {
+        "record_count": 2,
+        "strict_both_better": 2,
+        "joint_nonworse_one_strict": 0,
+        "unchanged": 0,
+        "strict_both_worse": 0,
+        "tradeoff_or_one_worse": 0,
+        "joint_nonworse_count": 2,
+        "at_least_one_metric_worse": 0,
+        "mse_strictly_better": 2,
+        "mae_strictly_better": 2,
+        "median_same_parent_improvement_percent": {
+          "mse": 0.08108957892015711,
+          "mae": 0.016686282442718303
+        },
+        "mean_same_parent_improvement_percent": {
+          "mse": 0.08108957892015711,
+          "mae": 0.016686282442718303
+        }
+      },
+      "repeat_mean_parent": {
+        "mse": 0.0974239865473158,
+        "mae": 0.21438305227604293
+      },
+      "repeat_mean_calibrated": {
+        "mse": 0.09734496546109261,
+        "mae": 0.2143472154087971
+      },
+      "unique_gain_vector": [
+        1.0,
+        1.0,
+        1.0,
+        0.5095707774162292,
+        0.32275402545928955,
+        0.7466013431549072,
+        1.0
+      ],
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "gain_count": 7
+    }
+  ],
+  "fixed_arm_mean_comparisons": [
+    {
+      "dataset": "etth1",
+      "uncalibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 0.2955179096894023,
+        "mae": 0.24464248844821013
+      },
+      "calibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 0.25278055841950753,
+        "mae": 0.21550449007674555
+      },
+      "calibrated_mean_comparison": "strict_both_better",
+      "interpretation": "Descriptive comparison of previously fixed arms, not a new arm selection or mechanism attribution."
+    },
+    {
+      "dataset": "exchange_rate",
+      "uncalibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 1.9970806435762212,
+        "mae": 1.2366854685484596
+      },
+      "calibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 2.1690015402109797,
+        "mae": 1.6155422419489973
+      },
+      "calibrated_mean_comparison": "strict_both_better",
+      "interpretation": "Descriptive comparison of previously fixed arms, not a new arm selection or mechanism attribution."
+    },
+    {
+      "dataset": "illness",
+      "uncalibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 4.986159178747962,
+        "mae": 4.06388905711268
+      },
+      "calibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 4.699163784096494,
+        "mae": 3.964249328206959
+      },
+      "calibrated_mean_comparison": "strict_both_better",
+      "interpretation": "Descriptive comparison of previously fixed arms, not a new arm selection or mechanism attribution."
+    },
+    {
+      "dataset": "ecb_fx8",
+      "uncalibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 4.073916801646549,
+        "mae": 1.9434050899977517
+      },
+      "calibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 4.6185691520127525,
+        "mae": 2.3709893024323025
+      },
+      "calibrated_mean_comparison": "strict_both_better",
+      "interpretation": "Descriptive comparison of previously fixed arms, not a new arm selection or mechanism attribution."
+    },
+    {
+      "dataset": "weather_clean",
+      "uncalibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 1.0643061897357198,
+        "mae": 1.7828711457969937
+      },
+      "calibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 1.0534175774253085,
+        "mae": 1.6036567718358818
+      },
+      "calibrated_mean_comparison": "strict_both_better",
+      "interpretation": "Descriptive comparison of previously fixed arms, not a new arm selection or mechanism attribution."
+    },
+    {
+      "dataset": "etth2",
+      "uncalibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 0.35927460202412886,
+        "mae": 0.053814285172948395
+      },
+      "calibrated_refined_vs_control_mean_improvement_percent": {
+        "mse": 0.3092877632766666,
+        "mae": -0.0218068308086794
+      },
+      "calibrated_mean_comparison": "tradeoff_or_one_worse",
+      "interpretation": "Descriptive comparison of previously fixed arms, not a new arm selection or mechanism attribution."
+    }
+  ],
+  "individual_records": [
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.2254495255945044,
+        "mae": 0.32021399102472986
+      },
+      "calibrated_metrics": {
+        "mse": 0.22499465850367534,
+        "mae": 0.31992668083721093
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.20176005677083886,
+        "mae": 0.08972443290172771
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        2.7268319912720877e-16,
+        1.0,
+        1.0,
+        0.487606406211853,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 1,
+      "total_training_steps": 300,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "f8d88431fdb2ca46918e66e2a30dba13ab9481f82ba04e37bd8b447bb96a27e4",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "631592eeaeb8dd5d88bda3b5713d2e8d3edff16d261b04fa99b602fa55fcdeba",
+      "parent_checkpoint_sha256": "85e09a4221b1b4746b15042dae6ce6d824c3aac7dabae05ab89975cda33d4486",
+      "child_checkpoint_sha256": "208c2e2208ee1bd694bf57de6dc37077aac600d17d11cb7a0f18605a0573903b",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.22501217599020798,
+        "mae": 0.3199742055469633
+      },
+      "calibrated_metrics": {
+        "mse": 0.2251134344594485,
+        "mae": 0.3200481155590777
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": -0.04500132883695773,
+        "mae": -0.02309874072130569
+      },
+      "comparison": "strict_both_worse",
+      "gains": [
+        1.0,
+        1.0,
+        2.7268319912720877e-16,
+        1.0,
+        1.0,
+        0.487606406211853,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 1,
+      "total_training_steps": 300,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "5a5f296d1b0c988c1b3903e575961d242affaec0f041766c6250e00328aac180",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "c52c7c0828e575008c3f346cfbeeb38440d5e17489706b5c1ffee5ba413308ae",
+      "parent_checkpoint_sha256": "bda1c525dcdd97d5e77fb705cea22f5aacdb631bff471f83e1d50789419342b5",
+      "child_checkpoint_sha256": "a8fb151a15d66c339e44cc9309d764581ae0e518d80f601c411b164bd9a986d4",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "f8d88431fdb2ca46918e66e2a30dba13ab9481f82ba04e37bd8b447bb96a27e4",
+        "parent_checkpoint_sha256": "85e09a4221b1b4746b15042dae6ce6d824c3aac7dabae05ab89975cda33d4486",
+        "checkpoint_sha256": "208c2e2208ee1bd694bf57de6dc37077aac600d17d11cb7a0f18605a0573903b"
+      }
+    },
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.22351482139225654,
+        "mae": 0.3195642634640143
+      },
+      "calibrated_metrics": {
+        "mse": 0.22347274810929654,
+        "mae": 0.3193013435557475
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.018823486826480273,
+        "mae": 0.08227450260450686
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        2.7268319912720877e-16,
+        1.0,
+        1.0,
+        0.487606406211853,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 125,
+      "total_training_steps": 300,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "8e1d026caedc38567977cfc2b03eea99bce60acc00053455839540b323c80674",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "f60e21c737912d5ca6ee4f3ba6b3820c5693ee82a03471c932a6fc581ea6c915",
+      "parent_checkpoint_sha256": "604a3a4b3254b0f0a0e26c2e0c3aa50a8b9c9cb66d1455d373b7fdc287d47ee8",
+      "child_checkpoint_sha256": "cfeaeba7c1f5aa50e4b7f0c095ea08346ff11a204ca3218ccad65fdfede69823",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "f8d88431fdb2ca46918e66e2a30dba13ab9481f82ba04e37bd8b447bb96a27e4",
+        "parent_checkpoint_sha256": "85e09a4221b1b4746b15042dae6ce6d824c3aac7dabae05ab89975cda33d4486",
+        "checkpoint_sha256": "208c2e2208ee1bd694bf57de6dc37077aac600d17d11cb7a0f18605a0573903b"
+      }
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.22478549274165335,
+        "mae": 0.31923863517264556
+      },
+      "calibrated_metrics": {
+        "mse": 0.2247081465884277,
+        "mae": 0.3191557469929306
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.03440887233525647,
+        "mae": 0.02596433218997607
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        0.26895850896835327,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 6,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 75,
+      "total_training_steps": 300,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "5e5495a7d32f3e21f926ac79f4ed59973d0adc5471605a351f995fb3f37be745",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "e4ee8ce3fb73628c488c0259f3792bcaaa88ccd81e8b71904f6c21fc100e2c41",
+      "parent_checkpoint_sha256": "9805901a26ebda5c466ca8026c7e1e832bb53af79ba8525e63ce1c682954882b",
+      "child_checkpoint_sha256": "bb534d39450c0f35814ac6293566acc45ab944dc4502231cb2c9fb9259ed93e3",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.22447833088303026,
+        "mae": 0.3195156097679956
+      },
+      "calibrated_metrics": {
+        "mse": 0.22445033312615906,
+        "mae": 0.3194395078700162
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.012472365043458833,
+        "mae": 0.02381789673270296
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        0.26895850896835327,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 6,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 100,
+      "total_training_steps": 300,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "2b6cf6c8e2c24e76a85a25c6f60d4b87fa29484a4c56d81a90319759adf90914",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "fe785c13b1a302782bba1f77a8551074eed6f075a9e20a657b17a23039573b76",
+      "parent_checkpoint_sha256": "82cf2475c34689fdf83ca4cbb39ca9ea9e916bbadc1f0fb6d1090a8121b5b170",
+      "child_checkpoint_sha256": "f3175fdec10ddee2609c70107e4808263b9d4e61d467ec15fbf98910580a9f25",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "5e5495a7d32f3e21f926ac79f4ed59973d0adc5471605a351f995fb3f37be745",
+        "parent_checkpoint_sha256": "9805901a26ebda5c466ca8026c7e1e832bb53af79ba8525e63ce1c682954882b",
+        "checkpoint_sha256": "bb534d39450c0f35814ac6293566acc45ab944dc4502231cb2c9fb9259ed93e3"
+      }
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.2227209780197865,
+        "mae": 0.31865025279389214
+      },
+      "calibrated_metrics": {
+        "mse": 0.22271967994636402,
+        "mae": 0.31861360193525784
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.000582824947170657,
+        "mae": 0.011501907910926867
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        0.26895850896835327,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 6,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 125,
+      "total_training_steps": 300,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "93666c3a287d24ef9bd373fc22301a1f427a44d90071e502fff5b0bc6deebb39",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "e881fa641e69d906fcaab522f7a27f9584840245c20fddf469c80343905cb559",
+      "parent_checkpoint_sha256": "e597644ad4de6e1ddb23c0579fa50f14a557fa8214452ad2379c3b531c43eb1c",
+      "child_checkpoint_sha256": "8ebbc62377fa736d9250965ca0cbda64e1c573175be59a86b4e8a9acdf4188a3",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth1/etth1/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "5e5495a7d32f3e21f926ac79f4ed59973d0adc5471605a351f995fb3f37be745",
+        "parent_checkpoint_sha256": "9805901a26ebda5c466ca8026c7e1e832bb53af79ba8525e63ce1c682954882b",
+        "checkpoint_sha256": "bb534d39450c0f35814ac6293566acc45ab944dc4502231cb2c9fb9259ed93e3"
+      }
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.012536049727264248,
+        "mae": 0.07847573005037577
+      },
+      "calibrated_metrics": {
+        "mse": 0.012313325590246732,
+        "mae": 0.0773504312581428
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 1.7766692208720292,
+        "mae": 1.4339449808375315
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.8360654094620678e-16,
+        2.4182459771865253e-16,
+        0.0,
+        1.0,
+        7.8051444281402435e-19,
+        0.19663429260253906,
+        0.13662400841712952,
+        6.58248824773773e-19
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 1,
+      "gains_le_1e_minus8": 5,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 125,
+      "total_training_steps": 300,
+      "validation_vectors": 755,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "6017bb5813cb50a2b4c79411dafedc4b792a9db7c66ea50a5c8d44b5c7d9e1cb",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "4dfe1d0dbf9ec01e37b615b2b8d6af614b741105edbda68ac8006858e5bd3e88",
+      "parent_checkpoint_sha256": "f5b0c48f4d73115316abba31f75d3dcdf5fc4bb573e5a605892dafc95fcdb584",
+      "child_checkpoint_sha256": "5e78899d90196300e33e75b140944dd6cb8c3dedf2a9a5853db194bec858ae4b",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.01242169962869663,
+        "mae": 0.07752399279792772
+      },
+      "calibrated_metrics": {
+        "mse": 0.012361683775298513,
+        "mae": 0.07745041950231377
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.4831533138949018,
+        "mae": 0.09490390388654513
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.8360654094620678e-16,
+        2.4182459771865253e-16,
+        0.0,
+        1.0,
+        7.8051444281402435e-19,
+        0.19663429260253906,
+        0.13662400841712952,
+        6.58248824773773e-19
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 1,
+      "gains_le_1e_minus8": 5,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 25,
+      "total_training_steps": 300,
+      "validation_vectors": 755,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "8eeb865fd2022d981ac291cf548db4b31574051cbfbf9bd12d53dc8150e50a61",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "dd9e05d308567e7e27fc681cb40b3bf8ed8db5ad6dac224a3518f2ac054ca89c",
+      "parent_checkpoint_sha256": "546d4e11b77ed585dd4185888d00cea47bc9828de4085647e19601f8380183b1",
+      "child_checkpoint_sha256": "630ba72fdfa9fd479f03b00ed17d3b83aa094864e39f2b681243a43104d7157f",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "6017bb5813cb50a2b4c79411dafedc4b792a9db7c66ea50a5c8d44b5c7d9e1cb",
+        "parent_checkpoint_sha256": "f5b0c48f4d73115316abba31f75d3dcdf5fc4bb573e5a605892dafc95fcdb584",
+        "checkpoint_sha256": "5e78899d90196300e33e75b140944dd6cb8c3dedf2a9a5853db194bec858ae4b"
+      }
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.012419227724323061,
+        "mae": 0.07757023444603617
+      },
+      "calibrated_metrics": {
+        "mse": 0.012334885941671347,
+        "mae": 0.07735970057420409
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.6791226034653541,
+        "mae": 0.27141064267188764
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.8360654094620678e-16,
+        2.4182459771865253e-16,
+        0.0,
+        1.0,
+        7.8051444281402435e-19,
+        0.19663429260253906,
+        0.13662400841712952,
+        6.58248824773773e-19
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 1,
+      "gains_le_1e_minus8": 5,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 50,
+      "total_training_steps": 300,
+      "validation_vectors": 755,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "b5d178e7aa10bfcb7c57cebb192344eb0a4b741f6e0eb95c9d29f100339395ff",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "1e627df61bc2c61b3dac09f73cc9ac7d2fdd478513507cdef03913062504f7f8",
+      "parent_checkpoint_sha256": "9e2fffc3199cc421be770fe12c0598ca366fb0bc7f86d3bdd4640a69b90a7181",
+      "child_checkpoint_sha256": "b8a1134bf659830ed0f33aeb0cd10f908775caa80fc09ff095f54273ecf1cc3f",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "6017bb5813cb50a2b4c79411dafedc4b792a9db7c66ea50a5c8d44b5c7d9e1cb",
+        "parent_checkpoint_sha256": "f5b0c48f4d73115316abba31f75d3dcdf5fc4bb573e5a605892dafc95fcdb584",
+        "checkpoint_sha256": "5e78899d90196300e33e75b140944dd6cb8c3dedf2a9a5853db194bec858ae4b"
+      }
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.012131251796186739,
+        "mae": 0.07673682474141384
+      },
+      "calibrated_metrics": {
+        "mse": 0.012019324949783973,
+        "mae": 0.07594840076094093
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.9226322912359919,
+        "mae": 1.0274388901674314
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        0.4342554211616516,
+        0.0,
+        1.0,
+        5.789310317014349e-16,
+        0.33575841784477234,
+        0.0,
+        0.25437939167022705
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 2,
+      "gains_le_1e_minus8": 3,
+      "exact_one_gains": 2,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 100,
+      "total_training_steps": 300,
+      "validation_vectors": 755,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "53d602799498b40760a1de3511f8f6b021621730f95568d89d3d1ee258221f03",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "177eeba11ed99188f5e9ba73e203ca9ebff2602589bd68c3b5c383aad3b8af34",
+      "parent_checkpoint_sha256": "ebeff7e8fffb919ba3db10e762c362a693a1b45db9461dbaa0d6a94cfa375f1b",
+      "child_checkpoint_sha256": "9a68a04db4dd79cdcc11a497f27188b8ea230396776ceb49917e49ec3920be9e",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.012311636946492042,
+        "mae": 0.07718459998169158
+      },
+      "calibrated_metrics": {
+        "mse": 0.012056521889203357,
+        "mae": 0.07598855748447773
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 2.072145713827067,
+        "mae": 1.5495869609968183
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        0.4342554211616516,
+        0.0,
+        1.0,
+        5.789310317014349e-16,
+        0.33575841784477234,
+        0.0,
+        0.25437939167022705
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 2,
+      "gains_le_1e_minus8": 3,
+      "exact_one_gains": 2,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 150,
+      "total_training_steps": 300,
+      "validation_vectors": 755,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "fc19fd31e9844c9ee5e4e49dcef356403328ffe047187606ea8b4087cf47a90e",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "5b35695872aea8811108396f3e182789790d3c87e603c1124b5ffd17d80c11e7",
+      "parent_checkpoint_sha256": "71ffd7a7650c3f225d86bf7a76153ffa1274d6d729ff9bb50875dfbf4604f230",
+      "child_checkpoint_sha256": "c94692fc20e39eaf53b0e33ca8c079c913d0458da59a0f4b13a83c7e993a8131",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "53d602799498b40760a1de3511f8f6b021621730f95568d89d3d1ee258221f03",
+        "parent_checkpoint_sha256": "ebeff7e8fffb919ba3db10e762c362a693a1b45db9461dbaa0d6a94cfa375f1b",
+        "checkpoint_sha256": "9a68a04db4dd79cdcc11a497f27188b8ea230396776ceb49917e49ec3920be9e"
+      }
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.01218763996318089,
+        "mae": 0.07676000685048032
+      },
+      "calibrated_metrics": {
+        "mse": 0.012131303268985262,
+        "mae": 0.07647294131328886
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.46224449003926527,
+        "mae": 0.3739779984004321
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        0.4342554211616516,
+        0.0,
+        1.0,
+        5.789310317014349e-16,
+        0.33575841784477234,
+        0.0,
+        0.25437939167022705
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 2,
+      "gains_le_1e_minus8": 3,
+      "exact_one_gains": 2,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 125,
+      "total_training_steps": 300,
+      "validation_vectors": 755,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "bf3439e6b7e91c1b8375463085f25560fa5e6978646014cf38104573c9881742",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "826f7a4b6468190337f78865e354af19e46eee3bda4f6e5fa5d44dbcd106b4cd",
+      "parent_checkpoint_sha256": "1c7c9b4ac596f143d34ffa10da29f4aa8113ca285f5525ca0e78bc79a3ef6305",
+      "child_checkpoint_sha256": "2effca697078a7cc532346226ab2cb5ded6937b1d64eff3973d5c8a12d51d508",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/exchange_rate/exchange_rate/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "53d602799498b40760a1de3511f8f6b021621730f95568d89d3d1ee258221f03",
+        "parent_checkpoint_sha256": "ebeff7e8fffb919ba3db10e762c362a693a1b45db9461dbaa0d6a94cfa375f1b",
+        "checkpoint_sha256": "9a68a04db4dd79cdcc11a497f27188b8ea230396776ceb49917e49ec3920be9e"
+      }
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.13439123855022778,
+        "mae": 0.25981431902455193
+      },
+      "calibrated_metrics": {
+        "mse": 0.13417166162085228,
+        "mae": 0.2595614243546986
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.16338634255046447,
+        "mae": 0.09733669445272097
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        2.8899130974915303e-16,
+        1.0,
+        1.0,
+        1.0,
+        0.671592116355896,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 225,
+      "total_training_steps": 300,
+      "validation_vectors": 92,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "af000f2316ba2cb2a967c718df66b7e2e5ea507c51de9a90c05438a0e387ff4f",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "5254f1fb104d813368aa3c20d788509f43f69762cb00d7669ec6e545e51d2e44",
+      "parent_checkpoint_sha256": "de4baf6f315497cc40904c9d73359977d0c87e28a0e1af2c2aad207d8c311894",
+      "child_checkpoint_sha256": "3f08b367efa61b693817b5e5cc63ede4a0d45ee87215e966597eae321a06d299",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.13688535701066062,
+        "mae": 0.2621813983862162
+      },
+      "calibrated_metrics": {
+        "mse": 0.13636251508186512,
+        "mae": 0.2620344127430835
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.3819560690883739,
+        "mae": 0.056062575010062954
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        2.8899130974915303e-16,
+        1.0,
+        1.0,
+        1.0,
+        0.671592116355896,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 250,
+      "total_training_steps": 300,
+      "validation_vectors": 92,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "70cd28cb90bc25be852652de58e1b895de95e32328d08069b1a60f7879dfc900",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "f44eeb04f5c37283116302b90701dba496382be5fa190c0c6629dd535db55396",
+      "parent_checkpoint_sha256": "1fa3227bec3ee1cd5dbbf8a98026aa22d19c0e588d1caa9449f13bd0c9ebdc12",
+      "child_checkpoint_sha256": "8b680a42b37aea5241a4a4b866c6dde321e01b536350284a28afb21bfae06643",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "af000f2316ba2cb2a967c718df66b7e2e5ea507c51de9a90c05438a0e387ff4f",
+        "parent_checkpoint_sha256": "de4baf6f315497cc40904c9d73359977d0c87e28a0e1af2c2aad207d8c311894",
+        "checkpoint_sha256": "3f08b367efa61b693817b5e5cc63ede4a0d45ee87215e966597eae321a06d299"
+      }
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.1336168668350389,
+        "mae": 0.2597928323376934
+      },
+      "calibrated_metrics": {
+        "mse": 0.13315272549840276,
+        "mae": 0.2595650157680405
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.3473673254209442,
+        "mae": 0.08769163013581105
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        2.8899130974915303e-16,
+        1.0,
+        1.0,
+        1.0,
+        0.671592116355896,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 275,
+      "total_training_steps": 300,
+      "validation_vectors": 92,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "ffb3a7c28e3ffa9c104d8b517395dc1707bdecac4c6ad8ca3b9990f511dec6b1",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "45e6777910dab0d5e039ed25394f95d0030092df897326d7d84496767664dbb6",
+      "parent_checkpoint_sha256": "b5792a8d41cd0a63075848d4d8c40b7820147f6650232bb4061df4da148ac1c4",
+      "child_checkpoint_sha256": "0e8da7c42cb1caa55d8ea52f2c30ca2b29bf1fc93140b8c9a2ec991ef8c0bec1",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "af000f2316ba2cb2a967c718df66b7e2e5ea507c51de9a90c05438a0e387ff4f",
+        "parent_checkpoint_sha256": "de4baf6f315497cc40904c9d73359977d0c87e28a0e1af2c2aad207d8c311894",
+        "checkpoint_sha256": "3f08b367efa61b693817b5e5cc63ede4a0d45ee87215e966597eae321a06d299"
+      }
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.1288084485007552,
+        "mae": 0.25047443654236323
+      },
+      "calibrated_metrics": {
+        "mse": 0.12877821912064494,
+        "mae": 0.250415654008234
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.023468476223509338,
+        "mae": 0.023468476440424713
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        0.856859028339386,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.3787117232150069e-17
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 150,
+      "total_training_steps": 300,
+      "validation_vectors": 92,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "954c29d822556dff2f5a4953a0c9b6f00f49c564e3c9fd66bdc59011841136c9",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "c4b00ea21e24350cbf7d0a72d96393419b9709c7ff50625ddf3e9ea1bfbe9de0",
+      "parent_checkpoint_sha256": "79236a85d63b7f111494d8db386b10c2acce8b824774ac14fb96b55f326a6d89",
+      "child_checkpoint_sha256": "16b1031f3539c1aef37c4e212dd1e05784b44dcd003001dda3e73ddd8309d069",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.12621213058394828,
+        "mae": 0.24912419576975237
+      },
+      "calibrated_metrics": {
+        "mse": 0.12623765568064815,
+        "mae": 0.24926082087656706
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": -0.020223964671051142,
+        "mae": -0.05484216673234954
+      },
+      "comparison": "strict_both_worse",
+      "gains": [
+        1.0,
+        0.856859028339386,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.3787117232150069e-17
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 75,
+      "total_training_steps": 300,
+      "validation_vectors": 92,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "5f1e817827278bf4d05f4f4c22e5ff6d03fe9fa2f70f6d02f620ade172d36a2e",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "0f6fcbb86c9b423a165c72ec10a30c22baaf15a69203d9e8bff5468f7b5a59f4",
+      "parent_checkpoint_sha256": "162580a34bf1affeda9045a84e82e359eb80d7e1ed1cd3039c4d67c09980b6fa",
+      "child_checkpoint_sha256": "9a45c75ed6727b7f6a58049371b0563b07c2ab14e80a8020cb4f8f21f327d50e",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "954c29d822556dff2f5a4953a0c9b6f00f49c564e3c9fd66bdc59011841136c9",
+        "parent_checkpoint_sha256": "79236a85d63b7f111494d8db386b10c2acce8b824774ac14fb96b55f326a6d89",
+        "checkpoint_sha256": "16b1031f3539c1aef37c4e212dd1e05784b44dcd003001dda3e73ddd8309d069"
+      }
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.1296842507718188,
+        "mae": 0.2504188981133583
+      },
+      "calibrated_metrics": {
+        "mse": 0.12970111869045106,
+        "mae": 0.2505172141190724
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": -0.01300691373999907,
+        "mae": -0.039260617491243543
+      },
+      "comparison": "strict_both_worse",
+      "gains": [
+        1.0,
+        0.856859028339386,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.3787117232150069e-17
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 200,
+      "total_training_steps": 300,
+      "validation_vectors": 92,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "2783ed4a852499ce5c431098bf4672cab49880f922a4186231fadda670770ac5",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "121e7341ffbea6c8f3da2f06802174af56cb838215bfa08bc0210b785c8fd296",
+      "parent_checkpoint_sha256": "cd944b9d750b2bd77da28c62f547d7d026e5a8d4986eca55100fdcacea4f027c",
+      "child_checkpoint_sha256": "cdd07f6b7a834e7219e318eee038d7e101f02b1e6a7637267175d5a4ab24e532",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/illness/illness/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "954c29d822556dff2f5a4953a0c9b6f00f49c564e3c9fd66bdc59011841136c9",
+        "parent_checkpoint_sha256": "79236a85d63b7f111494d8db386b10c2acce8b824774ac14fb96b55f326a6d89",
+        "checkpoint_sha256": "16b1031f3539c1aef37c4e212dd1e05784b44dcd003001dda3e73ddd8309d069"
+      }
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.013636559810551722,
+        "mae": 0.07290196020584282
+      },
+      "calibrated_metrics": {
+        "mse": 0.013598210652185382,
+        "mae": 0.07269694304131435
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.28122311564729996,
+        "mae": 0.281223116565843
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        0.8842524886131287,
+        1.0,
+        0.6271801590919495,
+        0.34719720482826233,
+        7.298397847779105e-17,
+        0.16709835827350616,
+        0.4426283538341522,
+        3.418496927559533e-17
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 2,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 225,
+      "total_training_steps": 300,
+      "validation_vectors": 685,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "09f414a623e2f9a0001c233cc56f83ad5b9721353017ff40c22c0d861077a90d",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "bf4d5bf4782d8275fd76fd507eb1c11f9b12d87260f10acda894a322afaa01eb",
+      "parent_checkpoint_sha256": "206c5c5d8fc001b565bb2c6b8f5c6c0d9017c14a37b9f9212726053b14c7727c",
+      "child_checkpoint_sha256": "c043f355137eb1ae8c60b8d683bcc7bbc9743b7e1d5e0fe44adaee28025f0415",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.013650115727948806,
+        "mae": 0.0729846500359639
+      },
+      "calibrated_metrics": {
+        "mse": 0.013661177878793182,
+        "mae": 0.07276308378439453
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": -0.08104071104486632,
+        "mae": 0.3035792477735888
+      },
+      "comparison": "tradeoff_or_one_worse",
+      "gains": [
+        0.8842524886131287,
+        1.0,
+        0.6271801590919495,
+        0.34719720482826233,
+        7.298397847779105e-17,
+        0.16709835827350616,
+        0.4426283538341522,
+        3.418496927559533e-17
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 2,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 50,
+      "total_training_steps": 300,
+      "validation_vectors": 685,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "4b84b1778e70adde7a9179d3cacc49b753f8279aa55c4ba6f42c20908ee2ffcd",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "737967974cd7040fccb62a5b98731dd71ce180106748ea3267ffbc64899c7dd3",
+      "parent_checkpoint_sha256": "eb6f4812ffc3a072ec1285897abd199fcc2dd8b53bf226ec6d4a763c7508ffee",
+      "child_checkpoint_sha256": "a4ddb4d7fe8c24e31cce9ec9b8e347ba31ab3e6bd2559b348a8abc9a193bb022",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "09f414a623e2f9a0001c233cc56f83ad5b9721353017ff40c22c0d861077a90d",
+        "parent_checkpoint_sha256": "206c5c5d8fc001b565bb2c6b8f5c6c0d9017c14a37b9f9212726053b14c7727c",
+        "checkpoint_sha256": "c043f355137eb1ae8c60b8d683bcc7bbc9743b7e1d5e0fe44adaee28025f0415"
+      }
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.013533405036992512,
+        "mae": 0.0725813790973455
+      },
+      "calibrated_metrics": {
+        "mse": 0.013577045816758154,
+        "mae": 0.07266372437207107
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": -0.3224671074748331,
+        "mae": -0.1134523423909295
+      },
+      "comparison": "strict_both_worse",
+      "gains": [
+        0.8842524886131287,
+        1.0,
+        0.6271801590919495,
+        0.34719720482826233,
+        7.298397847779105e-17,
+        0.16709835827350616,
+        0.4426283538341522,
+        3.418496927559533e-17
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 2,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 175,
+      "total_training_steps": 300,
+      "validation_vectors": 685,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "1792c24d46a3a95e4dec5ec8aa0ed35921536b7eb8b130459490b542f7dbe2a7",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "60bcac0f00b3505401c22e95dc5800773c4b615518bd3e6dcca7eb98ad4a4bda",
+      "parent_checkpoint_sha256": "eca592cd7cac5e4061657aef463dc92f04381ec9b3b3d7314fa9ad96b61dcc49",
+      "child_checkpoint_sha256": "523caa69c621017461e5d6ce9f74d6a6e6cb09ba706b5376ba0488426fa1da14",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "09f414a623e2f9a0001c233cc56f83ad5b9721353017ff40c22c0d861077a90d",
+        "parent_checkpoint_sha256": "206c5c5d8fc001b565bb2c6b8f5c6c0d9017c14a37b9f9212726053b14c7727c",
+        "checkpoint_sha256": "c043f355137eb1ae8c60b8d683bcc7bbc9743b7e1d5e0fe44adaee28025f0415"
+      }
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.012991928685360797,
+        "mae": 0.07127158845164469
+      },
+      "calibrated_metrics": {
+        "mse": 0.012924153924469292,
+        "mae": 0.07078509635973146
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.5216682028733266,
+        "mae": 0.6825890968366721
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        0.8425905108451843,
+        0.8690750002861023,
+        0.5113875269889832,
+        1.20335898728984e-18,
+        0.3169398307800293,
+        0.010121867060661316,
+        1.0,
+        1.0
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 2,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 75,
+      "total_training_steps": 300,
+      "validation_vectors": 685,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "36111ce818aaf32425a075ed94299283e928fac3af23d4e06c5d39215726e94b",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "801b31328002b44d96a36113ff0ec4542653f786fbdf05a8a408d0f61d094dc0",
+      "parent_checkpoint_sha256": "9f6de04b31d4ef5f3c4fa85eccac6d49aa526f580211f2918af9315e8d20577a",
+      "child_checkpoint_sha256": "f3ba4b4164a60b8418e93b2a1af2c003c1f5088ed3eff4f35676adcbb6126d4f",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.013055129032356432,
+        "mae": 0.07132995122925347
+      },
+      "calibrated_metrics": {
+        "mse": 0.01300839012771077,
+        "mae": 0.07101105205792334
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.3580118168868496,
+        "mae": 0.44707611015348814
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        0.8425905108451843,
+        0.8690750002861023,
+        0.5113875269889832,
+        1.20335898728984e-18,
+        0.3169398307800293,
+        0.010121867060661316,
+        1.0,
+        1.0
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 2,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 25,
+      "total_training_steps": 300,
+      "validation_vectors": 685,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "4d9ae80bac808f0c428655160eb6a5bf6e770de081f679eb582c9af73353e53a",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "d960dcfae88483dd2e6c398513874c1b74599bd45853b899ce4692f44351a7c4",
+      "parent_checkpoint_sha256": "aedd4d4586aec387feac669ba5d19e27a1072ab197492566facff9cf78e7ba9e",
+      "child_checkpoint_sha256": "ad0f45ec908ead5aaefd56ff564a6f9e539f88d9cf2ed2bfff20d6e34e65d3cf",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "36111ce818aaf32425a075ed94299283e928fac3af23d4e06c5d39215726e94b",
+        "parent_checkpoint_sha256": "9f6de04b31d4ef5f3c4fa85eccac6d49aa526f580211f2918af9315e8d20577a",
+        "checkpoint_sha256": "f3ba4b4164a60b8418e93b2a1af2c003c1f5088ed3eff4f35676adcbb6126d4f"
+      }
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.013110046736765146,
+        "mae": 0.07162073163342121
+      },
+      "calibrated_metrics": {
+        "mse": 0.013017831335990146,
+        "mae": 0.07115591197316172
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.7033949048892096,
+        "mae": 0.6490015525652426
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        0.8425905108451843,
+        0.8690750002861023,
+        0.5113875269889832,
+        1.20335898728984e-18,
+        0.3169398307800293,
+        0.010121867060661316,
+        1.0,
+        1.0
+      ],
+      "gain_count": 8,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 1,
+      "exact_one_gains": 2,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 25,
+      "total_training_steps": 300,
+      "validation_vectors": 685,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "2c0afb5df384c4a7ded4f87a45078b7aa0da83aa35fc0d0ab083dcca43195083",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "1727f20fe6e5685d0ec6012ccfb8a2fd99f7d6b76572177eaa539e0a06cabf6b",
+      "parent_checkpoint_sha256": "bfba4dcaf0b61623cd2275c3a1f73627dfb07609bd0c3941c47f00f85f2025bd",
+      "child_checkpoint_sha256": "ed1f6a0f1b909e4439986c3fe11faf0fd5136bac84c670a8b7c81564b59966d9",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/ecb_fx8/ecb_fx8/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "36111ce818aaf32425a075ed94299283e928fac3af23d4e06c5d39215726e94b",
+        "parent_checkpoint_sha256": "9f6de04b31d4ef5f3c4fa85eccac6d49aa526f580211f2918af9315e8d20577a",
+        "checkpoint_sha256": "f3ba4b4164a60b8418e93b2a1af2c003c1f5088ed3eff4f35676adcbb6126d4f"
+      }
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.2060562348645681,
+        "mae": 0.14679803603352579
+      },
+      "calibrated_metrics": {
+        "mse": 0.205429738248554,
+        "mae": 0.1452658317863168
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.3040415721590972,
+        "mae": 1.0437498270474577
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        6.643608159978131e-16,
+        1.1568831897773753e-14,
+        0.1790335327386856,
+        0.44565916061401367,
+        0.8146853446960449,
+        1.0,
+        2.337964247385322e-15,
+        0.16546188294887543,
+        0.2160799354314804,
+        0.17139630019664764,
+        0.14516578614711761,
+        1.0,
+        0.2449103593826294,
+        1.0,
+        0.1338679939508438,
+        0.48209136724472046,
+        2.0549899420561083e-16,
+        8.522733018709463e-18,
+        0.6283358335494995
+      ],
+      "gain_count": 21,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 5,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 250,
+      "total_training_steps": 300,
+      "validation_vectors": 5265,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "bf3ef289ffc97ac4c934b320a88a59efe8e6490bbeca7097496bc8b5bf58fe4f",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "1d4aaba0d39da471a6b8104932708a5cdee9673a6c97fbaf6af3a6d029310c66",
+      "parent_checkpoint_sha256": "1149f63d230736f3b65360b707a0fcfe36141dd4858535c3d57d23d0b8882931",
+      "child_checkpoint_sha256": "a5a5f9aa5498335bf8b75d76d7f60159880995489a98609eeb12895cbd8984f4",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.2062147042457186,
+        "mae": 0.1458151619924314
+      },
+      "calibrated_metrics": {
+        "mse": 0.2061156203512892,
+        "mae": 0.14508444226492945
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.048048898739705415,
+        "mae": 0.5011273982193254
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        6.643608159978131e-16,
+        1.1568831897773753e-14,
+        0.1790335327386856,
+        0.44565916061401367,
+        0.8146853446960449,
+        1.0,
+        2.337964247385322e-15,
+        0.16546188294887543,
+        0.2160799354314804,
+        0.17139630019664764,
+        0.14516578614711761,
+        1.0,
+        0.2449103593826294,
+        1.0,
+        0.1338679939508438,
+        0.48209136724472046,
+        2.0549899420561083e-16,
+        8.522733018709463e-18,
+        0.6283358335494995
+      ],
+      "gain_count": 21,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 5,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 225,
+      "total_training_steps": 300,
+      "validation_vectors": 5265,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "c74dfc5352c93587c47f644e3d1a560534dfa71ca34245a7bab7916f5d9af23c",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "9353db237712a303ea5de9501da5de29d2a10d5474c5c9d493c085feb046aec0",
+      "parent_checkpoint_sha256": "a015f0720f94c269897e06887e94054ab13778cf6a846545cb3526be6da1848f",
+      "child_checkpoint_sha256": "b3ca67c9a57b519284f13a567a6fea1a2e51df3be1a3d5cd5da67941a44462d9",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "bf3ef289ffc97ac4c934b320a88a59efe8e6490bbeca7097496bc8b5bf58fe4f",
+        "parent_checkpoint_sha256": "1149f63d230736f3b65360b707a0fcfe36141dd4858535c3d57d23d0b8882931",
+        "checkpoint_sha256": "a5a5f9aa5498335bf8b75d76d7f60159880995489a98609eeb12895cbd8984f4"
+      }
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.20623795259346356,
+        "mae": 0.14569155157612165
+      },
+      "calibrated_metrics": {
+        "mse": 0.20607979631468795,
+        "mae": 0.14439346031468217
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.07668631150899996,
+        "mae": 0.8909859545021437
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        6.643608159978131e-16,
+        1.1568831897773753e-14,
+        0.1790335327386856,
+        0.44565916061401367,
+        0.8146853446960449,
+        1.0,
+        2.337964247385322e-15,
+        0.16546188294887543,
+        0.2160799354314804,
+        0.17139630019664764,
+        0.14516578614711761,
+        1.0,
+        0.2449103593826294,
+        1.0,
+        0.1338679939508438,
+        0.48209136724472046,
+        2.0549899420561083e-16,
+        8.522733018709463e-18,
+        0.6283358335494995
+      ],
+      "gain_count": 21,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 5,
+      "exact_one_gains": 5,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 1,
+      "total_training_steps": 300,
+      "validation_vectors": 5265,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "0370114c938cdc8f87810ffa2dc1e4afbd95d50a958ade8756908b48877578de",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "27a123f088a88151bd1aec6f9cf683ba24ab4bc29788745d947fdd92179a91be",
+      "parent_checkpoint_sha256": "e4fa77d92555c9709c2e5061f6e813c94519d9dfa5fde83022c425b02ca077e5",
+      "child_checkpoint_sha256": "7d361c7eb08d89af5925d1697733cb65644909e83980959b849bd7562ee446a5",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "bf3ef289ffc97ac4c934b320a88a59efe8e6490bbeca7097496bc8b5bf58fe4f",
+        "parent_checkpoint_sha256": "1149f63d230736f3b65360b707a0fcfe36141dd4858535c3d57d23d0b8882931",
+        "checkpoint_sha256": "a5a5f9aa5498335bf8b75d76d7f60159880995489a98609eeb12895cbd8984f4"
+      }
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.20440810349653293,
+        "mae": 0.14438332158685685
+      },
+      "calibrated_metrics": {
+        "mse": 0.20373898772455035,
+        "mae": 0.14284000997650814
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.3273430752190998,
+        "mae": 1.0688988128177201
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        6.79274697153687e-17,
+        1.6429517872077922e-20,
+        0.6793477535247803,
+        0.27716657519340515,
+        0.3366880416870117,
+        0.0,
+        0.0,
+        0.0,
+        0.17430278658866882,
+        0.4699415862560272,
+        0.0,
+        0.0,
+        0.19187986850738525,
+        4.890230065984985e-20,
+        0.5952572822570801,
+        0.0,
+        0.7776631116867065,
+        0.0001630239567020908,
+        0.0,
+        0.010046792216598988,
+        3.9188341796277356e-24
+      ],
+      "gain_count": 21,
+      "exact_zero_gains": 7,
+      "gains_le_1e_minus8": 11,
+      "exact_one_gains": 0,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 300,
+      "total_training_steps": 300,
+      "validation_vectors": 5265,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "2626c36ec71d867d8d32728b1361a150349c6094a03e8fd4a241a773d658302d",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "f65eab96b91a991b1ba9bde973f959c6d7f485eef64acdc58e96afe95d37aadf",
+      "parent_checkpoint_sha256": "14a0d11a3ff87e5bd32cc627649bbde1725c4e10a03427d89a14363a54928ec3",
+      "child_checkpoint_sha256": "de69a462bfef0e67bfbfbb0858a394fbb21764c71a27f1b3dfd8e6261e12e243",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.20379300037840675,
+        "mae": 0.14356364066955768
+      },
+      "calibrated_metrics": {
+        "mse": 0.20367391074375793,
+        "mae": 0.14255854097756868
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.05843656770727623,
+        "mae": 0.7001074138976882
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        6.79274697153687e-17,
+        1.6429517872077922e-20,
+        0.6793477535247803,
+        0.27716657519340515,
+        0.3366880416870117,
+        0.0,
+        0.0,
+        0.0,
+        0.17430278658866882,
+        0.4699415862560272,
+        0.0,
+        0.0,
+        0.19187986850738525,
+        4.890230065984985e-20,
+        0.5952572822570801,
+        0.0,
+        0.7776631116867065,
+        0.0001630239567020908,
+        0.0,
+        0.010046792216598988,
+        3.9188341796277356e-24
+      ],
+      "gain_count": 21,
+      "exact_zero_gains": 7,
+      "gains_le_1e_minus8": 11,
+      "exact_one_gains": 0,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 225,
+      "total_training_steps": 300,
+      "validation_vectors": 5265,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "f606a984d888e404a129e6bd0362df0b975e88047cd8c9b2129898ec62ef23ee",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "4499b1c8c05f2d33f4c49d2359d25d37a80497013e80d3b72da1a5b27a9ca54f",
+      "parent_checkpoint_sha256": "73d76856ab5d30bbde39852f4377a9eaa1a6ed36af0b403db311173674e117e4",
+      "child_checkpoint_sha256": "710aac10e5da04412c8338c91e008044f8b31e9544796324b066013fa19556b3",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "2626c36ec71d867d8d32728b1361a150349c6094a03e8fd4a241a773d658302d",
+        "parent_checkpoint_sha256": "14a0d11a3ff87e5bd32cc627649bbde1725c4e10a03427d89a14363a54928ec3",
+        "checkpoint_sha256": "de69a462bfef0e67bfbfbb0858a394fbb21764c71a27f1b3dfd8e6261e12e243"
+      }
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.20372495941034177,
+        "mae": 0.14254337843435103
+      },
+      "calibrated_metrics": {
+        "mse": 0.20370608450175293,
+        "mae": 0.1423733860755602
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.009264897459537735,
+        "mae": 0.1192565804585044
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        6.79274697153687e-17,
+        1.6429517872077922e-20,
+        0.6793477535247803,
+        0.27716657519340515,
+        0.3366880416870117,
+        0.0,
+        0.0,
+        0.0,
+        0.17430278658866882,
+        0.4699415862560272,
+        0.0,
+        0.0,
+        0.19187986850738525,
+        4.890230065984985e-20,
+        0.5952572822570801,
+        0.0,
+        0.7776631116867065,
+        0.0001630239567020908,
+        0.0,
+        0.010046792216598988,
+        3.9188341796277356e-24
+      ],
+      "gain_count": 21,
+      "exact_zero_gains": 7,
+      "gains_le_1e_minus8": 11,
+      "exact_one_gains": 0,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 1,
+      "total_training_steps": 300,
+      "validation_vectors": 5265,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "9b41d8596e1d4fc98621b4b803e0f82ea75c1f2ac13625740cb0c2734aa10490",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "63adc36237ed9bfe0d8047bf906e1e0193541bbce2a7f655bf14ec8b1d680850",
+      "parent_checkpoint_sha256": "fefa1bece6a4a0d6298b18f19547605408577cf917983cb41496bfc7fa2179c1",
+      "child_checkpoint_sha256": "4c07c4f2641b40c8319c18212bf3324d337869955edf8b76350cb64eb16bb8d9",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/weather_clean/weather_clean/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "2626c36ec71d867d8d32728b1361a150349c6094a03e8fd4a241a773d658302d",
+        "parent_checkpoint_sha256": "14a0d11a3ff87e5bd32cc627649bbde1725c4e10a03427d89a14363a54928ec3",
+        "checkpoint_sha256": "de69a462bfef0e67bfbfbb0858a394fbb21764c71a27f1b3dfd8e6261e12e243"
+      }
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.0973794728258904,
+        "mae": 0.21413347687609474
+      },
+      "calibrated_metrics": {
+        "mse": 0.09718674202751339,
+        "mae": 0.21370966974517222
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.1979172743331814,
+        "mae": 0.1979172696886411
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        0.9957045316696167,
+        0.7726152539253235,
+        1.0,
+        0.4768028259277344,
+        0.7261232733726501,
+        0.7749149203300476,
+        0.7665377855300903
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 900,
+      "total_training_steps": 1000,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "6bf422ef22bbb315071251da0611c01c9b9124cd8461fcc899831e095443a610",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "b53bf542378ca6243a4cb677a8819762ce7e640bbf882da430e2285eec86bc06",
+      "parent_checkpoint_sha256": "db0b0ee4db7e955780dad6af17d7991b66a9198e0122c1eb6ab812f31a0363a4",
+      "child_checkpoint_sha256": "3c32155c3d4e5b2db47c9fbf5e501f201152b9868975b9d325b6a14da0374e1d",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.09773949087486325,
+        "mae": 0.21454256805664035
+      },
+      "calibrated_metrics": {
+        "mse": 0.09764109004915951,
+        "mae": 0.21429145203290864
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.10067663011436023,
+        "mae": 0.11704717903134876
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        0.9957045316696167,
+        0.7726152539253235,
+        1.0,
+        0.4768028259277344,
+        0.7261232733726501,
+        0.7749149203300476,
+        0.7665377855300903
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 500,
+      "total_training_steps": 1000,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "5f891fc725a91ac76e145e7083ef04e6222e825b618ff86a0818d3ea2ac0e418",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "ab4669c22503b4377fbec122337e3e9f1c4aa4506a79b9cba02bab321adf67c9",
+      "parent_checkpoint_sha256": "fe2958cf5b8d9c4f00a416b73db564a914e25fb89d612a3fdf6103401e1f7883",
+      "child_checkpoint_sha256": "d550cd8b6e8245a83a632fba21e3368c0dc9e80f28b51b240193c705a84163a1",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "6bf422ef22bbb315071251da0611c01c9b9124cd8461fcc899831e095443a610",
+        "parent_checkpoint_sha256": "db0b0ee4db7e955780dad6af17d7991b66a9198e0122c1eb6ab812f31a0363a4",
+        "checkpoint_sha256": "3c32155c3d4e5b2db47c9fbf5e501f201152b9868975b9d325b6a14da0374e1d"
+      }
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.09847960578727824,
+        "mae": 0.21513343026301932
+      },
+      "calibrated_metrics": {
+        "mse": 0.098411442524236,
+        "mae": 0.2151461900978868
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.06921561321993064,
+        "mae": -0.005931126023450695
+      },
+      "comparison": "tradeoff_or_one_worse",
+      "gains": [
+        0.9957045316696167,
+        0.7726152539253235,
+        1.0,
+        0.4768028259277344,
+        0.7261232733726501,
+        0.7749149203300476,
+        0.7665377855300903
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 1,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 450,
+      "total_training_steps": 1000,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "8ebbfbe477eace224fd04da8587079d93604e3e11a2031e1d6e99389640543ca",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "bc804bae6f2a7b992545a3b0e91a8ef0da34d63e98e6320a404873d9f56cc945",
+      "parent_checkpoint_sha256": "72d6c46aaef286614fc381131088ff8357017c7ec11307df855fbfd8537b3080",
+      "child_checkpoint_sha256": "a94c3a2edc077123292df25f7746ffd11517c6f8ae861a571bbb998d09964de0",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/control/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "6bf422ef22bbb315071251da0611c01c9b9124cd8461fcc899831e095443a610",
+        "parent_checkpoint_sha256": "db0b0ee4db7e955780dad6af17d7991b66a9198e0122c1eb6ab812f31a0363a4",
+        "checkpoint_sha256": "3c32155c3d4e5b2db47c9fbf5e501f201152b9868975b9d325b6a14da0374e1d"
+      }
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted": true,
+      "parent_metrics": {
+        "mse": 0.09769577130132363,
+        "mae": 0.2146969091767162
+      },
+      "calibrated_metrics": {
+        "mse": 0.0976423904852618,
+        "mae": 0.21459313110452488
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.054639843005277466,
+        "mae": 0.048337012670218726
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        1.0,
+        0.5095707774162292,
+        0.32275402545928955,
+        0.7466013431549072,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 4,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": false,
+      "solver_attempts": 2,
+      "solver_successes": 2,
+      "eligible_solver_attempts": 2,
+      "parent_best_step": 1000,
+      "total_training_steps": 1000,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261130/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "0e55137e9717fdfb110aa3681f0672b32c9ced1d61fc22462c8a81282a73cb77",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261130/training/training_summary.json",
+      "parent_summary_sha256": "c5ba0795f4211da6f05bbcf7da1dfbe40ffa49e2e1c32b7679e1ea4b44e6fd75",
+      "parent_checkpoint_sha256": "f800a44d2a73660720e463279e914f48a62364ddff4853a2d75034de18ba816d",
+      "child_checkpoint_sha256": "1e4d74edfe773f44e1070358e13c2747fa1970f5b713cd3859d78aaa88a4b6a0",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": null
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.09730532052869235,
+        "mae": 0.21397179186933116
+      },
+      "calibrated_metrics": {
+        "mse": 0.0972431322411229,
+        "mae": 0.21396954505886157
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.0639104698813675,
+        "mae": 0.0010500498453414053
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        1.0,
+        0.5095707774162292,
+        0.32275402545928955,
+        0.7466013431549072,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 4,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 550,
+      "total_training_steps": 1000,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261201/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "667359ee59cf2ff555484c4e6f4d007cc26e18080391de8bdb0fc7cb0bb59d53",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261201/training/training_summary.json",
+      "parent_summary_sha256": "fffddb388380df30b1d12bbb489e689efcb24dc4d4448b5b207b154e07ee7ce6",
+      "parent_checkpoint_sha256": "93d9db5b36da7b91b3b30cc25595b924c66ce0f119923f74f6b0c08ced91f25c",
+      "child_checkpoint_sha256": "6082d85d4a436497153a0f78dd7648659e899b49edbc42faf103d4e02532b921",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "0e55137e9717fdfb110aa3681f0672b32c9ced1d61fc22462c8a81282a73cb77",
+        "parent_checkpoint_sha256": "f800a44d2a73660720e463279e914f48a62364ddff4853a2d75034de18ba816d",
+        "checkpoint_sha256": "1e4d74edfe773f44e1070358e13c2747fa1970f5b713cd3859d78aaa88a4b6a0"
+      }
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted": false,
+      "parent_metrics": {
+        "mse": 0.09754265256593923,
+        "mae": 0.21479431268275473
+      },
+      "calibrated_metrics": {
+        "mse": 0.09744679868106233,
+        "mae": 0.21472488575873258
+      },
+      "same_parent_relative_improvement_percent": {
+        "mse": 0.09826868795894672,
+        "mae": 0.0323225150400952
+      },
+      "comparison": "strict_both_better",
+      "gains": [
+        1.0,
+        1.0,
+        1.0,
+        0.5095707774162292,
+        0.32275402545928955,
+        0.7466013431549072,
+        1.0
+      ],
+      "gain_count": 7,
+      "exact_zero_gains": 0,
+      "gains_le_1e_minus8": 0,
+      "exact_one_gains": 4,
+      "all_zero_gains": false,
+      "all_one_gains": false,
+      "used_full_fallback": null,
+      "solver_attempts": 0,
+      "solver_successes": 0,
+      "eligible_solver_attempts": 0,
+      "parent_best_step": 450,
+      "total_training_steps": 1000,
+      "validation_vectors": 1738,
+      "calibration_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261202/calibrated/artifacts/calibration.json",
+      "calibration_sha256": "13d617569c7face4ffaed9eee337d0f960eaf7afdd5482615d86ea65d0284891",
+      "parent_summary_path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261202/training/training_summary.json",
+      "parent_summary_sha256": "5c678c2d532f6926be6a66f0e5791b9ddd3848c335fda9edd44016e14bb4ec63",
+      "parent_checkpoint_sha256": "a9ff18dd1c76b6cd221c3a0e6c38f3891530dee69c237c58e051c20926fda231",
+      "child_checkpoint_sha256": "8061abb25c94bd6dcbe85b0160d2310ed7c423465b2e98ddbba18d285f6dbc1f",
+      "calibration_source_sha256": "e0dfdd98286395293168e80c2d36b5af1dd66347da389d973124c6040a4bd04f",
+      "gain_source": {
+        "path": "/root/autodl-tmp/ReMemTree-calibration/results/calibration_study/etth2/etth2/refined/seed20261130/calibrated/artifacts/calibration.json",
+        "sha256": "0e55137e9717fdfb110aa3681f0672b32c9ced1d61fc22462c8a81282a73cb77",
+        "parent_checkpoint_sha256": "f800a44d2a73660720e463279e914f48a62364ddff4853a2d75034de18ba816d",
+        "checkpoint_sha256": "1e4d74edfe773f44e1070358e13c2747fa1970f5b713cd3859d78aaa88a4b6a0"
+      }
+    }
+  ],
+  "limitations": [
+    "Every first-seed gain vector was fitted on the same validation data on which its nonworsening is checked; 12/12 fitted improvements are in-sample evidence and partly a consequence of the eligibility guard.",
+    "Later seeds do not refit gains, but reuse the same historical validation segment and the same validation-based checkpoint selector. Their results describe transfer across initialization, not an untouched time period or independent generalization.",
+    "Reference/window proposals and training checkpoint/arm decisions also reused validation evidence; repeated development creates selection optimism.",
+    "All six test sets had been observed in earlier phases. No phase-four test result was read here, and neither current validation nor later reused-test performance supplies new independent confirmation.",
+    "Both arms remain fixed and every regression is retained. These summaries cannot trigger new hyperparameter, gain or primary-arm changes.",
+    "Baseline studies remain unfinished at interpretation time; these own-model validation records alone cannot establish a win over baselines, SOTA, a new theorem, memory-specific novelty, or future improvement."
+  ]
+}
