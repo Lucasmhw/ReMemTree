@@ -32,6 +32,7 @@ def pack(project,archive,receipt):
     roots=['results/phase5','logs/phase5','figures/phase5','reports/context_results','docs/assets/phase5',
            'docs/CONTEXT_RESULTS.md','reports/phase5_portability.json','reports/phase5_test_portability.json']
     if (project/'figures/phase5_reviewed').exists():roots.append('figures/phase5_reviewed')
+    if (project/'figures/phase5_final').exists():roots.append('figures/phase5_final')
     for name in roots:
         root=project/name;assert root.exists(),name
         candidates=[root] if root.is_file() else sorted(root.rglob('*'))

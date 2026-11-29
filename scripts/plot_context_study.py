@@ -135,7 +135,7 @@ def make_plots(evaluation,study,output,path_map=None):
     fig,axes=plt.subplots(1,2,figsize=(10,4))
     for ax,metric in zip(axes,['mse','mae']):
         values=np.array([[100*(1-lookup[ds,'full'][metric]/lookup[ds,m][metric]) for m in ['reference','stateless']] for ds in DATASETS])
-        limit=max(1.,float(np.max(abs(values))));im=ax.imshow(values,cmap='RdBu',vmin=-limit,vmax=limit)
+        limit=max(1.,float(np.max(abs(values))));im=ax.imshow(values,cmap='RdBu',vmin=-limit,vmax=limit,aspect='auto')
         ax.set_xticks([0,1],['Reference\nonly','Reset state\nat each origin']);ax.set_yticks(range(4),[LABELS[d] for d in DATASETS]);ax.set_title(metric.upper())
         for i in range(4):
             for j in range(2):ax.text(j,i,f'{values[i,j]:+.2f}%',ha='center',va='center',color='white' if abs(values[i,j])>.6*limit else 'black')

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "training_runs": 160,
+  "model_evaluations": 96,
+  "forecast_vectors": 377280,
+  "datasets": [
+    "illness",
+    "weather_clean",
+    "etth1",
+    "exchange_rate"
+  ],
+  "raw_labels_dates_and_order_checked": true,
+  "training_only_scalers_checked": true,
+  "training_plan_sha256": "64002e468eb1b4372385f2c2065f4d7fe944a34bc83ae7404241cefed63903d9",
+  "evaluation_plan_sha256": "2b0e68f004dc6112a18c235baa2032ae3241c1559e849d43820bbc04b4ccdbaa",
+  "numeric_tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-14
+  },
+  "path_mapping": {
+    "/root/autodl-tmp/ReMemTree-forecast": "C:/Users/homa0245/Documents/Codex/2026-11-27/hello-nested-learning-moe-baseline-6/ReMemTree-forecast",
+    "/root/autodl-tmp/ReMemTree/data": "C:/Users/homa0245/Documents/Codex/2026-11-27/hello-nested-learning-moe-baseline-6/ReMemTree-forecast/snapshot_data"
+  },
+  "verifier_sha256": "9f022dd778f7821d3062e8f4e5d8d3d145dca762758174813adcb7e4956851ee"
+}

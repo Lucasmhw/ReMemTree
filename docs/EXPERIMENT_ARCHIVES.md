@@ -77,3 +77,60 @@ For a fresh rerun, use new output directories and the original phase-three sourc
 | `phase4_source_exact.tar.gz` | 371 | 28514832 | `6a9c5bfd4a7e51120550aa70f0a3b7898bf4ae9511180034f5718b5c1210d7cb` |
 
 The snapshot was captured at `bef81f6ed4d94b6f5e7ae47528bae230ac416179`. Its full `.manifest.json` sidecar travels with the archive; the [published identity](../reports/phase4_source_archive.json) also binds that sidecar. This identity section was added after capture. The scientific implementation, frozen protocol and experiment artifacts were not changed by that metadata publication.
+
+## Phase five: causal context forecasting
+
+Phase five is retained separately in `ReMemTree-forecast` locally and at
+`/root/autodl-tmp/ReMemTree-forecast` on the server. It contains 160 optimizer
+trainings, 252 reference diagnostics, 96 test model evaluations, four persistence
+scores, 540 validation replay checks, and 13 final PNG/PDF figure pairs. All
+selected and unselected candidates are preserved. Read the [results](CONTEXT_RESULTS.md)
+and [reproduction guide](CONTEXT_REPRODUCTION.md) for the actual comparison scope.
+This is continued development on previously observed tests.
+
+| Artifact | Filename on both machines | Bytes | SHA256 |
+|---|---|---:|---|
+| Complete context-study archive | `ReMemTree-forecast-artifacts.tar.gz` | 379449797 | `b2ea202336a43f5ba2783ff8d0ac1d0b7ca3023e08d4975ad7415e1a8cab445a` |
+
+The archive lives under local `work/server_ops/` and server `/root/autodl-tmp/`.
+Its [identity receipt](../reports/phase5_artifact_receipt.json) binds 2,604 files
+plus `ARTIFACT_MANIFEST.json`. The manifest SHA256 is
+`bf7477f8c4a8dc63a8cf1e3998b9831ebaec6923e959b938f3b01f54d7189510`.
+The total uncompressed payload is 419,223,117 bytes, excluding the manifest.
+
+Unlike earlier result-only bundles, this archive also includes the exact four
+CSV files and their source sidecars under `snapshot_data/`, and exact bytes of
+24 bound implementation/protocol/model/reproduction files under `snapshot_source/`.
+It does not include a virtual environment or the separately pinned upstream
+baseline checkout. Use the repository environment records and baseline fetcher.
+
+The original plots and the two layout-review renderings remain in separate
+directories. The published 13 figure families use `figures/phase5_final`; duplicate
+renderings are not additional figure types. The visual-review record binds the
+final figure manifest and records the two corrected labels. No predictions or
+metrics changed during the layout review.
+
+Windows/server validation and test portability records are retained, including
+their actual prediction arrays. Existing-run restoration uses
+`scripts/restore_context_artifacts.py`; subsequent independent verification uses
+`scripts/verify_context_artifacts.py` with the explicit prefix mapping described
+in the reproduction guide. Map the server data prefix to `snapshot_data/`, and
+keep the archived JSON unchanged. Current README/result summaries and the new
+local restoration/audit receipts are publication supplements created after the
+archive was sealed, rather than retroactive changes to its contents.
+
+The [private draft release](https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-8fe40cb3890f91d37c52)
+holds an identical archive and identity receipt for HTTPS transfer. It remains a
+draft in the same private repository. Its [transfer receipt](../reports/phase5_github_artifact.json)
+records GitHub's matching asset digest and the independently checked download
+hash. The download was subsequently renamed to the original archive filename
+shown above; the receipt retains its transfer-time local path.
+
+The completed [Windows restoration](../reports/phase5_restore.json) verified all
+2,604 files and all 24 bound source files. The subsequent
+[independent local audit](../reports/phase5_local_verification.json) verified all
+160 training runs and 96 model evaluations, including true CSV labels and dates,
+training-only scalers, and the aggregate MSE/MAE values. The separate
+[fresh local test reload](../reports/phase5_test_portability.json) differs from the
+server by at most 1.9e-8 in standardized predictions across the four fixed
+first-seed checkpoints. Cross-library bit identity is not required.

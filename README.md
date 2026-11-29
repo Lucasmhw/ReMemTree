@@ -4,12 +4,20 @@
 
 This is an inspectable, retrainable research implementation. See [RESULTS.md](RESULTS.md) for completed experiments, execution environments, and scores. Planned datasets or comparisons are not completed results. Theoretical diagnostic figures are finite numerical checks, not theorem proofs or evidence of any conference acceptance level.
 
-Phase five is in progress on ILI, Weather-clean, ETTh1 and Exchange Rate. It adds
-a separately identified causal context forecasting extension, masked supervision
-in restored output units, and fresh input-matched training of all five supervised
-baselines. Follow the [phase-five reproduction guide](docs/CONTEXT_REPRODUCTION.md),
-[frozen protocol](docs/CONTEXT_PROTOCOL.md), and [model specification](docs/CONTEXT_MODEL.md).
-No phase-five test improvement is claimed before the frozen evaluation completes.
+Phase five is complete: **40 own-model trainings, 120 baseline trainings, 252
+reference diagnostics, and 96 saved-checkpoint test evaluations** on ILI,
+Weather-clean, ETTh1 and Exchange Rate. ReMemTree-Context improves both three-seed
+mean metrics over PatchTST and TimeMixer on **Weather and Exchange Rate**; Weather
+also beats all five newly trained baselines. ILI improves substantially over our
+previous model but remains behind PatchTST and TimeMixer. ETTh1 does not win, and
+DLinear remains stronger on Exchange Rate. These are continued-development
+results on previously observed tests, not independent confirmation or a SOTA claim.
+See the [full results and thirteen figure families](docs/CONTEXT_RESULTS.md),
+[reproduction guide](docs/CONTEXT_REPRODUCTION.md), [frozen protocol](docs/CONTEXT_PROTOCOL.md),
+and [model specification](docs/CONTEXT_MODEL.md). This extension uses full retention;
+its coordinate restoration does not inherit the old sparse-controller loss theorem
+unchanged. All selected models were reloaded for prediction, including a separate
+Windows/server test comparison.
 
 Phase four is complete: **36 own-model trainings, 36 derived calibration checkpoints, 180 baseline trainings and 216 new test evaluations**. The fixed primary model improves mean MSE over all five input-matched supervised baselines on 3/6 tasks, mean MAE on 2/6, and both on ECB FX8 and ETTh2. These are continued-development results on previously examined test sets, not independent confirmation or a SOTA claim. Follow [CALIBRATION_REPRODUCTION.md](docs/CALIBRATION_REPRODUCTION.md), its [frozen protocol](docs/CALIBRATION_PROTOCOL.md), and the [full results with six figures](docs/CALIBRATION_RESULTS.md).
 
@@ -17,7 +25,7 @@ The historical phase-three study selected reference priors and offline training 
 
 The completed phase-three delivery contains 36 training runs, 54 final evaluation records, and a verified 150-record comparison with earlier supervised baselines and native-context Chronos. Follow the phase-three reproduction guide above for the exact commands; [RESULTS.md](RESULTS.md) reports the measured outcomes and their limitations. These are completed artifact counts, not a claim that every metric improved.
 
-All current README files and user guides are in English. Original generated reports, theory-source artifacts and frozen experiment snapshots retain their original bytes. See [EXPERIMENT_ARCHIVES.md](docs/EXPERIMENT_ARCHIVES.md) for version selection, source/result archive identities and safe auditing of historical evidence. The four stages contain 50, 6, 4 and 6 distinct figure types respectively (66 total); each stage uses its own plotting workflow and artifacts.
+All current README files and user guides are in English. Original generated reports, theory-source artifacts and frozen experiment snapshots retain their original bytes. See [EXPERIMENT_ARCHIVES.md](docs/EXPERIMENT_ARCHIVES.md) for version selection, source/result archive identities and safe auditing of historical evidence. The four historical stages contain 50, 6, 4 and 6 figure families respectively; phase five adds 13 experiment-specific families with PNG/PDF pairs. Some diagnostic forms recur across stages, so their sum is not a count of globally unique visualization types.
 
 Phase four evaluates full retention for prediction accuracy. Its fixed per-direction gains attenuate the same trained correction without changing the contracting state update. It includes no new adaptive-controller versus uniform-replay cost experiment. Matching the supplied input window does not equalize effective historical context: recurrent memory can retain older observations. Ridge fitting, architecture capacity, objectives, prior development and total compute also remain different.
 

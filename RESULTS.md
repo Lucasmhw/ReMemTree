@@ -1,3 +1,40 @@
+# Phase 5: causal context forecasting
+
+The completed round contains 40 own-model trainings, 120 official-baseline
+trainings, 252 reference diagnostics, and 96 test model evaluations. All optimizer
+jobs completed 600 steps. Each test configuration was loaded twice from its saved
+checkpoint; independent verification recomputed the metrics from the saved arrays
+and checked the real CSV labels, dates, masks and training-only scalers.
+
+The table reports three-seed means for the single future vector at `t + 4`, in
+training-standardized units. It is not a four-step output trajectory. All test
+origins are included, including initial padded windows.
+
+| Dataset | ReMemTree-Context MSE | ReMemTree-Context MAE | Result against PatchTST and TimeMixer |
+|---|---:|---:|---|
+| ILI | 1.267418599 | 0.687271942 | Both metrics remain behind both comparators |
+| Weather-clean | 0.076056741 | 0.095068930 | Both metrics improve over both comparators |
+| ETTh1 | 0.309466346 | 0.362151031 | Both metrics remain behind both comparators |
+| Exchange Rate | 0.009441929 | 0.059921980 | Both metrics improve over both comparators |
+
+Weather also has lower mean MSE and MAE than all five newly trained baselines.
+Exchange Rate still loses to DLinear. ILI improves over our phase-four primary by
+32.64% MSE and 16.81% MAE, but the newly trained PatchTST and TimeMixer also improve.
+ETTh1 MSE worsens by 4.34% relative to our previous primary; its MAE improves by
+0.64%. The full report retains every comparison, seed, and unsuccessful candidate.
+
+Follow the [complete results](docs/CONTEXT_RESULTS.md), [reproduction commands](docs/CONTEXT_REPRODUCTION.md),
+[frozen protocol](docs/CONTEXT_PROTOCOL.md), and [model/theorem limits](docs/CONTEXT_MODEL.md).
+The report includes the stronger of old/new baseline means as an additional
+descriptive check, 13 figure families, reference-only and reset-state ablations,
+and 540 finite validation replay checks. Baseline wins do not establish that the
+recurrent component caused every gain; the ablations expose that distinction.
+
+This is continued development on previously observed tests. It does not establish
+independent generalization or state-of-the-art performance. Phase five uses full
+memory retention, so it supplies no new sparse-controller cost comparison.
+Historical experiments and their original scores are retained below.
+
 # Phase 4: reference refinement, bounded calibration and input-matched baselines
 
 **Completed:** 216 optimizer trainings, 36 derived calibrated checkpoints and 216 saved-checkpoint test evaluations. Native source/array/delivery verification and the six-figure manifest passed. An independent publication pass authenticated 287 review files and recomputed all 72 aggregate means/sample SD from the 216 metric JSONs; this pass did not rerun inference.

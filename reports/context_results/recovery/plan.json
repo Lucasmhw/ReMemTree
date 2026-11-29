@@ -1,0 +1,19 @@
+{
+  "split": "val",
+  "lengths": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "origins": "nine equally spaced indices including endpoints",
+  "bound": "sqrt(p)*max(current_scale)*norm(2*sqrt(state_dim)*node_readout_Lipschitz*rho**K); zero for a complete zero-reset prefix",
+  "rho": "1-alpha_depth*(1-kappa)",
+  "comparison_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-08
+  },
+  "source_sha256": "eec05556a9ecd7418e79f14ff55dc04f842bfc40bad99538bb1a7c0f02c20e74",
+  "scope": "Finite numerical checks of a real-arithmetic sensitivity bound; no controller cost or regret claim"
+}

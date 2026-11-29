@@ -1,0 +1,454 @@
+{
+  "config": {
+    "dataset": "weather_clean",
+    "data_root": "/root/autodl-tmp/ReMemTree/data",
+    "horizon": 4,
+    "lookback": 32,
+    "split": "ratio",
+    "clip": 1000.0,
+    "steps": 600,
+    "validate_every": 50,
+    "seed": 20261130,
+    "d_model": 64,
+    "d_ff": 128,
+    "e_layers": 2,
+    "n_heads": 4,
+    "dropout": 0.1,
+    "moving_avg": 25,
+    "factor": 1,
+    "top_k": 3,
+    "num_kernels": 4,
+    "decomp_method": "moving_avg",
+    "down_sampling_method": "avg",
+    "down_sampling_layers": 3,
+    "down_sampling_window": 2,
+    "channel_independence": 1,
+    "use_norm": 1,
+    "baseline": "iTransformer",
+    "device": "cuda",
+    "threads": 1,
+    "debug": true,
+    "batch_size": 256,
+    "baseline_batch_size": 256,
+    "baseline_l2": 0.0,
+    "eval_batch_size": 128,
+    "selection_metric": "validation_minimax_mse_mae",
+    "selection_mse_normalizer": 0.25622871098405386,
+    "selection_mae_normalizer": 0.14714042154728565,
+    "suite_role": "continued_development",
+    "lr": 0.001
+  },
+  "selected": [
+    {
+      "candidate": 2,
+      "lr": 0.001,
+      "score": 0.9582165287647989,
+      "key": "baseline/weather_clean/iTransformer/candidate_02",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.010761942835566009,
+        "best_step": 300,
+        "total_steps": 600,
+        "training_seconds": 77.24576652795076,
+        "checkpoint_sha256": "6e6664d6c7b1391cbc004dfc5f9e57c81e93ec2352cca1e74760f0b4d4fc532a",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.2260007995468862,
+        "val_standardized_mse": 0.2260007995468862,
+        "val_standardized_mae": 0.14099238397602928,
+        "val_selection_score": 0.9582165287647989,
+        "best_val_selection_score": 0.9582165287647989,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 292
+      },
+      "seed": 20261130
+    },
+    {
+      "candidate": 2,
+      "lr": 0.001,
+      "score": 0.9547476593163621,
+      "key": "baseline/weather_clean/iTransformer/replicate_20261201",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.011097049987184365,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 72.32149060070515,
+        "checkpoint_sha256": "1703691ac9f1c2032b6f82faec1544e298bfb4ebef53934510f8a910b0337cc5",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.23303804973087164,
+        "val_standardized_mse": 0.23303804973087164,
+        "val_standardized_mae": 0.1404819730630938,
+        "val_selection_score": 0.9547476593163621,
+        "best_val_selection_score": 0.9547476593163621,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 302
+      },
+      "seed": 20261201
+    },
+    {
+      "candidate": 2,
+      "lr": 0.001,
+      "score": 0.9636460542208152,
+      "key": "baseline/weather_clean/iTransformer/replicate_20261202",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.01113322440558133,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 74.92104978859425,
+        "checkpoint_sha256": "13e1114c6ca4d2435a5c2d1176c64c47f4aeb0f7c7672281777b4b3ea644770d",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.23379771251720796,
+        "val_standardized_mse": 0.23379771251720796,
+        "val_standardized_mae": 0.14179128664042923,
+        "val_selection_score": 0.9636460542208152,
+        "best_val_selection_score": 0.9636460542208152,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 334
+      },
+      "seed": 20261202
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": 0,
+      "lr": 0.0001,
+      "score": 1.000381782220341,
+      "key": "baseline/weather_clean/iTransformer/candidate_00",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.010874197188134427,
+        "best_step": 600,
+        "total_steps": 600,
+        "training_seconds": 67.70618703216314,
+        "checkpoint_sha256": "9f70325303bb443bef08868a5c00311862006fa3655082ef15bbe49145f60ba4",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.22835814095082294,
+        "val_standardized_mse": 0.22835814095082294,
+        "val_standardized_mae": 0.14719659714412586,
+        "val_selection_score": 1.000381782220341,
+        "best_val_selection_score": 1.000381782220341,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 292
+      }
+    },
+    {
+      "candidate": 1,
+      "lr": 0.0003,
+      "score": 0.9734825947320633,
+      "key": "baseline/weather_clean/iTransformer/candidate_01",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.010883983422754357,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 66.71785698086023,
+        "checkpoint_sha256": "3bfa06b73f1ac0c08b2a515cfe7e7a3650d576cc8bcdc809e2e4ef76cddc69c6",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.22856365187784147,
+        "val_standardized_mse": 0.22856365187784147,
+        "val_standardized_mae": 0.14323863935782125,
+        "val_selection_score": 0.9734825947320633,
+        "best_val_selection_score": 0.9734825947320633,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 292
+      }
+    },
+    {
+      "candidate": 2,
+      "lr": 0.001,
+      "score": 0.9582165287647989,
+      "key": "baseline/weather_clean/iTransformer/candidate_02",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.010761942835566009,
+        "best_step": 300,
+        "total_steps": 600,
+        "training_seconds": 77.24576652795076,
+        "checkpoint_sha256": "6e6664d6c7b1391cbc004dfc5f9e57c81e93ec2352cca1e74760f0b4d4fc532a",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.2260007995468862,
+        "val_standardized_mse": 0.2260007995468862,
+        "val_standardized_mae": 0.14099238397602928,
+        "val_selection_score": 0.9582165287647989,
+        "best_val_selection_score": 0.9582165287647989,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 292
+      }
+    },
+    {
+      "candidate": 3,
+      "lr": 0.003,
+      "score": 0.9628482590497713,
+      "key": "baseline/weather_clean/iTransformer/candidate_03",
+      "summary": {
+        "model": "iTransformer",
+        "best_val_mse_model_scale": 0.010922145102877586,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 77.97689642757177,
+        "checkpoint_sha256": "2acc0a5482c8b6f2d1f6f2a710ff27ab324ef9959a6480c8037ef0744a1bc85e",
+        "parameters": 69249,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 103219200,
+        "criterion": "observed-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.25622871098405386,
+            "mae": 0.14714042154728565
+          }
+        },
+        "missing_label_training": {
+          "mask_alignment": "actual observation at origin + horizon; input imputation is not a label",
+          "missing_target_coordinates": 81,
+          "all_missing_target_vectors": 0,
+          "loss_normalization": "mean squared error over all observed target coordinates in the batch",
+          "all_missing_batch": "differentiable zero supervised loss; explicit L2 and optimizer state can still update parameters"
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.22936504716042933,
+        "val_standardized_mse": 0.22936504716042933,
+        "val_standardized_mae": 0.14167389872265346,
+        "val_selection_score": 0.9628482590497713,
+        "best_val_selection_score": 0.9628482590497713,
+        "selection_normalizers": {
+          "mse": 0.25622871098405386,
+          "mae": 0.14714042154728565
+        },
+        "sampled_all_missing_target_vectors": 0,
+        "sampled_all_missing_batches": 0,
+        "sampled_missing_target_coordinates": 292
+      }
+    }
+  ]
+}

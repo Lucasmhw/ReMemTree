@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "repository": "https://github.com/Lucasmhw/ReMemTree",
+  "private": true,
+  "draft": true,
+  "release_id": 462274531,
+  "release_url": "https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-8fe40cb3890f91d37c52",
+  "tag": "phase5-artifacts-2026-11-29-b2ea2023",
+  "assets": [
+    {
+      "id": 808034729,
+      "name": "phase5_artifact_receipt.json",
+      "size": 3260,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808034729",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-8fe40cb3890f91d37c52/phase5_artifact_receipt.json",
+      "digest": "sha256:0a5265d7cad78b135ab72dddb41c4f009914e5a71e0750b87e53b2a6f33f76f7"
+    },
+    {
+      "id": 808032529,
+      "name": "ReMemTree-forecast-artifacts.tar.gz",
+      "size": 379449797,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808032529",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-8fe40cb3890f91d37c52/ReMemTree-forecast-artifacts.tar.gz",
+      "digest": "sha256:b2ea202336a43f5ba2783ff8d0ac1d0b7ca3023e08d4975ad7415e1a8cab445a"
+    }
+  ],
+  "download_bytes": 379449797,
+  "archive_sha256": "b2ea202336a43f5ba2783ff8d0ac1d0b7ca3023e08d4975ad7415e1a8cab445a",
+  "local_file": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\server_ops\\ReMemTree-forecast-artifacts.github.tar.gz"
+}
