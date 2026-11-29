@@ -90,7 +90,7 @@ python -m pip install -e '.[dev,baselines]'
 python -m pytest -q
 ```
 
-An existing suitable isolated Python/PyTorch environment on the server can also be used. `-e` means editable installation, so changes under `src/` do not require reinstalling. `dev` installs test tools; `baselines` installs extra import dependencies for selected upstream models. Each run's `environment.json` records actual PyTorch/CUDA/driver and Python versions. Bitwise identity is not promised across devices, but same-device checkpoint reload checks require it.
+An existing suitable isolated Python/PyTorch environment on the server can also be used. `-e` means editable installation, so changes under `src/` do not require reinstalling. `dev` installs test tools; `baselines` installs extra import dependencies for selected upstream models. Each run's `environment.json` records actual PyTorch, CUDA runtime and Python versions, plus GPU information when available. It does not record the NVIDIA driver version. Bitwise identity is not promised across devices, but same-device checkpoint reload checks require it.
 
 To reproduce this Linux/Python 3.12 dependency setup in a fresh environment on the same platform, use [requirements-server-repro.lock.txt](requirements-server-repro.lock.txt). It pins the 57 relevant packages and their dependency versions used here, with server PyTorch 2.8.0 and the cu128 CUDA wheel. Install the matching PyTorch wheel first, followed by the other pinned versions:
 

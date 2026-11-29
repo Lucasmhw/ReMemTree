@@ -64,6 +64,19 @@ Per dataset and seed, the report retains Control/full, Control/calibrated, Contr
 
 The reference fits observed labels with squared error plus a ridge penalty centered on a scaled current-value persistence matrix. Its strength is selected before the new neural study. The final reference matrix folds in this prior, retaining the same deployment multiplication. The intermediate prior value 0.5 changes regularization, not the linear model class.
 
+The selected history length is shared by the reference and nonlinear encoder. Changing it therefore also changes the encoder's input shape and supplied history; this is not a reference-only intervention. Both arms are retrained from scratch. Their full and calibrated test variants use `full_retain`. This phase contains no new adaptive-controller or uniform-replay cost experiment.
+
 Directional calibration multiplies each frozen node correction by one number between zero and one after its bounded readout. It does not change the encoder, state update, fixed Haar directions, reference matrix or trained weights. Therefore it preserves orthogonality and the original contraction bound. It is a validation-fitted deployment parameter; its storage, arithmetic and fitting costs are recorded. SLSQP is a finite numerical solver, not a theorem or guarantee of exact optimization. Casting to checkpoint precision occurs before the strict two-metric feasibility check.
 
 The first seed fits gains; later seeds apply those same numbers. Any degradation on later validation or test is retained. An all-zero correction means reference-only prediction and cannot support a claim that memory contributes. Even good aggregate baseline comparisons do not isolate architectural novelty: the new report must also compare the same checkpoint with its own reference-only prediction and disclose reused validation search.
+
+## Figures and comparison tables
+
+After verified completion, use a new or empty output directory:
+
+```bash
+python scripts/plot_calibration_study.py \
+  --results results/calibration_evaluation --output figures/calibration
+```
+
+The script verifies all 216 evaluations before producing six distinct figure types (T01–T06), each as PNG and PDF, plus nine CSV tables and an English factual interpretation. They show primary-versus-baseline improvement in both metrics, same-checkpoint memory contribution, gain transfer across seeds, all direction gains and depths, all 120 first-seed baseline learning-rate trials, and full-period cumulative loss differences. Negative differences remain visible. The strongest test baseline used in diagnostic plots is explicitly a post-hoc comparator, not a new model-selection rule. Undefined relative improvement against a zero comparator is reported as unavailable, not infinity. The output manifest binds every input and output file; rerunning requires a different output directory.
