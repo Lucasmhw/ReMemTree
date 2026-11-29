@@ -18,3 +18,5 @@
 /reports/robust_diagnosis.json -text whitespace=cr-at-eol
 /reports/solar_results/** -text whitespace=cr-at-eol
 /reports/phase9_*.json -text whitespace=cr-at-eol
+/reports/exchange_pooling/** -text whitespace=cr-at-eol
+/reports/phase10_*.json -text whitespace=cr-at-eol

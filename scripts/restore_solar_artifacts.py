@@ -25,11 +25,14 @@ def target_path(project, name):
     return target
 
 
-def restore(archive, identity, project, receipt, prefixes=(), extract_all=False):
+def restore(archive, identity, project, receipt, prefixes=(), extract_all=False, manifest_name='solar_archive_manifest.json'):
     archive, identity, project, receipt = map(lambda p: Path(p).resolve(), (archive, identity, project, receipt))
     if receipt.exists() or not receipt.is_relative_to(project):
         raise ValueError('Choose a fresh receipt inside the project')
     if extract_all and prefixes: raise ValueError('Choose all files or explicit prefixes')
+    if Path(manifest_name).name != manifest_name or '/' in manifest_name or '\\' in manifest_name or ':' in manifest_name:
+        raise ValueError('Manifest receipt must be a simple filename')
+    manifest_target = target_path(project, 'reports/'+manifest_name)
     expected = json.loads(identity.read_text(encoding='utf-8'))
     if archive.stat().st_size != expected['archive_bytes'] or digest(archive) != expected['archive_sha256']:
         raise ValueError('Archive identity mismatch')
@@ -49,7 +52,7 @@ def restore(archive, identity, project, receipt, prefixes=(), extract_all=False)
             raise ValueError('Archive byte accounting differs')
         targets = {name: target_path(project, name) for name in files}
         if len(set(targets.values())) != len(targets): raise ValueError('Aliased paths')
-        reserved = {archive, identity, receipt, project/'reports/solar_archive_manifest.json'}
+        reserved = {archive, identity, receipt, manifest_target}
         if any(target in reserved for target in targets.values()): raise ValueError('Reserved path in archive')
         for name, value in manifest['source_sha256'].items():
             path = target_path(project, name)
@@ -88,7 +91,7 @@ def restore(archive, identity, project, receipt, prefixes=(), extract_all=False)
             if digest(temporary) != files[name]['sha256']: raise ValueError('Restoration changed bytes')
             if path.exists(): raise FileExistsError('Target appeared during restoration')
             temporary.rename(path); written += 1
-        manifest_path = project/'reports/solar_archive_manifest.json'
+        manifest_path = manifest_target
         if manifest_path.exists() and manifest_path.read_bytes() != raw:
             raise FileExistsError('Different manifest receipt preserved')
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,4 +109,5 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--archive', required=True); p.add_argument('--identity', required=True)
     p.add_argument('--project', required=True); p.add_argument('--receipt', required=True)
     p.add_argument('--prefix', action='append', default=[]); p.add_argument('--extract-all', action='store_true')
-    a = p.parse_args(); restore(a.archive, a.identity, a.project, a.receipt, a.prefix, a.extract_all)
+    p.add_argument('--manifest-name', default='solar_archive_manifest.json')
+    a = p.parse_args(); restore(a.archive, a.identity, a.project, a.receipt, a.prefix, a.extract_all, a.manifest_name)
