@@ -1,3 +1,5 @@
+# Stable text bytes across Windows/Linux, including archived theory hashes.
+* text=auto eol=lf
 # Diagnostic reports are original byte-hashed evidence, not editable prose.
-/reports/phase4_diagnosis/** -text
-/configs/calibration_reference_selection.json -text
+/reports/phase4_diagnosis/** -text whitespace=cr-at-eol
+/configs/calibration_reference_selection.json -text whitespace=cr-at-eol
