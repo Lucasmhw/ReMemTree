@@ -29,6 +29,8 @@ results/**/stderr.log
 /snapshot_source
 /solar_snapshot
 /exchange_snapshot
+/readout_snapshot
+/innovation_snapshot
 *.tar.gz
 *.zip
 *password*

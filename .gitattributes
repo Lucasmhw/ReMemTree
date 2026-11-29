@@ -20,3 +20,12 @@
 /reports/phase9_*.json -text whitespace=cr-at-eol
 /reports/exchange_pooling/** -text whitespace=cr-at-eol
 /reports/phase10_*.json -text whitespace=cr-at-eol
+# These scripts were frozen with CRLF before the study; preserve exact source hashes.
+/scripts/refit_exchange_robust.py -text whitespace=cr-at-eol
+/scripts/audit_exchange_robust.py -text whitespace=cr-at-eol
+/scripts/evaluate_exchange_robust.py -text whitespace=cr-at-eol
+/scripts/archive_exchange_readouts.py -text whitespace=cr-at-eol
+/reports/exchange_readout_phase*/** -text whitespace=cr-at-eol
+/reports/phase11_*.json -text whitespace=cr-at-eol
+/reports/phase12_*.json -text whitespace=cr-at-eol
+/reports/phase11_12_*.json -text whitespace=cr-at-eol
