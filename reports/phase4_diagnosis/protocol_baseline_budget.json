@@ -1,0 +1,276 @@
+{
+  "historical_selected_first_seed_times": [
+    {
+      "dataset": "etth1",
+      "method": "DLinear",
+      "seconds": 2.183046944439411,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth1",
+      "method": "PatchTST",
+      "seconds": 30.956782951951027,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth1",
+      "method": "iTransformer",
+      "seconds": 41.4688585549593,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth1",
+      "method": "TSMixer",
+      "seconds": 18.222722552716732,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth1",
+      "method": "TimeMixer",
+      "seconds": 203.75032459199429,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "exchange_rate",
+      "method": "DLinear",
+      "seconds": 1.8495686799287796,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "exchange_rate",
+      "method": "PatchTST",
+      "seconds": 40.15476730465889,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "exchange_rate",
+      "method": "iTransformer",
+      "seconds": 38.37086737155914,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "exchange_rate",
+      "method": "TSMixer",
+      "seconds": 16.844824738800526,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "exchange_rate",
+      "method": "TimeMixer",
+      "seconds": 119.39542815089226,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "illness",
+      "method": "DLinear",
+      "seconds": 1.7507807090878487,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "illness",
+      "method": "PatchTST",
+      "seconds": 14.765146389603615,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "illness",
+      "method": "iTransformer",
+      "seconds": 15.868839241564274,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "illness",
+      "method": "TSMixer",
+      "seconds": 7.035185389220715,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "illness",
+      "method": "TimeMixer",
+      "seconds": 47.31470012664795,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "method": "DLinear",
+      "seconds": 5.664014779031277,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "method": "PatchTST",
+      "seconds": 39.76471935212612,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "method": "iTransformer",
+      "seconds": 38.31583830714226,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "method": "TSMixer",
+      "seconds": 17.371652603149414,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "method": "TimeMixer",
+      "seconds": 50.21567006409168,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "weather_clean",
+      "method": "DLinear",
+      "seconds": 3.181192137300968,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "weather_clean",
+      "method": "PatchTST",
+      "seconds": 19.508663043379784,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "weather_clean",
+      "method": "iTransformer",
+      "seconds": 18.011979646980762,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "weather_clean",
+      "method": "TSMixer",
+      "seconds": 8.595122657716274,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "weather_clean",
+      "method": "TimeMixer",
+      "seconds": 59.13672195374966,
+      "steps": 300,
+      "lookback": 32,
+      "clip": 3.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth2",
+      "method": "DLinear",
+      "seconds": 6.760471761226654,
+      "steps": 1000,
+      "lookback": 64,
+      "clip": 6.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth2",
+      "method": "PatchTST",
+      "seconds": 55.43218196928501,
+      "steps": 1000,
+      "lookback": 64,
+      "clip": 6.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth2",
+      "method": "iTransformer",
+      "seconds": 53.88914539664984,
+      "steps": 1000,
+      "lookback": 64,
+      "clip": 6.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth2",
+      "method": "TSMixer",
+      "seconds": 24.068728268146515,
+      "steps": 1000,
+      "lookback": 64,
+      "clip": 6.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    },
+    {
+      "dataset": "etth2",
+      "method": "TimeMixer",
+      "seconds": 175.55277318507433,
+      "steps": 1000,
+      "lookback": 64,
+      "clip": 6.0,
+      "measurement_scope": "historical selected first-seed training wall time; may include concurrent-device interference"
+    }
+  ],
+  "naive_120_run_serial_hours": 1.306000798692306,
+  "warning": "L/clip, concurrency, validation duration, device and diagnostics differ; not a forecast guarantee."
+}

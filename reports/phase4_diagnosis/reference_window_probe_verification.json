@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "candidate_count": 270,
+  "reused_records_verified_exactly": 72,
+  "independent_winner_refits": 6,
+  "test_predictions_performed": false,
+  "complete_sha256": "6ad0494fbcc7c978af20152dd5edbb879caac0c69afa8b66095f9101ae60a04c",
+  "checks": [
+    {
+      "dataset": "etth1",
+      "input_blocks_bitwise_equal_to_original_Segment_inputs": true,
+      "max_abs_saved_weight_difference": 0.0,
+      "max_abs_prediction_difference": 0.0,
+      "independent_original_operator_validation_mse": 0.2263193270442924,
+      "independent_original_operator_validation_mae": 0.32106560891254154,
+      "probe_validation_mse": 0.2263193270442924,
+      "probe_validation_mae": 0.32106560891254154,
+      "selection_rebuilt_exactly": true
+    },
+    {
+      "dataset": "exchange_rate",
+      "input_blocks_bitwise_equal_to_original_Segment_inputs": true,
+      "max_abs_saved_weight_difference": 0.0,
+      "max_abs_prediction_difference": 0.0,
+      "independent_original_operator_validation_mse": 0.012118949392070134,
+      "independent_original_operator_validation_mae": 0.07646397318746337,
+      "probe_validation_mse": 0.012118949392070142,
+      "probe_validation_mae": 0.07646397318746331,
+      "selection_rebuilt_exactly": true
+    },
+    {
+      "dataset": "illness",
+      "input_blocks_bitwise_equal_to_original_Segment_inputs": true,
+      "max_abs_saved_weight_difference": 0.0,
+      "max_abs_prediction_difference": 1.2212453270876722e-15,
+      "independent_original_operator_validation_mse": 0.13370966157996944,
+      "independent_original_operator_validation_mae": 0.2540398645362839,
+      "probe_validation_mse": 0.13370966157996947,
+      "probe_validation_mae": 0.25403986453628397,
+      "selection_rebuilt_exactly": true
+    },
+    {
+      "dataset": "ecb_fx8",
+      "input_blocks_bitwise_equal_to_original_Segment_inputs": true,
+      "max_abs_saved_weight_difference": 0.0,
+      "max_abs_prediction_difference": 0.0,
+      "independent_original_operator_validation_mse": 0.013041837176711658,
+      "independent_original_operator_validation_mae": 0.07098125077638705,
+      "probe_validation_mse": 0.013041837176711674,
+      "probe_validation_mae": 0.07098125077638702,
+      "selection_rebuilt_exactly": true
+    },
+    {
+      "dataset": "weather_clean",
+      "input_blocks_bitwise_equal_to_original_Segment_inputs": true,
+      "max_abs_saved_weight_difference": 9.094947017729282e-13,
+      "max_abs_prediction_difference": 6.772360450213455e-14,
+      "independent_original_operator_validation_mse": 0.20382367463609316,
+      "independent_original_operator_validation_mae": 0.14233181045355187,
+      "probe_validation_mse": 0.20382367463609327,
+      "probe_validation_mae": 0.142331810453552,
+      "selection_rebuilt_exactly": true
+    },
+    {
+      "dataset": "etth2",
+      "input_blocks_bitwise_equal_to_original_Segment_inputs": true,
+      "max_abs_saved_weight_difference": 0.0,
+      "max_abs_prediction_difference": 0.0,
+      "independent_original_operator_validation_mse": 0.09907605425685617,
+      "independent_original_operator_validation_mae": 0.21718705189891557,
+      "probe_validation_mse": 0.09907605425685617,
+      "probe_validation_mae": 0.21718705189891557,
+      "selection_rebuilt_exactly": true
+    }
+  ]
+}

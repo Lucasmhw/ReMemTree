@@ -226,6 +226,14 @@ def evaluate_baseline(checkpoint, output, split_name="test", overrides=None):
         "timing_definition": "First held-out batched inference pass including host/device transfers and output copy, synchronized on CUDA; excludes source/checkpoint initialization, preprocessing, second reload verification and artifact writing. Amortized throughput is not single-origin online latency.",
         "baseline_reference": "No ReMemTree ridge reference exists in this checkpoint; persistence is provided separately.",
     })
+    if payload.get('selection_metric')=='validation_minimax_mse_mae':
+        # Validation provenance is not a score recomputed or selected on test.
+        metrics['checkpoint_selection']={
+            'metric':payload['selection_metric'],'normalizers':payload['selection_normalizers'],
+            'validation_mse':payload['val_standardized_mse'],
+            'validation_mae':payload['val_standardized_mae'],
+            'score':payload['best_val_selection_score'],'best_step':best_step,
+        }
     metrics["evaluation_artifact_bytes_before_metrics"] = sum(path.stat().st_size for path in output.iterdir() if path.is_file())
     save_json(output / "metrics.json", metrics)
     print(json.dumps({"dataset": cfg["dataset"], "model": name, "split": split_name,

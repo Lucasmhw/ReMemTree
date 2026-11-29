@@ -29,6 +29,8 @@ figures/
 *.zip
 *password*
 *credential*
+reports/phase4_diagnosis/**/*.npz
+reports/phase4_diagnosis/*.npz
 *.pem
 *.key
 

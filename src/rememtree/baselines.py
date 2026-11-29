@@ -27,7 +27,7 @@ import torch
 from torch import nn
 
 from .data import load_dataset
-from .train import training_label_mask, require_observed_heldout
+from .train import training_label_mask, require_observed_heldout, validation_minimax_score
 from .utils import seed_everything, save_json, sha256, environment, CSVLogger
 
 
@@ -52,9 +52,23 @@ PROTOCOL = {
 
 def baseline_selection_metric(config: dict) -> str:
     metric=config.get('selection_metric','model_scale')
-    if not isinstance(metric,str) or metric not in {'model_scale','standardized_unclipped_mse'}:
-        raise ValueError('selection_metric must be model_scale or standardized_unclipped_mse')
+    if not isinstance(metric,str) or metric not in {
+            'model_scale','standardized_unclipped_mse','validation_minimax_mse_mae'}:
+        raise ValueError('selection_metric must be model_scale, standardized_unclipped_mse or validation_minimax_mse_mae')
     return metric
+
+
+def baseline_selection_normalizers(config: dict) -> dict | None:
+    """Validate fixed, externally supplied scales before source or data access."""
+    if baseline_selection_metric(config)!='validation_minimax_mse_mae':
+        return None
+    try:
+        normalizers={'mse':config['selection_mse_normalizer'],
+                     'mae':config['selection_mae_normalizer']}
+    except KeyError as error:
+        raise ValueError('Minimax requires both fixed selection normalizers') from error
+    validation_minimax_score(0.,0.,normalizers)
+    return {key:float(value) for key,value in normalizers.items()}
 
 
 def baseline_protocol(config: dict) -> dict:
@@ -65,6 +79,10 @@ def baseline_protocol(config: dict) -> dict:
         protocol.update(selection_metric=metric,
             validation_selection='lowest train-standardized UNCLIPPED validation per-coordinate MSE; earliest strict minimum',
             validation_target_scale='(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping')
+    if metric=='validation_minimax_mse_mae':
+        protocol.update(
+            validation_selection='lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum',
+            selection_normalizers=baseline_selection_normalizers(config))
     return protocol
 
 
@@ -286,11 +304,40 @@ def build_baseline(config: dict, p: int) -> TSLibBaseline:
     }
     if baseline_selection_metric(config)!='model_scale':
         model_config['selection_metric']=baseline_selection_metric(config)
+    if baseline_selection_metric(config)=='validation_minimax_mse_mae':
+        model_config['selection_normalizers']=baseline_selection_normalizers(config)
     return TSLibBaseline(model_config, root)
+
+
+def _validate_minimax_checkpoint(payload: dict) -> None:
+    """Bind new selection metadata while preserving the legacy load path."""
+    metric='validation_minimax_mse_mae'
+    config=payload.get('training_config',{})
+    model_config=payload.get('model_config',{})
+    if (not any(item.get('selection_metric')==metric for item in (payload,config,model_config))
+            and 'selection_normalizers' not in payload):
+        return
+    if any(item.get('selection_metric')!=metric for item in (payload,config,model_config)):
+        raise ValueError('Minimax checkpoint selection identities disagree')
+    normalizers=baseline_selection_normalizers(config)
+    expected_protocol=baseline_protocol(config)
+    if any(item.get('selection_normalizers')!=normalizers for item in (payload,config,model_config)):
+        raise ValueError('Minimax checkpoint normalizers disagree')
+    if config.get('protocol')!=expected_protocol or model_config.get('protocol')!=expected_protocol:
+        raise ValueError('Minimax checkpoint protocol disagrees with its fixed scales')
+    mse,mae=payload.get('val_standardized_mse'),payload.get('val_standardized_mae')
+    score=validation_minimax_score(mse,mae,normalizers)
+    for key,expected in (('val_selection_mse',mse),('best_val_selection_mse',mse),
+                         ('val_selection_score',score),('best_val_selection_score',score)):
+        actual=payload.get(key)
+        if (isinstance(actual,bool) or not isinstance(actual,(int,float)) or not math.isfinite(actual)
+                or not math.isclose(actual,expected,rel_tol=1e-12,abs_tol=1e-14)):
+            raise ValueError(f'Minimax checkpoint selected metric mismatch: {key}')
 
 
 def checkpoint_load_baseline(path, device="cpu", source_root=None):
     payload = torch.load(path, map_location="cpu", weights_only=True)
+    _validate_minimax_checkpoint(payload)
     model_config = payload["model_config"]
     if model_config.get("model_type") != "tslib_baseline":
         raise ValueError("Not a TSLib baseline checkpoint")
@@ -353,6 +400,8 @@ def train_baseline(config: dict, output) -> Path:
     counts and parameter totals are recorded explicitly for honest comparison.
     """
     selection_metric=baseline_selection_metric(config)
+    minimax=selection_metric=='validation_minimax_mse_mae'
+    normalizers=baseline_selection_normalizers(config)
     protocol=baseline_protocol(config)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -400,6 +449,8 @@ def train_baseline(config: dict, output) -> Path:
     effective_config = dict(config)
     effective_config.update({"baseline": model.baseline_name, "baseline_batch_size": batchsize,
                              "baseline_l2": baseline_l2, "protocol": protocol})
+    if minimax:
+        effective_config['selection_normalizers']=dict(normalizers)
     save_json(output / "config.json", effective_config)
     save_json(output / "data_manifest.json", data_info)
     save_json(output / "environment.json", environment())
@@ -407,9 +458,13 @@ def train_baseline(config: dict, output) -> Path:
     log_fields=["step", "epoch", "train_loss", "train_mse", "val_mse", "lr", "grad_norm", "seconds"]
     if selection_metric!='model_scale':
         log_fields.append('val_selection_mse')
+    if minimax:
+        log_fields.extend(['val_standardized_mse','val_standardized_mae','val_selection_score'])
     logger = CSVLogger(output / "train_log.csv", log_fields)
     best, best_step = float("inf"), 0
     best_model_mse=float('inf')
+    best_selection_mse=float('inf')
+    best_minimax_info={}
     started = time.perf_counter()
     try:
         for step in range(1, steps + 1):
@@ -453,14 +508,27 @@ def train_baseline(config: dict, output) -> Path:
                     if not math.isfinite(validation_selection_mse):
                         raise FloatingPointError('Nonfinite baseline validation selection score')
                     row['val_selection_mse']=validation_selection_mse
+                validation_selection_score=validation_selection_mse
+                minimax_info={}
+                if minimax:
+                    validation_mae=float(np.mean(np.abs(validation_prediction*math.sqrt(model.p)-unbounded_truth)))
+                    validation_selection_score=validation_minimax_score(validation_selection_mse,validation_mae,normalizers)
+                    minimax_info={'val_standardized_mse':validation_selection_mse,
+                                  'val_standardized_mae':validation_mae,
+                                  'val_selection_score':validation_selection_score}
+                    row.update(minimax_info)
                 progress={"model": model.baseline_name, "step": step,
                           "train_loss": row["train_loss"], "val_mse": validation_mse,
                           "seconds": row["seconds"]}
                 if selection_metric!='model_scale':
                     progress['val_selection_mse']=validation_selection_mse
+                progress.update(minimax_info)
                 print(json.dumps(progress), flush=True)
-                if validation_selection_mse < best:
-                    best, best_model_mse, best_step = validation_selection_mse, validation_mse, step
+                if validation_selection_score < best:
+                    best, best_model_mse, best_step = validation_selection_score, validation_mse, step
+                    best_selection_mse=validation_selection_mse
+                    best_minimax_info=({**minimax_info,'best_val_selection_score':best,
+                                       'selection_normalizers':dict(normalizers)} if minimax else {})
                     payload = {
                         "format_version": 1, "model_config": model.model_config,
                         "state_dict": {key: value.detach().cpu().clone() for key, value in model.state_dict().items()},
@@ -472,7 +540,8 @@ def train_baseline(config: dict, output) -> Path:
                         "rng_window_json": json.dumps(rngs[1].bit_generator.state),
                         "environment": environment(),**missing_info,
                         **({'selection_metric':selection_metric,'val_selection_mse':validation_selection_mse,
-                            'best_val_selection_mse':best} if selection_metric!='model_scale' else {}),
+                            'best_val_selection_mse':best_selection_mse} if selection_metric!='model_scale' else {}),
+                        **best_minimax_info,
                     }
                     torch.save(payload, checkpoint)
             logger.write(row)
@@ -491,6 +560,7 @@ def train_baseline(config: dict, output) -> Path:
         "passed": True, "max_abs_diff": delta, "rtol": 0, "atol": 0,
         "checkpoint_sha256": sha256(checkpoint), "verified_on": "validation; test reload is separate",
         "best_step": best_step, "upstream_commit": TSLIB_COMMIT,
+        **({'predictions_checked':len(a)} if minimax else {}),
     })
     save_json(output / "training_summary.json", {
         "model": model.baseline_name, "best_val_mse_model_scale": best_model_mse, "best_step": best_step,
@@ -503,8 +573,9 @@ def train_baseline(config: dict, output) -> Path:
         "baseline_l2": baseline_l2, "upstream_commit": TSLIB_COMMIT,
         "evaluation_batch_size": 1 if model.baseline_name == "TimesNet" else int(config.get("eval_batch_size", 128)),
         "protocol": protocol,**missing_info,
-        **({'selection_metric':selection_metric,'best_val_selection_mse':best}
+        **({'selection_metric':selection_metric,'best_val_selection_mse':best_selection_mse}
            if selection_metric!='model_scale' else {}),
+        **best_minimax_info,
         **({'sampled_all_missing_target_vectors':sampled_empty_vectors,
             'sampled_all_missing_batches':sampled_empty_batches,
             'sampled_missing_target_coordinates':sampled_missing_coordinates} if label_mask is not None else {}),
