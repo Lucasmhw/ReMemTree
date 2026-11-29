@@ -156,9 +156,9 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def run(output):
+def run(output, verifier=None):
     output = Path(output)
-    plan = verify(output)
+    plan = (verify if verifier is None else verifier)(output)
     rows = []
     for entry in plan['entries']:
         result = evaluate(entry, output)

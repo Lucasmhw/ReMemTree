@@ -26,11 +26,11 @@ def node_features(window, memory, offset, scale, model):
     return np.concatenate([window.T, difference], axis=-1)
 
 
-def run(root, output):
+def run(root, output, verify_fn=None):
     root, output = Path(root), Path(output)
     if output.exists():
         raise FileExistsError(output)
-    plan = study.verify(root)
+    plan = (study.verify if verify_fn is None else verify_fn)(root)
     seed_everything(17, True, 1)
     rows, models = [], []
     for ds in plan['datasets']:
@@ -82,5 +82,10 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--root', required=True)
     p.add_argument('--output', required=True)
+    p.add_argument('--study-kind', choices=['spectrum', 'fidelity'], default='spectrum')
     a = p.parse_args()
-    run(a.root, a.output)
+    if a.study_kind == 'fidelity':
+        from run_fidelity_search import verify as fidelity_verify
+        run(a.root, a.output, fidelity_verify)
+    else:
+        run(a.root, a.output)
