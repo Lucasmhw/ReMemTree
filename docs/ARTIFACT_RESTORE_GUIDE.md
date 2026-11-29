@@ -8,6 +8,11 @@ asset names, IDs, byte sizes and verified hashes. Authentication to this private
 repository is required. No password or access token belongs in a command file,
 checkpoint or report.
 
+Some execution records contain an earlier Git HEAD because exact source files
+were uploaded before advancing the server checkout. The frozen per-file SHA256
+maps bind the code actually executed; a historical HEAD field alone is not its
+complete identity. Restoration checks those source bytes before accepting results.
+
 Use a checkout with the recorded source bytes and the environment setup in
 the README. Point `PYTHONPATH` to its `src` directory. On Windows, set
 `$env:PYTHONPATH=(Join-Path (Get-Location) 'src')`; on Linux use
@@ -89,6 +94,16 @@ format-five checkpoint loader, full archive restoration, independent verifier,
 new-training commands and figure generation. It retains all twelve added
 fine-tuning runs and compares every baseline with the identical nonnegative
 physical-output constraint.
+
+The recorded winner is candidate **05**. After restoring that archive, this
+complete command reloads its first predeclared seed and predicts the full test:
+
+```bash
+python scripts/predict_solar_refinement.py \
+  --checkpoint results/phase14/study/training/stage2/candidate_05/checkpoint.pt \
+  --data-root solar_refinement_snapshot/data --split test --variant full \
+  --output results/my_solar_prediction
+```
 
 The original server is `/root/autodl-tmp/ReMemTree-robust`. Local extraction
 remaps artifact paths to the selected checkout; `--data-root` specifies the

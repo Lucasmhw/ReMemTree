@@ -37,3 +37,5 @@
 /reports/phase13_15_*.json -text whitespace=cr-at-eol
 # Preserve the archived generated report's final blank line.
 /docs/SOLAR_RESULTS.md whitespace=-blank-at-eof
+/docs/SOLAR_REFINEMENT_RESULTS.md whitespace=-blank-at-eof
+/reports/feedback_solar_full_pytest.log -text whitespace=cr-at-eol

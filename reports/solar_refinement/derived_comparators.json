@@ -1,0 +1,545 @@
+{
+  "rows": [
+    {
+      "entry": {
+        "model": "Spectrum-parent",
+        "variant": "raw",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/own/full/20261130/predictions.npz",
+        "source_sha256": "a4eb52842666d2e097658b891be4e2ac4a33662bc93deabab42d3a7884a0809f",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261130/checkpoint.pt",
+        "checkpoint_sha256": "f82afc9949491acb7fe26438ec9dc1c97bf6d8a41b9c85fc6386f18e6b1a4e75"
+      },
+      "metrics": {
+        "mse": 0.04151800266078065,
+        "mae": 0.10157145074304086
+      }
+    },
+    {
+      "entry": {
+        "model": "Spectrum-parent",
+        "variant": "nonnegative",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/own/full/20261130/predictions.npz",
+        "source_sha256": "a4eb52842666d2e097658b891be4e2ac4a33662bc93deabab42d3a7884a0809f",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261130/checkpoint.pt",
+        "checkpoint_sha256": "f82afc9949491acb7fe26438ec9dc1c97bf6d8a41b9c85fc6386f18e6b1a4e75"
+      },
+      "metrics": {
+        "mse": 0.040022542036562275,
+        "mae": 0.0902865869279317
+      }
+    },
+    {
+      "entry": {
+        "model": "Spectrum-parent",
+        "variant": "raw",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/own/full/20261201/predictions.npz",
+        "source_sha256": "ef2a7e33932e0bcf76206a7fd6eecdc837ac22ffb1bab3913b39790f3d23e604",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261201/checkpoint.pt",
+        "checkpoint_sha256": "108ee7d8c8e1005f4935b7ec4d2e58205fc6243ff04c887770a6ac2f5969fcd7"
+      },
+      "metrics": {
+        "mse": 0.0406631498144141,
+        "mae": 0.09995241184873487
+      }
+    },
+    {
+      "entry": {
+        "model": "Spectrum-parent",
+        "variant": "nonnegative",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/own/full/20261201/predictions.npz",
+        "source_sha256": "ef2a7e33932e0bcf76206a7fd6eecdc837ac22ffb1bab3913b39790f3d23e604",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261201/checkpoint.pt",
+        "checkpoint_sha256": "108ee7d8c8e1005f4935b7ec4d2e58205fc6243ff04c887770a6ac2f5969fcd7"
+      },
+      "metrics": {
+        "mse": 0.03927225382308725,
+        "mae": 0.09040596387976997
+      }
+    },
+    {
+      "entry": {
+        "model": "Spectrum-parent",
+        "variant": "raw",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/own/full/20261202/predictions.npz",
+        "source_sha256": "afbece92aab37dacced9e410e613a87f2970af92fb8b507f20c4d31c6a35deb5",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261202/checkpoint.pt",
+        "checkpoint_sha256": "77f9939925168f0776c53e2607a73265c786a5cc6b5cb78c044edc6973c5ea0c"
+      },
+      "metrics": {
+        "mse": 0.040602716459853576,
+        "mae": 0.09925670322972038
+      }
+    },
+    {
+      "entry": {
+        "model": "Spectrum-parent",
+        "variant": "nonnegative",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/own/full/20261202/predictions.npz",
+        "source_sha256": "afbece92aab37dacced9e410e613a87f2970af92fb8b507f20c4d31c6a35deb5",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261202/checkpoint.pt",
+        "checkpoint_sha256": "77f9939925168f0776c53e2607a73265c786a5cc6b5cb78c044edc6973c5ea0c"
+      },
+      "metrics": {
+        "mse": 0.03937401312962779,
+        "mae": 0.08898541886839202
+      }
+    },
+    {
+      "entry": {
+        "model": "DLinear",
+        "variant": "raw",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/DLinear/20261130/predictions.npz",
+        "source_sha256": "a31c6027d4366123cab059ff4792f85c3d6e9226d627c047cb38d496747a95b0",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/DLinear/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "c87dd54998b5d8bb758fa5e751ad3127bddb16e3331720f2c80269382518f078"
+      },
+      "metrics": {
+        "mse": 0.06075988572056683,
+        "mae": 0.1566920540862213
+      }
+    },
+    {
+      "entry": {
+        "model": "DLinear",
+        "variant": "nonnegative",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/DLinear/20261130/predictions.npz",
+        "source_sha256": "a31c6027d4366123cab059ff4792f85c3d6e9226d627c047cb38d496747a95b0",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/DLinear/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "c87dd54998b5d8bb758fa5e751ad3127bddb16e3331720f2c80269382518f078"
+      },
+      "metrics": {
+        "mse": 0.05925880552766897,
+        "mae": 0.14735672002422925
+      }
+    },
+    {
+      "entry": {
+        "model": "DLinear",
+        "variant": "raw",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/DLinear/20261201/predictions.npz",
+        "source_sha256": "a0903f81c9a1b4b693aaed3f56c499c86882ce4876a77c99e6f91a2af3137c95",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/DLinear/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "fffc5d230cf405ff9573099262c1c2163ddfb612aa40125a10baafa08b70aee3"
+      },
+      "metrics": {
+        "mse": 0.060553713985397786,
+        "mae": 0.16108082300638488
+      }
+    },
+    {
+      "entry": {
+        "model": "DLinear",
+        "variant": "nonnegative",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/DLinear/20261201/predictions.npz",
+        "source_sha256": "a0903f81c9a1b4b693aaed3f56c499c86882ce4876a77c99e6f91a2af3137c95",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/DLinear/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "fffc5d230cf405ff9573099262c1c2163ddfb612aa40125a10baafa08b70aee3"
+      },
+      "metrics": {
+        "mse": 0.05889194605073888,
+        "mae": 0.1513291684716238
+      }
+    },
+    {
+      "entry": {
+        "model": "DLinear",
+        "variant": "raw",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/DLinear/20261202/predictions.npz",
+        "source_sha256": "efa06d14bc397d85532a3778bb72f3d814c3fb3237f05953fd71a47f78196cac",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/DLinear/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "cbed6f211f2bcc87633b8fec38a0f18403d0168d3948ea73f2f6b7a8b7ae07f4"
+      },
+      "metrics": {
+        "mse": 0.06107597347011922,
+        "mae": 0.16294971918794326
+      }
+    },
+    {
+      "entry": {
+        "model": "DLinear",
+        "variant": "nonnegative",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/DLinear/20261202/predictions.npz",
+        "source_sha256": "efa06d14bc397d85532a3778bb72f3d814c3fb3237f05953fd71a47f78196cac",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/DLinear/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "cbed6f211f2bcc87633b8fec38a0f18403d0168d3948ea73f2f6b7a8b7ae07f4"
+      },
+      "metrics": {
+        "mse": 0.05987122623489538,
+        "mae": 0.1550861342421924
+      }
+    },
+    {
+      "entry": {
+        "model": "PatchTST",
+        "variant": "raw",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/PatchTST/20261130/predictions.npz",
+        "source_sha256": "cc1ca3b75aef381b4c8785d7ff9ebafc7d415b8039c825353b3717601035d019",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/PatchTST/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "2eb118dd9c02bae66790869084dc5208f62628e66bbf85a31690eea3ad93bc29"
+      },
+      "metrics": {
+        "mse": 0.05183277381714888,
+        "mae": 0.13079140427220798
+      }
+    },
+    {
+      "entry": {
+        "model": "PatchTST",
+        "variant": "nonnegative",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/PatchTST/20261130/predictions.npz",
+        "source_sha256": "cc1ca3b75aef381b4c8785d7ff9ebafc7d415b8039c825353b3717601035d019",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/PatchTST/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "2eb118dd9c02bae66790869084dc5208f62628e66bbf85a31690eea3ad93bc29"
+      },
+      "metrics": {
+        "mse": 0.05151508265552026,
+        "mae": 0.12634180160280142
+      }
+    },
+    {
+      "entry": {
+        "model": "PatchTST",
+        "variant": "raw",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/PatchTST/20261201/predictions.npz",
+        "source_sha256": "ab3c3d336c7409822ef1f072b05ae41cbc4967f95ec4a8e2fc4965e241748da5",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/PatchTST/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "b04bb9e3419df5e643bc6cbfcf3034b9ee9bed1f5a15adceb54b5ed23005145b"
+      },
+      "metrics": {
+        "mse": 0.05301518275126138,
+        "mae": 0.1300378490928105
+      }
+    },
+    {
+      "entry": {
+        "model": "PatchTST",
+        "variant": "nonnegative",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/PatchTST/20261201/predictions.npz",
+        "source_sha256": "ab3c3d336c7409822ef1f072b05ae41cbc4967f95ec4a8e2fc4965e241748da5",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/PatchTST/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "b04bb9e3419df5e643bc6cbfcf3034b9ee9bed1f5a15adceb54b5ed23005145b"
+      },
+      "metrics": {
+        "mse": 0.05084983763550225,
+        "mae": 0.11481277033653108
+      }
+    },
+    {
+      "entry": {
+        "model": "PatchTST",
+        "variant": "raw",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/PatchTST/20261202/predictions.npz",
+        "source_sha256": "19e615bcaee0faeb949bfad23eb9c3823f55f6e89a35ac76a565c96a512d8814",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/PatchTST/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "d0acfd611a28468058e4987dc2cec997b2de51b3971e506a51b8ffd861d4a3b9"
+      },
+      "metrics": {
+        "mse": 0.048771512102208016,
+        "mae": 0.12087975014738524
+      }
+    },
+    {
+      "entry": {
+        "model": "PatchTST",
+        "variant": "nonnegative",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/PatchTST/20261202/predictions.npz",
+        "source_sha256": "19e615bcaee0faeb949bfad23eb9c3823f55f6e89a35ac76a565c96a512d8814",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/PatchTST/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "d0acfd611a28468058e4987dc2cec997b2de51b3971e506a51b8ffd861d4a3b9"
+      },
+      "metrics": {
+        "mse": 0.046657149675004825,
+        "mae": 0.1076277098692212
+      }
+    },
+    {
+      "entry": {
+        "model": "iTransformer",
+        "variant": "raw",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/iTransformer/20261130/predictions.npz",
+        "source_sha256": "15686aaceedde99720433c9bbfde7f05fc198843ea8046ff377a8bf6201c9576",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/iTransformer/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "3611ac863eccdbc138143d8d8064db3096e3a9cfb4b2dab35a7aee7941884e8d"
+      },
+      "metrics": {
+        "mse": 0.04255103555112214,
+        "mae": 0.10996024319999564
+      }
+    },
+    {
+      "entry": {
+        "model": "iTransformer",
+        "variant": "nonnegative",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/iTransformer/20261130/predictions.npz",
+        "source_sha256": "15686aaceedde99720433c9bbfde7f05fc198843ea8046ff377a8bf6201c9576",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/iTransformer/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "3611ac863eccdbc138143d8d8064db3096e3a9cfb4b2dab35a7aee7941884e8d"
+      },
+      "metrics": {
+        "mse": 0.04132318562393732,
+        "mae": 0.09522258750102751
+      }
+    },
+    {
+      "entry": {
+        "model": "iTransformer",
+        "variant": "raw",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/iTransformer/20261201/predictions.npz",
+        "source_sha256": "f2de76d956ea774c651597a3d2a2a1ae207fb0566a5e009e67eeaffd3f055234",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/iTransformer/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "82ea69d241627b39eea7f9c7f2328300c10da4d1fc1fb624bc23944c53a369f6"
+      },
+      "metrics": {
+        "mse": 0.04294034312129087,
+        "mae": 0.10962713151482022
+      }
+    },
+    {
+      "entry": {
+        "model": "iTransformer",
+        "variant": "nonnegative",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/iTransformer/20261201/predictions.npz",
+        "source_sha256": "f2de76d956ea774c651597a3d2a2a1ae207fb0566a5e009e67eeaffd3f055234",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/iTransformer/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "82ea69d241627b39eea7f9c7f2328300c10da4d1fc1fb624bc23944c53a369f6"
+      },
+      "metrics": {
+        "mse": 0.041090230043957184,
+        "mae": 0.09360197821948926
+      }
+    },
+    {
+      "entry": {
+        "model": "iTransformer",
+        "variant": "raw",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/iTransformer/20261202/predictions.npz",
+        "source_sha256": "c01975bae69c6aaa494109cac9cbe1c36267aca0e63f90aa6675db3aa4a574d9",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/iTransformer/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "61abe698af7f49decf8369fe612b41b39e2afb6f570cb37185f6eb820110eaf3"
+      },
+      "metrics": {
+        "mse": 0.0455105822470016,
+        "mae": 0.11582303229661425
+      }
+    },
+    {
+      "entry": {
+        "model": "iTransformer",
+        "variant": "nonnegative",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/iTransformer/20261202/predictions.npz",
+        "source_sha256": "c01975bae69c6aaa494109cac9cbe1c36267aca0e63f90aa6675db3aa4a574d9",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/iTransformer/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "61abe698af7f49decf8369fe612b41b39e2afb6f570cb37185f6eb820110eaf3"
+      },
+      "metrics": {
+        "mse": 0.04196625074319812,
+        "mae": 0.09689306461266266
+      }
+    },
+    {
+      "entry": {
+        "model": "TSMixer",
+        "variant": "raw",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TSMixer/20261130/predictions.npz",
+        "source_sha256": "d453faf5b1d6289e4e724d1a290960d67c066ef76cbcbce749c4af9aa0a68328",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "aa3949287aa9c639e41151797eabb04027a7e2b7020f8de907e31e4d4e0ad246"
+      },
+      "metrics": {
+        "mse": 0.039443933697063734,
+        "mae": 0.10731164433036948
+      }
+    },
+    {
+      "entry": {
+        "model": "TSMixer",
+        "variant": "nonnegative",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TSMixer/20261130/predictions.npz",
+        "source_sha256": "d453faf5b1d6289e4e724d1a290960d67c066ef76cbcbce749c4af9aa0a68328",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "aa3949287aa9c639e41151797eabb04027a7e2b7020f8de907e31e4d4e0ad246"
+      },
+      "metrics": {
+        "mse": 0.03919905240811067,
+        "mae": 0.10183612276175918
+      }
+    },
+    {
+      "entry": {
+        "model": "TSMixer",
+        "variant": "raw",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TSMixer/20261201/predictions.npz",
+        "source_sha256": "7912c9d93070da866a4358224a91b957028af1baedbd2f3feaf1a0f6a03d879a",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "81091fb85e9e4f22c11e6cfec5bf539c9eba0ae08320b01c43fd0deb54bae486"
+      },
+      "metrics": {
+        "mse": 0.03691059314824609,
+        "mae": 0.09944299165848211
+      }
+    },
+    {
+      "entry": {
+        "model": "TSMixer",
+        "variant": "nonnegative",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TSMixer/20261201/predictions.npz",
+        "source_sha256": "7912c9d93070da866a4358224a91b957028af1baedbd2f3feaf1a0f6a03d879a",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "81091fb85e9e4f22c11e6cfec5bf539c9eba0ae08320b01c43fd0deb54bae486"
+      },
+      "metrics": {
+        "mse": 0.036715475235615955,
+        "mae": 0.09436458602837634
+      }
+    },
+    {
+      "entry": {
+        "model": "TSMixer",
+        "variant": "raw",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TSMixer/20261202/predictions.npz",
+        "source_sha256": "f1b443bced62c0546238eb9bd861e6e7ca38c0900a2c11d448dc4e0cdaa6e696",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "35e96f2f705008637eb92f774d9e7d6a765b746a54bf0a1dcd9f83000da93ebc"
+      },
+      "metrics": {
+        "mse": 0.038582341570499154,
+        "mae": 0.10884764695849602
+      }
+    },
+    {
+      "entry": {
+        "model": "TSMixer",
+        "variant": "nonnegative",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TSMixer/20261202/predictions.npz",
+        "source_sha256": "f1b443bced62c0546238eb9bd861e6e7ca38c0900a2c11d448dc4e0cdaa6e696",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "35e96f2f705008637eb92f774d9e7d6a765b746a54bf0a1dcd9f83000da93ebc"
+      },
+      "metrics": {
+        "mse": 0.038244085858076676,
+        "mae": 0.10125185987355988
+      }
+    },
+    {
+      "entry": {
+        "model": "TimeMixer",
+        "variant": "raw",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TimeMixer/20261130/predictions.npz",
+        "source_sha256": "4fe70c119be753ba8e84433709f0e2b3e8e419c018e50797f5a20c0745c0f9d6",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TimeMixer/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "cc75631d8bd36be265bb7d9eee3fda32866eb3dc6965c38c28062f5488ce0fb5"
+      },
+      "metrics": {
+        "mse": 0.062172183360693606,
+        "mae": 0.12971868607786907
+      }
+    },
+    {
+      "entry": {
+        "model": "TimeMixer",
+        "variant": "nonnegative",
+        "seed": 20261130,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TimeMixer/20261130/predictions.npz",
+        "source_sha256": "4fe70c119be753ba8e84433709f0e2b3e8e419c018e50797f5a20c0745c0f9d6",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TimeMixer/candidate_03/checkpoint.pt",
+        "checkpoint_sha256": "cc75631d8bd36be265bb7d9eee3fda32866eb3dc6965c38c28062f5488ce0fb5"
+      },
+      "metrics": {
+        "mse": 0.06096872229649583,
+        "mae": 0.11732257210856568
+      }
+    },
+    {
+      "entry": {
+        "model": "TimeMixer",
+        "variant": "raw",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TimeMixer/20261201/predictions.npz",
+        "source_sha256": "a444755ea5db5cafb0c6ead7fc2f0bcc32f6af414b323c4d226ef309da56e0d5",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TimeMixer/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "7b0d45714c73f9ab5e69be10bad5e238116753cc582f233e435d71a121814ab7"
+      },
+      "metrics": {
+        "mse": 0.05209790266790316,
+        "mae": 0.11635846335941367
+      }
+    },
+    {
+      "entry": {
+        "model": "TimeMixer",
+        "variant": "nonnegative",
+        "seed": 20261201,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TimeMixer/20261201/predictions.npz",
+        "source_sha256": "a444755ea5db5cafb0c6ead7fc2f0bcc32f6af414b323c4d226ef309da56e0d5",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TimeMixer/replicate_20261201/checkpoint.pt",
+        "checkpoint_sha256": "7b0d45714c73f9ab5e69be10bad5e238116753cc582f233e435d71a121814ab7"
+      },
+      "metrics": {
+        "mse": 0.05118358341680665,
+        "mae": 0.10466898215689129
+      }
+    },
+    {
+      "entry": {
+        "model": "TimeMixer",
+        "variant": "raw",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TimeMixer/20261202/predictions.npz",
+        "source_sha256": "ee3ccfe40d467da2c4d76ae531e60fbadafe3cd1c764225f5b3ddb54ba19bef4",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TimeMixer/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "5abbc84c3822aaac197b6ac125842fe512fd1658e51c730d4fa1f8f2393d9b17"
+      },
+      "metrics": {
+        "mse": 0.054584667919086276,
+        "mae": 0.12169292183486531
+      }
+    },
+    {
+      "entry": {
+        "model": "TimeMixer",
+        "variant": "nonnegative",
+        "seed": 20261202,
+        "source": "/root/autodl-tmp/ReMemTree-robust/results/phase9/evaluation/baselines/TimeMixer/20261202/predictions.npz",
+        "source_sha256": "ee3ccfe40d467da2c4d76ae531e60fbadafe3cd1c764225f5b3ddb54ba19bef4",
+        "checkpoint": "/root/autodl-tmp/ReMemTree-robust/results/phase9/study/training/baselines/TimeMixer/replicate_20261202/checkpoint.pt",
+        "checkpoint_sha256": "5abbc84c3822aaac197b6ac125842fe512fd1658e51c730d4fa1f8f2393d9b17"
+      },
+      "metrics": {
+        "mse": 0.052280707483217365,
+        "mae": 0.10721957118150466
+      }
+    }
+  ],
+  "note": "Derived from already reloaded frozen phase-nine predictions; no new baseline training/inference"
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "training_runs": 12,
+  "sampled_pools": 12,
+  "fixed_references_unchanged": true,
+  "winner": 5,
+  "training_plan_sha256": "998614c3323bfecfa763b9b549024cac5507e44ed11e1be5c010179bb351e68d"
+}

@@ -13,12 +13,19 @@ seeds, not ensemble scores.
 | ETTh2 | 0.080281658 | 0.193707811 | Both below all five |
 | ECB FX8 | 0.012113899 | 0.075454807 | Both below all five |
 | Exchange Rate, signed feedback | 0.008915853527 | 0.058707096021 | Both below all five historical baselines and fresh DLinear |
-| Solar Energy, original Spectrum | 0.040927956 | 0.100260189 | Both below four of five; TSMixer has lower MSE |
+| Solar Energy, constrained refinement | 0.037849996305 | 0.091753240285 | Both below all five, including equally constrained TSMixer |
+
+The [complete 30-row comparison matrix](../reports/current_comparisons.csv)
+and [arithmetic audit](../reports/current_comparison_audit.json) recompute all
+60 metric comparisons from the cited source tables. Recreate them with
+`python scripts/summarize_current_comparisons.py` in a checkout with those
+source reports and fresh summary destinations.
 
 The five comparators are DLinear, PatchTST, iTransformer, TSMixer and TimeMixer.
 The first four rows use phase-eight Spectrum settings. Exchange uses its
-separately specified phase-fifteen causal signed gate. Solar's original study
-is complete; its 12-run physical-output fine-tuning refinement is still running.
+separately specified phase-fifteen causal signed gate. Solar uses phase-fourteen
+physical-output fine-tuning with the same nonnegative
+constraint also applied to every comparator.
 The latest method is therefore a family of explicitly identified configurations,
 not one unchanged architecture and training rule across every task.
 
@@ -44,18 +51,37 @@ See [complete results](EXCHANGE_FEEDBACK_PHASE15_RESULTS.md),
 [robust readout](EXCHANGE_READOUT_PHASE12_RESULTS.md) and
 [innovation](EXCHANGE_FEEDBACK_PHASE13_RESULTS.md) results are retained.
 
-## Solar: complete comparison
+## Solar: equal physical constraints
 
-The original Solar study retains 46 trainings, 24 test evaluations, all 137
-plants and zero-power observations. TSMixer scores 0.038312289472 MSE /
-0.105200760982 MAE. The original full model improves MAE but remains behind on
-MSE. The new refinement uses fixed TSMixer validation scales and compares all
-methods with the same nonnegative physical-output constraint; its test result
-will be added after completion and verification.
+The selected refinement scores 0.037849996305 MSE / 0.091753240285 MAE. Raw
+TSMixer scores 0.038312289472 / 0.105200760982; reductions are 1.206645% /
+12.782722%. Giving TSMixer the identical nonnegative-power constraint yields
+0.038052871167 / 0.099150856221; the refinement is still lower by 0.533139% /
+7.460970%. Both metrics are below all five equally constrained comparators.
 
-Read [the full original results and 13 figure families](SOLAR_RESULTS.md),
-[original reproduction](SOLAR_REPRODUCTION.md), and
-[the new frozen refinement protocol](SOLAR_REFINEMENT_PROTOCOL.md).
+All 137 plants and 10,508 test origins remain, including zero-power cells.
+Twelve added training runs used validation to select one pure-MSE fine-tuning
+configuration. The exact reference weights, tree and memory-update rates remain
+fixed. Twelve fresh checkpoint evaluations cover full, reference, instant-memory
+and unprojected-output interventions across three seeds. Thirty-six raw/projected
+comparator records reuse the exact original frozen test arrays; these are not
+new baseline trainings or newly loaded comparator predictions.
+
+The independent Windows check covers all twelve new tests and 126,096 forecast
+vectors, with maximum prediction difference 1.03e-14 from the server. Future
+perturbation checks pass. See [the local verification](../reports/phase14_local_verification.json)
+and [archive restoration](../reports/phase14_restoration.json).
+
+Against the equally constrained original parent, MSE improves 4.313535% but
+MAE worsens 2.069784%. The new configuration meets the comparison target against
+TSMixer; it does not dominate every own-model intervention. Its output constraint
+is active during both training and inference, and removing it materially changes
+the fitted model's behavior.
+
+Read [the complete refinement report](SOLAR_REFINEMENT_RESULTS.md),
+[reproduction commands](SOLAR_REFINEMENT_REPRODUCTION.md),
+[the frozen protocol](SOLAR_REFINEMENT_PROTOCOL.md), and
+[the unchanged original study](SOLAR_RESULTS.md).
 
 ## Evidence and comparison limits
 

@@ -14,17 +14,20 @@ historical DLinear. It also beats the separately retained fresh DLinear search.
 The reference improvement is small, is not present in every seed's MSE, and
 its descriptive time-block uncertainty intervals cross zero.
 
-The [original Solar study](docs/SOLAR_RESULTS.md) is complete with 46 trainings
-and 24 checkpoint tests. It beats four of five configured baselines on both
-means; TSMixer retains lower MSE while Spectrum has lower MAE. An additional
-12-run Solar refinement is in progress. These are single-vector `t+4` results
-on previously observed tests, with differing search budgets and effective
-historical context; they are not a standard long-horizon SOTA claim.
+The [Solar refinement](docs/SOLAR_REFINEMENT_RESULTS.md) adds 12 fine-tuning
+runs and scores **0.037849996305 MSE / 0.091753240285 MAE**. Against TSMixer
+with the identical nonnegative physical-output constraint, reductions are
+**0.53% / 7.46%**; both means are below all five compared baseline configurations.
+The [original Solar results](docs/SOLAR_RESULTS.md) remain available. Fine-tuning
+improves MSE over the equally constrained parent but worsens its MAE, a retained
+tradeoff. These are single-vector `t+4` results on previously observed tests,
+with differing search budgets and effective historical context; they are not
+a standard long-horizon SOTA claim.
 
 Use the [artifact restoration guide](docs/ARTIFACT_RESTORE_GUIDE.md),
 [verified private archive inventory](docs/RECENT_ARTIFACTS.md),
 [Exchange reproduction commands](docs/EXCHANGE_FEEDBACK_REPRODUCTION.md), and
-[Solar reproduction commands](docs/SOLAR_REPRODUCTION.md). The signed gate
+[Solar reproduction commands](docs/SOLAR_REFINEMENT_REPRODUCTION.md). The signed gate
 uses only matured observations to weight a frozen correction. It is a separately
 identified causal adaptation mechanism, not a newly proved online-learning
 algorithm. The earlier [readout](docs/EXCHANGE_READOUT_PHASE11_RESULTS.md),

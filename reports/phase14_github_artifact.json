@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "repository": "https://github.com/Lucasmhw/ReMemTree",
+  "private": true,
+  "draft": true,
+  "release_id": 462459704,
+  "release_url": "https://github.com/Lucasmhw/ReMemTree/releases/tag/untagged-060c683ba7c2e9aebe2b",
+  "tag": "phase14-solar-refinement-artifacts-2026-11-29-0f6bae1c",
+  "assets": [
+    {
+      "id": 808903139,
+      "name": "phase14_artifact_receipt.json",
+      "size": 3785,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808903139",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-060c683ba7c2e9aebe2b/phase14_artifact_receipt.json",
+      "digest": "sha256:fc4954803443b9f4735e6e7b93c2d768f60a6b80c5430d2e0143394efdb7add5"
+    },
+    {
+      "id": 808897476,
+      "name": "ReMemTree-solar-refinement-artifacts.tar.gz",
+      "size": 990657711,
+      "url": "https://api.github.com/repos/Lucasmhw/ReMemTree/releases/assets/808897476",
+      "browser_download_url": "https://github.com/Lucasmhw/ReMemTree/releases/download/untagged-060c683ba7c2e9aebe2b/ReMemTree-solar-refinement-artifacts.tar.gz",
+      "digest": "sha256:0f6bae1cd2657e12e55d416744ebf0cdf4bbea0c390d193c47e710e372547445"
+    }
+  ],
+  "archive_sha256": "0f6bae1cd2657e12e55d416744ebf0cdf4bbea0c390d193c47e710e372547445",
+  "download_bytes": 990657711,
+  "local_file": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\server_ops\\ReMemTree-solar-refinement-artifacts.tar.gz",
+  "verified_ranges": 12
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "training_jobs": 12,
+  "new_checkpoint_evaluations": 12,
+  "derived_comparator_records": 36,
+  "primary_baselines_both_lower": [
+    "DLinear",
+    "PatchTST",
+    "iTransformer",
+    "TSMixer",
+    "TimeMixer"
+  ],
+  "figure_families": 12,
+  "report_sha256": "f417fabd5c085ae89d8d8ea290cd89c4f52242aeb532c8dab18528dc55ba70a6",
+  "producer_sha256": "c66c4d351b9c12cc397e07b7fb74db5be3b24cab3d0ac6572d8abc9aba25b2dc"
+}

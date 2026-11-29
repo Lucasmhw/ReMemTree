@@ -1,0 +1,125 @@
+{
+  "figure_families": 12,
+  "files": [
+    {
+      "file": "01_all_comparators.png",
+      "sha256": "bf7ee89300f8cd1f2154bf347a498509b78df2865f3234fb700234362f5209bf",
+      "caption": "Three-seed means for all models, before and after the same physical-output projection."
+    },
+    {
+      "file": "01_all_comparators.pdf",
+      "sha256": "16d084287e5cf21d9f01e4bdf57edff4ce509ae4d8a3d0179ffa36c86e043581",
+      "caption": "Three-seed means for all models, before and after the same physical-output projection."
+    },
+    {
+      "file": "02_paired_constraints.png",
+      "sha256": "b249198fb83a89d641901061fc1ba6c9dd3d0366ee5630459c88361de4e727e0",
+      "caption": "Positive values favor the selected refinement; all comparators receive the identical nonnegative constraint."
+    },
+    {
+      "file": "02_paired_constraints.pdf",
+      "sha256": "3b8aee14ba065b322eb5ef395845f5ce2e34c15f38da2279bbd89b7a0c8906c2",
+      "caption": "Positive values favor the selected refinement; all comparators receive the identical nonnegative constraint."
+    },
+    {
+      "file": "03_all_seeds.png",
+      "sha256": "94777e7910581d3195179f78b75e20c6d2fd6c93db01712e77b6d08878ce499a",
+      "caption": "Individual trained seeds are retained; a mean advantage does not imply that every seed wins."
+    },
+    {
+      "file": "03_all_seeds.pdf",
+      "sha256": "8d84222e063d664f271e4cfceedbff4990737ca455172669dbfb0494786b0027",
+      "caption": "Individual trained seeds are retained; a mean advantage does not imply that every seed wins."
+    },
+    {
+      "file": "04_validation_learning.png",
+      "sha256": "becc8bf9fdb77a8a327aef4d5572aad8a11a61a02f1aee3e3b683b01fd62ae58",
+      "caption": "Full-data candidate validation curves. Dashed lines are fixed, projected TSMixer validation means, not test values."
+    },
+    {
+      "file": "04_validation_learning.pdf",
+      "sha256": "b0a49444a4d5a2cf496511be0724520c7e53f9d020e7e62df8dd72e05ad9e648",
+      "caption": "Full-data candidate validation curves. Dashed lines are fixed, projected TSMixer validation means, not test values."
+    },
+    {
+      "file": "05_screening.png",
+      "sha256": "cec8a312fc38ae21363ac435fef0f77b17ee8a02cdfcaa41f1b2ce588b865e3b",
+      "caption": "All eight low-cost screening runs are shown; parents had already been trained on the complete training history."
+    },
+    {
+      "file": "05_screening.pdf",
+      "sha256": "1ddda3074de287307118c82307515ea8a260b6efa08417cb4f88a8f08dc54444",
+      "caption": "All eight low-cost screening runs are shown; parents had already been trained on the complete training history."
+    },
+    {
+      "file": "06_every_plant.png",
+      "sha256": "5ecf80d5046c937d1fa1fa0b63c9c7eb270e7b2d9fe405412e9859215db2eb3c",
+      "caption": "Every plant in original column order; negative differences favor the refinement. No plant is excluded."
+    },
+    {
+      "file": "06_every_plant.pdf",
+      "sha256": "484c4ad6363f4045320eb1497073c2d7aa71e18fb6d44ce17009864f1f98c95e",
+      "caption": "Every plant in original column order; negative differences favor the refinement. No plant is excluded."
+    },
+    {
+      "file": "07_chronological_error.png",
+      "sha256": "bddabdcb2bdf8dd3e5982bb078fd0e409ca4f0c281db643e40ffd2d3e41b7d7f",
+      "caption": "Cumulative paired error difference versus projected TSMixer, including every test origin."
+    },
+    {
+      "file": "07_chronological_error.pdf",
+      "sha256": "2efc589b20d7de542924f952dbdb43507918a612e3100c30b4195f99a0eb809c",
+      "caption": "Cumulative paired error difference versus projected TSMixer, including every test origin."
+    },
+    {
+      "file": "08_physical_projection.png",
+      "sha256": "7e34a0375ac842f0d811e51d9ee60c2c8b56569a21f4f1d6e7b646fa0a5c9ce4",
+      "caption": "Constraint benefit is measured for every method; it is not an architecture-exclusive advantage."
+    },
+    {
+      "file": "08_physical_projection.pdf",
+      "sha256": "dbe77bdf1fbd61eaeb74dfab21b44db860e97b8270b4253c65686426195b4054",
+      "caption": "Constraint benefit is measured for every method; it is not an architecture-exclusive advantage."
+    },
+    {
+      "file": "09_power_regimes.png",
+      "sha256": "fff0adf4cb16cb7775410963b238e71f23cac2350dd1cfe41ea93d15d837bd9a",
+      "caption": "Retrospective zero/positive-power target cells; zero observations are retained throughout training and testing."
+    },
+    {
+      "file": "09_power_regimes.pdf",
+      "sha256": "19a95fb55721e99a12c773a0aec303f474938d7fbcc7a5123df296670acd8842",
+      "caption": "Retrospective zero/positive-power target cells; zero observations are retained throughout training and testing."
+    },
+    {
+      "file": "10_fixed_forecast_examples.png",
+      "sha256": "e2850f59391c1a36e1cb65075575f372e900339701cb991210d61942529b23a9",
+      "caption": "First two nominal days and fixed plant indices 0, 68, 136; windows were not selected by performance."
+    },
+    {
+      "file": "10_fixed_forecast_examples.pdf",
+      "sha256": "5ec1561b62da68c7baa7929bb891e8218e350ed5a8185acea9df616e3da70146",
+      "caption": "First two nominal days and fixed plant indices 0, 68, 136; windows were not selected by performance."
+    },
+    {
+      "file": "11_fixed_checkpoint_interventions.png",
+      "sha256": "a577f80a21c3d3d83ebcf0a30b6dfac60b8dc5be9403a03046c8328fafcbc190",
+      "caption": "Same trained checkpoint with output projection, reference-only, current-state substitution, and projection removed. These are not independently retrained ablations."
+    },
+    {
+      "file": "11_fixed_checkpoint_interventions.pdf",
+      "sha256": "d09f40ac1a8dd6d57237bcdc8484aa43aa19d72606e302e3731a750f888582d0",
+      "caption": "Same trained checkpoint with output projection, reference-only, current-state substitution, and projection removed. These are not independently retrained ablations."
+    },
+    {
+      "file": "12_search_cost.png",
+      "sha256": "b6e7c74a14dbc1d5913e80f3c11dcad83f6fae46fc21931a2c5135791db84fd7",
+      "caption": "Added fine-tuning cost only. Summed job training time is not parallel wall time, total historical compute, or deployment latency."
+    },
+    {
+      "file": "12_search_cost.pdf",
+      "sha256": "b8b528963b64f297bc0e2442b04e5c9dfe3be9ff4b4d33a73cea98a6a7d87470",
+      "caption": "Added fine-tuning cost only. Summed job training time is not parallel wall time, total historical compute, or deployment latency."
+    }
+  ]
+}

@@ -7,11 +7,14 @@ feedback extension now also improves both means over its fixed reference:
 **MSE 0.008915853527, MAE 0.058707096021**. The reference improvements are small
 (0.0115% / 0.0443%), not present in every seed, and not statistically established.
 
-The original Solar study is complete: **MSE 0.040927956, MAE 0.100260189**.
-It beats four of five baselines on both metrics; TSMixer remains stronger on
-MSE. Its added 12-run refinement is still running.
+The completed Solar refinement scores **MSE 0.037849996305, MAE 0.091753240285**.
+It beats all five compared baseline means on both metrics, including TSMixer
+with the same nonnegative-output constraint (0.5331% / 7.4610% reductions).
+The original constrained parent still has lower MAE than the refinement;
+that tradeoff and the original unconstrained study are retained.
 
 Complete reports retain all candidates and interventions:
+[Solar refinement](docs/SOLAR_REFINEMENT_RESULTS.md),
 [original Solar](docs/SOLAR_RESULTS.md),
 [Exchange squared readout](docs/EXCHANGE_READOUT_PHASE11_RESULTS.md),
 [robust readout](docs/EXCHANGE_READOUT_PHASE12_RESULTS.md),

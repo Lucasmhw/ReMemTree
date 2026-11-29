@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "stage": "stage1",
+      "runs": 8,
+      "summed_training_seconds": 842.9479065313935
+    },
+    {
+      "stage": "stage2",
+      "runs": 2,
+      "summed_training_seconds": 1637.7920827791095
+    },
+    {
+      "stage": "replicate",
+      "runs": 2,
+      "summed_training_seconds": 1632.5852956399322
+    }
+  ],
+  "scope": "Added optimizer/validation intervals from train_log; excludes prior fits, process setup, archive and inference overhead."
+}
