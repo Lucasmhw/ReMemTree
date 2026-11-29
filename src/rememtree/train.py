@@ -183,6 +183,8 @@ def dense_predict(model, segment):
 def checkpoint_load(path, device='cpu'):
     # Only self-produced weights/primitive metadata, with the restricted loader.
     payload=torch.load(path,map_location='cpu',weights_only=True)
+    if payload.get('model_type')=='rememtree_context_full_retention':
+        raise ValueError('Use checkpoint_load_context: this checkpoint requires causal coordinate restoration')
     model=ReMemTree(ModelConfig(**payload['model_config']))
     model.load_state_dict(payload['state_dict'],strict=True)
     model.to(device).eval()
