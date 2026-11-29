@@ -162,6 +162,10 @@ four dataset files. The dataset copies use `snapshot_data/`, avoiding a local
 `data` junction or server symlink. The archive identity receipt records the file
 count, archive hash, per-file manifest hash, and source identities. Preserve this
 receipt alongside the archive. An archive hash checks identity, not accuracy.
+Exact bytes of the bound phase-five implementation and its reproduction/model
+documents are also retained under `snapshot_source/`. These snapshots supplement
+the matching Git checkout and do not include Python packages or the separately
+pinned upstream baseline repository.
 
 On a second machine, check out the matching source revision and restore into
 that checkout. The restorer refuses to overwrite different existing files:

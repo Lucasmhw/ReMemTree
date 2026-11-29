@@ -20,7 +20,10 @@ def pack(project,archive,receipt):
     assert verified['evaluation_plan_sha256']==digest(evaluation/'plan.json')
     sources=dict(training['source_sha256'])
     for name in ['scripts/evaluate_context_study.py','scripts/plot_context_study.py','scripts/verify_context_artifacts.py',
-                 'scripts/predict_context.py','scripts/publish_context_report.py','scripts/check_context_portability.py','scripts/check_context_recovery.py']:
+                 'scripts/predict_context.py','scripts/publish_context_report.py','scripts/check_context_portability.py',
+                 'scripts/check_context_recovery.py','scripts/probe_context_reference.py','scripts/probe_ili_history.py',
+                 'scripts/archive_context_study.py','scripts/restore_context_artifacts.py',
+                 'docs/CONTEXT_MODEL.md','docs/CONTEXT_REPRODUCTION.md']:
         sources[name]=digest(project/name)
     for name,value in training['source_sha256'].items():assert digest(project/name)==value
     assert digest(project/'scripts/evaluate_context_study.py')==ep['source_sha256']
@@ -41,10 +44,12 @@ def pack(project,archive,receipt):
             path=(data_root/(ds+suffix)).resolve();assert path.is_relative_to(data_root) and path.is_file()
             assert digest(path)==training['evidence_sha256'][str(path)]
             paths['snapshot_data/'+path.name]=path
+    # Preserve the exact implementation bytes as well as binding their hashes.
+    for name in sources:paths['snapshot_source/'+name]=project/name
     files={name:{'bytes':path.stat().st_size,'sha256':digest(path)} for name,path in sorted(paths.items())}
     metadata={'format_version':1,'files':files,'source_sha256':sources,'producer_sha256':digest(__file__),
         'training_plan_sha256':digest(study/'plan.json'),'evaluation_plan_sha256':digest(evaluation/'plan.json'),
-        'contents':'All candidate/selected weights and logs, predictions, data snapshots, diagnostics, publication tables and figures',
+        'contents':'All candidate/selected weights and logs, predictions, data and implementation snapshots, diagnostics, publication tables and figures',
         'scope':'Continued development on previously observed tests; all outcomes retained'}
     raw=json.dumps(metadata,indent=2,ensure_ascii=False).encode('utf-8')
     with tarfile.open(temporary,'x:gz',compresslevel=5) as tar:
