@@ -111,7 +111,7 @@ standalone predictor. Specify the actual local data root:
 
 ```bash
 python scripts/predict_context.py --checkpoint /path/to/checkpoint.pt \
-  --data-root /path/to/data --split test --output local_prediction
+  --data-root /path/to/data --split test --output results/local_prediction
 ```
 
 The checkpoint stores its scaler, context settings, history length, horizon,

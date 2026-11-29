@@ -111,6 +111,13 @@ reference-only ablation removes the correction from the same saved checkpoint.
 The stateless ablation resets states at every origin, then applies one current
 feature update; it still has the L-step input window and is not history-free.
 
+Because step zero is eligible, the selected validation minimax objective cannot
+exceed that of its own evaluated saved reference checkpoint: it is the minimum
+over a set containing step zero. This statement concerns that one scalar
+validation objective. It guarantees neither improvement in each individual
+validation metric nor any improvement on a test set. The guarantee refers to
+the saved float32 reference, not to a separately rounded diagnostic fit.
+
 ## What remains true mathematically
 
 Consider two states driven by identical features and parameters, differing only

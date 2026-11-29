@@ -73,8 +73,12 @@ def make_plots(evaluation,study,output,path_map=None):
     fig,axes=plt.subplots(2,2,figsize=(10,8))
     for ax,ds in zip(axes.flat,DATASETS):
         selected=read(study/'selection'/f'own_{ds}.json')
+        groups={}
         for r in selected['candidates']:
-            v=r['summary']['validation'];ax.scatter(v['mse'],v['mae'],c=COLORS['full']);ax.annotate(str(r['candidate']),(v['mse'],v['mae']),xytext=(4,3),textcoords='offset points')
+            v=r['summary']['validation'];key=(round(v['mse'],12),round(v['mae'],12))
+            groups.setdefault(key,[]).append(str(r['candidate']))
+        for point,names in groups.items():
+            ax.scatter(*point,c=COLORS['full']);ax.annotate(', '.join(names),point,xytext=(4,3),textcoords='offset points')
         win=selected['selected'][0]['summary']['validation'];ax.scatter(win['mse'],win['mae'],s=130,facecolors='none',edgecolors='black')
         ax.set_xlabel('Validation MSE');ax.set_ylabel('Validation MAE');ax.set_title(LABELS[ds])
     save(fig,'04_candidate_tradeoffs','Eight neural candidates; circle marks the validation-selected first seed')
@@ -128,7 +132,7 @@ def make_plots(evaluation,study,output,path_map=None):
         limit=max(1.,float(np.max(abs(values))));im=ax.imshow(values,cmap='RdBu',vmin=-limit,vmax=limit)
         ax.set_xticks([0,1],['Reference only','Reset state each origin']);ax.set_yticks(range(4),[LABELS[d] for d in DATASETS]);ax.set_title(metric.upper())
         for i in range(4):
-            for j in range(2):ax.text(j,i,f'{values[i,j]:+.2f}%',ha='center',va='center')
+            for j in range(2):ax.text(j,i,f'{values[i,j]:+.2f}%',ha='center',va='center',color='white' if abs(values[i,j])>.6*limit else 'black')
         fig.colorbar(im,ax=ax,shrink=.7)
     save(fig,'09_memory_ablation','Full model error reduction vs same-checkpoint ablations; negative results retained')
 
