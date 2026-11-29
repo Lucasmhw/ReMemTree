@@ -171,7 +171,17 @@ def report(output):
                 'mse_improvement_percent':100*(1-own['mse']/other['mse']),
                 'mae_improvement_percent':100*(1-own['mae']/other['mae']),
                 'both_lower_mean':own['mse']<other['mse'] and own['mae']<other['mae']})
-    for name,items in [('aggregate',table),('comparisons',comparisons)]:
+    per_seed=[{'dataset':r['entry']['dataset'],'model':r['entry']['variant'],'seed':r['entry']['seed'],
+               **r['metrics'],'checkpoint_sha256':r['entry']['checkpoint_sha256']} for r in rows]
+    boundary=[]
+    for row in rows:
+        entry=row['entry'];cut=entry['config']['lookback']-1
+        with np.load(output/'predictions'/entry['output_key']/'predictions.npz') as arrays:
+            for region,start,stop in [('initial_padding',0,cut),('after_window_fill',cut,len(arrays['truth']))]:
+                if stop<=start:continue
+                boundary.append({'dataset':entry['dataset'],'model':entry['variant'],'seed':entry['seed'],
+                    'region':region,'origins':stop-start,**scores(arrays['prediction'][start:stop],arrays['truth'][start:stop])})
+    for name,items in [('aggregate',table),('comparisons',comparisons),('per_seed',per_seed),('boundary_diagnostics',boundary)]:
         save_json(output/(name+'.json'),items)
         with (output/(name+'.csv')).open('w',newline='',encoding='utf-8') as handle:
             writer=csv.DictWriter(handle,fieldnames=list(items[0]));writer.writeheader();writer.writerows(items)

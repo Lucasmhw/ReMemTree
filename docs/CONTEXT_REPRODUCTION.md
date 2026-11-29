@@ -91,6 +91,11 @@ units against unclipped truth, averaging all origins and channels. The three-see
 mean is a mean of metrics, not an ensemble prediction. Sample standard deviations
 have only three seeds; no significance claim is inferred from them. Per-channel
 and chronological diagnostics include all errors rather than selected good periods.
+`per_seed.csv` exposes every individual model evaluation. `boundary_diagnostics.csv`
+separately scores the first L-1 origins, which include padding, and later origins
+with a complete input window. This diagnostic was specified before phase-five test
+evaluation. Primary metrics continue to include every origin; the boundary subset
+is never used to replace the primary model or select a favorable result.
 
 ## Reload a downloaded model on a local CPU
 
@@ -113,3 +118,12 @@ Formal plans retain the original absolute execution paths. To reproduce a new
 study elsewhere, create a fresh plan with your paths. Do not rewrite archived
 JSON records to make them appear to have run on a different computer. Cross-device
 or cross-library byte identity is not promised; same-host reload checks are exact.
+
+For a copied completed artifact tree, `scripts/verify_context_artifacts.py` reads
+an optional `--path-map` JSON dictionary of original directory prefixes to actual
+local directory prefixes. It verifies all 160 checkpoints and training logs,
+all 96 prediction artifacts, the real CSV labels/dates, training-only scalers,
+Weather's 81 missing training cells, and all aggregate means/standard deviations.
+Pass `--project`, `--phase-root` (the directory containing study/evaluation/probes),
+and a new `--receipt` path. The plotting script accepts the same `--path-map` when
+regenerating figures from copied evidence. Archived JSON remains unmodified.

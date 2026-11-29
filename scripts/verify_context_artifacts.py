@@ -39,7 +39,7 @@ def verify(project,phase_root,mapping):
     for summary_path in training:
         summary=read(summary_path);folder=summary_path.parent
         if sha256(folder/'checkpoint.pt')!=summary['checkpoint_sha256']:raise ValueError('Unselected or selected checkpoint changed')
-        cfg=read(folder/'config.json');log=pd.read_csv(folder/'train_log.csv')
+        cfg=read(folder/'config.json');log=pd.read_csv(folder/'train_log.csv',float_precision='round_trip')
         start=0 if 'context' in cfg else 1
         if list(log['step'])!=list(range(start,cfg['steps']+1)):raise ValueError('Incomplete training log')
         choices=log.loc[log['val_selection_score'].notna()]
@@ -61,6 +61,11 @@ def verify(project,phase_root,mapping):
             raw_truth=raw.iloc[cuts[2]+cfg['horizon']:cuts[3],1:].to_numpy(dtype=np.float64)
             if not np.isfinite(raw_truth).all():raise ValueError('Unobserved test truth')
             mean=np.array(manifest['scaler']['mean']);std=np.array(manifest['scaler']['std'])
+            training=raw.iloc[:cuts[1],1:].to_numpy(dtype=np.float64)
+            if ds!='weather_clean' and not np.isfinite(training).all():raise ValueError('Unexpected missing training input')
+            close(np.nanmean(training,axis=0),mean,'training-only scaler mean')
+            close(np.maximum(np.nanstd(training,axis=0),1e-6),std,'training-only scaler std')
+            if ds=='weather_clean' and int(np.isnan(training).sum())!=81:raise ValueError('Weather missing-mask count differs')
             truth=(raw_truth-mean)/std
             dates=raw.iloc[cuts[2]+cfg['horizon']:cuts[3],0].astype(str).to_numpy()
             truth_cache[ds]=(truth,raw_truth,dates,mean,std)
@@ -84,7 +89,7 @@ def verify(project,phase_root,mapping):
             values=[r['metrics'][metric] for r in items]
             close(np.mean(values),row[metric],'mean '+metric);close(np.std(values,ddof=1),row[metric+'_std'],'SD '+metric)
     return {'passed':True,'training_runs':len(training),'model_evaluations':len(records),'forecast_vectors':total,
-        'datasets':list(truth_cache),'raw_labels_dates_and_order_checked':True,
+        'datasets':list(truth_cache),'raw_labels_dates_and_order_checked':True,'training_only_scalers_checked':True,
         'training_plan_sha256':sha256(study/'plan.json'),'evaluation_plan_sha256':sha256(evaluation/'plan.json'),
         'numeric_tolerance':{'rtol':1e-12,'atol':1e-14},'path_mapping':mapping,'verifier_sha256':sha256(__file__)}
 

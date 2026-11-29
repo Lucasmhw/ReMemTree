@@ -6,6 +6,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 from rememtree.utils import save_json,sha256
+from verify_context_artifacts import relocate
 
 DATASETS=['illness','weather_clean','etth1','exchange_rate']
 LABELS={'illness':'ILI','weather_clean':'Weather (clean)','etth1':'ETTh1','exchange_rate':'Exchange Rate'}
@@ -16,7 +17,7 @@ COLORS={'full':'#12617a','PatchTST':'#de763d','TimeMixer':'#945caa','DLinear':'#
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8'))
 def label(model):return 'ReMemTree-Context' if model=='full' else model
 
-def make_plots(evaluation,study,output):
+def make_plots(evaluation,study,output,path_map=None):
     evaluation,study,output=map(Path,[evaluation,study,output]);output.mkdir(parents=True,exist_ok=True)
     if any(output.iterdir()):raise FileExistsError('Fresh figure output required')
     complete=read(evaluation/'complete.json');plan=read(evaluation/'plan.json')
@@ -141,7 +142,7 @@ def make_plots(evaluation,study,output):
     fig,axes=plt.subplots(2,2,figsize=(11,8))
     for ax,ds in zip(axes.flat,DATASETS):
         selected=read(study/'selection'/f'own_{ds}.json');ref=read(study/'plan.json')['tasks'][ds]['references'][0]
-        probe=read(Path(ref['probe_root'])/'complete.json');values=np.array([r['score'] for r in probe['candidates']]).reshape(4,9)
+        probe=read(relocate(ref['probe_root'],path_map or {})/'complete.json');values=np.array([r['score'] for r in probe['candidates']]).reshape(4,9)
         im=ax.imshow(values,aspect='auto',cmap='viridis_r');ax.set_yticks(range(4),['identity','last','mean','revin']);ax.set_xticks(range(9),['F/.1','F/10','F/1k','D/.1','D/10','D/1k','H/.1','H/10','H/1k'],rotation=35,ha='right')
         ax.set_title(LABELS[ds]+f" / reference lookback {ref['lookback']}");fig.colorbar(im,ax=ax,shrink=.7)
     save(fig,'11_reference_diagnostic','Validation grid: F=full MSE, D=diagonal MSE, H=diagonal Huber; suffix=ridge')
@@ -157,5 +158,5 @@ def make_plots(evaluation,study,output):
         'evaluation_plan_sha256':sha256(evaluation/'plan.json'),'scope':'Descriptive development results, not theorem proofs'})
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--evaluation',required=True);parser.add_argument('--study',required=True);parser.add_argument('--output',required=True)
-    args=parser.parse_args();make_plots(args.evaluation,args.study,args.output)
+    parser=argparse.ArgumentParser();parser.add_argument('--evaluation',required=True);parser.add_argument('--study',required=True);parser.add_argument('--output',required=True);parser.add_argument('--path-map')
+    args=parser.parse_args();make_plots(args.evaluation,args.study,args.output,read(args.path_map) if args.path_map else None)

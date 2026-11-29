@@ -97,6 +97,12 @@ caps, radii, split and horizon are fixed; context mode, reference type/penalty,
 history length, feature width and loss choice are selected offline on validation.
 The parameters of the shared encoder, state update and readout are trained.
 
+For precision, the full-reference implementation can form a placeholder
+target-minus-anchor difference before applying its mask. The mask excludes that
+placeholder before regression products or reductions; it does not mean every
+preceding subtraction avoids missing positions. Neural losses index observed
+coordinates before squaring or applying the smooth absolute-value function.
+
 The readout starts at zero, so step zero exactly exposes the fitted reference
 up to its saved float32 matrix precision. This checkpoint is eligible for
 validation selection. A selected step-zero model has no useful learned residual;
