@@ -65,8 +65,11 @@ def evaluation_plan(root,output):
                     entries.append({'dataset':dataset,'model':model,'variant':variant,'seed':row['seed'],
                         'checkpoint':str(checkpoint),'checkpoint_sha256':sha256(checkpoint),
                         'config':cfg,'output_key':f"{dataset}/{variant}/{row['seed']}"})
+    historical=study.PROJECT/'reports/calibration_results/all_method_summary.csv'
+    files[str(historical)]=sha256(historical)
     result={'study_root':str(root),'training_plan_sha256':sha256(root/'plan.json'),'entries':entries,
         'files_sha256':files,'source_sha256':sha256(__file__),'expected_model_evaluations':96,
+        'historical_summary':str(historical),'historical_rule':'Also report phase-four means and a metricwise stronger old/new baseline envelope; never use it for model selection',
         'test_scope':'continued development; historical tests observed in prior phases',
         'primary_model':'full; reference/stateless are diagnostics only',
         'metric':'mean over all origins and channels of unclipped train-standardized errors',
@@ -181,10 +184,25 @@ def report(output):
                 if stop<=start:continue
                 boundary.append({'dataset':entry['dataset'],'model':entry['variant'],'seed':entry['seed'],
                     'region':region,'origins':stop-start,**scores(arrays['prediction'][start:stop],arrays['truth'][start:stop])})
-    for name,items in [('aggregate',table),('comparisons',comparisons),('per_seed',per_seed),('boundary_diagnostics',boundary)]:
+    with Path(plan['historical_summary']).open(newline='',encoding='utf-8') as handle:historical=list(csv.DictReader(handle))
+    old={(r['dataset'],r['method'],r['metric']):float(r['mean']) for r in historical}
+    historical_comparison=[]
+    for ds in study.DATASETS:
+        ours=next(r for r in table if r['dataset']==ds and r['model']=='full')
+        for method in ['Primary',*study.MODELS]:
+            row={'dataset':ds,'phase4_method':method}
+            current=ours if method=='Primary' else next(r for r in table if r['dataset']==ds and r['model']==method)
+            for metric in ['mse','mae']:
+                previous=old[ds,method,metric]
+                row['phase4_'+metric]=previous;row['phase5_'+metric]=current[metric];row['own_phase5_'+metric]=ours[metric]
+                row[metric+'_improvement_vs_phase4_percent']=100*(1-ours[metric]/previous)
+                if method!='Primary':row[metric+'_improvement_vs_stronger_baseline_percent']=100*(1-ours[metric]/min(previous,current[metric]))
+            historical_comparison.append(row)
+    for name,items in [('aggregate',table),('comparisons',comparisons),('per_seed',per_seed),('boundary_diagnostics',boundary),('historical_comparison',historical_comparison)]:
         save_json(output/(name+'.json'),items)
         with (output/(name+'.csv')).open('w',newline='',encoding='utf-8') as handle:
-            writer=csv.DictWriter(handle,fieldnames=list(items[0]));writer.writeheader();writer.writerows(items)
+            columns=list(dict.fromkeys(key for item in items for key in item))
+            writer=csv.DictWriter(handle,fieldnames=columns);writer.writeheader();writer.writerows(items)
     return table,comparisons
 
 if __name__=='__main__':

@@ -96,6 +96,12 @@ separately scores the first L-1 origins, which include padding, and later origin
 with a complete input window. This diagnostic was specified before phase-five test
 evaluation. Primary metrics continue to include every origin; the boundary subset
 is never used to replace the primary model or select a favorable result.
+`historical_comparison.csv` also retains the frozen phase-four means. For each
+baseline metric it shows the stronger of its old and new means, so a weaker
+retrained comparator cannot silently create an apparent improvement. That
+metricwise envelope is a descriptive cross-phase check, not a single deployable
+baseline or a source of model selection. Phase four used different clipping and
+training budgets; the current input-matched comparison remains separately visible.
 
 ## Reload a downloaded model on a local CPU
 
