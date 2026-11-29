@@ -13,15 +13,24 @@ Reported MSE and MAE use the complete test split and unclipped standardized trut
 | ETTh1 | 0.277373256 | 0.339176874 | Both below all five |
 | ETTh2 | 0.080281658 | 0.193707811 | Both below all five |
 | ECB FX8 | 0.012113899 | 0.075454807 | Both below all five |
-| Exchange Rate | 0.009426292 | 0.059888598 | Both below four; DLinear is stronger |
+| Exchange Rate | 0.008920543 | 0.058752588 | Both below all five; also below fresh DLinear |
 
 The five official comparators are DLinear, PatchTST, iTransformer, TSMixer and
 TimeMixer. In particular, all five named datasets have both mean errors below
 PatchTST and TimeMixer. Exchange Rate's DLinear result is MSE 0.009227512 and MAE
-0.059518892. The Spectrum means are approximately 2.15% and 0.62% higher.
+0.059518892. The refined Spectrum means are approximately 3.33% and 1.29% lower.
+The fresh DLinear search scores 0.009330277 and 0.060240211, and is also retained.
 
-These are comparisons to earlier frozen official baseline runs. The new model
-search was not accompanied by a matched fresh baseline search budget. The tests
+The first four rows use the phase-eight configurations. Exchange uses the
+separately frozen pooled physical-reference refinement, with 256 rolling
+reference candidates, 23 new trainings and 12 tests. Its reference-only
+intervention is slightly better than the full model on this task; the improvement
+must not be attributed to memory. See [all outcomes and component diagnostics](EXCHANGE_POOLING_RESULTS.md)
+and [its reproduction commands](EXCHANGE_POOLING_REPRODUCTION.md).
+
+The five-comparator table uses earlier frozen official baseline runs. Exchange
+additionally includes a fresh four-learning-rate, three-seed DLinear search at
+the selected lookback. Total search budgets and objectives differ. The tests
 have been observed during continued development; lower means alone do not
 establish statistical significance. No percentage SOTA claim is derived from
 this selected task summary. The [complete study record](FIDELITY_RESULTS.md),

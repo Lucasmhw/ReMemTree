@@ -1,13 +1,16 @@
 # Current results: ReMemTree-Spectrum
 
 The latest summary covers Weather-clean, ETTh1, ETTh2, ECB FX8 and Exchange Rate.
-Both three-seed mean metrics are below all five compared baselines on the first
-four tasks. Exchange Rate is below PatchTST, TimeMixer, iTransformer and TSMixer,
-while DLinear remains stronger. Solar Energy has no completed result yet.
+Both three-seed mean metrics are below all five compared historical learned
+baselines on these five tasks. The new Exchange Rate refinement scores
+MSE 0.008920543 and MAE 0.058752588, beating both historical and freshly tuned
+DLinear. Solar Energy has no completed result yet.
 
 See [the current table and comparison scope](docs/CURRENT_RESULTS.md),
 [the complete CPU staged-search record](docs/FIDELITY_RESULTS.md), and
-[reproduction instructions](docs/FIDELITY_REPRODUCTION.md). These are continued
+[the Exchange refinement and diagnostics](docs/EXCHANGE_POOLING_RESULTS.md).
+Reproduction commands are provided for [the staged search](docs/FIDELITY_REPRODUCTION.md)
+and [Exchange](docs/EXCHANGE_POOLING_REPRODUCTION.md). These are continued
 development results for the single vector at `t + 4`; historical baseline budgets
 are unchanged and no statistical-significance or SOTA percentage is asserted.
 Original completed studies follow below without rewriting their outcomes.

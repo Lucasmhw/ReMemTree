@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "fixed_rule": "Repeat the last unclipped observed vector; no fitting or seed selection",
+  "role": "Supplementary fixed-rule diagnostic; does not alter the frozen primary test or checkpoint choices",
+  "persistence_metrics": {
+    "mse": 0.009243677343989586,
+    "mae": 0.05880135415380839
+  },
+  "prediction_sha256": "af9e6b9fec1ca076a4c1e86bf33ffae561099e4e316f8f5ce85d6014b2123f2c",
+  "reference_vs_persistence_max_abs_difference": 0.7094968655851774,
+  "data_sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+  "origin_count": 1514,
+  "channels": 8,
+  "source_sha256": "8544cf5b5b80d21a38ae4cb85ec630449de8f79dc185b3ba79caaecfe595492c"
+}

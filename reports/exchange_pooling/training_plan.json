@@ -1,0 +1,805 @@
+{
+  "study": "exchange_pooled_physical_reference_v1",
+  "candidates": [
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "pooled",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 175,
+      "width": 32,
+      "lr": 0.0001,
+      "correction_radius": 0.1,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "pooled",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 175,
+      "width": 32,
+      "lr": 0.0003,
+      "correction_radius": 0.1,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "pooled",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 175,
+      "width": 64,
+      "lr": 0.0003,
+      "correction_radius": 0.5,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "pooled",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 175,
+      "width": 32,
+      "lr": 0.0003,
+      "correction_radius": 0.1,
+      "training_loss": "mse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 191,
+      "width": 32,
+      "lr": 0.0001,
+      "correction_radius": 0.1,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 191,
+      "width": 32,
+      "lr": 0.0003,
+      "correction_radius": 0.1,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 191,
+      "width": 64,
+      "lr": 0.0003,
+      "correction_radius": 0.5,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": 512.0
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 191,
+      "width": 32,
+      "lr": 0.0003,
+      "correction_radius": 0.1,
+      "training_loss": "mse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": null
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 190,
+      "width": 32,
+      "lr": 0.0001,
+      "correction_radius": 0.1,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": null
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 190,
+      "width": 32,
+      "lr": 0.0003,
+      "correction_radius": 0.1,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": null
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 190,
+      "width": 64,
+      "lr": 0.0003,
+      "correction_radius": 0.5,
+      "training_loss": "balanced"
+    },
+    {
+      "dataset": "exchange_rate",
+      "data_root": "/root/autodl-tmp/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "revin",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 53070.0,
+        "coupling": "diagonal",
+        "intercept": true,
+        "recency_half_life": null
+      },
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.012141136352202165,
+        "mae": 0.07666006803983144
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "reference_probe_candidate": 190,
+      "width": 32,
+      "lr": 0.0003,
+      "correction_radius": 0.1,
+      "training_loss": "mse"
+    }
+  ],
+  "seeds": [
+    20261130,
+    20261201,
+    20261202
+  ],
+  "baseline": {
+    "dataset": "exchange_rate",
+    "data_root": "/root/autodl-tmp/ReMemTree/data",
+    "horizon": 4,
+    "lookback": 32,
+    "split": "ratio",
+    "clip": 1000.0,
+    "steps": 800,
+    "validate_every": 25,
+    "seed": 20261130,
+    "d_model": 64,
+    "d_ff": 128,
+    "e_layers": 2,
+    "n_heads": 4,
+    "dropout": 0.1,
+    "moving_avg": 25,
+    "factor": 1,
+    "top_k": 3,
+    "num_kernels": 4,
+    "decomp_method": "moving_avg",
+    "down_sampling_method": "avg",
+    "down_sampling_layers": 3,
+    "down_sampling_window": 2,
+    "channel_independence": 1,
+    "use_norm": 1,
+    "baseline": "DLinear",
+    "device": "cpu",
+    "threads": 1,
+    "debug": true,
+    "batch_size": 256,
+    "baseline_batch_size": 256,
+    "baseline_l2": 0.0,
+    "eval_batch_size": 128,
+    "selection_metric": "validation_minimax_mse_mae",
+    "selection_mse_normalizer": 0.012141136352202165,
+    "selection_mae_normalizer": 0.07666006803983144,
+    "suite_role": "continued_development",
+    "lr": 0.003,
+    "tslib_root": "/root/autodl-tmp/ReMemTree/third_party/Time-Series-Library"
+  },
+  "baseline_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "data_manifest": {
+    "dataset": "exchange_rate",
+    "sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+    "columns": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "OT"
+    ],
+    "p": 8,
+    "split": "ratio",
+    "boundaries": [
+      0,
+      5311,
+      6070,
+      7588
+    ],
+    "lookback": 32,
+    "horizon": 4,
+    "max_channels": null,
+    "missing_policy": "causal forward fill, drop leading incomplete rows",
+    "reset_policy": "each split has zero input padding and zero memory/controller state",
+    "label_policy": "y[t+horizon] entirely within the same split",
+    "scaler": {
+      "mean": [
+        0.7229358747881734,
+        1.6716012383731915,
+        0.7855661299190351,
+        0.7559192347957071,
+        0.13668337883637574,
+        0.008887640369045399,
+        0.6267546676708747,
+        0.604824868574655
+      ],
+      "std": [
+        0.10310762163854689,
+        0.16755898212938233,
+        0.10352909488756146,
+        0.104539693395314,
+        0.026143583891108026,
+        0.0011011469241223105,
+        0.05564067973643368,
+        0.09529949685465598
+      ],
+      "clip": 1000.0
+    },
+    "clipped_fraction_by_split": {
+      "train": 0.0,
+      "val": 0.0,
+      "test": 0.0
+    },
+    "source": {
+      "dataset": "exchange_rate",
+      "domain": "financial_fx",
+      "frequency": "daily",
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a/exchange_rate/exchange_rate.csv?download=true",
+          "repository_revision": "ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a"
+        }
+      ],
+      "retrieved_utc": "2026-11-28T11:08:34.224727+00:00",
+      "sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+      "rows": 7588,
+      "columns": [
+        "date",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "OT"
+      ],
+      "first_date": "1990/1/1 0:00",
+      "last_date": "2010/10/10 0:00",
+      "fred_cutoff": null,
+      "license_note": "Retain source attribution; source dataset licensing applies. Raw data are not committed."
+    }
+  },
+  "data_root": "/root/autodl-tmp/ReMemTree/data",
+  "probe": "/root/autodl-tmp/ReMemTree-robust/results/phase10/probe",
+  "probe_sha256": {
+    "plan.json": "75bef4c872c172187ab935bfa76efeb6cf2804846cfa5223cd00c38e0a4c123e",
+    "complete.json": "0dbbf4bd23c36dfe8de602c1c1d0e470e994e0850b448b8b20b82f4a0107fd39"
+  },
+  "data_sha256": {
+    "/root/autodl-tmp/ReMemTree/data/exchange_rate.csv": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+    "/root/autodl-tmp/ReMemTree/data/exchange_rate.source.json": "69503f0891f90c9e04a700596afc31aa559c57151ee71681628e2b575f1344dc"
+  },
+  "source_sha256": {
+    "src/rememtree/train_pooled_spectrum.py": "7aac03bb5ba37937ae803d3558e5549270045cf8f4ffcb4bcae342393bbcc800",
+    "src/rememtree/pooled_reference.py": "e7033735c5911b305ad1792d70a1f324c6171cb7167dc4f3d911de4ff8bec8f2",
+    "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+    "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+    "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+    "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+    "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+    "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+    "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+    "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+    "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d",
+    "scripts/run_exchange_pooling.py": "b6a4128895a431574fa3c41c462a7dd803d58981e9ed8b9dc4cd02dd534dcbb2",
+    "scripts/probe_exchange_pooling.py": "99cf15964128614576ae1ee2b0657e3e00beebaf93fb9662b95249556feacaee",
+    "src/rememtree/baselines.py": "ec6d0f1feec2fe0d9bfa0dc290001e96ba42cad8a3bb0f33bbcd569ef46e0fd2",
+    "src/rememtree/evaluate_baseline.py": "f3f55eb237e96ae8840b89b3f628c510b9e41b52f753ebc103cc207ccaa3e7cd",
+    "docs/EXCHANGE_POOLING_PROTOCOL.md": "66e2c10dba0b016458b4f9d651378370f671690391096c013f2a29f65f2fcdbb"
+  },
+  "upstream": {
+    "repository": "https://github.com/thuml/Time-Series-Library",
+    "commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+    "archive_url": "https://codeload.github.com/thuml/Time-Series-Library/zip/4e938a1767106324dd753b2a44832bf870a0252e",
+    "archive_sha256": "8ad00c38d00baa6b4a17df2a688a96c945a0c005b6caceca0e932e6f5ac6edaa",
+    "retrieved_utc": "2026-11-28T11:06:56.378927+00:00",
+    "source_file_sha256": {
+      "LICENSE": "8a6caa178ea3f33ebff5d7bb5558628cf5b423305dc30d3630f86564c7db94a2",
+      "data_provider/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "data_provider/data_factory.py": "8034b4a9b624d358e0a33fe584b3575c9b61c8aff6ee30537a865a126b63ad9a",
+      "data_provider/data_loader.py": "3fcf59f01f1889a9d9436964ba0d1190e61453f82819049f85d2a58b4cae508f",
+      "data_provider/m4.py": "88cb5d523690142f4a3d68fbc92d783bb41fc1034f63849ba85c4fb3268dfad0",
+      "data_provider/uea.py": "49e011c8119fa791296dd930a688c075d05a1c13e2f37e06495e569521eb348e",
+      "exp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exp/exp_anomaly_detection.py": "c7d85b45256fb6dbd7edb6ad76d09aa8be2306a0175036aa8d7804b5dbe4d1bc",
+      "exp/exp_basic.py": "694ac20676eab3c1a3778b972b503950887d7198db938bc40a58b4c74b00bdee",
+      "exp/exp_classification.py": "06f998de716b5920b549a0195bd4fe67e00e2438338c0699ce508932ca44d94b",
+      "exp/exp_imputation.py": "4c09815f1c38bd71bc0cb1308e4582e0f2afd6b355caae1113bae40c67861c77",
+      "exp/exp_long_term_forecasting.py": "0413d8670d75ae53e0a3950a9ff4c7192f1cb52c57c18c84dfeca60654f548f2",
+      "exp/exp_short_term_forecasting.py": "361fa90441e6076ea37a83f044273ea326ce486d357cd93b72d67d9e363af33f",
+      "exp/exp_zero_shot_forecasting.py": "85a6b1ce0a13b402bc5838e58b50325b633e602638f6b49c4915f97e297564c9",
+      "layers/AutoCorrelation.py": "354b44e54bdd39380c9f5c2bfaaf3b967fdbe80dc7998741dbfdfa5d521a040c",
+      "layers/Autoformer_EncDec.py": "48745b4bb647355e9845792a855df9c59fd7df7fcc664c765351fec390c4073e",
+      "layers/Conv_Blocks.py": "16d9f2d9e4fa094dc357901e32beecda9839709bcca02625e6447186933ce4e1",
+      "layers/Crossformer_EncDec.py": "ee2cc5c8d3a44f4de67ce986e6b442488826a20fa4d8f87991941a75587936a1",
+      "layers/DWT_Decomposition.py": "422af1eec77df1b9dcfdea3d457e545c8575da69da4f505f27ba54db0c9f7764",
+      "layers/ETSformer_EncDec.py": "4ba2a0b76381602e32341fcc1a6a74ca86d2347905589fb34a74f8e54d7023e3",
+      "layers/Embed.py": "17e7c3577324c41a0da427a199c955b782fde905aabb1f7cbc3c4e15ebd4ae35",
+      "layers/FourierCorrelation.py": "cea1095b3a94764f240e6ac67280d6ea7fac9f5ef54de137cd1f5e5adab1305f",
+      "layers/MSGBlock.py": "01d3d446a214c33062ba098f251a1e49ed8a342dd4372e973a0a8c0dde5cd8c0",
+      "layers/MambaBlock.py": "cbcbbd6cbb83366e40ffe5926da16b4ca0aa11b6649e2259750994b60527a390",
+      "layers/MultiWaveletCorrelation.py": "cf0b8faf45a1b7fab4a3c1c521623c0762e2f9d7375b20ba9a9acd2142747342",
+      "layers/Pyraformer_EncDec.py": "ab92396677a9ad2e49c7bf171e15c96108d388b8898d29ee520d18dfe0bd5306",
+      "layers/SelfAttention_Family.py": "6f6592aed0753e342fc04c01db70528c2eb191eeb067cd5fd4c8d348fddcb794",
+      "layers/StandardNorm.py": "3f690dc5fc0e395d4f1ffe6396717548d18bd04f4518258308bbe5f392703f5f",
+      "layers/TimeFilter_layers.py": "3441713bdb54de1153afe3d5e746de4e251c07b545492180a073c4f275df6b9f",
+      "layers/Transformer_EncDec.py": "7b26f4459735c341f161011f6bc24b9deb8ecc3bcf61e4f15431998272a44fb4",
+      "layers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "models/Autoformer.py": "e7d31b5071e4412bcece030f343450d2ca93932988ee912b95058d9955473810",
+      "models/Chronos.py": "7386167682450aeaf40fd6faaf07444f4bc95348d7a59c4793451c9815e70965",
+      "models/Chronos2.py": "093198a31974e720e72c1f438640334dabc5a8cfc88546e8b02e4ade85d80e5a",
+      "models/Crossformer.py": "f5892f70eb3fc320f69fa0a9b2019b68537cc5a5e5aa2ec544c15127b19e36f0",
+      "models/DLinear.py": "e03acaf97e70c85ea6bda6776b3a62550f84470afa7bc53dffccb6121626e7eb",
+      "models/ETSformer.py": "3cd25f1ea4dc18e926720b2976d86820363dcc5db0436e490f2b794630086035",
+      "models/FEDformer.py": "2d9051784362cf848f061cfec9038aff8ec2bb3047abdffe47f0ad0abdf88e62",
+      "models/FiLM.py": "866054afc57411ebaf47c270566c05302b19acf3a3663b0b86e9153e386d2dc6",
+      "models/FreTS.py": "2b6c9e0cd3d4f42bc74736343147812db94f029f1a8b13b098b9841705de5c18",
+      "models/Informer.py": "95dee85f6c0642dbfeee7736d526f9e20a54b5f5871a7085343b6a8be3cf56d2",
+      "models/KANAD.py": "8503dc8fffb3c1c5212c60da9d645c28ecf590ef5846d37dea9bcc6568f7e95d",
+      "models/Koopa.py": "056464ecec26ff00893f8ff4c372992c1c46c0563990d7c0593a945b8d7c4402",
+      "models/LightTS.py": "1de1583c4ee0bbfa0764fa9b158f09ac8bcd7ddf7f2d9f1b58ab1a03a7d13989",
+      "models/MICN.py": "a0cb59254e850bfd1d94114a73126c290e6baf2ea700132ede8aade680bbedbf",
+      "models/MSGNet.py": "e6f8f3fbd4e0bc9d77c78e2409969c4fe4b2fc6560e7c1f5cced2a809d8e9e59",
+      "models/Mamba.py": "de6c2ce01371e8cc7b0524df8caffaf299b58d093c4096661ad4cc66d216595e",
+      "models/MambaSimple.py": "0d8251e73c4b74eff403bf913bb4277bbc9427f69a419767121dc7ea0d0f6a95",
+      "models/MambaSingleLayer.py": "32db2b9a7081c9bec00a0c882d94ca0959cef05d6a96a0b4ccbbf9b2499cd4bb",
+      "models/Moirai.py": "f387c8ff2f06d37893d0c72bf93cf509e68e270c51da7887dbefbda02879ab41",
+      "models/MultiPatchFormer.py": "e8603a9d8b1e796a822171399a057bd3945cf51b38fb1661d91fe60ad79313b3",
+      "models/Nonstationary_Transformer.py": "8c12c8bddbfe7414a87efee19f019079e62e9ad7cc4e7627cb25d2886ae60c33",
+      "models/PAttn.py": "04a11e5b15afd261e005982c76424b219303114a3b32bfe3da00d1df862dae88",
+      "models/PatchTST.py": "29835d4fedddd3cbee26cc60d6a54c04513f5a9ca32e4a0d08de2c9e059084e5",
+      "models/Pyraformer.py": "6ec9a21d56fa47b81b706b05b7caf76f440daf3cb4ffe2dca9d2f149b02dd877",
+      "models/Reformer.py": "d559a572111615a3a6c0b2ed25e29a2678997a6406d44814aba97b24c1c63517",
+      "models/SCINet.py": "06dcae9cfce5d3dc09e8db9b537479421848ee678ffbd1d3ca0b5c335a1baf25",
+      "models/SegRNN.py": "764d4ad950ee65162c70746248754942cfb4ba661162d515caab0a4eedd12252",
+      "models/Sundial.py": "4acd97dbda41f644cda908c98178b9995b1853d707aba22dc21bbd9e56c74ae5",
+      "models/TSMixer.py": "a82942ddc22cba59f4161f3ea480eb0e474eba6f0ab2d13f2bd949f100b2ce87",
+      "models/TemporalFusionTransformer.py": "f1b348f304bcf8954059eaa356a2b2bafd73c2278e85bd62be5f794e73e59388",
+      "models/TiDE.py": "4ab07dec4ae85f8b7c3062ff7d2fec00be342968d41cf09e48d599d8e40f6143",
+      "models/TiRex.py": "87d3682830ddc1e2e8cfcc3673e275ec450789ac133ae4bfb221910184dcec1e",
+      "models/TimeFilter.py": "6cbce92f112a9907fe6117ea23527bf1864c0ea00721a812d786e86e0a1b0724",
+      "models/TimeMixer.py": "bbf378cab03d16d3e7ae907f7b3cefbac89ae1504e036270578d5d496ffbd133",
+      "models/TimeMoE.py": "fc13c8165d8687cdd720a9ce17704037f6576cbe578c8f2e291f44e8bc8f6734",
+      "models/TimeXer.py": "b334d7869544d0a5de7a35501d0342d7bd0be4ebda06ccc045855a42819728c0",
+      "models/TimesFM.py": "6407e32aacc7d67411e23fe9de270ce7d1af0e8c61f8e965942e16a75cffcc8b",
+      "models/TimesNet.py": "f64c4bed1fd7347090044a0163bd4209c9f9ec1c1b19ceff47842df36b64bba7",
+      "models/Transformer.py": "46ded6c516fd03951bce0a82c3f4245f0247efd01fb5bde775145cfbb6d8435d",
+      "models/WPMixer.py": "5b549f5454864d19a230747f0060dc00732fb0de6b50a359173e0d7a6b04ce8f",
+      "models/__init__.py": "d97d758fc2ef4da5eb24a20e940538bb5b8f6ed81d9b2e6ecaf20a2b178daee2",
+      "models/iTransformer.py": "7fdc721d041b0f8f63be8fa794ecd68422fd958c7c8d449026320fd9f368788e",
+      "run.py": "db6dfa215520ba193fe7095380f9005949a958efa9526975410cb5d97afe3fc4",
+      "utils/ADFtest.py": "fcc30ead66778d2f70409740f8d54287fbeb032cd080695879a370722f7a4b26",
+      "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utils/augmentation.py": "17bac803a96fb6c98d0822052c1edc9f6bc72ae37eec5aa859e9e2918d537b69",
+      "utils/dtw.py": "a12084ab35783e4c09ddfadb54b0253f1fa8a3499abd88c772f93f499bcffa2a",
+      "utils/dtw_metric.py": "308c56507b01a945f38796f2f9b4bb104adc213ab574aa2693f93635c9748889",
+      "utils/losses.py": "d7f924f9abdf9dbbf097b60329a25ad727b163111014954ebf5856370a1aa116",
+      "utils/m4_summary.py": "bfc7ba06736c3919b4542b0e68a15280642d80989a7f837132121136e8a4e8a7",
+      "utils/masking.py": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+      "utils/metrics.py": "0a565c3f64d7cd29d9a87dee0c22d48f4a6a329476f893458cc18a35fa46a5df",
+      "utils/print_args.py": "423454ec7e2cefe6d24a458903f6080e866efdbe78c0ac2481b2cf32d44c558a",
+      "utils/timefeatures.py": "319b3da2ef15ccae95162b1b4f4a9a0b0da63fa0062a7f6006a06dd567258d85",
+      "utils/tools.py": "f47237f29d2a27570ef11871d9acdc51d1742b3bd1d8d09e5226e4140f4ad024"
+    },
+    "models": [
+      "DLinear",
+      "PatchTST",
+      "iTransformer",
+      "TSMixer",
+      "TimesNet"
+    ],
+    "changes_to_upstream_source": "none",
+    "protocol": {
+      "name": "shared_direct_horizon_v1",
+      "upstream_pred_len": 1,
+      "label": "y[t+horizon], within the same chronological split",
+      "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+      "calendar_markers": "none; no future markers or future decoder values",
+      "validation_selection": "lowest validation per-coordinate MSE; earliest strict minimum",
+      "paper_equivalence": false,
+      "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant"
+    }
+  },
+  "tslib_root": "/root/autodl-tmp/ReMemTree/third_party/Time-Series-Library",
+  "stage1": {
+    "fraction": 0.25,
+    "steps": 128,
+    "batch_size": 128,
+    "validate_every": 16,
+    "sample_seed": 20261210
+  },
+  "stage2": {
+    "fraction": 1.0,
+    "steps": 800,
+    "batch_size": 256,
+    "validate_every": 25,
+    "sample_seed": 20261211
+  },
+  "expected_jobs": 23,
+  "test_predictions": false,
+  "selection": "Top three early candidates by validation minimax; full-data winner by same score; ties by ID, checkpoint ties by earliest step",
+  "scope": "Continued development on an already-observed historical test. Historical DLinear remains a comparator; fresh DLinear uses the selected lookback and four learning rates."
+}

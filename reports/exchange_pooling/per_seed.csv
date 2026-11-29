@@ -1,0 +1,13 @@
+dataset,model,variant,seed,mse,mae,output_key
+exchange_rate,Spectrum-pooled,full,20261130,0.008920208965070132,0.0587479056984888,Spectrum-pooled/full/20261130
+exchange_rate,Spectrum-pooled,reference,20261130,0.008916876087319345,0.05873311978287434,Spectrum-pooled/reference/20261130
+exchange_rate,Spectrum-pooled,instant,20261130,0.008919052906200129,0.05874391596658719,Spectrum-pooled/instant/20261130
+exchange_rate,Spectrum-pooled,full,20261201,0.00891672093187029,0.05873802535282298,Spectrum-pooled/full/20261201
+exchange_rate,Spectrum-pooled,reference,20261201,0.008916876087319345,0.05873311978287434,Spectrum-pooled/reference/20261201
+exchange_rate,Spectrum-pooled,instant,20261201,0.008916195153967492,0.058736911593471906,Spectrum-pooled/instant/20261201
+exchange_rate,Spectrum-pooled,full,20261202,0.008924699221272219,0.05877183196043706,Spectrum-pooled/full/20261202
+exchange_rate,Spectrum-pooled,reference,20261202,0.008916876087319345,0.05873311978287434,Spectrum-pooled/reference/20261202
+exchange_rate,Spectrum-pooled,instant,20261202,0.008922796757626063,0.05876626322451024,Spectrum-pooled/instant/20261202
+exchange_rate,DLinear-fresh,primary,20261130,0.009358367589844301,0.060338333227269926,DLinear-fresh/primary/20261130
+exchange_rate,DLinear-fresh,primary,20261201,0.009232987317886753,0.05969698481838303,DLinear-fresh/primary/20261201
+exchange_rate,DLinear-fresh,primary,20261202,0.009399476646200621,0.060685316419211884,DLinear-fresh/primary/20261202

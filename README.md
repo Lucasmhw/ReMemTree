@@ -7,11 +7,17 @@ This is an inspectable, retrainable research implementation. See [RESULTS.md](RE
 The latest **ReMemTree-Spectrum** results are available in
 [the current task summary](docs/CURRENT_RESULTS.md). On Weather-clean, ETTh1,
 ETTh2 and ECB FX8, its three-seed mean MSE and MAE are below all five compared
-official baselines. Exchange Rate beats PatchTST, TimeMixer, iTransformer and
-TSMixer on both means, while DLinear remains stronger. Solar Energy is being
-prepared and has no completed accuracy result yet. These comparisons use the
+official baselines. The [Exchange Rate refinement](docs/EXCHANGE_POOLING_RESULTS.md)
+also beats all five historical learned comparators, including DLinear by 3.33%
+MSE and 1.29% MAE, and beats a fresh DLinear search. Solar Energy is running
+and has no completed accuracy result yet. These comparisons use the
 single future vector at `t + 4`, full test origins, and historical baseline
 runs; they are not a standard long-horizon SOTA claim.
+
+The Exchange refinement retains 256 rolling-reference candidates, 23 new
+training runs and 12 checkpoint evaluations. Its gains come from the reference
+prediction path; the memory intervention does not add accuracy on this task.
+Use [these reproduction commands](docs/EXCHANGE_POOLING_REPRODUCTION.md).
 
 The completed CPU staged search contains **84 training jobs and 54 checkpoint
 test evaluations**, plus eight figure families. Follow the

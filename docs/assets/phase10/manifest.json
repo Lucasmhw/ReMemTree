@@ -1,0 +1,66 @@
+{
+  "families": 6,
+  "files": [
+    {
+      "file": "01_all_comparisons.png",
+      "sha256": "4be350de154acb7e52d7cccb5a7e36e696e59fea53cc5955a739998350163c49",
+      "caption": "Both the harder historical DLinear result and the fresh matched-lookback search are retained."
+    },
+    {
+      "file": "01_all_comparisons.pdf",
+      "sha256": "479105ac8b62c3383c4e076cef8e3e4b876a9d03d4dcc5b8486409d669c93e2d",
+      "caption": "Both the harder historical DLinear result and the fresh matched-lookback search are retained."
+    },
+    {
+      "file": "02_rolling_validation.png",
+      "sha256": "c50d08967e43fb267f895766f9928dd22c90c25e3a884b7b596186f904f4228c",
+      "caption": "Every reference candidate is retained. Each fold uses its own preceding training prefix and scaler."
+    },
+    {
+      "file": "02_rolling_validation.pdf",
+      "sha256": "44b33330c5a2160de4069cb5c10fba8564750abf247f943b64e14b03334e5987",
+      "caption": "Every reference candidate is retained. Each fold uses its own preceding training prefix and scaler."
+    },
+    {
+      "file": "03_learning_curves.png",
+      "sha256": "b52eca2ce9cbf34e882683db84661e55ef08d84ba856d227227ffb394bec4f05",
+      "caption": "All selected seed trajectories, including step-zero reference eligibility and later overfitting."
+    },
+    {
+      "file": "03_learning_curves.pdf",
+      "sha256": "7251f796b9ffb2fe90e8b3b3a10c19c3e93e4495120b7b07292df74699125d48",
+      "caption": "All selected seed trajectories, including step-zero reference eligibility and later overfitting."
+    },
+    {
+      "file": "04_memory_interventions.png",
+      "sha256": "c85adf4f2f8202e18300ef566d7c1a75499f2629dd675773272d8fdda6e24d15",
+      "caption": "The reference-only intervention is slightly better here. The measured improvement is not evidence of a memory-specific gain."
+    },
+    {
+      "file": "04_memory_interventions.pdf",
+      "sha256": "24a14804a20878f95b2071eeb8ea7a8ca333a58f40416cdb3053c63ccc322b38",
+      "caption": "The reference-only intervention is slightly better here. The measured improvement is not evidence of a memory-specific gain."
+    },
+    {
+      "file": "05_temporal_errors.png",
+      "sha256": "a7d0c86663b4bbac378551f9fa7e61f84b88b45fcf244d6e3a3a07ce8efd46e1",
+      "caption": "Negative values favor refined Spectrum relative to fresh DLinear. No test interval is omitted."
+    },
+    {
+      "file": "05_temporal_errors.pdf",
+      "sha256": "4cebd08229a6563a0d3d541758a709315281943c639db058ba5aacd69ca1a017",
+      "caption": "Negative values favor refined Spectrum relative to fresh DLinear. No test interval is omitted."
+    },
+    {
+      "file": "06_all_channels.png",
+      "sha256": "3449e273f874d0b8e3cf674fedca1987d16698e8e16a9c2f619a1848c0ea3982",
+      "caption": "All eight exchange-rate channels in their original order, using every test origin and all three seeds."
+    },
+    {
+      "file": "06_all_channels.pdf",
+      "sha256": "10fe518f5fab6e6c20dd912562833c08b4c0d3f1e4789716c2b61e7d7ffd06ab",
+      "caption": "All eight exchange-rate channels in their original order, using every test origin and all three seeds."
+    }
+  ],
+  "source_sha256": "978d0f9d7a3378a2360b35cd32b7c089566783411f04deb3082cb871ddca0130"
+}

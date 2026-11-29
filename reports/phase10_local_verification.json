@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "training_runs": 23,
+  "references_refit": 17,
+  "reference_candidates": 256,
+  "evaluations": 12,
+  "forecast_vectors": 18168,
+  "channels": 8,
+  "training_plan_sha256": "65e668a983f77872cd2c8f0b3570ec9af8901a0b39343db3418766c80b217b6d",
+  "evaluation_plan_sha256": "83fb62682ad4b017a88edd14415a79900e66dccd75c8ec89853b787778688d8f",
+  "verifier_sha256": "2bca5b0a4610ba14485f5a7f89102c51401dc83fe8af3797831afd3b530c8c35"
+}
