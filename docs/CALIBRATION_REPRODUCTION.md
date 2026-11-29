@@ -80,3 +80,19 @@ python scripts/plot_calibration_study.py \
 ```
 
 The script verifies all 216 evaluations before producing six distinct figure types (T01–T06), each as PNG and PDF, plus nine CSV tables and an English factual interpretation. They show primary-versus-baseline improvement in both metrics, same-checkpoint memory contribution, gain transfer across seeds, all direction gains and depths, all 120 first-seed baseline learning-rate trials, and full-period cumulative loss differences. Negative differences remain visible. The strongest test baseline used in diagnostic plots is explicitly a post-hoc comparator, not a new model-selection rule. Undefined relative improvement against a zero comparator is reported as unavailable, not infinity. The output manifest binds every input and output file; rerunning requires a different output directory.
+
+## Read-only delivery verification on another machine
+
+The source training runners intentionally rebuild their original absolute-path designs. Use the separate portable auditor after moving an archive; do not edit paths inside checkpoint files or JSON records to make those runners pass.
+
+```bash
+python scripts/verify_calibration_delivery.py \
+  --results results/calibration_evaluation --project . \
+  --plots-manifest figures/calibration/figure_manifest.json \
+  --path-map-file /absolute/path/to/phase4-path-map.json \
+  > reports/calibration_delivery_verification.json
+```
+
+The mapping file is a JSON object whose keys are recorded server prefixes and whose values are absolute paths on the auditing machine. Map the three restored roots `/root/autodl-tmp/ReMemTree-calibration`, `/root/autodl-tmp/ReMemTree-dataset` and `/root/autodl-tmp/ReMemTree`. Exact sidecar-file mappings take precedence over directory mappings. For example, if local Weather metadata has a different derivation timestamp, map the recorded `.../data/weather_clean.source.json` to the exact archived server sidecar rather than rewriting either file. The CSV, missing-label masks, scaler and label identities must still match. Use forward slashes for Windows paths in JSON. On the original server, omit the mapping argument.
+
+This auditor checks all 216 training artifact sets by hash, 36 derived parent/child relationships and saved validation algebra, 216 actual-source test prediction records, and the complete six-figure output manifest. It does not rerun training, inference or optimization; recorded parent components are authenticated, not recomputed from parent weights. Its fixed cross-platform array replay tolerance never relaxes the archived selection or nonworsening rules. It prints its report without changing archived evidence; redirect it to a new report file outside the sealed evaluation directory.
