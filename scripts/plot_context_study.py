@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 from rememtree.utils import save_json,sha256
 from verify_context_artifacts import relocate
@@ -78,9 +79,14 @@ def make_plots(evaluation,study,output,path_map=None):
             v=r['summary']['validation'];key=(round(v['mse'],12),round(v['mae'],12))
             groups.setdefault(key,[]).append(str(r['candidate']))
         for point,names in groups.items():
-            ax.scatter(*point,c=COLORS['full']);ax.annotate(', '.join(names),point,xytext=(4,3),textcoords='offset points')
+            ax.scatter(*point,c=COLORS['full'])
+            ax.annotate(', '.join(names),point,xytext=(6,-12 if '1' in names else 6),
+                textcoords='offset points',fontsize=8,
+                arrowprops={'arrowstyle':'-','lw':.4,'color':'gray'})
         win=selected['selected'][0]['summary']['validation'];ax.scatter(win['mse'],win['mae'],s=130,facecolors='none',edgecolors='black')
         ax.set_xlabel('Validation MSE');ax.set_ylabel('Validation MAE');ax.set_title(LABELS[ds])
+        ax.margins(x=.1,y=.15);ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
+        ax.ticklabel_format(axis='x',style='sci',scilimits=(-2,2),useOffset=False)
     save(fig,'04_candidate_tradeoffs','Eight neural candidates; circle marks the validation-selected first seed')
 
     fig,axes=plt.subplots(4,2,figsize=(11,10))
@@ -130,7 +136,7 @@ def make_plots(evaluation,study,output,path_map=None):
     for ax,metric in zip(axes,['mse','mae']):
         values=np.array([[100*(1-lookup[ds,'full'][metric]/lookup[ds,m][metric]) for m in ['reference','stateless']] for ds in DATASETS])
         limit=max(1.,float(np.max(abs(values))));im=ax.imshow(values,cmap='RdBu',vmin=-limit,vmax=limit)
-        ax.set_xticks([0,1],['Reference only','Reset state each origin']);ax.set_yticks(range(4),[LABELS[d] for d in DATASETS]);ax.set_title(metric.upper())
+        ax.set_xticks([0,1],['Reference\nonly','Reset state\nat each origin']);ax.set_yticks(range(4),[LABELS[d] for d in DATASETS]);ax.set_title(metric.upper())
         for i in range(4):
             for j in range(2):ax.text(j,i,f'{values[i,j]:+.2f}%',ha='center',va='center',color='white' if abs(values[i,j])>.6*limit else 'black')
         fig.colorbar(im,ax=ax,shrink=.7)

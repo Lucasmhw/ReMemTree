@@ -126,6 +126,14 @@ split boundaries and scaling before saving standardized and raw predictions.
 Context checkpoints require `checkpoint_load_context`; the legacy loader rejects
 them so that the coordinate restoration cannot be accidentally omitted.
 
+`scripts/check_context_test_portability.py` repeats this reload for the first
+predeclared seed on all four tasks. Its `--root` contains one dataset-named
+directory per task, each with `checkpoint.pt` and the completed server test
+array `server_test.npz`. Pass `--data-root` and a fresh JSON `--output` receipt.
+It checks target dates and labels and compares predictions using explicit
+floating-point tolerances. This is a portability check of the existing test,
+not a new independent test set or a new model-selection step.
+
 Formal plans retain the original absolute execution paths. To reproduce a new
 study elsewhere, create a fresh plan with your paths. Do not rewrite archived
 JSON records to make them appear to have run on a different computer. Cross-device

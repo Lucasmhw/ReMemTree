@@ -21,7 +21,8 @@ def pack(project,archive,receipt):
     sources=dict(training['source_sha256'])
     for name in ['scripts/evaluate_context_study.py','scripts/plot_context_study.py','scripts/verify_context_artifacts.py',
                  'scripts/predict_context.py','scripts/publish_context_report.py','scripts/check_context_portability.py',
-                 'scripts/check_context_recovery.py','scripts/probe_context_reference.py','scripts/probe_ili_history.py',
+                 'scripts/check_context_recovery.py','scripts/check_context_test_portability.py',
+                 'scripts/probe_context_reference.py','scripts/probe_ili_history.py',
                  'scripts/archive_context_study.py','scripts/restore_context_artifacts.py',
                  'docs/CONTEXT_MODEL.md','docs/CONTEXT_REPRODUCTION.md']:
         sources[name]=digest(project/name)
@@ -29,7 +30,8 @@ def pack(project,archive,receipt):
     assert digest(project/'scripts/evaluate_context_study.py')==ep['source_sha256']
     paths={}
     roots=['results/phase5','logs/phase5','figures/phase5','reports/context_results','docs/assets/phase5',
-           'docs/CONTEXT_RESULTS.md','reports/phase5_portability.json']
+           'docs/CONTEXT_RESULTS.md','reports/phase5_portability.json','reports/phase5_test_portability.json']
+    if (project/'figures/phase5_reviewed').exists():roots.append('figures/phase5_reviewed')
     for name in roots:
         root=project/name;assert root.exists(),name
         candidates=[root] if root.is_file() else sorted(root.rglob('*'))

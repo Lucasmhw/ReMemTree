@@ -20,7 +20,8 @@ def predict(checkpoint,data_root,split,output):
     require_observed_heldout(segments[split]);frame=make_context_frame(segments[split],scaler,ContextConfig(**payload['context_config']))
     prediction=predict_context(model,frame);output.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(output/'predictions.npz',prediction=prediction,truth=frame.truth,
-        raw_prediction=prediction*scaler.std+scaler.mean,raw_truth=frame.truth*scaler.std+scaler.mean)
+        raw_prediction=prediction*scaler.std+scaler.mean,raw_truth=frame.truth*scaler.std+scaler.mean,
+        target_dates=segments[split].dates[cfg['horizon']:].astype(str),origin_index=np.arange(len(prediction)))
     save_json(output/'metrics.json',{'metrics':scores(prediction,frame.truth),'split':split,
         'checkpoint_sha256':sha256(checkpoint),'predictions_sha256':sha256(output/'predictions.npz'),
         'source_config':cfg,'data_manifest':info,'scale':'train-standardized, unclipped ground truth'})
