@@ -16,3 +16,5 @@
 /reports/fidelity_results/** -text whitespace=cr-at-eol
 /reports/phase8_*.json -text whitespace=cr-at-eol
 /reports/robust_diagnosis.json -text whitespace=cr-at-eol
+/reports/solar_results/** -text whitespace=cr-at-eol
+/reports/phase9_*.json -text whitespace=cr-at-eol

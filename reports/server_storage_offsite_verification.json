@@ -1,0 +1,32 @@
+[
+  {
+    "server_archive": "ReMemTree-calibration-artifacts.tar.gz",
+    "sha256": "03772bfd1f4d3a7682647e07408c33f48201a7291263ebccecd5c7c1146a7d5e",
+    "verified": true
+  },
+  {
+    "server_archive": "ReMemTree-dataset-artifacts.tar.gz",
+    "sha256": "fa0d758ae0d3ffce681b08b444e8c9a49349f52d7eb08b03582977df8646d219",
+    "verified": true
+  },
+  {
+    "server_archive": "ReMemTree-experiment-artifacts.tar.gz",
+    "sha256": "abb8fb32f824243b62c03b31fc0535c4cae2d72f1e85a72c45021ce44f6c578c",
+    "verified": true
+  },
+  {
+    "server_archive": "ReMemTree-fidelity-artifacts.tar.gz",
+    "sha256": "ed1e8689240d20bfbe72b59142cd3699bef2073d23b9395cb8b4db71bddc49ce",
+    "verified": true
+  },
+  {
+    "server_archive": "ReMemTree-forecast-artifacts.tar.gz",
+    "sha256": "b2ea202336a43f5ba2783ff8d0ac1d0b7ca3023e08d4975ad7415e1a8cab445a",
+    "verified": true
+  },
+  {
+    "server_archive": "ReMemTree-refinement-artifacts.tar.gz",
+    "sha256": "c5b0b0dd5952831dc9a099b96588bcfb27cda2828bc807d624d39ce2e3797a0b",
+    "verified": true
+  }
+]
