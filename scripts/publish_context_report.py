@@ -28,8 +28,9 @@ def publish(project,phase_root,figures,verification):
     for source,target in [(study/'plan.json',destination/'training_plan.json'),(evaluation/'plan.json',destination/'evaluation_plan.json'),
                           (evaluation/'complete.json',destination/'evaluation_complete.json'),(verification,destination/'independent_verification.json')]:copy(source,target)
     for selection in sorted((study/'selection').glob('*.json')):copy(selection,destination/'selections'/selection.name)
+    for name in ['plan.json','checks.csv','complete.json']:copy(phase_root/'recovery'/name,destination/'recovery'/name)
     figure_manifest=read(figures/'manifest.json')
-    if len(figure_manifest['figures'])!=24:raise ValueError('Expected twelve PNG/PDF figure pairs')
+    if len(figure_manifest['figures'])!=26:raise ValueError('Expected thirteen PNG/PDF figure pairs')
     for item in figure_manifest['figures']:
         source=figures/item['path']
         if sha256(source)!=item['sha256']:raise ValueError('Figure changed')
@@ -83,7 +84,8 @@ def publish(project,phase_root,figures,verification):
         '- Local normalization is established prior work; see [RevIN](https://openreview.net/pdf?id=cGDAkQo1C0p). It is not presented as our new core contribution.',
         '- Training runs concurrently on the server; their wall times are not isolated hardware efficiency measurements. A [Windows/server validation reload check](../reports/phase5_portability.json) separately verifies portability.',
         '- The [independent verification receipt](../reports/context_results/independent_verification.json) checks original CSV labels/dates, training-only scalers, all checkpoint hashes/logs and all 96 prediction records. Raw checkpoints, prediction arrays and logs are retained in the experiment artifacts.',
-        '', '## Twelve figure families','']
+        '', 'The [540 validation replay checks](../reports/context_results/recovery/complete.json) also test the restored-coordinate prediction-difference bound using the actual selected weights. They confirm finite numerical examples, not a new controller theorem or an accuracy advantage over baselines.',
+        '', '## Thirteen figure families','']
     for item in figure_manifest['figures']:
         if item['path'].endswith('.png'):
             stem=Path(item['path']).stem

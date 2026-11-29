@@ -25,6 +25,7 @@ results/**/events.*
 results/**/stdout.log
 results/**/stderr.log
 /figures
+/snapshot_data
 *.tar.gz
 *.zip
 *password*

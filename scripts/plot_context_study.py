@@ -1,4 +1,4 @@
-"""Twelve reproducible figure families for completed phase-five results."""
+"""Thirteen reproducible figure families for completed phase-five results."""
 import argparse,csv,json
 from pathlib import Path
 import matplotlib
@@ -158,6 +158,17 @@ def make_plots(evaluation,study,output,path_map=None):
         ax.set_title(LABELS[ds]);ax.set_xlabel('Test MSE');ax.set_ylabel('Test MAE')
     axes[0,0].legend(fontsize=7)
     save(fig,'12_joint_metrics','MSE/MAE tradeoff with three-seed sample SD; lower-left is better')
+    recovery=read(study.parent/'recovery/complete.json')
+    if not recovery['passed'] or recovery['count']!=540:raise ValueError('Incomplete recovery checks')
+    fig,axes=plt.subplots(2,2,figsize=(10,7))
+    for ax,ds in zip(axes.flat,DATASETS):
+        lengths=[8,16,32,64,128]
+        for key,title,color in [('prediction_error_l2_std','Observed difference',COLORS['full']),('bound_l2_std','Mathematical upper bound','#de763d')]:
+            values=[max(r[key] for r in recovery['checks'] if r['dataset']==ds and r['requested_updates']==k) for k in lengths]
+            ax.plot(lengths,np.maximum(values,1e-16),marker='o',label=title,color=color)
+        ax.set_yscale('log');ax.set_title(LABELS[ds]);ax.set_xlabel('Requested suffix updates');ax.set_ylabel('L2 forecast difference / bound')
+        ax.legend(fontsize=7)
+    save(fig,'13_replay_sensitivity','Validation replay checks: maxima across seeds/origins; exact zeros shown at 1e-16')
     save_json(output/'manifest.json',{'figures':manifest,'source_sha256':sha256(__file__),
         'evaluation_plan_sha256':sha256(evaluation/'plan.json'),'scope':'Descriptive development results, not theorem proofs'})
 

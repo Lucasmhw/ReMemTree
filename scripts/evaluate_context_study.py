@@ -67,6 +67,11 @@ def evaluation_plan(root,output):
                         'config':cfg,'output_key':f"{dataset}/{variant}/{row['seed']}"})
     historical=study.PROJECT/'reports/calibration_results/all_method_summary.csv'
     files[str(historical)]=sha256(historical)
+    recovery=root.parent/'recovery'
+    recovery_report=study.read(recovery/'complete.json')
+    if not recovery_report['passed'] or recovery_report['count']!=540 or recovery_report['test_predictions']:
+        raise ValueError('Expected completed validation replay checks before test freeze')
+    for name in ['plan.json','complete.json','checks.csv']:files[str(recovery/name)]=sha256(recovery/name)
     result={'study_root':str(root),'training_plan_sha256':sha256(root/'plan.json'),'entries':entries,
         'files_sha256':files,'source_sha256':sha256(__file__),'expected_model_evaluations':96,
         'historical_summary':str(historical),'historical_rule':'Also report phase-four means and a metricwise stronger old/new baseline envelope; never use it for model selection',
