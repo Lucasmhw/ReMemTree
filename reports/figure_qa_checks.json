@@ -1492,42 +1492,42 @@
     "renders": [
       {
         "pdf": "F01_metric_heatmap.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F01_metric_heatmap.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F01_metric_heatmap.png",
         "stderr": ""
       },
       {
         "pdf": "F03_rank_map.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F03_rank_map.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F03_rank_map.png",
         "stderr": ""
       },
       {
         "pdf": "F04_seed_distribution.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F04_seed_distribution.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F04_seed_distribution.png",
         "stderr": ""
       },
       {
         "pdf": "F06_pareto_error_cost.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F06_pareto_error_cost.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F06_pareto_error_cost.png",
         "stderr": ""
       },
       {
         "pdf": "F43_ablation_contrast.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F43_ablation_contrast.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F43_ablation_contrast.png",
         "stderr": ""
       },
       {
         "pdf": "F44_evidence_coverage.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F44_evidence_coverage.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F44_evidence_coverage.png",
         "stderr": ""
       },
       {
         "pdf": "F49_common_direction_floor.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F49_common_direction_floor.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F49_common_direction_floor.png",
         "stderr": ""
       },
       {
         "pdf": "F50_frozen_trajectory_break_even.pdf",
-        "render": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\work\\figure_visual_qa\\pdf_render\\F50_frozen_trajectory_break_even.png",
+        "render": "C:\\workspace\\work\\figure_visual_qa\\pdf_render\\F50_frozen_trajectory_break_even.png",
         "stderr": ""
       }
     ]

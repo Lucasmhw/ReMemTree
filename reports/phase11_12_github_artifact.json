@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "name": "phase11_12_artifact_receipt.json",
+      "size": 3982,
+      "digest": "sha256:0cb16b298c9315342295dfe352de2d07e73b29e822d8e0d3e8ad3220b7112987"
+    },
+    {
+      "name": "ReMemTree-exchange-readout-artifacts.tar.gz",
+      "size": 81868979,
+      "digest": "sha256:4aa0a58ab5ab27ddcf7279444d9a4717efbf859dec208303bff290eeb30b4921"
+    }
+  ],
+  "archive_sha256": "4aa0a58ab5ab27ddcf7279444d9a4717efbf859dec208303bff290eeb30b4921",
+  "download_bytes": 81868979,
+  "verified_ranges": 8
+}

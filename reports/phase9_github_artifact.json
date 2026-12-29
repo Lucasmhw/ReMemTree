@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "name": "phase9_artifact_receipt.json",
+      "size": 3383,
+      "digest": "sha256:3562e0b987e0c6d9b3374ac22f0959ec1a095126018baab01323ad309b148d84"
+    },
+    {
+      "name": "ReMemTree-solar-artifacts.tar.gz",
+      "size": 1025902981,
+      "digest": "sha256:b6ad9740ab687fc8f827759e15199c4a005655863be4322409e3691533ff2bee"
+    }
+  ],
+  "archive_sha256": "b6ad9740ab687fc8f827759e15199c4a005655863be4322409e3691533ff2bee",
+  "download_bytes": 1025902981,
+  "verified_ranges": 12
+}

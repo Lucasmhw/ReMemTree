@@ -1,0 +1,413 @@
+{
+  "config": {
+    "dataset": "weather_clean",
+    "data_root": "/workspace/ReMemTree/data",
+    "horizon": 4,
+    "lookback": 32,
+    "split": "ratio",
+    "clip": 1000.0,
+    "context": {
+      "mode": "revin",
+      "feature_clip": 6.0,
+      "input_clip": 1000.0,
+      "scale_floor": 0.1,
+      "scale_ceiling": 10.0,
+      "base_radius": 6.0
+    },
+    "reference": {
+      "ridge": 0.1,
+      "coupling": "diagonal",
+      "loss": "huber"
+    },
+    "feature_dim": 16,
+    "state_dim": 32,
+    "r_c": 2.0,
+    "training_loss": "balanced",
+    "selection_normalizers": {
+      "mse": 0.25622871098405386,
+      "mae": 0.14714042154728565
+    },
+    "seed": 20261130,
+    "steps": 600,
+    "validate_every": 50,
+    "burn_in": 32,
+    "score_length": 32,
+    "batch_size": 8,
+    "lr": 0.001,
+    "l2": 1e-06,
+    "device": "cpu",
+    "threads": 1,
+    "debug": true,
+    "suite_role": "continued_development"
+  },
+  "selected": [
+    {
+      "candidate": 1,
+      "score": 0.8927149404057992,
+      "key": "own/weather_clean/candidate_01",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 500,
+        "total_steps": 600,
+        "best_val_selection_score": 0.8927149404057992,
+        "validation": {
+          "mse": 0.20891577263723107,
+          "mae": 0.1313544526528693
+        },
+        "training_seconds": 119.07010456174612,
+        "reference_fit_seconds": 4.886409677565098,
+        "checkpoint_sha256": "02ca06f55c789df13473d4ab8fa788ff1d5ee4f3ca4e7a4ec8c57a283915f328",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      },
+      "seed": 20261130
+    },
+    {
+      "candidate": 1,
+      "score": 0.8910826184378892,
+      "key": "own/weather_clean/replicate_20261201",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 550,
+        "total_steps": 600,
+        "best_val_selection_score": 0.8910826184378892,
+        "validation": {
+          "mse": 0.20811201076121452,
+          "mae": 0.1311142721104101
+        },
+        "training_seconds": 114.80191299319267,
+        "reference_fit_seconds": 5.3383229449391365,
+        "checkpoint_sha256": "5117c62106e052a687993ac7ba3a56956759833e7a337a2241e93bc6b96de387",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 409,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      },
+      "seed": 20261201
+    },
+    {
+      "candidate": 1,
+      "score": 0.8912290245895391,
+      "key": "own/weather_clean/replicate_20261202",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 600,
+        "total_steps": 600,
+        "best_val_selection_score": 0.8912290245895391,
+        "validation": {
+          "mse": 0.2101358006975025,
+          "mae": 0.131135814373281
+        },
+        "training_seconds": 114.88870488852262,
+        "reference_fit_seconds": 5.302289471030235,
+        "checkpoint_sha256": "40a03d8fb8b45940880c25dbeaad4d07662c11196a94f207115b87b192195916",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 295,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      },
+      "seed": 20261202
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": 0,
+      "score": 0.9063147078067855,
+      "key": "own/weather_clean/candidate_00",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 350,
+        "total_steps": 600,
+        "best_val_selection_score": 0.9063147078067855,
+        "validation": {
+          "mse": 0.20796355866690636,
+          "mae": 0.13335552816119545
+        },
+        "training_seconds": 124.64051443338394,
+        "reference_fit_seconds": 5.188561893999577,
+        "checkpoint_sha256": "261c96eaa2424c78bd92d8cac021bff7274e1d15335c1bcda51434f6cbc65d61",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 1,
+      "score": 0.8927149404057992,
+      "key": "own/weather_clean/candidate_01",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 500,
+        "total_steps": 600,
+        "best_val_selection_score": 0.8927149404057992,
+        "validation": {
+          "mse": 0.20891577263723107,
+          "mae": 0.1313544526528693
+        },
+        "training_seconds": 119.07010456174612,
+        "reference_fit_seconds": 4.886409677565098,
+        "checkpoint_sha256": "02ca06f55c789df13473d4ab8fa788ff1d5ee4f3ca4e7a4ec8c57a283915f328",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 2,
+      "score": 0.9075501722970504,
+      "key": "own/weather_clean/candidate_02",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 1,
+        "total_steps": 600,
+        "best_val_selection_score": 0.9075501722970504,
+        "validation": {
+          "mse": 0.2121969410174807,
+          "mae": 0.13353731492709972
+        },
+        "training_seconds": 127.63279841095209,
+        "reference_fit_seconds": 5.0089938044548035,
+        "checkpoint_sha256": "3c9865e28f45366dbdcc9655d7c19fbcb859070575b5e086533fec44ae0fc492",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 48285,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 3,
+      "score": 0.8927865251196845,
+      "key": "own/weather_clean/candidate_03",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 600,
+        "total_steps": 600,
+        "best_val_selection_score": 0.8927865251196845,
+        "validation": {
+          "mse": 0.20924183420503945,
+          "mae": 0.1313649856578467
+        },
+        "training_seconds": 126.5337709710002,
+        "reference_fit_seconds": 4.97596600651741,
+        "checkpoint_sha256": "9e6bccf989ea95af6e2375b9654287c8d709c056da4b87f4e8848c04b590df32",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 48285,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 4,
+      "score": 0.9116399147794595,
+      "key": "own/weather_clean/candidate_04",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.9116399147794595,
+        "validation": {
+          "mse": 0.23127121475973175,
+          "mae": 0.13413908135998123
+        },
+        "training_seconds": 119.96539580076933,
+        "reference_fit_seconds": 5.123339630663395,
+        "checkpoint_sha256": "8fddfa962c100b451eefcc4f8e0e3bc0ed865b72d0b13191d7dc99203c4c29d5",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 5,
+      "score": 0.8941773717442295,
+      "key": "own/weather_clean/candidate_05",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 500,
+        "total_steps": 600,
+        "best_val_selection_score": 0.8941773717442295,
+        "validation": {
+          "mse": 0.22526946147091442,
+          "mae": 0.1315696354164899
+        },
+        "training_seconds": 122.12153447419405,
+        "reference_fit_seconds": 4.9227060824632645,
+        "checkpoint_sha256": "13fefc0d94ec261784d72e93243b6ca89a6df8f60cc977eb6fe4bcfb0bfd418f",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 13437,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 6,
+      "score": 0.9116399147794595,
+      "key": "own/weather_clean/candidate_06",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.9116399147794595,
+        "validation": {
+          "mse": 0.23127121475973175,
+          "mae": 0.13413908135998123
+        },
+        "training_seconds": 127.11951068788767,
+        "reference_fit_seconds": 5.396473415195942,
+        "checkpoint_sha256": "521934d61c8b4c5d8ad006cab255e8a9410b4419729128d3b62a6fef99cf67e0",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 48285,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 7,
+      "score": 0.9028675145554513,
+      "key": "own/weather_clean/candidate_07",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 100,
+        "total_steps": 600,
+        "best_val_selection_score": 0.9028675145554513,
+        "validation": {
+          "mse": 0.22548420063957086,
+          "mae": 0.13284830669303918
+        },
+        "training_seconds": 127.77809534966946,
+        "reference_fit_seconds": 5.461781732738018,
+        "checkpoint_sha256": "1d15519d63c420a8dc1f95634774678c81c02aba9c642f8f4e0af9e962b9016b",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 48285,
+        "sampled_missing_target_coordinates": 327,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 206438400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    }
+  ]
+}

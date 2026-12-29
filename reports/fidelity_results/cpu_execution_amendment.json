@@ -1,0 +1,164 @@
+{
+  "reason": "Fresh CPU execution is more suitable for this measured debug workload",
+  "time_unix": 1795953570.5737772,
+  "files_deleted": 0,
+  "records": [
+    {
+      "pid": 20323,
+      "role": "driver",
+      "command": [
+        "/opt/conda/bin/python",
+        "-u",
+        "/workspace/finalize_robust.py"
+      ]
+    },
+    {
+      "pid": 19079,
+      "role": "driver",
+      "command": [
+        "/workspace/rememtree-venv/bin/python",
+        "-u",
+        "scripts/run_spectrum_study.py",
+        "run",
+        "--root",
+        "results/phase6/study",
+        "--workers",
+        "2"
+      ]
+    },
+    {
+      "pid": 19892,
+      "role": "driver",
+      "command": [
+        "/workspace/rememtree-venv/bin/python",
+        "-u",
+        "scripts/run_fidelity_search.py",
+        "run",
+        "--root",
+        "results/phase7/study",
+        "--workers",
+        "2"
+      ]
+    },
+    {
+      "pid": 20628,
+      "role": "training",
+      "command": [
+        "/workspace/rememtree-venv/bin/python",
+        "-u",
+        "-m",
+        "rememtree.train_spectrum",
+        "--config",
+        "/workspace/ReMemTree-robust/results/phase6/study/configs/weather_clean/candidate_03.json",
+        "--output",
+        "/workspace/ReMemTree-robust/results/phase6/study/training/weather_clean/candidate_03"
+      ],
+      "output": "/workspace/ReMemTree-robust/results/phase6/study/training/weather_clean/candidate_03",
+      "checkpoint_exists": true,
+      "training_summary_exists": false
+    },
+    {
+      "pid": 20832,
+      "role": "training",
+      "command": [
+        "/workspace/rememtree-venv/bin/python",
+        "-u",
+        "-m",
+        "rememtree.train_spectrum",
+        "--config",
+        "/workspace/ReMemTree-robust/results/phase6/study/configs/exchange_rate/replicate_20261201.json",
+        "--output",
+        "/workspace/ReMemTree-robust/results/phase6/study/training/exchange_rate/replicate_20261201"
+      ],
+      "output": "/workspace/ReMemTree-robust/results/phase6/study/training/exchange_rate/replicate_20261201",
+      "checkpoint_exists": true,
+      "training_summary_exists": false
+    },
+    {
+      "pid": 20849,
+      "role": "training",
+      "command": [
+        "/workspace/rememtree-venv/bin/python",
+        "-u",
+        "-m",
+        "rememtree.train_fidelity",
+        "--config",
+        "/workspace/ReMemTree-robust/results/phase7/study/configs/exchange_rate/stage1/candidate_00.json",
+        "--output",
+        "/workspace/ReMemTree-robust/results/phase7/study/training/exchange_rate/stage1/candidate_00"
+      ],
+      "output": "/workspace/ReMemTree-robust/results/phase7/study/training/exchange_rate/stage1/candidate_00",
+      "checkpoint_exists": true,
+      "training_summary_exists": false
+    },
+    {
+      "pid": 20850,
+      "role": "training",
+      "command": [
+        "/workspace/rememtree-venv/bin/python",
+        "-u",
+        "-m",
+        "rememtree.train_fidelity",
+        "--config",
+        "/workspace/ReMemTree-robust/results/phase7/study/configs/weather_clean/stage1/candidate_01.json",
+        "--output",
+        "/workspace/ReMemTree-robust/results/phase7/study/training/weather_clean/stage1/candidate_01"
+      ],
+      "output": "/workspace/ReMemTree-robust/results/phase7/study/training/weather_clean/stage1/candidate_01",
+      "checkpoint_exists": true,
+      "training_summary_exists": false
+    },
+    {
+      "phase": 6,
+      "completed_trainings": 31,
+      "test_plan_exists": false
+    },
+    {
+      "phase": 7,
+      "completed_trainings": 29,
+      "test_plan_exists": false
+    }
+  ],
+  "benchmark": [
+    {
+      "p": 7,
+      "lookback": 64,
+      "width": 128,
+      "batch": 128,
+      "device": "cpu",
+      "mean_step_seconds": 0.03118612729012966,
+      "steps": 20,
+      "scope": "synthetic input, anomaly detection on; GPU has concurrent research workers"
+    },
+    {
+      "p": 7,
+      "lookback": 64,
+      "width": 128,
+      "batch": 128,
+      "device": "cuda",
+      "mean_step_seconds": 0.3184823222458363,
+      "steps": 20,
+      "scope": "synthetic input, anomaly detection on; GPU has concurrent research workers"
+    },
+    {
+      "p": 21,
+      "lookback": 32,
+      "width": 64,
+      "batch": 128,
+      "device": "cpu",
+      "mean_step_seconds": 0.07501543164253235,
+      "steps": 20,
+      "scope": "synthetic input, anomaly detection on; GPU has concurrent research workers"
+    },
+    {
+      "p": 21,
+      "lookback": 32,
+      "width": 64,
+      "batch": 128,
+      "device": "cuda",
+      "mean_step_seconds": 0.7859266001731158,
+      "steps": 20,
+      "scope": "synthetic input, anomaly detection on; GPU has concurrent research workers"
+    }
+  ]
+}

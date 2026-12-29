@@ -64,7 +64,7 @@ Each external method's run record should preserve:
 }
 ```
 
-`<...>` marks documentation placeholders and must not be copied literally into completed results. Compact reproductions should be named `*_compact_adapter`, with their layer counts, dimensions, regularization, and output-head differences explained. Reports retain the artifacts and failure reasons for all executed methods. The final main table explicitly excludes original `weather` under the user-requested cleaning scope, recording counts, paths, and reasons in the manifest. Historical reports for the original snapshot remain separate. This data-version replacement is not based on test scores and must not be described as if original Weather had never been run.
+`<...>` marks documentation placeholders and must not be copied literally into completed results. Compact reproductions should be named `*_compact_adapter`, with their layer counts, dimensions, regularization, and output-head differences explained. Reports retain the artifacts and failure reasons for all executed methods. The final main table explicitly excludes original `weather` under the cleaning scope, recording counts, paths, and reasons in the manifest. Historical reports for the original snapshot remain separate. This data-version replacement is not based on test scores and must not be described as if original Weather had never been run.
 
 ## Novelty and experimental conclusions
 

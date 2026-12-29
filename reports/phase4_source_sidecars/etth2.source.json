@@ -1,0 +1,28 @@
+{
+  "dataset": "etth2",
+  "domain": "industrial_transformer",
+  "frequency": "hourly",
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a/ETT-small/ETTh2.csv?download=true",
+      "repository_revision": "ffdb671c1a34bbed9fa689dbc4bcbf1ac7c5ba4a"
+    }
+  ],
+  "retrieved_utc": "2026-11-28T15:21:21.751380+00:00",
+  "sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "rows": 17420,
+  "columns": [
+    "date",
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "first_date": "2016-07-01 00:00:00",
+  "last_date": "2018-06-26 19:00:00",
+  "fred_cutoff": null,
+  "license_note": "Retain source attribution; source dataset licensing applies. Raw data are not committed."
+}

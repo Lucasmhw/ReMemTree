@@ -1,2 +1,41 @@
 # Stable text bytes across Windows/Linux, including archived theory hashes.
 * text=auto eol=lf
+# Diagnostic reports are original byte-hashed evidence, not editable prose.
+/reports/phase4_diagnosis/** -text whitespace=cr-at-eol
+/configs/calibration_reference_selection.json -text whitespace=cr-at-eol
+/reports/calibration_results/** -text whitespace=cr-at-eol
+/reports/*calibration*.json -text whitespace=cr-at-eol
+/reports/phase4_* -text whitespace=cr-at-eol
+/reports/phase4_source_sidecars/** -text whitespace=cr-at-eol
+/reports/PHASE4_* -text whitespace=cr-at-eol
+/reports/CALIBRATION*.md -text whitespace=cr-at-eol
+/reports/requirements-phase4-*.lock -text whitespace=cr-at-eol
+/reports/local_archive_verification.json -text whitespace=cr-at-eol
+/reports/phase5_*.json -text whitespace=cr-at-eol
+/reports/context_results/** -text whitespace=cr-at-eol
+/reports/fidelity_results/** -text whitespace=cr-at-eol
+/reports/phase8_*.json -text whitespace=cr-at-eol
+/reports/robust_diagnosis.json -text whitespace=cr-at-eol
+/reports/solar_results/** -text whitespace=cr-at-eol
+/reports/phase9_*.json -text whitespace=cr-at-eol
+/reports/exchange_pooling/** -text whitespace=cr-at-eol
+/reports/phase10_*.json -text whitespace=cr-at-eol
+# These scripts were frozen with CRLF before the study; preserve exact source hashes.
+/scripts/refit_exchange_robust.py -text whitespace=cr-at-eol
+/scripts/audit_exchange_robust.py -text whitespace=cr-at-eol
+/scripts/evaluate_exchange_robust.py -text whitespace=cr-at-eol
+/scripts/archive_exchange_readouts.py -text whitespace=cr-at-eol
+/reports/exchange_readout_phase*/** -text whitespace=cr-at-eol
+/reports/phase11_*.json -text whitespace=cr-at-eol
+/reports/phase12_*.json -text whitespace=cr-at-eol
+/reports/phase11_12_*.json -text whitespace=cr-at-eol
+/reports/exchange_feedback_phase*/** -text whitespace=cr-at-eol
+/reports/solar_refinement/** -text whitespace=cr-at-eol
+/reports/phase13_*.json -text whitespace=cr-at-eol
+/reports/phase14_*.json -text whitespace=cr-at-eol
+/reports/phase15_*.json -text whitespace=cr-at-eol
+/reports/phase13_15_*.json -text whitespace=cr-at-eol
+# Preserve the archived generated report's final blank line.
+/docs/SOLAR_RESULTS.md whitespace=-blank-at-eof
+/docs/SOLAR_REFINEMENT_RESULTS.md whitespace=-blank-at-eof
+/reports/feedback_solar_full_pytest.log -text whitespace=cr-at-eol

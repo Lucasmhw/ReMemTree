@@ -36,9 +36,9 @@ From that history, the model generates quantile predictions for steps 1 through 
 Do not upgrade torch, numpy, or transformers in a server environment while training is running. A separate environment can inherit compatible base packages. The example below assumes the base environment already has this repository's dependencies, including torch, numpy, pandas, requests, psutil, packaging, filelock, fsspec, and PyYAML.
 
 ```bash
-python -m venv --system-site-packages /root/autodl-tmp/rememtree-foundation-env
-/root/autodl-tmp/rememtree-foundation-env/bin/python -m pip install --no-deps -r docs/foundation-requirements.txt
-/root/autodl-tmp/rememtree-foundation-env/bin/python -m pip install --no-deps -e .
+python -m venv --system-site-packages /workspace/rememtree-foundation-env
+/workspace/rememtree-foundation-env/bin/python -m pip install --no-deps -r docs/foundation-requirements.txt
+/workspace/rememtree-foundation-env/bin/python -m pip install --no-deps -e .
 ```
 
 If the base interpreter itself belongs to another virtual environment, `--system-site-packages` does not guarantee inheritance of every package in that environment; check dependencies separately in the new environment. The requirements file does not request an upgrade of installed torch. Official source requires torch>=2.2,<3 and numpy<3. The server's PyTorch2.8/NumPy2.3 satisfy these declared ranges, but an actual GPU smoke test is still required to confirm the combination works.

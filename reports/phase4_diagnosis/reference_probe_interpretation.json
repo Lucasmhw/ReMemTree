@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "candidate_count": 72,
+  "scope": "Training/validation-only linear-reference diagnostic; no neural training or test prediction",
+  "selected_descriptive_candidates": [
+    {
+      "dataset": "etth1",
+      "ridge": 1.0,
+      "prior_strength": 0.5,
+      "validation_mse": 0.2263193270442924,
+      "validation_mae": 0.32106560891254154,
+      "mse_improvement_vs_current_reference_percent": 0.41251410616379713,
+      "mae_improvement_vs_current_reference_percent": 0.3567746702844321,
+      "relative_mse_vs_saved_full_validation": 1.010958629724177,
+      "relative_mae_vs_saved_full_validation": 1.0046379757099886
+    },
+    {
+      "dataset": "exchange_rate",
+      "ridge": 10.0,
+      "prior_strength": 1.0,
+      "validation_mse": 0.012171760393041998,
+      "validation_mae": 0.0767020752592897,
+      "mse_improvement_vs_current_reference_percent": 1.2469019727384123,
+      "mae_improvement_vs_current_reference_percent": 0.9244441271971771,
+      "relative_mse_vs_saved_full_validation": 0.9731232244612198,
+      "relative_mae_vs_saved_full_validation": 0.9867546708286825
+    },
+    {
+      "dataset": "illness",
+      "ridge": 0.1,
+      "prior_strength": 1.0,
+      "validation_mse": 0.1367993261087483,
+      "validation_mae": 0.2664517491090871,
+      "mse_improvement_vs_current_reference_percent": 0.0,
+      "mae_improvement_vs_current_reference_percent": 0.0,
+      "relative_mse_vs_saved_full_validation": 1.0348977145354512,
+      "relative_mae_vs_saved_full_validation": 1.0291497021420923
+    },
+    {
+      "dataset": "ecb_fx8",
+      "ridge": 10.0,
+      "prior_strength": 1.0,
+      "validation_mse": 0.013184718781772175,
+      "validation_mae": 0.071324061620952,
+      "mse_improvement_vs_current_reference_percent": 3.833590073809623,
+      "mae_improvement_vs_current_reference_percent": 2.403781339253952,
+      "relative_mse_vs_saved_full_validation": 0.9690450827379993,
+      "relative_mae_vs_saved_full_validation": 0.9750608761199563
+    },
+    {
+      "dataset": "weather_clean",
+      "ridge": 10.0,
+      "prior_strength": 1.0,
+      "validation_mse": 0.2049326519704252,
+      "validation_mae": 0.1433461696566858,
+      "mse_improvement_vs_current_reference_percent": 0.5870483006660931,
+      "mae_improvement_vs_current_reference_percent": 1.1127361874651132,
+      "relative_mse_vs_saved_full_validation": 0.9995557829737701,
+      "relative_mae_vs_saved_full_validation": 0.981071807116419
+    },
+    {
+      "dataset": "etth2",
+      "ridge": 0.1,
+      "prior_strength": 1.0,
+      "validation_mse": 0.09907605425685617,
+      "validation_mae": 0.21718705189891557,
+      "mse_improvement_vs_current_reference_percent": 0.9369687227242851,
+      "mae_improvement_vs_current_reference_percent": 0.2672547487952759,
+      "relative_mse_vs_saved_full_validation": 1.014813583491731,
+      "relative_mae_vs_saved_full_validation": 1.0155807363500935
+    }
+  ],
+  "findings": [
+    "Five of six tasks have a validation-Pareto improvement over their current reference. ILI retains its existing ridge 0.1/persistence prior.",
+    "Exchange Rate, ECB FX8 and Weather select ridge 10, the upper grid boundary. This motivates a separately declared extension, not an assertion of test improvement.",
+    "The better standalone references remain worse than the saved full model on validation for ETTh1, ILI and ETTh2; do not infer that deleting memory is universally better.",
+    "All six current reference checkpoint weights and validation predictions were reproduced exactly after float32 rounding and float64 deployment.",
+    "All 12 masked/unmasked real endpoint checks passed against the existing fit_reference implementation; maximum float64 weight difference was about 2.45e-13. Twenty-four independent synthetic direct-normal-equation and projection checks also passed."
+  ],
+  "mathematical_definition": "For design X including a penalized intercept, per-output observed row set O_j, target column y_j, prior row w0_j with sqrt(L) in its corresponding current-value coordinate, solve w_j=(X_Oj^T X_Oj + lambda I)^(-1)(X_Oj^T y_Oj + lambda a w0_j). This equals (1-a) w_j(a=0)+a w_j(a=1) BEFORE radial projection and float32 storage. Projecting endpoints then mixing predictions is generally different and was not done.",
+  "limits": [
+    "The validation segment is reused for exploratory model development. These results are not independent confirmation.",
+    "Only the reference was varied. A later full model must be retrained from scratch; an old tree must not be attached to a new reference and called a trained complete model.",
+    "All candidate train/validation values and source hashes remain in reference_probe_v1; no test result was read or created for this probe.",
+    "The loader reads the full pinned CSV and applies its existing split-validity checks; only train/validation arrays are used by this analysis."
+  ],
+  "next_authorized_extension": "A separate immutable plan will cover 6 tasks \u00d7 3 lookbacks \u00d7 5 ridge strengths \u00d7 3 prior strengths = 270 candidates. It will retain the exact original reference as control and make no test predictions."
+}

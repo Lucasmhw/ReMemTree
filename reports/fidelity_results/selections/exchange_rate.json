@@ -1,0 +1,705 @@
+{
+  "config": {
+    "lookback": 32,
+    "context": {
+      "mode": "revin",
+      "feature_clip": 6.0,
+      "input_clip": 1000.0,
+      "scale_floor": 0.1,
+      "scale_ceiling": 10.0,
+      "base_radius": 6.0
+    },
+    "reference": {
+      "ridge": 10.0,
+      "coupling": "full",
+      "loss": "mse"
+    },
+    "selection_normalizers": {
+      "mse": 0.012141136352202165,
+      "mae": 0.07666006803983144
+    },
+    "dataset": "exchange_rate",
+    "data_root": "/workspace/ReMemTree/data",
+    "horizon": 4,
+    "split": "ratio",
+    "width": 64,
+    "half_lives": [
+      1.0,
+      4.0,
+      16.0,
+      64.0
+    ],
+    "view": "channel",
+    "dropout": 0.1,
+    "correction_radius": 2.0,
+    "training_loss": "balanced",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "seed": 20261130,
+    "device": "cpu",
+    "debug": true,
+    "threads": 1,
+    "name": "lr0003",
+    "sample_fraction": 1.0,
+    "sample_seed": 20261206,
+    "steps": 800,
+    "batch_size": 256,
+    "validate_every": 50,
+    "fidelity_stage": "stage3"
+  },
+  "selected": [
+    {
+      "candidate": 3,
+      "key": "exchange_rate/stage3/seed_20261130",
+      "seed": 20261130,
+      "score": 0.9931998902162956,
+      "summary": {
+        "best_step": 50,
+        "best_val_selection_score": 0.9931998902162956,
+        "validation": {
+          "mse": 0.012058575292108267,
+          "mae": 0.07598349270416434
+        },
+        "deployment_validation": {
+          "mse": 0.012058574966981489,
+          "mae": 0.07598349068445981
+        },
+        "total_steps": 800,
+        "training_seconds": 30.693556867539883,
+        "reference_fit_seconds": 0.028522007167339325,
+        "feature_cache_seconds": 0.04969248175621033,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "8ff6d96b17d26d1233d84d9384daa4684cc508da2d421a24b0fa15861f0da3d0",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 5307,
+        "sample_fraction": 1.0,
+        "reference_spec_used": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "d08b313d2930af689a318d213bba2bd8d1bd66ff132a229c63aec0319fe91f08"
+      }
+    },
+    {
+      "candidate": 3,
+      "key": "exchange_rate/stage3/seed_20261201",
+      "seed": 20261201,
+      "score": 0.9940830791672013,
+      "summary": {
+        "best_step": 0,
+        "best_val_selection_score": 0.9940830791672013,
+        "validation": {
+          "mse": 0.012069298209585971,
+          "mae": 0.07606241863026511
+        },
+        "deployment_validation": {
+          "mse": 0.012069297909230945,
+          "mae": 0.07606241667855822
+        },
+        "total_steps": 800,
+        "training_seconds": 30.610625326633453,
+        "reference_fit_seconds": 0.025961793959140778,
+        "feature_cache_seconds": 0.043665818870067596,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "8c67ed2b009fdfa7605395b02b4dd1d1f3db49171557207536c6b55d8dca18ee",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 5307,
+        "sample_fraction": 1.0,
+        "reference_spec_used": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "d08b313d2930af689a318d213bba2bd8d1bd66ff132a229c63aec0319fe91f08"
+      }
+    },
+    {
+      "candidate": 3,
+      "key": "exchange_rate/stage3/seed_20261202",
+      "seed": 20261202,
+      "score": 0.992972214347465,
+      "summary": {
+        "best_step": 50,
+        "best_val_selection_score": 0.992972214347465,
+        "validation": {
+          "mse": 0.012055811048340687,
+          "mae": 0.0760634006905197
+        },
+        "deployment_validation": {
+          "mse": 0.012055810754916121,
+          "mae": 0.07606339888194448
+        },
+        "total_steps": 800,
+        "training_seconds": 30.049473881721497,
+        "reference_fit_seconds": 0.03036237508058548,
+        "feature_cache_seconds": 0.04459243267774582,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "ad152a92fae38afc68c0706abed4ee643a678b0a88f78830a163b4bd3f569116",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 5307,
+        "sample_fraction": 1.0,
+        "reference_spec_used": {
+          "ridge": 10.0,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "d08b313d2930af689a318d213bba2bd8d1bd66ff132a229c63aec0319fe91f08"
+      }
+    }
+  ],
+  "stage1": [
+    {
+      "candidate": 0,
+      "key": "exchange_rate/stage1/candidate_00",
+      "score": 1.1569176653785769,
+      "summary": {
+        "best_step": 32,
+        "best_val_selection_score": 1.1569176653785769,
+        "validation": {
+          "mse": 0.0140462951236327,
+          "mae": 0.0827785791553817
+        },
+        "deployment_validation": {
+          "mse": 0.014046295367655883,
+          "mae": 0.08277858030161418
+        },
+        "total_steps": 128,
+        "training_seconds": 3.8771031498908997,
+        "reference_fit_seconds": 0.004276350140571594,
+        "feature_cache_seconds": 0.04944605380296707,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "776334e5ca4c5ca7c178fed5255c022676d607e450952c4a39930181724afb92",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    },
+    {
+      "candidate": 1,
+      "key": "exchange_rate/stage1/candidate_01",
+      "score": 1.1485172158418004,
+      "summary": {
+        "best_step": 32,
+        "best_val_selection_score": 1.1485172158418004,
+        "validation": {
+          "mse": 0.013944304120386905,
+          "mae": 0.08179248132449765
+        },
+        "deployment_validation": {
+          "mse": 0.01394430438245902,
+          "mae": 0.08179248237768669
+        },
+        "total_steps": 128,
+        "training_seconds": 3.414691351354122,
+        "reference_fit_seconds": 0.004063613712787628,
+        "feature_cache_seconds": 0.046558260917663574,
+        "feature_cache_bytes": 6983424,
+        "parameters": 2504,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "97c54fa401d6e34217bab4fc536e3485ce70c928368dcf9e8ec8228c931f9da7",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    },
+    {
+      "candidate": 2,
+      "key": "exchange_rate/stage1/candidate_02",
+      "score": 1.1597379691880987,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.1597379691880987,
+        "validation": {
+          "mse": 0.01408053681673874,
+          "mae": 0.08169392885245834
+        },
+        "deployment_validation": {
+          "mse": 0.014080537127579333,
+          "mae": 0.08169393026602773
+        },
+        "total_steps": 128,
+        "training_seconds": 4.831790819764137,
+        "reference_fit_seconds": 0.004693455994129181,
+        "feature_cache_seconds": 0.05453977733850479,
+        "feature_cache_bytes": 6983424,
+        "parameters": 22280,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "59fca5d9e2347d5f8a4664ebc3a76028126743d4e7667ab68f83cf0783ec7a4f",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    },
+    {
+      "candidate": 3,
+      "key": "exchange_rate/stage1/candidate_03",
+      "score": 1.1465923583117708,
+      "summary": {
+        "best_step": 64,
+        "best_val_selection_score": 1.1465923583117708,
+        "validation": {
+          "mse": 0.01392093416265625,
+          "mae": 0.08171613251695801
+        },
+        "deployment_validation": {
+          "mse": 0.013920934410365033,
+          "mae": 0.0817161336085497
+        },
+        "total_steps": 128,
+        "training_seconds": 3.915777415037155,
+        "reference_fit_seconds": 0.004001349210739136,
+        "feature_cache_seconds": 0.04603008180856705,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "97f08c3971629f644b9e5d9748342a6c8304897a73f29fcf49d3c816f00551c6",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    },
+    {
+      "candidate": 4,
+      "key": "exchange_rate/stage1/candidate_04",
+      "score": 1.1582211224450414,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.1582211224450414,
+        "validation": {
+          "mse": 0.014062120573605888,
+          "mae": 0.08165549625012945
+        },
+        "deployment_validation": {
+          "mse": 0.014062120814234746,
+          "mae": 0.08165549748055495
+        },
+        "total_steps": 128,
+        "training_seconds": 3.9257787317037582,
+        "reference_fit_seconds": 0.004200242459774017,
+        "feature_cache_seconds": 0.04573424905538559,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "6c63e34978fb9a1e980f3351e7a60b003984e6a6efcecba86e4c4646f47941a9",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    },
+    {
+      "candidate": 5,
+      "key": "exchange_rate/stage1/candidate_05",
+      "score": 1.1474269685021419,
+      "summary": {
+        "best_step": 32,
+        "best_val_selection_score": 1.1474269685021419,
+        "validation": {
+          "mse": 0.013931067278778485,
+          "mae": 0.08219593306783762
+        },
+        "deployment_validation": {
+          "mse": 0.013931067541636448,
+          "mae": 0.08219593415021828
+        },
+        "total_steps": 128,
+        "training_seconds": 3.238044835627079,
+        "reference_fit_seconds": 0.004325062036514282,
+        "feature_cache_seconds": 0.12389490008354187,
+        "feature_cache_bytes": 6983424,
+        "parameters": 7048,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "075834d3ba17fad06db661c237344ce324d13e3548c4f7fb4b3c142addaaf3d4",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    },
+    {
+      "candidate": 6,
+      "key": "exchange_rate/stage1/candidate_06",
+      "score": 1.1594559292980173,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.1594559292980173,
+        "validation": {
+          "mse": 0.014077112531976502,
+          "mae": 0.08168918654371102
+        },
+        "deployment_validation": {
+          "mse": 0.014077112872070743,
+          "mae": 0.08168918809807703
+        },
+        "total_steps": 128,
+        "training_seconds": 3.886000670492649,
+        "reference_fit_seconds": 0.004258573055267334,
+        "feature_cache_seconds": 0.04780036211013794,
+        "feature_cache_bytes": 7177408,
+        "parameters": 7112,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "25228b4429c7d8be359ec53161d1b0aac9159e134e5dea555d65255a7426ff70",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 664,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 1.251177689843603,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "91973c7f57a166a50f596c1c223b911c8622c82cdb8d1206f820011bf94a2a52"
+      }
+    }
+  ],
+  "stage2": [
+    {
+      "candidate": 3,
+      "score": 1.0650007932809442,
+      "mean_score": 1.058725624483369,
+      "sample_score_sd": 0.025100675190301194,
+      "replicas": [
+        {
+          "key": "exchange_rate/stage2/candidate_03_sample_20261204",
+          "sample_seed": 20261204,
+          "score": 1.040976766843946,
+          "summary": {
+            "best_step": 64,
+            "best_val_selection_score": 1.040976766843946,
+            "validation": {
+              "mse": 0.01259707600896433,
+              "mae": 0.07980134977414065
+            },
+            "deployment_validation": {
+              "mse": 0.012597075596284629,
+              "mae": 0.07980135081695736
+            },
+            "total_steps": 256,
+            "training_seconds": 8.030672945082188,
+            "reference_fit_seconds": 0.006493367254734039,
+            "feature_cache_seconds": 0.04423334449529648,
+            "feature_cache_bytes": 6983424,
+            "parameters": 7048,
+            "sampled_missing_targets": 0,
+            "checkpoint_sha256": "c7d271495ace946b59c348b40c11a5c2a61b9916db8ed29af4fedb03ad4cebd9",
+            "source_sha256": {
+              "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+              "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+              "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+              "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+              "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+              "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+              "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+              "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+              "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+            },
+            "test_predictions": false,
+            "sample_count": 1328,
+            "sample_fraction": 0.25,
+            "reference_spec_used": {
+              "ridge": 2.502355379687206,
+              "coupling": "full",
+              "loss": "mse"
+            },
+            "pool_sha256": "66cdd6aabf2a093de8421dec24105f2788dcd5128c02894908594cd6bff28507"
+          }
+        },
+        {
+          "key": "exchange_rate/stage2/candidate_03_sample_20261205",
+          "sample_seed": 20261205,
+          "score": 1.0764744821227918,
+          "summary": {
+            "best_step": 64,
+            "best_val_selection_score": 1.0764744821227918,
+            "validation": {
+              "mse": 0.013069623467119028,
+              "mae": 0.08086639488719236
+            },
+            "deployment_validation": {
+              "mse": 0.013069623137330821,
+              "mae": 0.08086639331964146
+            },
+            "total_steps": 256,
+            "training_seconds": 7.774475313723087,
+            "reference_fit_seconds": 0.007477603852748871,
+            "feature_cache_seconds": 0.04550216346979141,
+            "feature_cache_bytes": 6983424,
+            "parameters": 7048,
+            "sampled_missing_targets": 0,
+            "checkpoint_sha256": "db2a269e1252f72966f5d787214b47f31a9b6810d12a1c15d5a7b627085bdea7",
+            "source_sha256": {
+              "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+              "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+              "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+              "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+              "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+              "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+              "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+              "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+              "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+            },
+            "test_predictions": false,
+            "sample_count": 1328,
+            "sample_fraction": 0.25,
+            "reference_spec_used": {
+              "ridge": 2.502355379687206,
+              "coupling": "full",
+              "loss": "mse"
+            },
+            "pool_sha256": "df96814b5161742a036ca30f5e45454a1413490e0020e893e066106fcc10c377"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": 5,
+      "score": 1.0696148812275899,
+      "mean_score": 1.0625217684984887,
+      "sample_score_sd": 0.028372450916405053,
+      "replicas": [
+        {
+          "key": "exchange_rate/stage2/candidate_05_sample_20261204",
+          "sample_seed": 20261204,
+          "score": 1.0424594160566163,
+          "summary": {
+            "best_step": 1,
+            "best_val_selection_score": 1.0424594160566163,
+            "validation": {
+              "mse": 0.012623522938414426,
+              "mae": 0.07991500976366316
+            },
+            "deployment_validation": {
+              "mse": 0.012623522529720783,
+              "mae": 0.07991501099779606
+            },
+            "total_steps": 256,
+            "training_seconds": 6.561749778687954,
+            "reference_fit_seconds": 0.007796294987201691,
+            "feature_cache_seconds": 0.12326101213693619,
+            "feature_cache_bytes": 6983424,
+            "parameters": 7048,
+            "sampled_missing_targets": 0,
+            "checkpoint_sha256": "d55e1454198aefb48ea73cb996c88b02e981673a13a0bd652331c36406141e0a",
+            "source_sha256": {
+              "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+              "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+              "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+              "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+              "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+              "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+              "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+              "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+              "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+            },
+            "test_predictions": false,
+            "sample_count": 1328,
+            "sample_fraction": 0.25,
+            "reference_spec_used": {
+              "ridge": 2.502355379687206,
+              "coupling": "full",
+              "loss": "mse"
+            },
+            "pool_sha256": "66cdd6aabf2a093de8421dec24105f2788dcd5128c02894908594cd6bff28507"
+          }
+        },
+        {
+          "key": "exchange_rate/stage2/candidate_05_sample_20261205",
+          "sample_seed": 20261205,
+          "score": 1.0825841209403613,
+          "summary": {
+            "best_step": 1,
+            "best_val_selection_score": 1.0825841209403613,
+            "validation": {
+              "mse": 0.013143801425065845,
+              "mae": 0.08098649420055624
+            },
+            "deployment_validation": {
+              "mse": 0.013143801087469017,
+              "mae": 0.08098649290887716
+            },
+            "total_steps": 256,
+            "training_seconds": 6.379922717809677,
+            "reference_fit_seconds": 0.0066123828291893005,
+            "feature_cache_seconds": 0.11918224394321442,
+            "feature_cache_bytes": 6983424,
+            "parameters": 7048,
+            "sampled_missing_targets": 0,
+            "checkpoint_sha256": "2d7967162dec8ebc87d063731ebe2bad00906352b88494de9fa6c518ca90ab6d",
+            "source_sha256": {
+              "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+              "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+              "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+              "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+              "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+              "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+              "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+              "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+              "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+            },
+            "test_predictions": false,
+            "sample_count": 1328,
+            "sample_fraction": 0.25,
+            "reference_spec_used": {
+              "ridge": 2.502355379687206,
+              "coupling": "full",
+              "loss": "mse"
+            },
+            "pool_sha256": "df96814b5161742a036ca30f5e45454a1413490e0020e893e066106fcc10c377"
+          }
+        }
+      ]
+    }
+  ]
+}

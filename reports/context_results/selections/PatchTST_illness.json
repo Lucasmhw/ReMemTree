@@ -1,0 +1,384 @@
+{
+  "config": {
+    "dataset": "illness",
+    "data_root": "/workspace/ReMemTree/data",
+    "horizon": 4,
+    "lookback": 16,
+    "split": "ratio",
+    "clip": 1000.0,
+    "steps": 600,
+    "validate_every": 50,
+    "seed": 20261130,
+    "d_model": 64,
+    "d_ff": 128,
+    "e_layers": 2,
+    "n_heads": 4,
+    "dropout": 0.1,
+    "moving_avg": 25,
+    "factor": 1,
+    "top_k": 3,
+    "num_kernels": 4,
+    "decomp_method": "moving_avg",
+    "down_sampling_method": "avg",
+    "down_sampling_layers": 3,
+    "down_sampling_window": 2,
+    "channel_independence": 1,
+    "use_norm": 1,
+    "baseline": "PatchTST",
+    "device": "cuda",
+    "threads": 1,
+    "debug": true,
+    "batch_size": 256,
+    "baseline_batch_size": 256,
+    "baseline_l2": 0.0,
+    "eval_batch_size": 128,
+    "selection_metric": "validation_minimax_mse_mae",
+    "selection_mse_normalizer": 0.3354219433018897,
+    "selection_mae_normalizer": 0.4234384055013814,
+    "suite_role": "continued_development",
+    "lr": 0.003
+  },
+  "selected": [
+    {
+      "candidate": 3,
+      "lr": 0.003,
+      "score": 0.7996470420164425,
+      "key": "baseline/illness/PatchTST/candidate_03",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.03328279068362663,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 67.98296635597944,
+        "checkpoint_sha256": "6afe306641417643f0b89fda9b1a2c9bdc9adc569ab301ce85e0aaf24a4283a6",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.23297953478538647,
+        "val_standardized_mse": 0.23297953478538647,
+        "val_standardized_mae": 0.33860126843533855,
+        "val_selection_score": 0.7996470420164425,
+        "best_val_selection_score": 0.7996470420164425,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      },
+      "seed": 20261130
+    },
+    {
+      "candidate": 3,
+      "lr": 0.003,
+      "score": 0.7663015770398338,
+      "key": "baseline/illness/PatchTST/replicate_20261201",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.03135595357632696,
+        "best_step": 600,
+        "total_steps": 600,
+        "training_seconds": 65.95365856587887,
+        "checkpoint_sha256": "afbaa50214ae699d4b04a805cb473c50ab3e87f06cae0be6c61f9e0cc152430d",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.21949167503428868,
+        "val_standardized_mse": 0.21949167503428868,
+        "val_standardized_mae": 0.32448151791494123,
+        "val_selection_score": 0.7663015770398338,
+        "best_val_selection_score": 0.7663015770398338,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      },
+      "seed": 20261201
+    },
+    {
+      "candidate": 3,
+      "lr": 0.003,
+      "score": 0.7732070605932747,
+      "key": "baseline/illness/PatchTST/replicate_20261202",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.03045576798422322,
+        "best_step": 550,
+        "total_steps": 600,
+        "training_seconds": 61.64542856812477,
+        "checkpoint_sha256": "bfa7f208d94c263f3be0490f9ee72fbc9784b0ff5d8de3462c7a4981bd6ffb12",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.21319037588956252,
+        "val_standardized_mse": 0.21319037588956252,
+        "val_standardized_mae": 0.32740556486002625,
+        "val_selection_score": 0.7732070605932747,
+        "best_val_selection_score": 0.7732070605932747,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      },
+      "seed": 20261202
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": 0,
+      "lr": 0.0001,
+      "score": 0.9235727431192661,
+      "key": "baseline/illness/PatchTST/candidate_00",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.04353018222894301,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 69.47122620791197,
+        "checkpoint_sha256": "67ea76b56c8be66b3b1f69e2332653f76501cf37eac024829ee57116dac85cf0",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.30471127560260114,
+        "val_standardized_mse": 0.30471127560260114,
+        "val_standardized_mae": 0.39107616971095893,
+        "val_selection_score": 0.9235727431192661,
+        "best_val_selection_score": 0.9235727431192661,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      }
+    },
+    {
+      "candidate": 1,
+      "lr": 0.0003,
+      "score": 0.9036845698341266,
+      "key": "baseline/illness/PatchTST/candidate_01",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.040819241558314526,
+        "best_step": 600,
+        "total_steps": 600,
+        "training_seconds": 73.41345175355673,
+        "checkpoint_sha256": "61decbf10530c06b47d854d68072ead7dbc4af2418110037ddc38d0dd40a2ce6",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.28573469090820175,
+        "val_standardized_mse": 0.28573469090820175,
+        "val_standardized_mae": 0.3826547533267643,
+        "val_selection_score": 0.9036845698341266,
+        "best_val_selection_score": 0.9036845698341266,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      }
+    },
+    {
+      "candidate": 2,
+      "lr": 0.001,
+      "score": 0.833441362359311,
+      "key": "baseline/illness/PatchTST/candidate_02",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.03687637150912853,
+        "best_step": 550,
+        "total_steps": 600,
+        "training_seconds": 69.79009541124105,
+        "checkpoint_sha256": "7049308cf98585fc1ca15c6e3028498a27bc86603be5ae04383a3a76eae99f60",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.2581346005638997,
+        "val_standardized_mse": 0.2581346005638997,
+        "val_standardized_mae": 0.35291108155632567,
+        "val_selection_score": 0.833441362359311,
+        "best_val_selection_score": 0.833441362359311,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      }
+    },
+    {
+      "candidate": 3,
+      "lr": 0.003,
+      "score": 0.7996470420164425,
+      "key": "baseline/illness/PatchTST/candidate_03",
+      "summary": {
+        "model": "PatchTST",
+        "best_val_mse_model_scale": 0.03328279068362663,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 67.98296635597944,
+        "checkpoint_sha256": "6afe306641417643f0b89fda9b1a2c9bdc9adc569ab301ce85e0aaf24a4283a6",
+        "parameters": 68225,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 17203200,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.3354219433018897,
+            "mae": 0.4234384055013814
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.23297953478538647,
+        "val_standardized_mse": 0.23297953478538647,
+        "val_standardized_mae": 0.33860126843533855,
+        "val_selection_score": 0.7996470420164425,
+        "best_val_selection_score": 0.7996470420164425,
+        "selection_normalizers": {
+          "mse": 0.3354219433018897,
+          "mae": 0.4234384055013814
+        }
+      }
+    }
+  ]
+}

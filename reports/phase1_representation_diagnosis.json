@@ -1,10 +1,10 @@
 {
   "scope": "Five phase-1 selected FullBasis checkpoints; seed 20261127, horizon 4. Train/val rows only; no test prediction or score.",
-  "phase1_root": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree",
+  "phase1_root": "C:\\workspace\\ReMemTree",
   "diagnostic_script_sha256": "ba5c1751aa9ff199fbd61524c274a2001b5c721204f35c6cd7beeb82d8b798cf",
   "identity_policy": "Full CSV bytes are hashed, including test-period bytes, solely to verify identity. Only nrows=validation_end rows are parsed.",
-  "implementation_repository": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-next",
-  "imported_model_source": "C:\\Users\\homa0245\\Documents\\Codex\\2026-11-27\\hello-nested-learning-moe-baseline-6\\ReMemTree-next\\src\\rememtree\\model.py",
+  "implementation_repository": "C:\\workspace\\ReMemTree-next",
+  "imported_model_source": "C:\\workspace\\ReMemTree-next\\src\\rememtree\\model.py",
   "readout_ablations": "Frozen trained weights/states with a term zeroed; not retrained models or independent benchmark candidates.",
   "missing_label_diagnostic": "Correlation/SVD use fully observed target vectors only; actual training uses per-coordinate mask.",
   "bounds": "Finite probes are diagnostic observations, not theorem verification or evidence of future improvement.",

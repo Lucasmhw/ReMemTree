@@ -1,12 +1,12 @@
 # Local and server operations record
 
-This repository was created and published through GitHub Desktop at `https://github.com/Lucasmhw/ReMemTree`, with private visibility at creation. Git stores source code, configurations, tests, explanations linking the implementation to the theory, and small result summaries. Raw data, trained weights, per-origin predictions, full execution logs, and figures are retained in the local and server directories without relying on Git LFS.
+The paths below illustrate an installation on two machines. Git stores source code, configurations, tests, explanations linking the implementation to the theory, and small result summaries. Raw data, trained weights, per-origin predictions, full execution logs, and figures are retained in the local and server directories without relying on Git LFS.
 
 ## Environments and directories
 
-- Local Windows repository: `C:/Users/homa0245/Documents/Codex/2026-11-27/hello-nested-learning-moe-baseline-6/ReMemTree`.
-- Server data-disk repository: `/root/autodl-tmp/ReMemTree`.
-- Separate server virtual environment: `/root/autodl-tmp/rememtree-venv`, using the server's existing PyTorch/CUDA installation.
+- Local Windows repository: `C:/workspace/ReMemTree`.
+- Server data-disk repository: `/workspace/ReMemTree`.
+- Separate server virtual environment: `/workspace/rememtree-venv`, using the server's existing PyTorch/CUDA installation.
 - Run paths are relative; enter the repository root before running README commands.
 - Local CPU and server CUDA environment snapshots are saved in `requirements-local.lock.txt` and `requirements-server.lock.txt`. These are observational records; a Windows CPU PyTorch installation line is not a universal CUDA server installation command.
 
@@ -15,8 +15,8 @@ Login uses the user's own SSH authentication; the repository stores no passwords
 ## Long experiments and recovery
 
 ```bash
-cd /root/autodl-tmp/ReMemTree
-source /root/autodl-tmp/rememtree-venv/bin/activate
+cd /workspace/ReMemTree
+source /workspace/rememtree-venv/bin/activate
 python scripts/run_suite.py --config configs/suite.yaml --output results/main --stage train
 python scripts/run_suite.py --config configs/suite.yaml --output results/main --stage evaluate --exclude-evaluation-datasets weather
 python scripts/run_suite.py --config configs/ecb_suite.yaml --output results/ecb --stage train
@@ -25,7 +25,7 @@ python scripts/run_suite.py --config configs/ecb_suite.yaml --output results/ecb
 
 The original main suite's raw Weather evaluation was completed and retained; the subsequent evaluation scope above does not run it again. The training registry still contains every original candidate. Do not remove Weather from the configuration and then reuse the old registry. Scope filtering saves a separate design with a scope hash and `complete_requested_scope` completion information; completion of a requested scope does not imply completion of the entire original design. To reproduce the old Weather archive exactly, run the original unfiltered command separately and treat its results as historical reporting only.
 
-Run the user-requested cleaned Weather protocol separately:
+Run the cleaned Weather protocol separately:
 
 ```bash
 python -m rememtree.data --datasets weather_clean --root data

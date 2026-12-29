@@ -1,0 +1,413 @@
+{
+  "config": {
+    "dataset": "illness",
+    "data_root": "/workspace/ReMemTree/data",
+    "horizon": 4,
+    "lookback": 16,
+    "split": "ratio",
+    "clip": 1000.0,
+    "context": {
+      "mode": "identity",
+      "feature_clip": 6.0,
+      "input_clip": 1000.0,
+      "scale_floor": 0.1,
+      "scale_ceiling": 10.0,
+      "base_radius": 6.0
+    },
+    "reference": {
+      "ridge": 0.1,
+      "coupling": "full",
+      "loss": "mse"
+    },
+    "feature_dim": 64,
+    "state_dim": 32,
+    "r_c": 2.0,
+    "training_loss": "balanced",
+    "selection_normalizers": {
+      "mse": 0.3354219433018897,
+      "mae": 0.4234384055013814
+    },
+    "seed": 20261130,
+    "steps": 600,
+    "validate_every": 50,
+    "burn_in": 32,
+    "score_length": 32,
+    "batch_size": 8,
+    "lr": 0.001,
+    "l2": 1e-06,
+    "device": "cpu",
+    "threads": 1,
+    "debug": true,
+    "suite_role": "continued_development"
+  },
+  "selected": [
+    {
+      "candidate": 3,
+      "score": 0.5980410833120208,
+      "key": "own/illness/candidate_03",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 200,
+        "total_steps": 600,
+        "best_val_selection_score": 0.5980410833120208,
+        "validation": {
+          "mse": 0.13903584129126834,
+          "mae": 0.25323356274196085
+        },
+        "training_seconds": 100.16168904304504,
+        "reference_fit_seconds": 0.0017356500029563904,
+        "checkpoint_sha256": "4a9b533d22cc5450e2ad92034c12916612de1a49ca3ef2ea2f4ed020d3f87b2f",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 11085,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      },
+      "seed": 20261130
+    },
+    {
+      "candidate": 3,
+      "score": 0.5957489139763986,
+      "key": "own/illness/replicate_20261201",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 150,
+        "total_steps": 600,
+        "best_val_selection_score": 0.5957489139763986,
+        "validation": {
+          "mse": 0.14009559835816285,
+          "mae": 0.25226297021334587
+        },
+        "training_seconds": 101.26424973458052,
+        "reference_fit_seconds": 0.002041079103946686,
+        "checkpoint_sha256": "de83030b63d9cec8ed5ecce0b8dd147836163ce04a1b75d5856c44cf1cd8a486",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 11085,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      },
+      "seed": 20261201
+    },
+    {
+      "candidate": 3,
+      "score": 0.5826904143828477,
+      "key": "own/illness/replicate_20261202",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 300,
+        "total_steps": 600,
+        "best_val_selection_score": 0.5826904143828477,
+        "validation": {
+          "mse": 0.13625601830821657,
+          "mae": 0.24673349996721225
+        },
+        "training_seconds": 102.54920682311058,
+        "reference_fit_seconds": 0.0019391700625419617,
+        "checkpoint_sha256": "0649ed50c69f9ddf61869f4e3f3c697b36ad73050387fa99e7e2e1eb51d61a09",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 11085,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      },
+      "seed": 20261202
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": 0,
+      "score": 0.6400709843951291,
+      "key": "own/illness/candidate_00",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 100,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6400709843951291,
+        "validation": {
+          "mse": 0.14840215526233366,
+          "mae": 0.27103063703997304
+        },
+        "training_seconds": 93.04205382615328,
+        "reference_fit_seconds": 0.001889638602733612,
+        "checkpoint_sha256": "a52bff8da6cc578cdd789d214e2765c35a406fc0d8f485d5570465e935332b07",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 3789,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 1,
+      "score": 0.599756247423228,
+      "key": "own/illness/candidate_01",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 250,
+        "total_steps": 600,
+        "best_val_selection_score": 0.599756247423228,
+        "validation": {
+          "mse": 0.1440125769450019,
+          "mae": 0.25395982909838366
+        },
+        "training_seconds": 91.72156331688166,
+        "reference_fit_seconds": 0.0018254965543746948,
+        "checkpoint_sha256": "0680be5d1676590f33bf6360a1b43536beb60306d02596959cdf031f9eab0207",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 3789,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 2,
+      "score": 0.6425612559718556,
+      "key": "own/illness/candidate_02",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6425612559718556,
+        "validation": {
+          "mse": 0.15293393939039346,
+          "mae": 0.27208511366568755
+        },
+        "training_seconds": 102.85848777741194,
+        "reference_fit_seconds": 0.0020324960350990295,
+        "checkpoint_sha256": "0d5b1401cdc821aff093200a615f40ce10489e2734f54e697a02677c543e5a1f",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 11085,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 3,
+      "score": 0.5980410833120208,
+      "key": "own/illness/candidate_03",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 200,
+        "total_steps": 600,
+        "best_val_selection_score": 0.5980410833120208,
+        "validation": {
+          "mse": 0.13903584129126834,
+          "mae": 0.25323356274196085
+        },
+        "training_seconds": 100.16168904304504,
+        "reference_fit_seconds": 0.0017356500029563904,
+        "checkpoint_sha256": "4a9b533d22cc5450e2ad92034c12916612de1a49ca3ef2ea2f4ed020d3f87b2f",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 11085,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 34406400,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 4,
+      "score": 0.6533201691138688,
+      "key": "own/illness/candidate_04",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 100,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6533201691138688,
+        "validation": {
+          "mse": 0.17651980833929068,
+          "mae": 0.27664085069146943
+        },
+        "training_seconds": 91.66228201240301,
+        "reference_fit_seconds": 0.003679729998111725,
+        "checkpoint_sha256": "997a776c9973c6c5cf14aa3c6ea10ed05c3347c77d59436077b49c1651ed8596",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 5581,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 68812800,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 5,
+      "score": 0.610534317984933,
+      "key": "own/illness/candidate_05",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 250,
+        "total_steps": 600,
+        "best_val_selection_score": 0.610534317984933,
+        "validation": {
+          "mse": 0.16045500587316106,
+          "mae": 0.25852367811141336
+        },
+        "training_seconds": 94.53865651786327,
+        "reference_fit_seconds": 0.00401151180267334,
+        "checkpoint_sha256": "8c347b993532b949f0ae3b0e619f6bbf285992269d788fd2b7e01183e1f13e36",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 5581,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 68812800,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 6,
+      "score": 0.6557810537731359,
+      "key": "own/illness/candidate_06",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 1,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6557810537731359,
+        "validation": {
+          "mse": 0.18525328066728167,
+          "mae": 0.27768288376771233
+        },
+        "training_seconds": 100.1554059535265,
+        "reference_fit_seconds": 0.0036443769931793213,
+        "checkpoint_sha256": "4ad18debe3c6a8d33aa798ec89274dff3ca79a7b3c7a33760fb190c462ed3c60",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 18253,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 68812800,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 7,
+      "score": 0.6008772830103627,
+      "key": "own/illness/candidate_07",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 100,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6008772830103627,
+        "validation": {
+          "mse": 0.16526301498893076,
+          "mae": 0.2544345186199103
+        },
+        "training_seconds": 100.05097799748182,
+        "reference_fit_seconds": 0.0037428736686706543,
+        "checkpoint_sha256": "61543a3f685bfff5a3ea1e42c32645d64b8fc32485603e15b4ba68d053a4a695",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 18253,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 68812800,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    }
+  ]
+}

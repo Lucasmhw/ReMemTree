@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "candidates": 76,
+  "seed_candidate_artifacts": 228,
+  "winner": {
+    "candidate": 3,
+    "config": {
+      "kind": "phase12",
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ]
+    },
+    "mean_validation": {
+      "mse": 0.012111548150564073,
+      "mae": 0.07653809807700629
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.996160437144222,
+      1.0003636676359338
+    ],
+    "score": 0.9988772154292399,
+    "both_validation_lower": true
+  },
+  "validation_prediction_max_abs_difference": 0.0,
+  "fixed_parent_weights_unchanged": true,
+  "training_plan_sha256": "cb56a06fcd2115b7f1ed7803bc076ccad755e74a2c81d0dda06b2e04e925749b",
+  "test_predictions": false,
+  "phase": 13,
+  "evaluations": 12,
+  "forecast_vectors": 18168,
+  "channels": 8,
+  "fresh_prediction_max_abs_difference": 0.0,
+  "real_test_prefix_invariance_passed": true,
+  "evaluation_plan_sha256": "ce189bf0ef7ef556bd136aae689b82c1660c2d7ac98f20228f55a969babf0085",
+  "verifier_sha256": "39146cf707e7a2489e686037b40240ad01efe4617c514990543d5446b842e628",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-97-generic-x86_64-with-glibc2.35",
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "numpy": "2.3.2",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.10.5",
+      "pytest": "9.2.0",
+      "einops": "0.8.2"
+    },
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "git_commit": "snapshot-033",
+    "cuda_launch_blocking": "1",
+    "cublas_workspace_config": ":4096:8",
+    "blas_thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "threads": 1
+  }
+}

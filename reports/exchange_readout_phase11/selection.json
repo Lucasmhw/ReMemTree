@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "candidate_count": 130,
+  "seed_candidate_fits": 390,
+  "winner": {
+    "candidate": 120,
+    "config": {
+      "kind": "ridge_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    "mean_validation": {
+      "mse": 0.012117975736020392,
+      "mae": 0.07659116061570866
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.9987082338724477,
+      0.9994259618324208
+    ],
+    "score": 0.9991410915338512,
+    "both_validation_lower": true
+  },
+  "selected": [
+    {
+      "seed": 20261130,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase11/study/selected/seed_20261130/checkpoint.pt",
+      "checkpoint_sha256": "6d67177a0da45a4894e097b5058cc701091f444d31cead7519c02823b32e9e32",
+      "config": {
+        "dataset": "exchange_rate",
+        "data_root": "/workspace/ReMemTree/data",
+        "horizon": 4,
+        "lookback": 64,
+        "split": "ratio",
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 53070.0,
+          "coupling": "pooled",
+          "intercept": true,
+          "recency_half_life": 512.0
+        },
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "device": "cpu",
+        "threads": 1,
+        "debug": true,
+        "reference_probe_candidate": 175,
+        "width": 32,
+        "lr": 0.0003,
+        "correction_radius": 0.1,
+        "training_loss": "balanced",
+        "seed": 20261130,
+        "sample_fraction": 1.0,
+        "sample_seed": 20261211,
+        "steps": 800,
+        "batch_size": 256,
+        "validate_every": 25,
+        "readout_refit": {
+          "kind": "ridge_refit",
+          "structure": "directional",
+          "recency_half_life": 512.0,
+          "ridge": 1.0,
+          "gain": 0.3
+        },
+        "parent_checkpoint_sha256": "0a4eea7738b287b91f862e2149a3877c989c7700485a4eb68f5fa1c27539a90e"
+      },
+      "validation": {
+        "mse": 0.012128626474617321,
+        "mae": 0.07662642541145603
+      }
+    },
+    {
+      "seed": 20261201,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase11/study/selected/seed_20261201/checkpoint.pt",
+      "checkpoint_sha256": "e468dd8a67a6c552466ab607af59b42b92a94cc687ad092c78d09e2f2449b475",
+      "config": {
+        "dataset": "exchange_rate",
+        "data_root": "/workspace/ReMemTree/data",
+        "horizon": 4,
+        "lookback": 64,
+        "split": "ratio",
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 53070.0,
+          "coupling": "pooled",
+          "intercept": true,
+          "recency_half_life": 512.0
+        },
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "device": "cpu",
+        "threads": 1,
+        "debug": true,
+        "reference_probe_candidate": 175,
+        "width": 32,
+        "lr": 0.0003,
+        "correction_radius": 0.1,
+        "training_loss": "balanced",
+        "seed": 20261201,
+        "sample_fraction": 1.0,
+        "sample_seed": 20261211,
+        "steps": 800,
+        "batch_size": 256,
+        "validate_every": 25,
+        "readout_refit": {
+          "kind": "ridge_refit",
+          "structure": "directional",
+          "recency_half_life": 512.0,
+          "ridge": 1.0,
+          "gain": 0.3
+        },
+        "parent_checkpoint_sha256": "a071facbbe16cb8222278f85ab7ab8fcbc4340447cd35c37659b73103364d001"
+      },
+      "validation": {
+        "mse": 0.012108710555085072,
+        "mae": 0.07655793333577814
+      }
+    },
+    {
+      "seed": 20261202,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase11/study/selected/seed_20261202/checkpoint.pt",
+      "checkpoint_sha256": "0173c19b6c256149527aad569acb728de276c196bd545aa72f4458027c072174",
+      "config": {
+        "dataset": "exchange_rate",
+        "data_root": "/workspace/ReMemTree/data",
+        "horizon": 4,
+        "lookback": 64,
+        "split": "ratio",
+        "context": {
+          "mode": "revin",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 53070.0,
+          "coupling": "pooled",
+          "intercept": true,
+          "recency_half_life": 512.0
+        },
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "selection_normalizers": {
+          "mse": 0.012141136352202165,
+          "mae": 0.07666006803983144
+        },
+        "device": "cpu",
+        "threads": 1,
+        "debug": true,
+        "reference_probe_candidate": 175,
+        "width": 32,
+        "lr": 0.0003,
+        "correction_radius": 0.1,
+        "training_loss": "balanced",
+        "seed": 20261202,
+        "sample_fraction": 1.0,
+        "sample_seed": 20261211,
+        "steps": 800,
+        "batch_size": 256,
+        "validate_every": 25,
+        "readout_refit": {
+          "kind": "ridge_refit",
+          "structure": "directional",
+          "recency_half_life": 512.0,
+          "ridge": 1.0,
+          "gain": 0.3
+        },
+        "parent_checkpoint_sha256": "056aa85852911e8f94cf75bc968c57b142fbdcf85834e06c61c7d36dc66b8b21"
+      },
+      "validation": {
+        "mse": 0.01211659017835878,
+        "mae": 0.07658912309989177
+      }
+    }
+  ],
+  "reference_weight_sha256": "251f30dae0faac0ed2099d53b4997abd7ffdef7b1d81aa34d1adef62c532cb82",
+  "plan_sha256": "2d9c2c2d17003d1d9a20f726ccc55259b9129624a92cbab95beba8eca302e9be",
+  "test_predictions": false
+}

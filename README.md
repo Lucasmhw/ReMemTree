@@ -1,17 +1,106 @@
-# ReMemTree: time-series forecasting with a recoverable memory tree
+# ReMemTree
 
-**ReMemTree (Recoverable Memory Tree)** decomposes multivariate forecast corrections into fixed orthogonal directions, then decides online which directional memories remain resident, which are deleted, and which are recovered from a short suffix of shared historical features. Alongside prediction error, its objective explicitly accounts for storage, recovery recomputation, structural control, and delayed-feedback archives.
+ReMemTree predicts all channels at a **single future time, four observations ahead**. A fitted reference makes a first forecast. A shared encoder reads local observations and departures from moving averages. The model predicts a correction in an orthogonal tree basis and transforms it back into channel space. The six reported configurations retain every temporal state and tree direction.
 
-This is an inspectable, retrainable research implementation. See [RESULTS.md](RESULTS.md) for completed experiments, execution environments, and scores. Planned datasets or comparisons are not completed results. Theoretical diagnostic figures are finite numerical checks, not theorem proofs or evidence of any conference acceptance level.
+| Task | Forecast rule | MSE | MAE |
+| --- | --- | ---: | ---: |
+| Weather (cleaned) | Spectrum | 0.075867379 | 0.094758672 |
+| ETTh1 | Spectrum | 0.277373256 | 0.339176874 |
+| ETTh2 | Spectrum | 0.080281658 | 0.193707811 |
+| ECB FX8 | Spectrum | 0.012113899 | 0.075454807 |
+| Exchange Rate | Refit with delayed sign selection | 0.008915854 | 0.058707096 |
+| Solar Energy | Refinement with a power floor | 0.037849996 | 0.091753240 |
 
-The current release includes phase three: per-dataset validation selects the reference regularization prior and offline training loss, considering both MSE and MAE. Phase one is archived under `phase1-2026-11-28`, phase two under `phase2-2026-11-29`, and phase three under `phase3-2026-11-29`; all old results are retained. Phase three is follow-up exploration after seeing existing test results on six tasks, not a new independent confirmation. Run instructions are in [DATASET_REFINEMENT_REPRODUCTION.md](docs/DATASET_REFINEMENT_REPRODUCTION.md); actual results are in [RESULTS.md](RESULTS.md).
+Scores average three independently trained seeds on the chronological test split. The [comparison table](reports/current_comparisons.csv) contains all 30 task and baseline pairs. Both mean errors are lower in every row for the five evaluated configurations. The tasks use different training procedures, and development included inspection of test periods. See [results and controls](docs/CURRENT_RESULTS.md) for per-task interpretation.
+
+## Verify the reported comparison
+
+From the repository root, use Python 3.10 or later. This check uses the standard library, runs offline and leaves the original evidence untouched.
+
+```bash
+python scripts/verify_release.py
+```
+
+It verifies the four input tables and recomputes the CSV and audit in a temporary directory. This tests the arithmetic of the archived summaries. Loading model weights requires separate checkpoints.
+
+## Train and evaluate
+
+Use Python 3.12 for the recorded environment. In a fresh virtual environment on Linux, run
+
+```bash
+python -m pip install -e '.[dev,baselines]'
+python scripts/fetch_baselines.py
+export PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q
+```
+
+| Experiment | Main implementation | Protocol and commands |
+| --- | --- | --- |
+| Fixed memory and tree corrections | [Spectrum](src/rememtree/spectrum.py) | [Model](docs/SPECTRUM_PROTOCOL.md) · [Staged training](docs/FIDELITY_REPRODUCTION.md) |
+| Exchange Rate | [Feedback gate](src/rememtree/feedback_gate.py) | [Readout](docs/EXCHANGE_READOUT_REPRODUCTION.md) · [Selection and inference](docs/EXCHANGE_FEEDBACK_REPRODUCTION.md) |
+| Solar Energy | [Physical projection](src/rememtree/solar_refinement.py) | [Parent models](docs/SOLAR_REPRODUCTION.md) · [Refinement](docs/SOLAR_REFINEMENT_REPRODUCTION.md) |
+
+Exchange scores each stored proposal only once its target arrives. Solar applies the same nonnegative power constraint to all evaluated methods. The [archive guide](docs/ARTIFACT_RESTORE_GUIDE.md) explains where an existing run or parent checkpoint is needed. This source distribution includes training and inference code, settings, tests, compact evidence and figures. Raw datasets, original weights, full prediction arrays and complete run archives are separate artifacts.
+
+## Reproducibility and earlier experiments
+
+Published records use portable path examples and omit project-specific Git and hosting identifiers. Historical checksums describe the original files before those edits. Use the run commands to generate a fresh plan with local paths. Use the offline check above to verify the current tables. The original resource controller and the later full-retention forecasters have different objectives. The earlier studies and implementation notes below document how they differ.
+
+The [Solar parent study](docs/SOLAR_RESULTS.md) gives the original results. Fine-tuning
+improves MSE over the equally constrained parent but worsens its MAE, a retained
+tradeoff. These are single-vector `t+4` results on previously observed tests,
+with differing search budgets and effective historical context; they are not
+a standard long-horizon SOTA claim.
+
+Use the [artifact restoration guide](docs/ARTIFACT_RESTORE_GUIDE.md),
+[archive inventories and digests](docs/RECENT_ARTIFACTS.md),
+[Exchange reproduction commands](docs/EXCHANGE_FEEDBACK_REPRODUCTION.md), and
+[Solar reproduction commands](docs/SOLAR_REFINEMENT_REPRODUCTION.md). The signed gate
+uses only matured observations to weight a frozen correction. It is a separately
+identified causal adaptation mechanism, not a newly proved online-learning
+algorithm. The earlier [readout](docs/EXCHANGE_READOUT_PHASE11_RESULTS.md),
+[robust readout](docs/EXCHANGE_READOUT_PHASE12_RESULTS.md) and
+[innovation](docs/EXCHANGE_FEEDBACK_PHASE13_RESULTS.md) outcomes remain visible.
+
+The completed CPU staged search contains **84 training jobs and 54 checkpoint
+test evaluations**, plus eight figure families. Follow the
+[reproduction commands](docs/FIDELITY_REPRODUCTION.md),
+[complete study record](docs/FIDELITY_RESULTS.md), and
+[architecture specification](docs/SPECTRUM_PROTOCOL.md). Its fixed exponential
+memory features support exact chronological caching before sampling training
+origins. It is a separately identified full-retention architecture. All 2,252
+archive files were restored and verified locally; independent arithmetic/data
+checks passed, and fresh Windows test inference agreed with the server within
+7.11e-15 on the first predeclared seed for each task.
+
+Phase five is complete: **40 own-model trainings, 120 baseline trainings, 252
+reference diagnostics, and 96 saved-checkpoint test evaluations** on ILI,
+Weather-clean, ETTh1 and Exchange Rate. ReMemTree-Context improves both three-seed
+mean metrics over PatchTST and TimeMixer on **Weather and Exchange Rate**; Weather
+also beats all five newly trained baselines. ILI improves substantially over our
+previous model but remains behind PatchTST and TimeMixer. ETTh1 does not win, and
+DLinear remains stronger on Exchange Rate. These are continued-development
+results on previously observed tests, not independent confirmation or a SOTA claim.
+See the [full results and thirteen figure families](docs/CONTEXT_RESULTS.md),
+[reproduction guide](docs/CONTEXT_REPRODUCTION.md), [frozen protocol](docs/CONTEXT_PROTOCOL.md),
+and [model specification](docs/CONTEXT_MODEL.md). This extension uses full retention;
+its coordinate restoration does not inherit the old sparse-controller loss theorem
+unchanged. All selected models were reloaded for prediction, including a separate
+Windows/server test comparison.
+
+Phase four is complete: **36 own-model trainings, 36 derived calibration checkpoints, 180 baseline trainings and 216 new test evaluations**. The fixed primary model improves mean MSE over all five input-matched supervised baselines on 3/6 tasks, mean MAE on 2/6, and both on ECB FX8 and ETTh2. These are continued-development results on previously examined test sets, not independent confirmation or a SOTA claim. Follow [CALIBRATION_REPRODUCTION.md](docs/CALIBRATION_REPRODUCTION.md), its [frozen protocol](docs/CALIBRATION_PROTOCOL.md), and the [full results with six figures](docs/CALIBRATION_RESULTS.md).
+
+The historical phase-three study selected reference priors and offline training losses per dataset using validation MSE and MAE. The first three phases have separate historical records in [the archive inventory](docs/EXPERIMENT_ARCHIVES.md). Phase three was also follow-up exploration on six previously examined tasks. Its run instructions remain in [DATASET_REFINEMENT_REPRODUCTION.md](docs/DATASET_REFINEMENT_REPRODUCTION.md), and its original tables remain below phase four in [RESULTS.md](RESULTS.md).
 
 The completed phase-three delivery contains 36 training runs, 54 final evaluation records, and a verified 150-record comparison with earlier supervised baselines and native-context Chronos. Follow the phase-three reproduction guide above for the exact commands; [RESULTS.md](RESULTS.md) reports the measured outcomes and their limitations. These are completed artifact counts, not a claim that every metric improved.
 
-All current README files and user guides are in English. Original generated reports, theory-source artifacts and frozen experiment snapshots retain their original bytes. See [EXPERIMENT_ARCHIVES.md](docs/EXPERIMENT_ARCHIVES.md) for version selection, source/result archive identities and safe auditing of historical evidence. The three stages contain 50, 6 and 4 distinct figure types respectively (60 total); each stage uses its own plotting workflow and artifacts.
+All current README files and user guides are in English. Original generated reports, theory-source artifacts and frozen experiment snapshots retain their original bytes. See [EXPERIMENT_ARCHIVES.md](docs/EXPERIMENT_ARCHIVES.md) for version selection, source/result archive identities and safe auditing of historical evidence. The four historical stages contain 50, 6, 4 and 6 figure families respectively; phase five adds 13 experiment-specific families with PNG/PDF pairs. Some diagnostic forms recur across stages, so their sum is not a count of globally unique visualization types.
+
+Phase four evaluates full retention for prediction accuracy. Its fixed per-direction gains attenuate the same trained correction without changing the contracting state update. It includes no new adaptive-controller versus uniform-replay cost experiment. Matching the supplied input window does not equalize effective historical context: recurrent memory can retain older observations. Ridge fitting, architecture capacity, objectives, prior development and total compute also remain different.
 
 
-## 1. What this implementation does
+## 1. Original resource controller and memory model
 
 - **Supervised training:** historical inputs and true future labels train the shared nonlinear encoder, state-writing mechanism, gated readout, and other parameters offline. Training saves a checkpoint—a file containing model parameters and necessary metadata—and reconstructs the model from the validation-selected checkpoint.
 - **Deployment prediction:** network weights remain frozen; only selected memory states update with actual new observations. Structural-controller statistics update only when the corresponding true labels arrive. Deleted states receive no background updates, and there is no deployment-time backpropagation.
@@ -80,7 +169,7 @@ python -m pytest -q
 Linux / SSH server:
 
 ```bash
-cd /root/autodl-tmp/ReMemTree
+cd /path/to/ReMemTree
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -88,7 +177,7 @@ python -m pip install -e '.[dev,baselines]'
 python -m pytest -q
 ```
 
-An existing suitable isolated Python/PyTorch environment on the server can also be used. `-e` means editable installation, so changes under `src/` do not require reinstalling. `dev` installs test tools; `baselines` installs extra import dependencies for selected upstream models. Each run's `environment.json` records actual PyTorch/CUDA/driver and Python versions. Bitwise identity is not promised across devices, but same-device checkpoint reload checks require it.
+An existing suitable isolated Python/PyTorch environment on the server can also be used. `-e` means editable installation, so changes under `src/` do not require reinstalling. `dev` installs test tools; `baselines` installs extra import dependencies for selected upstream models. Each run's `environment.json` records actual PyTorch, CUDA runtime and Python versions, plus GPU information when available. It does not record the NVIDIA driver version. Bitwise identity is not promised across devices, but same-device checkpoint reload checks require it.
 
 To reproduce this Linux/Python 3.12 dependency setup in a fresh environment on the same platform, use [requirements-server-repro.lock.txt](requirements-server-repro.lock.txt). It pins the 57 relevant packages and their dependency versions used here, with server PyTorch 2.8.0 and the cu128 CUDA wheel. Install the matching PyTorch wheel first, followed by the other pinned versions:
 
@@ -131,9 +220,9 @@ Classic datasets come from a [pinned Hugging Face revision of Time-Series-Librar
 
 `illness` is population-level public-health surveillance, not patient-level medical validation. The experiment plan describes a patient-level PhysioNet extension; unexecuted extensions are not presented as completed experiments. If `electricity` uses `max_channels: 16`, label results explicitly as a 16-channel subset and retain the actual column list.
 
-See the [data-quality audit](reports/data_quality_audit.json) for a read-only inspection of the five original snapshots. Their original files contain no missing numerical values or infinities. Weather's training segment contains 81 exact `-9999` values, one duplicated timestamp, and one 100-minute interval; these records do not occur in validation or test. Available verifiable station documentation has not established the meaning of `-9999` in this snapshot, so the report retains that uncertainty about official semantics. Original-suite `weather` was fully evaluated and retained, but the user-requested `weather_clean` protocol supersedes it in the final main report. Original results remain a separate historical snapshot archive. These values affected the old training scale: old scores must not be called cleaned results, and old results must not be deleted to hide differences.
+See the [data-quality audit](reports/data_quality_audit.json) for a read-only inspection of the five original snapshots. Their original files contain no missing numerical values or infinities. Weather's training segment contains 81 exact `-9999` values, one duplicated timestamp, and one 100-minute interval; these records do not occur in validation or test. Available verifiable station documentation has not established the meaning of `-9999` in this snapshot, so the report retains that uncertainty about official semantics. Original-suite `weather` was fully evaluated and retained, but the `weather_clean` protocol supersedes it in the final main report. Original results remain a separate historical snapshot archive. These values affected the old training scale: old scores must not be called cleaned results, and old results must not be deleted to hide differences.
 
-### 3.1 User-requested Weather-cleaning extension
+### 3.1 Weather-cleaning extension
 
 The separate `weather_clean` dataset implements the user's explicit request: only exact `-9999` values become missing observations; no time rows are deleted and original data are not overwritten. The derived file retains all 52,696 rows, with all 81 missing coordinates in training. Scales are fitted only on genuinely observed training values. Inputs are forward-filled causally; supervision uses the original observation mask, and imputed values are not true labels. Validation/test truths in original units remain unchanged and must be fully observed. See [WEATHER_CLEAN_PROTOCOL.md](docs/WEATHER_CLEAN_PROTOCOL.md) for loss normalization, optimizer behavior on entirely unlabeled batches, file hashes, and theoretical scope.
 
@@ -158,7 +247,7 @@ Cleaned original ReMemTree runs on CPU and the five supervised baselines on GPU.
 
 Cleaning changes training means/standard deviations. Therefore, do not directly compute improvement percentages between old and new standardized MSE, mix them in one ranking, or count them as independent domain evidence. The cleaned main table compares methods within the cleaned protocol; the original snapshot remains historical. Old/new `raw_mse` comparisons require identical dates, target indices, column order, and truths in original units. Even then, differences combine cleaning, scale refitting, retraining, reselection, and device settings; they are not a causal experiment isolating cleaning alone.
 
-If the final report root contains both old `weather` and new `weather_clean`, explicitly use `--exclude-datasets weather` for performance summaries, resource reports, and main figures. This changes only display scope, retaining source paths, exclusion counts, and the user-requested cleaning reason. It does not rewrite metrics or automatically select dataset versions by test scores:
+If the final report root contains both old `weather` and new `weather_clean`, explicitly use `--exclude-datasets weather` for performance summaries, resource reports, and main figures. This changes only display scope, retaining source paths, exclusion counts, and the cleaning reason. It does not rewrite metrics or automatically select dataset versions by test scores:
 
 ```bash
 python scripts/summarize_results.py --results results --output reports/final --comparison-scope forecast_task --exclude-datasets weather
@@ -300,7 +389,7 @@ Other supported names are `iTransformer`, `TSMixer`, `TimesNet`, and `TimeMixer`
 
 Adapters use upstream networks rather than relabeling locally simplified networks with paper names. However, preprocessing, the direct-horizon task, small hyperparameter settings, and training budgets are this repository's common protocol, **not a reproduction of every original-paper benchmark**. TSMixer uses TSLib's implementation, not Google's original-author repository. Upstream TimesNet frequency selection depends on batch statistics, so testing handles one origin at a time to avoid borrowing future-origin windows. Equal training steps also do not establish equal total training samples or FLOPs; parameter counts, sample counts, and time are recorded separately.
 
-User-requested **TimeMixer** uses the same pinned TSLib source, with upstream-supported `moving_avg` decomposition and `avg` downsampling, without modifying the upstream network. Three downsampling layers of window 2 map 32 observations into scales 32/16/8/4. `channel_independence=1` applies the same temporal mixing network separately to variables; `use_norm=1` computes each sample's normalization statistics only from its current input window. DFT decomposition is disabled because this fixed source's threshold depends on other origins in the batch. Its `conv` downsampling is also disabled because that branch creates unregistered convolution weights anew on every forward pass, so the saved checkpoint cannot determine them. These native settings do not reproduce the paper's entire training protocol. Consult the [paper](https://arxiv.org/abs/2405.14616) and [pinned source](https://github.com/thuml/Time-Series-Library/blob/4e938a1767106324dd753b2a44832bf870a0252e/models/TimeMixer.py).
+**TimeMixer** uses the same pinned TSLib source, with upstream-supported `moving_avg` decomposition and `avg` downsampling, without modifying the upstream network. Three downsampling layers of window 2 map 32 observations into scales 32/16/8/4. `channel_independence=1` applies the same temporal mixing network separately to variables; `use_norm=1` computes each sample's normalization statistics only from its current input window. DFT decomposition is disabled because this fixed source's threshold depends on other origins in the batch. Its `conv` downsampling is also disabled because that branch creates unregistered convolution weights anew on every forward pass, so the saved checkpoint cannot determine them. These native settings do not reproduce the paper's entire training protocol. Consult the [paper](https://arxiv.org/abs/2405.14616) and [pinned source](https://github.com/thuml/Time-Series-Library/blob/4e938a1767106324dd753b2a44832bf870a0252e/models/TimeMixer.py).
 
 ```bash
 python -m pytest tests/test_timemixer.py -q

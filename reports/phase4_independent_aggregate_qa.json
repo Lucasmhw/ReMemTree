@@ -1,0 +1,1371 @@
+{
+  "status": "passed",
+  "method": "Read 216 raw archived metrics JSONs first; NumPy mean and sample SD ddof=1, sorted declared seeds; no model, inference or training.",
+  "claimed_publication_json_read_before_aggregation": false,
+  "files_read": 216,
+  "raw_metric_files_sha256": {
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\control\\full\\metrics.json": "fe9d670d861109a3287d7b086a579279ff3182c669b69fca33c89c1e5ca52595",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\control\\calibrated\\metrics.json": "cabc60583b63dbf364c3e337d6cb4e58985bc8c3419b5aaaa64c5e95465dcc67",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\control\\base\\metrics.json": "c67879e1448d1f63fa7da91bdd4e1bbc2299e3ff9e03feb0c6d61e8c91049882",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\control\\persistence_raw\\metrics.json": "f6453d33e0b8115608b2bcfce80d938d2e4134a7cedf98d553d43f8c67ae6e85",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\refined\\full\\metrics.json": "eb0a3981c62972b802274f35cb24df1773c05f99d54f575bca94fe3e84e6ce53",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\refined\\calibrated\\metrics.json": "60b8bdfcdf2d17fa8077cf337a887904ab2e88e0141ba0a26db1b26a048f1807",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\refined\\base\\metrics.json": "95f0b85d0e49530c6cb4b34057eb92bce0700c523427cd961cc0094bb85853be",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\control\\full\\metrics.json": "64dccdf8145be92fff807a11f5e207ecd0d1fa0fba2fe0c7a65694cd60608bcc",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\control\\calibrated\\metrics.json": "df2309d836756516361f6643e42fb3d328929025d19d3c36b03e493869766acc",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\control\\base\\metrics.json": "20f05a65191025c01ffa26e0aeeb3ae14d295d0bc358defb5ce5cc30497f068b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\control\\persistence_raw\\metrics.json": "dd190822ee7484cb1cbe3e497ca463591b973a284eb3f1861e81bd39321ae842",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\refined\\full\\metrics.json": "c5fe9679c7f121f81f391a32ec5653c7d1deaf10849ba1bdc1e760d3b39ab895",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\refined\\calibrated\\metrics.json": "3a39af8e8411d92dfa4f2fbcca44f5660b4c3a236d913ee906c1b4a1c5d2f8af",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\refined\\base\\metrics.json": "e8d7c0b726e48e762d68e51c18f2b5c18436086962b792095f9b37d395fcf846",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\control\\full\\metrics.json": "d0f5a358846fe463e71d242a59140477d72dcfdc75aa7b3d39ed7177d65e3e9f",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\control\\calibrated\\metrics.json": "8f587af9b3e0fb6ac7fc98e20ff447fb25faa1d5045b0899f97d5b0b57ef6e97",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\control\\base\\metrics.json": "ef2347ca35ba8a5193477a24dac30407bbfe616c90f6d669da1f7d39a3df67ba",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\control\\persistence_raw\\metrics.json": "4be5bff3798748c9273b04a680e746d7784fdc7b039e94b8b8f048c021a39140",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\refined\\full\\metrics.json": "e560e0c2b75543b4f959a307c8ea093841985b61100df72b1d56a4a8ec866c1e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\refined\\calibrated\\metrics.json": "ec52180bb4dc0706225858aaf47e4124d2500d2401c1effd18a2b2ccaa7063fb",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\refined\\base\\metrics.json": "e8d74b71d4405383c40063b5014e53c407dfa2c2a2dda22902f4fffb9793600c",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\control\\full\\metrics.json": "604a36b2b5af8b46073606c986b43586cada0038ef72b8c4f574592b97c38378",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\control\\calibrated\\metrics.json": "c1676ca2432baaa88a22f2cfac668d5298d407dd3929c4ed2ec8e4dac0c11a01",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\control\\base\\metrics.json": "370bda2ce71c842ce16bcca5e293d54f90f4a3dad7b8b8af70705e1186452902",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\control\\persistence_raw\\metrics.json": "085a561ad5c67a7367c3cb30ba72c80b14115db3d8918ff3707307b927c962d5",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\refined\\full\\metrics.json": "40bb61c5b7d4db34c0049c41e1bc1bd9ffea40ef5effd14a07e0245d764b9d62",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\refined\\calibrated\\metrics.json": "4745ea6ffc3a5af7bdbb5174cef4c47b3ed7b1fe0e2c36713bf1a61d67952cec",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\refined\\base\\metrics.json": "2e9ce3c02960cd3b38ea1031cac58ae07e9139877042f945452068322b3b7ede",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\control\\full\\metrics.json": "0e3fce66a3b95d458c4c722914862fac3614969f22203f6c2665b43caf462357",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\control\\calibrated\\metrics.json": "d6d0c89fa7f8c0565fc7b355a76aa62156448e70efc27c3682c93a1df5b58632",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\control\\base\\metrics.json": "3b5bd85836d75fc302bb33f8c2b81ff48e8df5d7423bd36222b18697c3dc7043",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\control\\persistence_raw\\metrics.json": "318c7981f3370da12fe0da5a733d777fe24410959ce8d01ca906c652ec244462",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\refined\\full\\metrics.json": "a917443f2276bf46d2017d9b7a4cb63217cf2894534e57c2c583b4a71699021f",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\refined\\calibrated\\metrics.json": "0d1cb51a88f290fb60f31ada69b8151c1c1fc114785329e226b2b77a5ff93552",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\refined\\base\\metrics.json": "e3cea57bd79251d9ee10219570de80477dc9e67aa881aeab265ceae9f36eb278",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\control\\full\\metrics.json": "c34f9f307e262111267058d05f2f6694919f019079ffb30db16814e85105aa23",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\control\\calibrated\\metrics.json": "054845181ec48c294d7b7c8fa0a11c40e9e349e8d1e146f0eddb80e8815b1bf8",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\control\\base\\metrics.json": "c4eedbd729ac5128ed6dd87e0b52e954dafacb6f1080b77f5946c8d291269383",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\control\\persistence_raw\\metrics.json": "c6effe7bb0e6319704c556f6e1cac173df4fa1684b4a74eac6ad652d31d81186",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\refined\\full\\metrics.json": "830e7f9614e7f2a6af32e2f5990bc82def2ecce117f86fe65fbfbabfde080ed2",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\refined\\calibrated\\metrics.json": "ab8e2c43a3911ab0cdfcbfdecaae151ceeeedf9802f18e929a9e7ed074cceece",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\refined\\base\\metrics.json": "ff6f378c21935c1edafb94c27624dce90070da4ec8301f25be0bed10240f794c",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\control\\full\\metrics.json": "ed0c3fe76b6acc616137be6511397373a0f60cefcd13af429124fd1d59aaab5f",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\control\\calibrated\\metrics.json": "5687aa22304b157f8f8d1b7d1c6266fc4af734ebac6bd32afd2b0a8e5b73a934",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\control\\base\\metrics.json": "f4ebe2cc17e941c77e3b0df834a3837b0f5c8f1713f57cc715a72aa25eeaa626",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\control\\persistence_raw\\metrics.json": "62f67a2b348a74b37edb06f5b60b72a74cf3afca59493e41492e2c7cbc2d66ee",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\refined\\full\\metrics.json": "4decd56655d6f7b36b82e232ec86169fca41ebf94e087b9161dc069a03aedb6e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\refined\\calibrated\\metrics.json": "27e838217c3920120e974d2e8e6dd58768eaf35d7e4bdf648047d224f6526bd7",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\refined\\base\\metrics.json": "8c8ba63d6a4d2744187dad1ad5400c85deeb81c65a68bd900caccc62417618ce",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\control\\full\\metrics.json": "6c2b2b8328e76b4a00f05846223fb76f0f133926479a6a68fcc0016764fca3e3",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\control\\calibrated\\metrics.json": "d5e62dd7f8e61a90da4fa5b43d7cb1f0f3040a657dc6d7dc6dbe709cbf39354e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\control\\base\\metrics.json": "75d21ce4d57a3b0c184345c7486d1eb5e00032d0be0fa1829da9e1479a9d14ec",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\control\\persistence_raw\\metrics.json": "a5aa8e5872b1e7c8e467f6046721fb33e769b609088d855c384b9a032c50791c",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\refined\\full\\metrics.json": "80c102acfe9279c9d8489b0cc96596ae5b13433db5a6848a41ff21a82a33582e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\refined\\calibrated\\metrics.json": "ce81c938010032fa0e551b7b618436ed3bbf1641187bf16db9dd71609cc6f486",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\refined\\base\\metrics.json": "2732c1810fd24f6ae84a6eec16807cd5f1efe4719ecd7952abc216ea54f06527",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\control\\full\\metrics.json": "c99ea5431d55208ca17d5a51b526c84c3037fc9b1bd1d778a3bbcdcf073611bd",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\control\\calibrated\\metrics.json": "2f83b764c26ebb5d762f29c9bcddc7fea9e0771059b35d53f0630fffe2d3ca4d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\control\\base\\metrics.json": "ace80e63757da3a4bfeb11076b0b79490dd510dba50c20c9569a8a8e8d8b8858",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\control\\persistence_raw\\metrics.json": "6505e9e5455a310ce5a7faf9d9b9aea83f68384785d9848c57e0480ecfd3a974",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\refined\\full\\metrics.json": "16b532d4be0ebb0ab734da841f8dfcb8da218c52af91e4d9a5836470a4f095c0",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\refined\\calibrated\\metrics.json": "489dcdbfd44c459491b42c3f4f3b6f6f98d59c08086fee9368dd699f9281cf50",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\refined\\base\\metrics.json": "bdf5b4fd4cdcbe5499bc9e44778bf6a5ea23b9487f2a7458cbb4255cf7c3adf6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\control\\full\\metrics.json": "c401f8d649f9ab579e4f32c4f0583c15fb6028fe628116ff456a5c01614d5828",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\control\\calibrated\\metrics.json": "727ca11e25b73ae49e3e674e8f142acac10acc7a3d64d6c0291a12e542007d17",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\control\\base\\metrics.json": "5b63d551c64268fb08a7255bcb4407cd438091a9687d70a2cc356dd37be7e69b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\control\\persistence_raw\\metrics.json": "1b6fa7d9a2d1789847615b826bf31016613d1b12457aaa2e8a8b090110920e61",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\refined\\full\\metrics.json": "cb1b288fda178b4b33e2c557be893e47e64d3038cc09fc9eef49c718f7ac74fc",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\refined\\calibrated\\metrics.json": "339e761d91773bf02602c37fb11f414bc0e82345ebc3e809f98d39a8ac823226",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\refined\\base\\metrics.json": "bb00f9da8de002d7a82649217324b35b815faf86cefadd8c61dae1a6176b4944",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\control\\full\\metrics.json": "803554ec0b7a7aaeccf2c8e1c8bb67a177bb5130490d69f52d6adb725bd98cb6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\control\\calibrated\\metrics.json": "61729f0101796ea014da7c025f3216d3225d43cf5368ccc5f3730634e1a7b7f0",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\control\\base\\metrics.json": "a8cd5b4efd69e70198c80447a884c813c347d12c9de3b700f79bc4b900aa60d0",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\control\\persistence_raw\\metrics.json": "20299ba009b02da75d6ae841b5d07eb9ff1e0223c22f6b3b6c7ebf1569d0c345",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\refined\\full\\metrics.json": "772c03b423415728d81efe9b553906852ce4f2999638facd55c9667878d62b44",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\refined\\calibrated\\metrics.json": "ffa7d743581f872b795a4dff8c5259b147183fd6bc1401f52958c642d1828a87",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\refined\\base\\metrics.json": "fb94f7b704eb6e6207795765be7d3907f94d2584311b496c0549b515da2d7428",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\control\\full\\metrics.json": "f01c41eae0dc4f1bdb73026b302fd81cebf061243fcd164adae11d61d5a30f37",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\control\\calibrated\\metrics.json": "d1d1980e46e6838b90ca03a63278a39cd98cf47f3bfc503d4cf332a6b86dc6c1",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\control\\base\\metrics.json": "3ec63281ed382a81f57dc664169dc8fc2299e32becc4168442884a11a1490878",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\control\\persistence_raw\\metrics.json": "f35b622d05f6b8b69b3c42806903ac28fb23d0b9b77ff2aee3f154ec90064359",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\refined\\full\\metrics.json": "f2abb98f7f63edb22c6cdea808a05fa6eab0c377a3a3bf8d3453e8871f065eb9",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\refined\\calibrated\\metrics.json": "75be4fba1715a7e8eff83553a34ded0262aafceeb0f21a5fcf3c978814c56902",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\refined\\base\\metrics.json": "62b718b2f2e4781c54c3ecf7d52ce6f6be5c0bcae644b586bdc1f566fbb6c20a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\control\\full\\metrics.json": "0215fadbe01191032a2c60c1ec5bc6ad3abcd87380f7acb6221bbea7e4c5d83a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\control\\calibrated\\metrics.json": "23f2cc2729930a9a36540ccf64ed9973f2e1c9419bc09ff169d1bfa31b7eae39",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\control\\base\\metrics.json": "12bd1143c329994524add180e328f4766845e52272fbcf8325e9a458787f484d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\control\\persistence_raw\\metrics.json": "7b538e477442f4bdef5a0bf7fc6d756d389ef3d0a4b74e8da36e6a8874bc4f60",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\refined\\full\\metrics.json": "e206d26872ebe82b83efa0287f823c0d91b96ab00b0b085a32a0bb778122bd8a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\refined\\calibrated\\metrics.json": "182379818594a146e08f3a95e4f8c9f3e0e250747c78e33f426687f5f08d1471",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\refined\\base\\metrics.json": "64877bedb9c395ae9a945f5f3fedf0355cc7088f230f7191cce35fa77d55dee6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\control\\full\\metrics.json": "826635edddf2160a3ebd4755ff5ee567d1877d8863b4b4d039977ab95238cb2f",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\control\\calibrated\\metrics.json": "206b16b5472e15677cedb90a61bac2a4bf52601531a2402f4349bbc292ed9bff",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\control\\base\\metrics.json": "919f061caf18e9335ff9dc867eda2ed229677d3af8224bcb0e75db9bb7e252fb",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\control\\persistence_raw\\metrics.json": "0a8afb18533a39d24d539cfa427d7990faece8008dc810f048c0c5ded81d6168",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\refined\\full\\metrics.json": "5949e92ff835e353e83252878f2ae9fc4070fbfbc74d00097f460a97a0b63608",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\refined\\calibrated\\metrics.json": "931ca45cefa85aa2caffa155486816cdc9791d769203e8b85fef99acea9f56b1",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\refined\\base\\metrics.json": "ffa7a7a8f6c6e01cb87863912cf6f955bceed1c052ff8db1bd7ee31735f5ca12",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\control\\full\\metrics.json": "b0f1650968b415164be726bebf2d6661c9f9bcdac23e3832bf243d37fd1de8c1",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\control\\calibrated\\metrics.json": "26823bf8c0db338c9b68b597fb9f4c9801c7dbd6ea4fcf28d025ebbdce32a583",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\control\\base\\metrics.json": "90197901220126a41fde334d70e0ad3a57394bcbd42177360857423819305107",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\control\\persistence_raw\\metrics.json": "837971896780cc231c3cb0ce5334ca5202988b99c69c7302328cda94b03e78e1",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\refined\\full\\metrics.json": "2b2e1e8755314220a76f2aa4284f07d4ff8328b4c57fda1b91787936836feaf3",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\refined\\calibrated\\metrics.json": "da6fce90b7faf29c8ecee9563dd1f90ee2bbdab47fc5ddc9cc608f422bbf4f87",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\refined\\base\\metrics.json": "8722053996dda5a89ec4ae1e2c68a3616f799bb05c50dce06d5ded7b119d1674",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\control\\full\\metrics.json": "d9002ec00816e42f3944c252332047b7e9b07df9008b3cf6bf8ae47ee5ae9075",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\control\\calibrated\\metrics.json": "7db5afdffcd4ee96d2319b4992b3b2920743ba480679c15d65468a8c4b831762",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\control\\base\\metrics.json": "ff159aba92505f67647b6d637223d869adf517bf657088ea884c57d2cb7448a7",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\control\\persistence_raw\\metrics.json": "1776bc170acba27bea7160e8ea2478abfe5e407c882b965a552a53f32990945c",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\refined\\full\\metrics.json": "b6c5ebe4653f7232524666bc5b5a0073e9ba95a2c5650e354bd9d1637a9507a5",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\refined\\calibrated\\metrics.json": "a4351e15809f57a815d27619c5a3def9b467f8d01b94f9028df56a76bb36d12d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\refined\\base\\metrics.json": "c1ca4d7d63b3f5a9d08585016c6596958df1af1a36443dd3a7742c0520856610",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\control\\full\\metrics.json": "16cb11849732f74e0cbb9e9ab00b00fb0c6c355bfd982fefe2bb88a23e39aca6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\control\\calibrated\\metrics.json": "4f7cf7eb82a8dbb1733347bb280fb3c6664152d5581038aec1871149a56a1ef8",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\control\\base\\metrics.json": "9451fad2cc4795e488bc371dfb8b7253d66fe824a53e9624218adea4e940477e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\control\\persistence_raw\\metrics.json": "32338887e0b5c4909bfc03e3af07a978e1785f43fa42217edd8ec78b41ba3e0c",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\refined\\full\\metrics.json": "2ae10277706eb28cc83d36e0d017661dad1cab840c4701e619f1f2232a25fa56",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\refined\\calibrated\\metrics.json": "7d46c9330d61a4e01289d6bb4ee86e1bc0ce0940d62e09331905cb4abe163fd2",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\refined\\base\\metrics.json": "55407aebb7559f587ab4f392102c461803e0d0e99d267bfd899e1ef57a7172b8",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\control\\full\\metrics.json": "b7afc3cb95a804f15e3eeef721766e215ecb302492a21d9683c78618d4f98f1e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\control\\calibrated\\metrics.json": "d7716b3bd4d1b35d61853367d2bc842603390f4e17e00e95849492ca0d169928",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\control\\base\\metrics.json": "c692ebf6d22bda00f81e4b0b6f68cbb583b17575623380f6e0583a0995807d9a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\control\\persistence_raw\\metrics.json": "cff7944923303c6644a6fe0b5e1908e4a67858503f176c3bf5066493b74a401a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\refined\\full\\metrics.json": "2c1c88deb0f6a1f7fcd069a23032bf8019d552fb9595887898e472b16290408b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\refined\\calibrated\\metrics.json": "26d4707ca0290f996c28b4c258b0d433a50d26282cfcae220cc81f7c8665e9bd",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\refined\\base\\metrics.json": "d7e5329e7125f2edd8eca548d173870a92392636d5fe34ef4fb6c278c9dddab4",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\baselines\\DLinear\\metrics.json": "46682b7486376af2b5e069af5871170d8448761afbeade9c208f1e34e779747d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\baselines\\DLinear\\metrics.json": "107bad2554a0c3a86f7fbe5ceddda7067eb5f304bac7946ee2dedbc3aa87003b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\baselines\\DLinear\\metrics.json": "0f7677215be30423dd3def791da3488c86e716e0cc2c5bc0feff4ce82b78b132",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\baselines\\PatchTST\\metrics.json": "ea43996e0de88cf0d7618a50cd2f46b5f28ba792bb6b3da35995de2907ca784a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\baselines\\PatchTST\\metrics.json": "240c35e6270ffd010d6a815deb57195e012730bc6a48543606f083366cbd9207",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\baselines\\PatchTST\\metrics.json": "56bc3844f87211c83c0c7e64a5eb790e2b7fb500f15fedcfcc426b02730c3140",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\baselines\\iTransformer\\metrics.json": "f0e0318dd572e81ef264ddc9135028f0eed214f5e2e5b32e252ab7633b9b3de4",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\baselines\\iTransformer\\metrics.json": "b59b88278a827413536da980b7cb0907ee6d0f97dd34bd360a9505bba8bcc208",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\baselines\\iTransformer\\metrics.json": "5233323902b9223436d7bd80777b3cbd60acbe3e73a0516a58cac748f86f3121",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\baselines\\TSMixer\\metrics.json": "055d8ee69749ec08d7201051e2f7cc9b94d4fc8e899ca5473ec08c9fbc21e905",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\baselines\\TSMixer\\metrics.json": "268707bdc7e1a7b249e9f0c3fec93e0a5b7d1715ea5c46e8c8144f6877b532ee",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\baselines\\TSMixer\\metrics.json": "88adfdd08deb7f4374007c288c959a990b518959dd2eee4426d2452ec162e954",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261130\\baselines\\TimeMixer\\metrics.json": "0d48852adf0d0dbdbf165f66c092bc060ddbb3df641b9287d0c51d1268313dc2",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261201\\baselines\\TimeMixer\\metrics.json": "828341879be13ce1dc78f95189a782f8b6a2f3816ed2b4a2223917b1514a1ff6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth1_D4_s20261202\\baselines\\TimeMixer\\metrics.json": "f0d908a0879caec9f6155be9e8e22c7fad19448d987d4c55eae2b5c283d0e82b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\baselines\\DLinear\\metrics.json": "379e867fbf1046104ed71aa83141d051a0143d0d57b0cc02096946c782ae98e6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\baselines\\DLinear\\metrics.json": "c213bd70a24aa2a10a7b4766fc410cbff2dbbf8a5b602e59a357bda3fb2d647a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\baselines\\DLinear\\metrics.json": "265ddd1ec1e0c2a8e9ece0569d2149e74b137ad3a863c22e650123d07094c8f4",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\baselines\\PatchTST\\metrics.json": "6d67a260b51837fb9d3857b59f4dff67d377b73fc996e00d9e8bb666641099d7",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\baselines\\PatchTST\\metrics.json": "12b442a470400c16b94b41a5156e85d15ac81c0ba97c7ff0aa54496dbd1b59b3",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\baselines\\PatchTST\\metrics.json": "7531956b5cf2ac1cc0c082c5e04cd96bde0af19418711dec5023d51984397404",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\baselines\\iTransformer\\metrics.json": "d1d1d425c72c41303ff95806170ea2cc249cce04b3fbe6d79edfa9ef4bccbc44",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\baselines\\iTransformer\\metrics.json": "62a769d1d3070b9a843128fd838f3b819b2da736078436c970d30d4026fdfdf5",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\baselines\\iTransformer\\metrics.json": "c788eb3e0700be247dc7114623f3ccb636e3028893dd48864843742ed54489df",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\baselines\\TSMixer\\metrics.json": "4f73435e6bcb41b9006350859420a3210e0e9cc35e774528225cb8d0d93148cf",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\baselines\\TSMixer\\metrics.json": "8277951ff9375e7c116555507e3f6406d4f5db489245dab6e2e66bc9d368010d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\baselines\\TSMixer\\metrics.json": "7e270480b888e4c8cc0f3ac0f8f075ac7b888ed42057ea764ee21ee74051e072",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261130\\baselines\\TimeMixer\\metrics.json": "22449c9fb30a4d2fa4c3a350d914b84d012ca7df8d790bf3b5e847373b9da8e5",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261201\\baselines\\TimeMixer\\metrics.json": "1b3d58ffa42f0ec6dfc3bf5a8735328be257af395c3bfbadfc41b5c63f2113ff",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\exchange_rate_D4_s20261202\\baselines\\TimeMixer\\metrics.json": "84f18c5474527270d93f36f36d9f18731c7c4662857023b898ac3894b8e48671",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\baselines\\DLinear\\metrics.json": "dbe190c143ec7f8fd2db5802f9070b65fa539a142ef1e4af47684c9b29253b5e",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\baselines\\DLinear\\metrics.json": "0f2dc5aa13ad85dd4f00a161ee0b9def8201348b1b3b3b5281d46ab3e3fb698b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\baselines\\DLinear\\metrics.json": "41d1b12497ad5925c7f9b3bf3848fd256af157722e5ad99c7f48dce3735c9352",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\baselines\\PatchTST\\metrics.json": "340c6e151c7fd6569147162715c81a06674f80f211992f22fa9b6cb1832c1638",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\baselines\\PatchTST\\metrics.json": "653353314997490d263d063217a10b04625a3460a57d35436c27baaca9b261f7",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\baselines\\PatchTST\\metrics.json": "7a8281fda6bc07b327be98e664466ddd90248402ee6bcf0f95fe3352382eedea",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\baselines\\iTransformer\\metrics.json": "43621ca6bffca5790c6221cb3efa4fd3f1cffac6aef7b66891b6cf5461ff70c1",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\baselines\\iTransformer\\metrics.json": "02d66fbc27ee1447d35ec0940806ca9fdbe1e42ec1d984a1ab42290a32622e78",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\baselines\\iTransformer\\metrics.json": "1cca33b5d96d538fbbfd2fd9fa84321c19aeef4442c8b9a4e7b1466ee9a4e5d7",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\baselines\\TSMixer\\metrics.json": "0c179ed676322b712e22ed618381e233bdf395348735e683aa9f704bd9c7c0bd",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\baselines\\TSMixer\\metrics.json": "2e3b0ef695928dc783991beeea0b7da6d3556f88c307de51884b526af813f82d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\baselines\\TSMixer\\metrics.json": "4de4db28880036225ef247d6ef4f1b471ebfb854a2654c3184de103b29a21d21",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261130\\baselines\\TimeMixer\\metrics.json": "72738ae8f2c8219658d51151c6135190ea2ed5f3ea5c42a29d738a610e717294",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261201\\baselines\\TimeMixer\\metrics.json": "27754c77b182f1c3c600ca421b716e1fa45b32d1ca0e063e41cf979d3179ac54",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\illness_D4_s20261202\\baselines\\TimeMixer\\metrics.json": "9a3c54dd86d885133446860ae790eba7776b578b970f25e43a21ae2e00364085",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\baselines\\DLinear\\metrics.json": "3cd5e2aa0a82c8b67e7e5ba62ed23d851c43c36edead46ec924f5824c85d29d6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\baselines\\DLinear\\metrics.json": "02e3f0cfb1aa9da7f07381832e82397b781fdebb38279f415a9caa8d4985d5b8",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\baselines\\DLinear\\metrics.json": "b180bf8540926f49c0b4d75838fac7b886ce11f1f4d25b47f05e0133a9a4ec06",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\baselines\\PatchTST\\metrics.json": "e994e2918cfc8a856d32f1bd72d14f211887854b1ba027ea50e786a2727233bc",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\baselines\\PatchTST\\metrics.json": "b7dd6cb860abda6b781ec52b91683c797caaac3354e2371ec1ba450608344e5a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\baselines\\PatchTST\\metrics.json": "5293064b7ac40c145da59f3573d4494957768f01146cdf988ee2f273f6859da8",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\baselines\\iTransformer\\metrics.json": "f8821c5dd8180056ab8aa059e5b4cd7004a66177b3d38e8065f56447357d6e58",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\baselines\\iTransformer\\metrics.json": "8317ad5f7134eac36309a310f67e92f3bf925da2d2bc5e38129ba0f799cde5a4",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\baselines\\iTransformer\\metrics.json": "9259b6c0a36d51b6f248c06ce05d0a18dc61633a29be75cff71c9aa7e60d2c00",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\baselines\\TSMixer\\metrics.json": "09340a382f385d7c7a44397656f9493f07079eacc6eaab8f00e5fba5f5e3920b",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\baselines\\TSMixer\\metrics.json": "bebf00344052d9d26eb5efeb060be7e4da15134f4b99992b3bf44bda860f48e5",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\baselines\\TSMixer\\metrics.json": "6995dcb1bdf1e0c7a0a28a4142fe4d196d69be87071770cddbd1edb2b6f739ec",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261130\\baselines\\TimeMixer\\metrics.json": "3ce0ecb415b8fbfa98f4ca352367a438c1df1d8cfe050084154b254029e8dc9d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261201\\baselines\\TimeMixer\\metrics.json": "9d0683a377671cce28e5f351cc378077f92dbeabd9d8b09b6318ab458f287062",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\ecb_fx8_D4_s20261202\\baselines\\TimeMixer\\metrics.json": "26175134b51be07fd1e3254d1fe79d22933175046c04446559856575f728de89",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\baselines\\DLinear\\metrics.json": "4b035995de03411caa152902dbef08b65a48f3cb740c48a8801939b47db08bed",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\baselines\\DLinear\\metrics.json": "7ffc6886938db2a99a35b90aa390df0be10988e3a3d536059ef33a39480521f9",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\baselines\\DLinear\\metrics.json": "d5e489bf7cd03e3cb8146a0d823180dfd43db7d22448b1fdf2e42b9772fdca70",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\baselines\\PatchTST\\metrics.json": "49187a7898505ea301a456af461984b9363ed6db3ffa5145525d645b59b7d0fc",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\baselines\\PatchTST\\metrics.json": "3c7e17a68946a7b09d3692bc25360411d6a96eecfca8083116eb98de1955f780",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\baselines\\PatchTST\\metrics.json": "b2b03f9bae82b6bc712abe2bf57689d297bc491784c4573f8dbc5dc847da85a8",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\baselines\\iTransformer\\metrics.json": "cec40f660de756cddbe564a19dd39f116e54fdd2c5f375ef3acf96bb4967bc39",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\baselines\\iTransformer\\metrics.json": "ef78ba0c41581722ffb1b966e59627d8cb36925266e6de2661a21132550aa034",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\baselines\\iTransformer\\metrics.json": "e433b40cd8ef0e4fc842e033ef473aa6f8cc1ba0ddfe29bfdca29f609732a650",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\baselines\\TSMixer\\metrics.json": "3ffa6fca76702b4f3045dd9782d3fa1b21593d141816969cdd1ab90aacc9855d",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\baselines\\TSMixer\\metrics.json": "1f91ae4fe650842e0fb95665a6120e0bfcf92261a11e5bcf9adbd78a0279e594",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\baselines\\TSMixer\\metrics.json": "66b75a8af968010ec2918ced7ea1e5da1ae2b149165ce63fcf12896e38d07df1",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261130\\baselines\\TimeMixer\\metrics.json": "de7142fd3283dd56df890a11ce92bcfbcddbd6b60d9f4989ca5c340317070b64",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261201\\baselines\\TimeMixer\\metrics.json": "a0955b977a891ece8b06fa1d096c2c50b1f06398d3bab045c51428a4720e4c30",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\weather_clean_D4_s20261202\\baselines\\TimeMixer\\metrics.json": "01a48f4a27577d92b3098998fbb4143ddc98ea631951f38f7b42ffe7ae54a820",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\baselines\\DLinear\\metrics.json": "2c5ee4bd2f1eb71f71fcd8164b2800149dac7b6c5b0aa988917b9a6365440f86",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\baselines\\DLinear\\metrics.json": "f5d253e60d013c5f41a5f74b03b418fed00c91e9f5f095614f30568b64099c42",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\baselines\\DLinear\\metrics.json": "f4707da036c9ea3b2c1b2257d3d64743d9d86dfd0f9ee0996a12da43b3ac4248",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\baselines\\PatchTST\\metrics.json": "02cd34382d76a68c44340018ccddd815ab5e628d1e5bfe7443e242e420c1a243",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\baselines\\PatchTST\\metrics.json": "ef2368c2eadc3cd587df823eb66c01fe9b1dba12d0bb719b8f02cfddf5d3dcdf",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\baselines\\PatchTST\\metrics.json": "9e74ef3125ab8b7481c7618cef26e207c07deed78e7b8b278839e00c4f95e65a",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\baselines\\iTransformer\\metrics.json": "8c9dc75805b5147ed9c3d027dd8500ee387061c0032cfeaee424d12e47a7ff39",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\baselines\\iTransformer\\metrics.json": "a1195a6fe3b1ff93d47953c478923fcd6563bf94043be2b09f97e7f8aedb3c84",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\baselines\\iTransformer\\metrics.json": "0a51c48a67d5dc4721db58b87bab2456e5f809ec23a5c7b575869e94b92096c6",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\baselines\\TSMixer\\metrics.json": "6421bc7ba1c16c09506bc0a30365fdfb6e2e412b0f918d95c8f0f489a139b703",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\baselines\\TSMixer\\metrics.json": "0603468ebf6f5de364a738a5da98eff36643063dadb155662f4becf87f29b3c7",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\baselines\\TSMixer\\metrics.json": "80edf06924068ae457f129424d6edc35bad4119af0fe14528e90ee530ff72f11",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261130\\baselines\\TimeMixer\\metrics.json": "452655ba327cadd785747a8b8e058b175bca61454caf3f21dc5086d6fd37eddf",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261201\\baselines\\TimeMixer\\metrics.json": "b83a8653ec32ea044c85d058c1ae0edb8d6b5dd85a87f10a1c436872ce974db3",
+    "C:\\workspace\\work\\phase4_review\\results\\calibration_evaluation\\benchmark\\etth2_D4_s20261202\\baselines\\TimeMixer\\metrics.json": "ee0efbda575bb09bdb02850bc7e7f6bc6f4a88484524e59566bf273edfc2f155"
+  },
+  "summary_csv_comparison": {
+    "rows": 72,
+    "max_mean_absolute_difference": 0.0,
+    "max_sample_sd_absolute_difference": 0.0
+  },
+  "primary_best_baseline_wins": {
+    "mse": 3,
+    "mae": 2,
+    "both": 2
+  },
+  "baseline_30_pair_outcomes": {
+    "both_strictly_better": 17,
+    "both_strictly_worse": 9,
+    "tradeoff": 4,
+    "both_equal": 0,
+    "pareto_better_with_one_tie": 0,
+    "pareto_worse_with_one_tie": 0
+  },
+  "primary_18_vs_parent_full": {
+    "both_strictly_better": 13,
+    "both_strictly_worse": 3,
+    "tradeoff": 2,
+    "both_equal": 0,
+    "pareto_better_with_one_tie": 0,
+    "pareto_worse_with_one_tie": 0
+  },
+  "primary_18_vs_same_base": {
+    "both_strictly_better": 7,
+    "both_strictly_worse": 9,
+    "tradeoff": 2,
+    "both_equal": 0,
+    "pareto_better_with_one_tie": 0,
+    "pareto_worse_with_one_tie": 0
+  },
+  "all_36_calibration_vs_parent_full": {
+    "both_strictly_better": 26,
+    "both_strictly_worse": 6,
+    "tradeoff": 4,
+    "both_equal": 0,
+    "pareto_better_with_one_tie": 0,
+    "pareto_worse_with_one_tie": 0
+  },
+  "fitted_12_calibration_vs_parent_full": {
+    "both_strictly_better": 10,
+    "both_strictly_worse": 1,
+    "tradeoff": 1,
+    "both_equal": 0,
+    "pareto_better_with_one_tie": 0,
+    "pareto_worse_with_one_tie": 0
+  },
+  "transferred_24_calibration_vs_parent_full": {
+    "both_strictly_better": 16,
+    "both_strictly_worse": 5,
+    "tradeoff": 3,
+    "both_equal": 0,
+    "pareto_better_with_one_tie": 0,
+    "pareto_worse_with_one_tie": 0
+  },
+  "primary_task_rows": [
+    {
+      "dataset": "etth1",
+      "primary_arm": "refined",
+      "primary": {
+        "mse": 0.296590221277351,
+        "mae": 0.3644678896903288
+      },
+      "best_baseline": {
+        "mse": "TimeMixer",
+        "mae": "PatchTST"
+      },
+      "best_baseline_loss": {
+        "mse": 0.28640788029334,
+        "mae": 0.35015482869931863
+      },
+      "outcome": "both_strictly_worse",
+      "mse_win": false,
+      "mae_win": false
+    },
+    {
+      "dataset": "exchange_rate",
+      "primary_arm": "refined",
+      "primary": {
+        "mse": 0.009985207667423678,
+        "mae": 0.06276109710880214
+      },
+      "best_baseline": {
+        "mse": "DLinear",
+        "mae": "DLinear"
+      },
+      "best_baseline_loss": {
+        "mse": 0.009400365279661019,
+        "mae": 0.06024586327611997
+      },
+      "outcome": "both_strictly_worse",
+      "mse_win": false,
+      "mae_win": false
+    },
+    {
+      "dataset": "illness",
+      "primary_arm": "refined",
+      "primary": {
+        "mse": 1.881600140642038,
+        "mae": 0.8261574318737076
+      },
+      "best_baseline": {
+        "mse": "iTransformer",
+        "mae": "iTransformer"
+      },
+      "best_baseline_loss": {
+        "mse": 1.5900515354923783,
+        "mae": 0.7154720029925509
+      },
+      "outcome": "both_strictly_worse",
+      "mse_win": false,
+      "mae_win": false
+    },
+    {
+      "dataset": "ecb_fx8",
+      "primary_arm": "refined",
+      "primary": {
+        "mse": 0.012222016328911558,
+        "mae": 0.07626390744097007
+      },
+      "best_baseline": {
+        "mse": "DLinear",
+        "mae": "DLinear"
+      },
+      "best_baseline_loss": {
+        "mse": 0.012716636444163388,
+        "mae": 0.07739012650044126
+      },
+      "outcome": "both_strictly_better",
+      "mse_win": true,
+      "mae_win": true
+    },
+    {
+      "dataset": "weather_clean",
+      "primary_arm": "refined",
+      "primary": {
+        "mse": 0.07747753072459622,
+        "mae": 0.11565087370479989
+      },
+      "best_baseline": {
+        "mse": "TimeMixer",
+        "mae": "TimeMixer"
+      },
+      "best_baseline_loss": {
+        "mse": 0.07782850667278651,
+        "mae": 0.10095581095288704
+      },
+      "outcome": "tradeoff",
+      "mse_win": true,
+      "mae_win": false
+    },
+    {
+      "dataset": "etth2",
+      "primary_arm": "control",
+      "primary": {
+        "mse": 0.08348200105664955,
+        "mae": 0.19881523818416671
+      },
+      "best_baseline": {
+        "mse": "PatchTST",
+        "mae": "PatchTST"
+      },
+      "best_baseline_loss": {
+        "mse": 0.08560049157316256,
+        "mae": 0.19916999970715907
+      },
+      "outcome": "both_strictly_better",
+      "mse_win": true,
+      "mae_win": true
+    }
+  ],
+  "baseline_pair_rows": [
+    {
+      "dataset": "etth1",
+      "baseline": "DLinear",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "baseline": "PatchTST",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "etth1",
+      "baseline": "iTransformer",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "etth1",
+      "baseline": "TSMixer",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "etth1",
+      "baseline": "TimeMixer",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "baseline": "DLinear",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "baseline": "PatchTST",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "baseline": "iTransformer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "baseline": "TSMixer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "baseline": "TimeMixer",
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "illness",
+      "baseline": "DLinear",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "baseline": "PatchTST",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "baseline": "iTransformer",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "baseline": "TSMixer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "baseline": "TimeMixer",
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "baseline": "DLinear",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "baseline": "PatchTST",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "baseline": "iTransformer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "baseline": "TSMixer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "baseline": "TimeMixer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "baseline": "DLinear",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "baseline": "PatchTST",
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "weather_clean",
+      "baseline": "iTransformer",
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "weather_clean",
+      "baseline": "TSMixer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "baseline": "TimeMixer",
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "etth2",
+      "baseline": "DLinear",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "baseline": "PatchTST",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "baseline": "iTransformer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "baseline": "TSMixer",
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "baseline": "TimeMixer",
+      "outcome": "both_strictly_better"
+    }
+  ],
+  "primary_vs_parent_rows": [
+    {
+      "dataset": "etth1",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261201,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261202,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261201,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261202,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261201,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261202,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261201,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261202,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261201,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261202,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261201,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261202,
+      "outcome": "both_strictly_better"
+    }
+  ],
+  "primary_vs_base_rows": [
+    {
+      "dataset": "etth1",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261201,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "seed": 20261202,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261130,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261201,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "seed": 20261202,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261130,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261201,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "seed": 20261202,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261130,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261201,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "seed": 20261202,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261130,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261201,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "weather_clean",
+      "seed": 20261202,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261130,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261201,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "seed": 20261202,
+      "outcome": "both_strictly_worse"
+    }
+  ],
+  "all_calibration_rows": [
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "etth1",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth1",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "exchange_rate",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "illness",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_worse"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "ecb_fx8",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "weather_clean",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seed": 20261130,
+      "fitted_seed": true,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seed": 20261201,
+      "fitted_seed": false,
+      "outcome": "tradeoff"
+    },
+    {
+      "dataset": "etth2",
+      "arm": "control",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    },
+    {
+      "dataset": "etth2",
+      "arm": "refined",
+      "seed": 20261202,
+      "fitted_seed": false,
+      "outcome": "both_strictly_better"
+    }
+  ],
+  "aggregates": {
+    "etth1": {
+      "Primary": {
+        "mean": {
+          "mse": 0.296590221277351,
+          "mae": 0.3644678896903288
+        },
+        "sample_sd": {
+          "mse": 0.0008775625437342896,
+          "mae": 0.0010824032837576474
+        }
+      },
+      "DLinear": {
+        "mean": {
+          "mse": 0.3125740663356449,
+          "mae": 0.3674852176994998
+        },
+        "sample_sd": {
+          "mse": 0.0004691918067908719,
+          "mae": 0.00032598259737070336
+        }
+      },
+      "PatchTST": {
+        "mean": {
+          "mse": 0.2868192700655226,
+          "mae": 0.35015482869931863
+        },
+        "sample_sd": {
+          "mse": 0.004703803634380189,
+          "mae": 0.004779980301414438
+        }
+      },
+      "iTransformer": {
+        "mean": {
+          "mse": 0.2935687318885612,
+          "mae": 0.3586293746800999
+        },
+        "sample_sd": {
+          "mse": 0.00348437974171132,
+          "mae": 0.0027648247191157617
+        }
+      },
+      "TSMixer": {
+        "mean": {
+          "mse": 0.28800655238374057,
+          "mae": 0.3607049143524068
+        },
+        "sample_sd": {
+          "mse": 0.009750513161622504,
+          "mae": 0.00997251611024544
+        }
+      },
+      "TimeMixer": {
+        "mean": {
+          "mse": 0.28640788029334,
+          "mae": 0.3515826432902233
+        },
+        "sample_sd": {
+          "mse": 0.0017519981046636795,
+          "mae": 0.003354441986395969
+        }
+      }
+    },
+    "exchange_rate": {
+      "Primary": {
+        "mean": {
+          "mse": 0.009985207667423678,
+          "mae": 0.06276109710880214
+        },
+        "sample_sd": {
+          "mse": 0.00017657845791869232,
+          "mae": 0.000561275393527449
+        }
+      },
+      "DLinear": {
+        "mean": {
+          "mse": 0.009400365279661019,
+          "mae": 0.06024586327611997
+        },
+        "sample_sd": {
+          "mse": 0.00011104492240917644,
+          "mae": 0.00031949734136403244
+        }
+      },
+      "PatchTST": {
+        "mean": {
+          "mse": 0.009602342005163404,
+          "mae": 0.060903527184902155
+        },
+        "sample_sd": {
+          "mse": 0.00022477282266457596,
+          "mae": 0.000489094740944301
+        }
+      },
+      "iTransformer": {
+        "mean": {
+          "mse": 0.010280099496584646,
+          "mae": 0.06290667224208084
+        },
+        "sample_sd": {
+          "mse": 8.084234595853775e-05,
+          "mae": 0.00023316460404489896
+        }
+      },
+      "TSMixer": {
+        "mean": {
+          "mse": 0.05589267805788286,
+          "mae": 0.17580682928923833
+        },
+        "sample_sd": {
+          "mse": 0.015515951526103921,
+          "mae": 0.03071615180655443
+        }
+      },
+      "TimeMixer": {
+        "mean": {
+          "mse": 0.010112258513638697,
+          "mae": 0.0625813652638849
+        },
+        "sample_sd": {
+          "mse": 0.0004306772170824654,
+          "mae": 0.0009754496859230476
+        }
+      }
+    },
+    "illness": {
+      "Primary": {
+        "mean": {
+          "mse": 1.881600140642038,
+          "mae": 0.8261574318737076
+        },
+        "sample_sd": {
+          "mse": 0.01282348596313147,
+          "mae": 0.0022542241140328864
+        }
+      },
+      "DLinear": {
+        "mean": {
+          "mse": 2.129015473365761,
+          "mae": 0.8854623632699133
+        },
+        "sample_sd": {
+          "mse": 0.03430642058403815,
+          "mae": 0.010375641367807144
+        }
+      },
+      "PatchTST": {
+        "mean": {
+          "mse": 1.6301032775296795,
+          "mae": 0.7234621426840704
+        },
+        "sample_sd": {
+          "mse": 0.07363045423754636,
+          "mae": 0.0195804675426286
+        }
+      },
+      "iTransformer": {
+        "mean": {
+          "mse": 1.5900515354923783,
+          "mae": 0.7154720029925509
+        },
+        "sample_sd": {
+          "mse": 0.0884533047092389,
+          "mae": 0.008335864957802525
+        }
+      },
+      "TSMixer": {
+        "mean": {
+          "mse": 2.684305667773767,
+          "mae": 1.0067337706827273
+        },
+        "sample_sd": {
+          "mse": 0.3280211601137031,
+          "mae": 0.09200221250829156
+        }
+      },
+      "TimeMixer": {
+        "mean": {
+          "mse": 1.6800987692608604,
+          "mae": 0.7489494580953205
+        },
+        "sample_sd": {
+          "mse": 0.029988488393326584,
+          "mae": 0.007523271762235552
+        }
+      }
+    },
+    "ecb_fx8": {
+      "Primary": {
+        "mean": {
+          "mse": 0.012222016328911558,
+          "mae": 0.07626390744097007
+        },
+        "sample_sd": {
+          "mse": 4.5059577773691354e-05,
+          "mae": 0.00023166106082576646
+        }
+      },
+      "DLinear": {
+        "mean": {
+          "mse": 0.012716636444163388,
+          "mae": 0.07739012650044126
+        },
+        "sample_sd": {
+          "mse": 0.0003326984148883532,
+          "mae": 0.00091663417729265
+        }
+      },
+      "PatchTST": {
+        "mean": {
+          "mse": 0.014036184616680847,
+          "mae": 0.08022402704730208
+        },
+        "sample_sd": {
+          "mse": 0.0005203420631600705,
+          "mae": 0.0018225392842527736
+        }
+      },
+      "iTransformer": {
+        "mean": {
+          "mse": 0.01634657085631001,
+          "mae": 0.08521327309180556
+        },
+        "sample_sd": {
+          "mse": 0.00021680482377604002,
+          "mae": 0.0004272645908504675
+        }
+      },
+      "TSMixer": {
+        "mean": {
+          "mse": 0.07357134896171635,
+          "mae": 0.21653334630605725
+        },
+        "sample_sd": {
+          "mse": 0.01194638369670689,
+          "mae": 0.02013422480854585
+        }
+      },
+      "TimeMixer": {
+        "mean": {
+          "mse": 0.01301484035799756,
+          "mae": 0.078778036558019
+        },
+        "sample_sd": {
+          "mse": 0.00025685654479066876,
+          "mae": 0.0004947777285348808
+        }
+      }
+    },
+    "weather_clean": {
+      "Primary": {
+        "mean": {
+          "mse": 0.07747753072459622,
+          "mae": 0.11565087370479989
+        },
+        "sample_sd": {
+          "mse": 6.46540493703365e-05,
+          "mae": 0.0003262460422813677
+        }
+      },
+      "DLinear": {
+        "mean": {
+          "mse": 0.08439416618678318,
+          "mae": 0.11751733976271612
+        },
+        "sample_sd": {
+          "mse": 0.0003106654473415507,
+          "mae": 0.0036452308256154243
+        }
+      },
+      "PatchTST": {
+        "mean": {
+          "mse": 0.08040110553407785,
+          "mae": 0.10221755466930697
+        },
+        "sample_sd": {
+          "mse": 0.0017708642343329131,
+          "mae": 0.0004942372223599553
+        }
+      },
+      "iTransformer": {
+        "mean": {
+          "mse": 0.08094101917107026,
+          "mae": 0.10160818858708832
+        },
+        "sample_sd": {
+          "mse": 0.0005443866896484597,
+          "mae": 0.0005027554655865775
+        }
+      },
+      "TSMixer": {
+        "mean": {
+          "mse": 0.07823677217166175,
+          "mae": 0.12244683940349506
+        },
+        "sample_sd": {
+          "mse": 0.0008789243761322613,
+          "mae": 0.0035424419988806933
+        }
+      },
+      "TimeMixer": {
+        "mean": {
+          "mse": 0.07782850667278651,
+          "mae": 0.10095581095288704
+        },
+        "sample_sd": {
+          "mse": 0.0004991823193343108,
+          "mae": 0.0006159822594618956
+        }
+      }
+    },
+    "etth2": {
+      "Primary": {
+        "mean": {
+          "mse": 0.08348200105664955,
+          "mae": 0.19881523818416671
+        },
+        "sample_sd": {
+          "mse": 0.00026793835571054566,
+          "mae": 0.0004180125786764263
+        }
+      },
+      "DLinear": {
+        "mean": {
+          "mse": 0.08957678121693852,
+          "mae": 0.20536369387684258
+        },
+        "sample_sd": {
+          "mse": 0.00017798295140048065,
+          "mae": 0.00014482411409455872
+        }
+      },
+      "PatchTST": {
+        "mean": {
+          "mse": 0.08560049157316256,
+          "mae": 0.19916999970715907
+        },
+        "sample_sd": {
+          "mse": 0.0002640909991025215,
+          "mae": 0.0005033388481639158
+        }
+      },
+      "iTransformer": {
+        "mean": {
+          "mse": 0.0886354777983089,
+          "mae": 0.20353754959801898
+        },
+        "sample_sd": {
+          "mse": 0.0006425030444041209,
+          "mae": 0.0010865070380054055
+        }
+      },
+      "TSMixer": {
+        "mean": {
+          "mse": 0.08935213987934044,
+          "mae": 0.20647755810672205
+        },
+        "sample_sd": {
+          "mse": 0.0005753074686757245,
+          "mae": 0.0005129664234509362
+        }
+      },
+      "TimeMixer": {
+        "mean": {
+          "mse": 0.08774407278042555,
+          "mae": 0.20192479659019094
+        },
+        "sample_sd": {
+          "mse": 0.0007004753795192158,
+          "mae": 0.0008772524239392146
+        }
+      }
+    }
+  },
+  "post_aggregation_publication_claim_comparison": {
+    "passed": true,
+    "claim_path": "work\\phase4_final_publication\\phase4_test_metrics_independent.json",
+    "claim_sha256": "c6e0a56a1b3bef3070bac2cddbbb2500865e908c9a4a8d44dc6322658d345720",
+    "all_requested_counts_match_exactly": true,
+    "primary_means_and_sample_sd_checked": 24,
+    "max_absolute_numeric_difference": 2.220446049250313e-16,
+    "explanation": "Only harmless summation-order rounding, if nonzero. Counts and win identities unchanged."
+  }
+}

@@ -1,6 +1,6 @@
 # 同 checkpoint 的执行费用配对报告
 
-展示排除：['weather']；38 个运行目录，含 33 个仍已核验的 benchmark。理由：User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.
+展示排除：['weather']；38 个运行目录，含 33 个仍已核验的 benchmark。理由：-9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.
 原数据与指标不修改；完整排除路径和哈希保留在 execution_cost_report.json。
 
 本报告只读取并核验已完成的 benchmark 预测，不重跑控制器、不调参，也不重新选择有利价格。

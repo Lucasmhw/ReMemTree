@@ -1,0 +1,683 @@
+{
+  "study": "solar_frozen_reference_finetune_v1",
+  "parents": [
+    {
+      "seed": 20261130,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261130/checkpoint.pt",
+      "checkpoint_sha256": "f82afc9949491acb7fe26438ec9dc1c97bf6d8a41b9c85fc6386f18e6b1a4e75",
+      "config": {
+        "dataset": "solar_energy",
+        "data_root": "/workspace/ReMemTree/data",
+        "horizon": 4,
+        "lookback": 64,
+        "split": "ratio",
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "selection_normalizers": {
+          "mse": 0.0975982580365834,
+          "mae": 0.17051115836504868
+        },
+        "device": "cpu",
+        "threads": 1,
+        "debug": true,
+        "name": "huber",
+        "seed": 20261130,
+        "sample_seed": 20261206,
+        "sample_fraction": 1.0,
+        "steps": 800,
+        "batch_size": 128,
+        "validate_every": 50,
+        "fidelity_stage": "stage3"
+      }
+    },
+    {
+      "seed": 20261201,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261201/checkpoint.pt",
+      "checkpoint_sha256": "108ee7d8c8e1005f4935b7ec4d2e58205fc6243ff04c887770a6ac2f5969fcd7",
+      "config": {
+        "dataset": "solar_energy",
+        "data_root": "/workspace/ReMemTree/data",
+        "horizon": 4,
+        "lookback": 64,
+        "split": "ratio",
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "selection_normalizers": {
+          "mse": 0.0975982580365834,
+          "mae": 0.17051115836504868
+        },
+        "device": "cpu",
+        "threads": 1,
+        "debug": true,
+        "name": "huber",
+        "seed": 20261201,
+        "sample_seed": 20261206,
+        "sample_fraction": 1.0,
+        "steps": 800,
+        "batch_size": 128,
+        "validate_every": 50,
+        "fidelity_stage": "stage3"
+      }
+    },
+    {
+      "seed": 20261202,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase9/study/training/own/stage3/seed_20261202/checkpoint.pt",
+      "checkpoint_sha256": "77f9939925168f0776c53e2607a73265c786a5cc6b5cb78c044edc6973c5ea0c",
+      "config": {
+        "dataset": "solar_energy",
+        "data_root": "/workspace/ReMemTree/data",
+        "horizon": 4,
+        "lookback": 64,
+        "split": "ratio",
+        "context": {
+          "mode": "last",
+          "feature_clip": 6.0,
+          "input_clip": 1000.0,
+          "scale_floor": 0.1,
+          "scale_ceiling": 10.0,
+          "base_radius": 6.0
+        },
+        "reference": {
+          "ridge": 0.1,
+          "coupling": "diagonal",
+          "loss": "huber"
+        },
+        "width": 64,
+        "half_lives": [
+          1.0,
+          4.0,
+          16.0,
+          64.0
+        ],
+        "view": "channel",
+        "dropout": 0.1,
+        "correction_radius": 2.0,
+        "training_loss": "balanced",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "selection_normalizers": {
+          "mse": 0.0975982580365834,
+          "mae": 0.17051115836504868
+        },
+        "device": "cpu",
+        "threads": 1,
+        "debug": true,
+        "name": "huber",
+        "seed": 20261202,
+        "sample_seed": 20261206,
+        "sample_fraction": 1.0,
+        "steps": 800,
+        "batch_size": 128,
+        "validate_every": 50,
+        "fidelity_stage": "stage3"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "mse",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": false
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "mse",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": true
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "balanced",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": false
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "balanced",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": true
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": false
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "mse",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": true
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "balanced",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": false
+    },
+    {
+      "dataset": "solar_energy",
+      "data_root": "/workspace/ReMemTree/data",
+      "horizon": 4,
+      "lookback": 64,
+      "split": "ratio",
+      "context": {
+        "mode": "last",
+        "feature_clip": 6.0,
+        "input_clip": 1000.0,
+        "scale_floor": 0.1,
+        "scale_ceiling": 10.0,
+        "base_radius": 6.0
+      },
+      "reference": {
+        "ridge": 0.1,
+        "coupling": "diagonal",
+        "loss": "huber"
+      },
+      "width": 64,
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ],
+      "view": "channel",
+      "dropout": 0.1,
+      "correction_radius": 2.0,
+      "training_loss": "balanced",
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "selection_normalizers": {
+        "mse": 0.03955900244778949,
+        "mae": 0.09768344623078566
+      },
+      "device": "cpu",
+      "threads": 1,
+      "debug": true,
+      "name": "huber",
+      "seed": 20261130,
+      "sample_seed": 20261206,
+      "sample_fraction": 1.0,
+      "steps": 800,
+      "batch_size": 128,
+      "validate_every": 50,
+      "fidelity_stage": "stage3",
+      "nonnegative_output": true
+    }
+  ],
+  "baseline_validation": [
+    {
+      "seed": 20261130,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/candidate_03/checkpoint.pt",
+      "checkpoint_sha256": "aa3949287aa9c639e41151797eabb04027a7e2b7020f8de907e31e4d4e0ad246",
+      "raw": {
+        "mse": 0.04016041818674856,
+        "mae": 0.10263562496399434
+      },
+      "projected": {
+        "mse": 0.04001241242587379,
+        "mae": 0.09839703085259385
+      }
+    },
+    {
+      "seed": 20261201,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261201/checkpoint.pt",
+      "checkpoint_sha256": "81091fb85e9e4f22c11e6cfec5bf539c9eba0ae08320b01c43fd0deb54bae486",
+      "raw": {
+        "mse": 0.038771202056980716,
+        "mae": 0.09968269835223735
+      },
+      "projected": {
+        "mse": 0.03864026859962817,
+        "mae": 0.09580320779546957
+      }
+    },
+    {
+      "seed": 20261202,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261202/checkpoint.pt",
+      "checkpoint_sha256": "35e96f2f705008637eb92f774d9e7d6a765b746a54bf0a1dcd9f83000da93ebc",
+      "raw": {
+        "mse": 0.04031070147141459,
+        "mae": 0.10663478978928248
+      },
+      "projected": {
+        "mse": 0.040024326317866496,
+        "mae": 0.09885010004429359
+      }
+    }
+  ],
+  "files_sha256": {
+    "/workspace/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/candidate_03/checkpoint.pt": "aa3949287aa9c639e41151797eabb04027a7e2b7020f8de907e31e4d4e0ad246",
+    "/workspace/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261201/checkpoint.pt": "81091fb85e9e4f22c11e6cfec5bf539c9eba0ae08320b01c43fd0deb54bae486",
+    "/workspace/ReMemTree-robust/results/phase9/study/training/baselines/TSMixer/replicate_20261202/checkpoint.pt": "35e96f2f705008637eb92f774d9e7d6a765b746a54bf0a1dcd9f83000da93ebc",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/predictions.npz": "75f1670484667503e082c159d3260410f7b3d4537bd482ec10d77da88351925c",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/trace.csv": "cbb4851e7233da0143d384a0387062d35a7b16eabe2a6022c82ed0ceaf11eb36",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/batch_trace.csv": "61767693c0abfa114830ff0f4145497de00d23f510ef6ec58ec7aa77d3fadbb0",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/config.json": "6dd64b53ce1f93e23766c05a46cb695822812aac200b24f723627daf165d2250",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/data_manifest.json": "02dc962c3459ead15f1712e2b5b3cc512b8ece7a342c9b19570d3abfa760fbb5",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/environment.json": "eeb8b1c3693093b1c9663f77b426420e2aad1c5e27658cf9ff6e81685af30bac",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/upstream_source.json": "754e0b5fea87ad3998685f7b91d0956bbe6f61f59c966fe80f18d20835b0b2bc",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/evaluation_reload_check.json": "41d9a595673e1ba8268911cb93f84c3578d442574ca1936dbb8190a7169c44cd",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/train_log.csv": "c0a6b8f2c598874cf09da305ab88539fb2a7ba8ccdf70f23e194f02f48a4cedb",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/reload_check.json": "0a7268f919c5f6327e86d498cd83d36d264fd3301b26ad8976edf666c82d6a3b",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/training_summary.json": "fa92cb7081ad9976cda28721fbaf6cefc197c378ee8cbe036f20852376af2441",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261130/metrics.json": "dfe6691dd6b218e8345068bd0ca44dda719055d3417326708d0bf9eaa8a3b518",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/predictions.npz": "4a7dedd9cb58a617c99f60529a262d4c26e4c5f886b82d9ccef9254bb3cd83f1",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/trace.csv": "0c128650a376043dd40e6a149062bdb54879cf8fb41a542fabfad00a49a87864",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/batch_trace.csv": "f08d5b371e2d46ac6cd5b2ea26846112eb8457b1a3e3c91d47de51e3145902d3",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/config.json": "8f5f211b83343c28f4e93077cf1532b5b47c04673a7254d9cba340efd20df6ca",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/data_manifest.json": "02dc962c3459ead15f1712e2b5b3cc512b8ece7a342c9b19570d3abfa760fbb5",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/environment.json": "eeb8b1c3693093b1c9663f77b426420e2aad1c5e27658cf9ff6e81685af30bac",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/upstream_source.json": "754e0b5fea87ad3998685f7b91d0956bbe6f61f59c966fe80f18d20835b0b2bc",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/evaluation_reload_check.json": "cfaa80c27c9a220578a42c1bcb754f103fb07eddba11e1e447f66224cea5e68e",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/train_log.csv": "6d334b7959f09a50b96dab1d4c538ab772b33a5d08c6337efdea4923a4551e4d",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/reload_check.json": "691f98f1befb97663b1e7c3c4b13436a68cc813173c828ef0f7b97a9540b87d9",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/training_summary.json": "c4387847c1e0a49199e19562f6ef478d850a6f061e2a8271321a078b9493ba90",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261201/metrics.json": "006f2813ccde246bb8970f51d08a81a30479e794704c45bd3c158d7987193ddb",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/predictions.npz": "ca0061c4137464b7ae11c11e20b3390c53691212be540cfd8113a27c8fe95423",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/trace.csv": "ef14abf0ed68e8b75faba64fdd6c092835bbf3d18c32267b853b961c2dbeae0e",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/batch_trace.csv": "db724b2aef71f8ef216340e340971403234460512170d786d504405cf0df21b5",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/config.json": "7892019b31da21046154fbd003dad74ea0422f9b64ccce831796b1f4cf38ded5",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/data_manifest.json": "02dc962c3459ead15f1712e2b5b3cc512b8ece7a342c9b19570d3abfa760fbb5",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/environment.json": "eeb8b1c3693093b1c9663f77b426420e2aad1c5e27658cf9ff6e81685af30bac",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/upstream_source.json": "754e0b5fea87ad3998685f7b91d0956bbe6f61f59c966fe80f18d20835b0b2bc",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/evaluation_reload_check.json": "edebfdcf15a6b2cc545b8a899c8f5f3d18e48f968ba03029422c60fcde729c31",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/train_log.csv": "f0847d6d974cec9633e55401898056f6c38b517036ca5793bc030de783d0deb5",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/reload_check.json": "67e1ca4e33202eae7b318e0f31955e6cb7d71760fdc6b5b4474cea943a8876fa",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/training_summary.json": "99233d27b3f18cc328224600852ff250657bf01aed9a5772bc179dc7bdd63d5b",
+    "/workspace/ReMemTree-robust/results/phase14/study/baseline_validation/20261202/metrics.json": "8d1cdbe4206e13a0a8ce62dfd6da1ee4e415acb0ce19ed8323880173a16b8de1"
+  },
+  "source_sha256": {
+    "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+    "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+    "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+    "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+    "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+    "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+    "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+    "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+    "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d",
+    "src/rememtree/train_solar_refinement.py": "323beacde9a6fdaee930ccd4353237c3cf0fe4c394bf5d8eca601dc2c93e8ff1",
+    "src/rememtree/solar_refinement.py": "7e53c3e8381941dd081f08574d95cf5e33fe69a217e7579b05615b210e4bb4f7",
+    "scripts/run_solar_refinement.py": "e5c0e747e68573103542b67b6be3e7e07eb3ce8fdbc0d9bcd71c1a4af286ee89",
+    "docs/SOLAR_REFINEMENT_PROTOCOL.md": "50e3dda2f7a358f5aab3aff398075b3aee63efb87fc409fa77ac05181ad77733",
+    "src/rememtree/evaluate_baseline.py": "f3f55eb237e96ae8840b89b3f628c510b9e41b52f753ebc103cc207ccaa3e7cd"
+  },
+  "data_root": "/workspace/ReMemTree/data",
+  "tslib_root": "/workspace/ReMemTree/third_party/Time-Series-Library",
+  "selection_normalizers": {
+    "mse": 0.03955900244778949,
+    "mae": 0.09768344623078566
+  },
+  "seeds": [
+    20261130,
+    20261201,
+    20261202
+  ],
+  "stage1": {
+    "sample_fraction": 0.25,
+    "steps": 256,
+    "batch_size": 64,
+    "validate_every": 64,
+    "sample_seed": 20261210
+  },
+  "stage2": {
+    "sample_fraction": 1.0,
+    "steps": 1200,
+    "batch_size": 256,
+    "validate_every": 100,
+    "sample_seed": 20261211
+  },
+  "expected_jobs": 12,
+  "test_predictions": false
+}

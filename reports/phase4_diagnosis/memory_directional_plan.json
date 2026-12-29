@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-11-29T05:11:03.074403+00:00",
+  "source_global_probe_sha256": "b20177ae9df24cc92c86550fbb3fd4013c3573ea70dbb5662f80c40e23c9187b",
+  "script_sha256": "5dcac43921955842c0f1ef6bcae651e50d24dc3cf5cc0d9f8202eac2e79185be",
+  "solver": "scipy.optimize.minimize(method=SLSQP)",
+  "scipy_version": "1.18.1",
+  "solver_options": {
+    "maxiter": 300,
+    "ftol": 1e-10
+  },
+  "initializations": [
+    "all gains 1, q=1",
+    "existing fixed-global-grid validation winner, q=its recomputed objective"
+  ],
+  "objective": "min q; 0<=g_j<=1, 0<=q<=1; MSE(g)/MSE_full<=q and exact MAE(g)/MAE_full<=q",
+  "derivatives": "Analytic squared-loss gradient and deterministic sign-residual MAE subgradient; no smoothing.",
+  "selection": "Require solver.success, finite bounded gains/q, exact recomputed MSE<=original full MSE and MAE<=original full MAE, and q-constraint violation<=1e-8. If no eligible solver result, use original full g=1. Include original full as a fallback candidate. Among eligible candidates choose smaller exact max relative error, then smaller squared distance to all-ones gain, then lower start index.",
+  "number_checkpoints": 18,
+  "maximum_solver_calls": 36,
+  "max_iterations_per_call": 300,
+  "only_validation": true,
+  "test_predictions_performed": false,
+  "new_training_performed": false,
+  "optimality_claim": "Convex mathematical objective, but SLSQP termination is not a certificate of exact/global optimum.",
+  "prediction_arrays_sha256": {
+    "memory_validation_ecb_fx8_s20261127.npz": "1c5a0a9b2ff3ccf67d32503c6693ad378e93c1ec56bc84c5b084f8c04743a534",
+    "memory_validation_ecb_fx8_s20261128.npz": "49d21b6b13e7e6a91d5788253933c589fd3fda9e623d2daa571f2cbcdda7669d",
+    "memory_validation_ecb_fx8_s20261129.npz": "e90dd5bec3f82cf3ac59f4daadb875c18cb06bb802ebe81e9794494b4a19ca4d",
+    "memory_validation_etth1_s20261127.npz": "856540e7f10e349596e7fd2bc499456b258eaf4b5184a7b1bb1d0370794edd3d",
+    "memory_validation_etth1_s20261128.npz": "fd75a7c224aa4ad9da8205bb86b048c9419851911940d714ba96a58ce39d0719",
+    "memory_validation_etth1_s20261129.npz": "76eec25ce5d09145c4b3f016f6e44e06cbf2c681c5fa09fa38abe6675ef5e8af",
+    "memory_validation_etth2_s20261127.npz": "298e4e2c2c44e9ecad3032eaa9f73b94bf9a1f6f3f5f5769c77aa45b3aa7ad3c",
+    "memory_validation_etth2_s20261128.npz": "9c43161ce8c7216a79f98a63ba1188876f5e9ed4e3e70602ebe9683c4cdcae66",
+    "memory_validation_etth2_s20261129.npz": "324f4ef8ecc6558842385423631c9e678dd0dcb360cd2ad8e90d531127c07658",
+    "memory_validation_exchange_rate_s20261127.npz": "aaa7088bd478d29ce0a284673d97c4f457ce0f531e2d78c9614475d6f61d7c9a",
+    "memory_validation_exchange_rate_s20261128.npz": "56196d872d72fd116f4e8029252180a095623b153fe7cf15839e67f1cba8305d",
+    "memory_validation_exchange_rate_s20261129.npz": "f8b5b7af2a1588135432d68515f165d62b0fac3b83ef5b7764a451b097c13bb5",
+    "memory_validation_illness_s20261127.npz": "a3c9b461d87720e108a3a06ed958c2e5991ed0a46c2e18ea554259b70a381c68",
+    "memory_validation_illness_s20261128.npz": "1c6a22662f7a983a9eaa61f7a1fec45fd875b91b9b7741e844faeab9b99e960e",
+    "memory_validation_illness_s20261129.npz": "940250ace5bf7b2c24fd3c38af131b73a9a1b96f098d7d09392c3a496a8737cf",
+    "memory_validation_weather_clean_s20261127.npz": "5a414c93cbc4d0af04f134039cceef651a590bccec58772da2907f4125036a8c",
+    "memory_validation_weather_clean_s20261128.npz": "e91c6be32d779cd4f8dc5731f96cd3dceefcff71df9cbe491c21e4394a013c24",
+    "memory_validation_weather_clean_s20261129.npz": "81e76133082659c309e6fffb4c386f61f8138a19ffe61a9c2ac58e2a7bd9e20d"
+  }
+}

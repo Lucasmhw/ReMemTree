@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "datasets": [
+    "weather_clean",
+    "etth1",
+    "etth2",
+    "ecb_fx8",
+    "exchange_rate",
+    "solar_energy"
+  ],
+  "baselines": [
+    "DLinear",
+    "PatchTST",
+    "iTransformer",
+    "TSMixer",
+    "TimeMixer"
+  ],
+  "comparisons": 30,
+  "metric_comparisons": 60,
+  "both_lower_count": 30,
+  "all_current_mean_comparisons_lower": true,
+  "task": "Single vector at t+4; three-seed means, full chronological test origins; task-specific documented extensions",
+  "scope": "Current named tasks and frozen configured baselines only. Not all historical tasks, seeds, channels, horizons or original-paper protocols; not a SOTA percentage or significance claim. Tests previously observed; tuning budgets differ.",
+  "source_sha256": {
+    "reports/fidelity_results/aggregate.csv": "91242dc368c1ad39fd1b8dac08b11d3f56834c0bc0a21bde1b5853a6561a8032",
+    "reports/fidelity_results/comparisons.csv": "b194d5bdb844cc0004fe702ba51f2f4f8150f9d3409654b1402cd497618fe8a8",
+    "reports/exchange_feedback_phase15/aggregate.csv": "7fd55234c066df7c408cd5cbbe41d51f58db357da1b3e2955fee384d7a159da8",
+    "reports/solar_refinement/aggregate.csv": "a7428dbbeb06814c04044d21551b4e51172490334c89bc5dc0d979baf11aa415"
+  },
+  "table_sha256": "73e80523c0b0645f3edbf857c8806d43b77c9c92dc463f4c7967ce2d5979df41",
+  "producer_sha256": "4325c4946c49bce898d83a42aab78176701ee87550ed78472fd75bb4287239a0"
+}

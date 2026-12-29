@@ -1,0 +1,113 @@
+{
+  "scope": "Memory diagnostics only; train/checkpoint/validation sources unchanged; no test prediction or test metric read.",
+  "files": {
+    "memory_diagnosis.md": {
+      "sha256": "5271e71447075f3fc8d9e59e82db7f66f08e2509b6652382146c1b160815c842",
+      "bytes": 11407
+    },
+    "memory_directional_diagnosis.md": {
+      "sha256": "3f1bf6ebb72eb20959a9a79b2544a543d8d442bdc430feb58854493f8d032652",
+      "bytes": 10530
+    },
+    "memory_directional_plan.json": {
+      "sha256": "c86d1f5df0cb4a7fba0a8aedb1afa0daef6447a9bf24895d59fe422ea381e0df",
+      "bytes": 3625
+    },
+    "memory_directional_probe.py": {
+      "sha256": "5dcac43921955842c0f1ef6bcae651e50d24dc3cf5cc0d9f8202eac2e79185be",
+      "bytes": 9810
+    },
+    "memory_directional_results.json": {
+      "sha256": "4cadf2a4c6df544c59c870ff0bde1907032ead28a011d08fa4e9079f34b1e369",
+      "bytes": 97769
+    },
+    "memory_gain_grid.csv": {
+      "sha256": "fb66f172357d571ac802798f24022bfbfc1c56eaa5a1d96abd8ddaa289463cd9",
+      "bytes": 10545
+    },
+    "memory_plan.json": {
+      "sha256": "ea5b95b3eccc0a82d31f8b6a2d79ca4aa4796bdb72f6cc5278d5aea8e545e57a",
+      "bytes": 11623
+    },
+    "memory_probe.py": {
+      "sha256": "fd135ed63ea616dcf614d2eb3891cb6c291560ee3690128bc5e0360a0363925f",
+      "bytes": 9306
+    },
+    "memory_results.json": {
+      "sha256": "b20177ae9df24cc92c86550fbb3fd4013c3573ea70dbb5662f80c40e23c9187b",
+      "bytes": 261544
+    },
+    "memory_validation_ecb_fx8_s20261127.npz": {
+      "sha256": "1c5a0a9b2ff3ccf67d32503c6693ad378e93c1ec56bc84c5b084f8c04743a534",
+      "bytes": 126617
+    },
+    "memory_validation_ecb_fx8_s20261128.npz": {
+      "sha256": "49d21b6b13e7e6a91d5788253933c589fd3fda9e623d2daa571f2cbcdda7669d",
+      "bytes": 126609
+    },
+    "memory_validation_ecb_fx8_s20261129.npz": {
+      "sha256": "e90dd5bec3f82cf3ac59f4daadb875c18cb06bb802ebe81e9794494b4a19ca4d",
+      "bytes": 126606
+    },
+    "memory_validation_etth1_s20261127.npz": {
+      "sha256": "856540e7f10e349596e7fd2bc499456b258eaf4b5184a7b1bb1d0370794edd3d",
+      "bytes": 231469
+    },
+    "memory_validation_etth1_s20261128.npz": {
+      "sha256": "fd75a7c224aa4ad9da8205bb86b048c9419851911940d714ba96a58ce39d0719",
+      "bytes": 231599
+    },
+    "memory_validation_etth1_s20261129.npz": {
+      "sha256": "76eec25ce5d09145c4b3f016f6e44e06cbf2c681c5fa09fa38abe6675ef5e8af",
+      "bytes": 231797
+    },
+    "memory_validation_etth2_s20261127.npz": {
+      "sha256": "298e4e2c2c44e9ecad3032eaa9f73b94bf9a1f6f3f5f5769c77aa45b3aa7ad3c",
+      "bytes": 237505
+    },
+    "memory_validation_etth2_s20261128.npz": {
+      "sha256": "9c43161ce8c7216a79f98a63ba1188876f5e9ed4e3e70602ebe9683c4cdcae66",
+      "bytes": 237395
+    },
+    "memory_validation_etth2_s20261129.npz": {
+      "sha256": "324f4ef8ecc6558842385423631c9e678dd0dcb360cd2ad8e90d531127c07658",
+      "bytes": 237537
+    },
+    "memory_validation_exchange_rate_s20261127.npz": {
+      "sha256": "aaa7088bd478d29ce0a284673d97c4f457ce0f531e2d78c9614475d6f61d7c9a",
+      "bytes": 137499
+    },
+    "memory_validation_exchange_rate_s20261128.npz": {
+      "sha256": "56196d872d72fd116f4e8029252180a095623b153fe7cf15839e67f1cba8305d",
+      "bytes": 137593
+    },
+    "memory_validation_exchange_rate_s20261129.npz": {
+      "sha256": "f8b5b7af2a1588135432d68515f165d62b0fac3b83ef5b7764a451b097c13bb5",
+      "bytes": 137457
+    },
+    "memory_validation_illness_s20261127.npz": {
+      "sha256": "a3c9b461d87720e108a3a06ed958c2e5991ed0a46c2e18ea554259b70a381c68",
+      "bytes": 16834
+    },
+    "memory_validation_illness_s20261128.npz": {
+      "sha256": "1c6a22662f7a983a9eaa61f7a1fec45fd875b91b9b7741e844faeab9b99e960e",
+      "bytes": 16831
+    },
+    "memory_validation_illness_s20261129.npz": {
+      "sha256": "940250ace5bf7b2c24fd3c38af131b73a9a1b96f098d7d09392c3a496a8737cf",
+      "bytes": 16831
+    },
+    "memory_validation_weather_clean_s20261127.npz": {
+      "sha256": "5a414c93cbc4d0af04f134039cceef651a590bccec58772da2907f4125036a8c",
+      "bytes": 2296351
+    },
+    "memory_validation_weather_clean_s20261128.npz": {
+      "sha256": "e91c6be32d779cd4f8dc5731f96cd3dceefcff71df9cbe491c21e4394a013c24",
+      "bytes": 2296091
+    },
+    "memory_validation_weather_clean_s20261129.npz": {
+      "sha256": "81e76133082659c309e6fffb4c386f61f8138a19ffe61a9c2ac58e2a7bd9e20d",
+      "bytes": 2296232
+    }
+  }
+}

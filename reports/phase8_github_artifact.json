@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "name": "phase8_artifact_receipt.json",
+      "size": 3185,
+      "digest": "sha256:ccae888c4a7aca60bac9d7674a597b1ce6028e0578df011c098d5535a21b46b9"
+    },
+    {
+      "name": "ReMemTree-fidelity-artifacts.tar.gz",
+      "size": 205753418,
+      "digest": "sha256:ed1e8689240d20bfbe72b59142cd3699bef2073d23b9395cb8b4db71bddc49ce"
+    }
+  ],
+  "download_bytes": 205753418,
+  "archive_sha256": "ed1e8689240d20bfbe72b59142cd3699bef2073d23b9395cb8b4db71bddc49ce"
+}

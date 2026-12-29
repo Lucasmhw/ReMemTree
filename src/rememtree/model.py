@@ -35,6 +35,7 @@ class ModelConfig:
     encoder_init: str = "legacy"
     readout_mode: str = "shared"
     base_mode: str = "level"
+    readout_gain_mode: str = "none"
 
     def __post_init__(self) -> None:
         for name in ("p", "lookback", "feature_dim", "state_dim"):
@@ -49,8 +50,10 @@ class ModelConfig:
             raise ValueError("encoder_init must be 'legacy' or 'unit_norm'")
         if self.readout_mode not in {"shared", "directional"}:
             raise ValueError("readout_mode must be 'shared' or 'directional'")
-        if self.base_mode not in {"level", "persistence_delta"}:
-            raise ValueError("base_mode must be 'level' or 'persistence_delta'")
+        if self.readout_gain_mode not in {"none", "directional"}:
+            raise ValueError("readout_gain_mode must be 'none' or 'directional'")
+        if self.base_mode not in {"level", "persistence_delta", "persistence_prior"}:
+            raise ValueError("base_mode must be level, persistence_delta or persistence_prior")
         if not 0 < self.kappa < 1:
             raise ValueError("kappa must be in (0,1)")
         if not 0 < self.alpha_min < self.alpha_max <= 1:
@@ -92,6 +95,10 @@ class ReMemTree(nn.Module):
         self.beta_h = nn.Parameter(torch.zeros((self.tree.N,) if directional else ()))
         self.gamma = nn.Parameter(torch.zeros(self.tree.max_depth + 1))
         self.register_buffer("base_weight", torch.zeros(cfg.p, dx + 1))
+        # No buffer and no additional RNG draw in the historical default mode.
+        # Gains are fitted offline, then fixed during every deployment update.
+        if cfg.readout_gain_mode == "directional":
+            self.register_buffer("readout_gain", torch.ones(self.tree.N))
         self.register_buffer("node_codes", torch.tensor(self.tree.node_codes.copy(), dtype=torch.get_default_dtype()))
         self.register_buffer("node_depths", torch.tensor(self.tree.depth.copy(), dtype=torch.long))
         self.register_buffer("node_ids", torch.arange(self.tree.N, dtype=torch.long))
@@ -180,6 +187,18 @@ class ReMemTree(nn.Module):
         scale = torch.clamp(torch.linalg.vector_norm(output, dim=-1, keepdim=True) / self.cfg.r_b, min=1.0)
         return output / scale
 
+    def set_readout_gain(self, gain: np.ndarray | Tensor) -> None:
+        """Install fixed post-tanh direction gains, never learned online."""
+        if self.cfg.readout_gain_mode != "directional":
+            raise ValueError("Direction gains require readout_gain_mode='directional'")
+        raw = torch.as_tensor(gain, device=self.readout_gain.device)
+        if (raw.shape != (self.tree.N,) or raw.is_complex() or not torch.isfinite(raw).all()
+                or torch.any(raw < 0) or torch.any(raw > 1)):
+            raise ValueError("Direction gains must be a finite vector in [0,1] of length N")
+        value = raw.to(dtype=self.readout_gain.dtype)
+        with torch.no_grad():
+            self.readout_gain.copy_(value)
+
     def encode(self, x: Tensor) -> Tensor:
         return torch.tanh(x @ self.W_f.T + self.b_f)
 
@@ -217,7 +236,10 @@ class ReMemTree(nn.Module):
             # residual map. The state transition, basis and amplitude are shared.
             argument = ((states * v[ids]).sum(-1) + features @ self.a_f[ids].T
                         + self.node_codes[ids] @ self.a_xi + self.beta_h[ids])
-        return self.amplitude * torch.tanh(argument)
+        output = self.amplitude * torch.tanh(argument)
+        if self.cfg.readout_gain_mode == "directional":
+            output = output * self.readout_gain[ids]
+        return output
 
     def readout(self, states: Tensor, features: Tensor,
                 node_ids: Tensor | list[int] | np.ndarray | None = None) -> Tensor:
@@ -272,6 +294,8 @@ class ReMemTree(nn.Module):
         tensors = {name: getattr(self, name) for name in
                    ("W_f", "b_f", "W_e", "V_e", "b_e", "a_f", "a_xi", "beta_h", "base_weight")}
         tensors.update(A_s=a_s, v=v, alpha=alpha)
+        if self.cfg.readout_gain_mode == "directional":
+            tensors["readout_gain"] = self.readout_gain
         weights = {name: tensor.detach().cpu().double().numpy().copy()
                    for name, tensor in tensors.items()}
         return FrozenModel(self.cfg, weights)
@@ -294,11 +318,19 @@ class FrozenModel:
             array.setflags(write=False)
             self.weights[name] = array
             setattr(self, name, array)
+        if cfg.readout_gain_mode == "directional":
+            if ("readout_gain" not in self.weights or self.readout_gain.shape != (self.tree.N,)
+                    or np.any(self.readout_gain < 0) or np.any(self.readout_gain > 1)):
+                raise ValueError("Frozen direction gains must be a finite [0,1] vector of length N")
+        elif "readout_gain" in self.weights:
+            raise ValueError("Unexpected gain array in the historical no-gain mode")
         self.amplitude = cfg.r_c / math.sqrt(self.tree.N)
         self.rho = 1 - self.alpha[self.tree.depths] * (1 - cfg.kappa)
         self.rho.setflags(write=False)
         self.state_radius = math.sqrt(cfg.state_dim)
-        if cfg.readout_mode == "shared":
+        if cfg.readout_gain_mode == "directional":
+            self.readout_lipschitz = float(np.max(self.readout_lipschitz_by_node))
+        elif cfg.readout_mode == "shared":
             # Preserve the legacy reduction, including its floating-point order.
             self.readout_lipschitz = self.amplitude * float(np.linalg.norm(self.v))
         else:
@@ -314,7 +346,10 @@ class FrozenModel:
         """
         norms = (np.linalg.norm(self.v) if self.cfg.readout_mode == "shared"
                  else np.linalg.norm(self.v, axis=-1))
-        return np.broadcast_to(self.amplitude * norms, (self.tree.N,)).copy()
+        bounds = np.broadcast_to(self.amplitude * norms, (self.tree.N,)).copy()
+        if self.cfg.readout_gain_mode == "directional":
+            bounds *= self.readout_gain
+        return bounds
 
     def encode(self, x: np.ndarray) -> np.ndarray:
         x = np.asarray(x, dtype=np.float64)
@@ -350,7 +385,10 @@ class FrozenModel:
         else:
             argument = ((states * self.v[ids]).sum(-1) + features @ self.a_f[ids].T
                         + self.tree.node_codes[ids] @ self.a_xi + self.beta_h[ids])
-        return self.amplitude * np.tanh(argument)
+        output = self.amplitude * np.tanh(argument)
+        if self.cfg.readout_gain_mode == "directional":
+            output = output * self.readout_gain[ids]
+        return output
 
     def cost_model(self) -> dict[str, int | str]:
         """Conservative serial operation units, NOT timings or process RAM.
@@ -361,14 +399,20 @@ class FrozenModel:
         implementation could share it. Payload words count float64 scalars.
         """
         ds, df, dx, p = self.cfg.state_dim, self.cfg.feature_dim, self.cfg.input_dim, self.cfg.p
-        return {"unit_definition": "dot_length_n=2n; scalar_operation=1; float64_word=8_bytes",
+        result = {"unit_definition": "dot_length_n=2n; scalar_operation=1; float64_word=8_bytes",
                 "state_update_units": 2 * ds * ds + 2 * ds * df + 11 * ds,
-                "readout_units": 2 * ds + 2 * df + 9,
+                "readout_units": 2 * ds + 2 * df + 9 + int(self.cfg.readout_gain_mode == "directional"),
                 "encoder_units": 2 * df * dx + 2 * df,
                 "base_units": 2 * p * (dx + 1) + 3 * p + 3,
                 "haar_transform_units_upper": 12 * p,
                 "resident_words": ds + 4,
                 "readout_normalization_units": 7 * ds * (self.tree.N if self.cfg.readout_mode == "directional" else 1),
-                "readout_parameter_bytes": sum(self.weights[name].nbytes for name in ("v", "a_f", "a_xi", "beta_h")),
+                "readout_parameter_bytes": sum(self.weights[name].nbytes for name in ("v", "a_f", "a_xi", "beta_h"))
+                                           + (self.readout_gain.nbytes if self.cfg.readout_gain_mode == "directional" else 0),
                 "shared_weight_bytes": sum(a.nbytes for a in self.weights.values()),
                 "tree_metadata_bytes": self.tree.metadata_nbytes}
+        if self.cfg.readout_gain_mode == "directional":
+            # Copy/finite checks are charged by the generic weight-size term.
+            # This adds interval checks, bound scaling, broadcast/copy and max.
+            result["gain_initialization_units"] = 12 * self.tree.N + 4
+        return result

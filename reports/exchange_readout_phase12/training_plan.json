@@ -1,0 +1,1359 @@
+{
+  "study": "fixed_reference_encoder_robust_readout_v1",
+  "parents": [
+    {
+      "seed": 20261130,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase10/study/training/own/stage2/candidate_01/checkpoint.pt",
+      "checkpoint_sha256": "0a4eea7738b287b91f862e2149a3877c989c7700485a4eb68f5fa1c27539a90e",
+      "control_checkpoint": "/workspace/ReMemTree-robust/results/phase11/study/selected/seed_20261130/checkpoint.pt",
+      "control_sha256": "6d67177a0da45a4894e097b5058cc701091f444d31cead7519c02823b32e9e32"
+    },
+    {
+      "seed": 20261201,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase10/study/training/own/replicate_20261201/checkpoint.pt",
+      "checkpoint_sha256": "a071facbbe16cb8222278f85ab7ab8fcbc4340447cd35c37659b73103364d001",
+      "control_checkpoint": "/workspace/ReMemTree-robust/results/phase11/study/selected/seed_20261201/checkpoint.pt",
+      "control_sha256": "e468dd8a67a6c552466ab607af59b42b92a94cc687ad092c78d09e2f2449b475"
+    },
+    {
+      "seed": 20261202,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase10/study/training/own/replicate_20261202/checkpoint.pt",
+      "checkpoint_sha256": "056aa85852911e8f94cf75bc968c57b142fbdcf85834e06c61c7d36dc66b8b21",
+      "control_checkpoint": "/workspace/ReMemTree-robust/results/phase11/study/selected/seed_20261202/checkpoint.pt",
+      "control_sha256": "0173c19b6c256149527aad569acb728de276c196bd545aa72f4458027c072174"
+    }
+  ],
+  "candidates": [
+    {
+      "kind": "reference_control"
+    },
+    {
+      "kind": "unchanged_parent"
+    },
+    {
+      "kind": "squared_readout_control"
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "shared",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": null,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 0.5,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.1,
+      "ridge": 10.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 0.1,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 1.0,
+      "gain": 1.0
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.1
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 0.3
+    },
+    {
+      "kind": "robust_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "absolute_weight": 1.0,
+      "smooth_fraction": 0.5,
+      "ridge": 10.0,
+      "gain": 1.0
+    }
+  ],
+  "source_sha256": {
+    "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+    "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+    "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+    "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+    "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+    "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+    "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+    "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+    "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d",
+    "src/rememtree/train_spectrum.py": "4b2e2152fb07608bbdcf5bbf76ebfca1063c194ed72304e526b27757f72ed68e",
+    "src/rememtree/readout_refit.py": "bdf7246de5b54831943bf232a9395ce50fee9bef481ed20b7fa1305776f96ccd",
+    "src/rememtree/robust_readout.py": "526dcf8c0ade467598b59011432a5ec5df3ce33351b88fba0dfda6a18a464238",
+    "scripts/refit_exchange_robust.py": "0fae46ba4b4a5cb9e7b8a1d7c3ddbc3b372227db7bf574f0a5915378527c02eb",
+    "docs/EXCHANGE_ROBUST_READOUT_PROTOCOL.md": "f8094748629c38119ca3174c228fdb5e3be376eb275f75d9eff6c249da53faed"
+  },
+  "expected_candidates": 147,
+  "seeds": [
+    20261130,
+    20261201,
+    20261202
+  ],
+  "test_predictions": false,
+  "fixed": "All reference, encoder, normalization, memory-update and tree parameters; only head/bias can change",
+  "selection": "Candidates must improve both three-seed mean validation metrics against fixed reference. Minimize overall minimax ratio plus 0.5*positive excess of the worse validation-half ratio over one, plus 0.1*sample SD of two chronological validation-half minimax ratios; ties by candidate ID. Zero correction remains fallback.",
+  "scope": "Continued development on an already-observed historical test; no independent confirmation claim"
+}

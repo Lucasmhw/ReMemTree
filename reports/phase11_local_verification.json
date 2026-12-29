@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "candidates": 130,
+  "seed_candidate_artifacts": 390,
+  "winner": {
+    "candidate": 120,
+    "config": {
+      "kind": "ridge_refit",
+      "structure": "directional",
+      "recency_half_life": 512.0,
+      "ridge": 1.0,
+      "gain": 0.3
+    },
+    "mean_validation": {
+      "mse": 0.012117975736020392,
+      "mae": 0.07659116061570866
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.9987082338724477,
+      0.9994259618324208
+    ],
+    "score": 0.9991410915338512,
+    "both_validation_lower": true
+  },
+  "fixed_parameters_unchanged": true,
+  "fixed_references_identical": true,
+  "validation_prediction_max_abs_difference": 1.7763568394002505e-15,
+  "training_plan_sha256": "2d9c2c2d17003d1d9a20f726ccc55259b9129624a92cbab95beba8eca302e9be",
+  "phase": 11,
+  "evaluations": 9,
+  "forecast_vectors": 13626,
+  "channels": 8,
+  "fresh_prediction_max_abs_difference": 1.3322676295501878e-15,
+  "evaluation_plan_sha256": "4ddad426a7a1bafaa68c4468fb45b9b55ece9c6755255a7d3986ad6cd3fd9363",
+  "verifier_sha256": "e57c7ff337cf7c74e9ee4a85b2a5ceca0445027b36d6fd659102448d8bdd5382",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "einops": "0.8.2"
+    },
+    "torch_cuda": null,
+    "cuda_available": false,
+    "gpu": null,
+    "git_commit": "snapshot-039",
+    "cuda_launch_blocking": "1",
+    "cublas_workspace_config": ":4096:8",
+    "blas_thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "threads": 1
+  }
+}

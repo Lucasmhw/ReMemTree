@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "archive_sha256": "b6ad9740ab687fc8f827759e15199c4a005655863be4322409e3691533ff2bee",
+  "manifest_sha256": "ff8d8b8a5a8f91cb498fd5e704606053f19d1893e6c3284e8571deb7fe65977d",
+  "verified_files": 847,
+  "source_files_verified": 28,
+  "selected_files": 847,
+  "written_files": 846,
+  "identical_existing_files": 1,
+  "extract_all": true,
+  "prefixes": [],
+  "restorer_sha256": "cdcecaed5a9c3d15f2cd1050c880f4ec3d1fe40a1900e80479d960f651c0b2a4"
+}

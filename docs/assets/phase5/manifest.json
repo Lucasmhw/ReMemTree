@@ -1,0 +1,137 @@
+{
+  "figures": [
+    {
+      "path": "01_metric_comparison.png",
+      "sha256": "550f04eb09166daa166f2ba96604b4a5f2e6caaf23b4a7cea63dcf76822920f1",
+      "caption": "Test error: mean and sample SD across three seeds (lower is better)"
+    },
+    {
+      "path": "01_metric_comparison.pdf",
+      "sha256": "c0474bb8cc072647adc968f162f30743be22c6d22c93bec254a80bbdb029ef50",
+      "caption": "Test error: mean and sample SD across three seeds (lower is better)"
+    },
+    {
+      "path": "02_baseline_improvement.png",
+      "sha256": "f11500162c4ecf6fcd4dcc6f300d2051f3bd1a6028a920d36bb51dd4cb61c6f5",
+      "caption": "Relative error reduction vs each baseline; positive favors ReMemTree-Context"
+    },
+    {
+      "path": "02_baseline_improvement.pdf",
+      "sha256": "baa5f5f1a8d47197a5623975ff1838811b677dd96b1e3ca56e84e57eff0e91d3",
+      "caption": "Relative error reduction vs each baseline; positive favors ReMemTree-Context"
+    },
+    {
+      "path": "03_seed_variability.png",
+      "sha256": "1b60d264b3012e05603f7b8a03c428ed03772bfb4b9a0575a9d5da59172902b8",
+      "caption": "Every predeclared seed; no seed is removed"
+    },
+    {
+      "path": "03_seed_variability.pdf",
+      "sha256": "8fd015cf62a97a633eb4e0d6468af0be942adf39225681e38bf82b214b927f74",
+      "caption": "Every predeclared seed; no seed is removed"
+    },
+    {
+      "path": "04_candidate_tradeoffs.png",
+      "sha256": "add076f8f5caad0a002106c0cc0372c295f1930e33a8c81255a1cd91bf53b594",
+      "caption": "Eight neural candidates; circle marks the validation-selected first seed"
+    },
+    {
+      "path": "04_candidate_tradeoffs.pdf",
+      "sha256": "5848b309e8c972c42501d3a286b2138fcfb9dc32002bce9a45d492b339e16597",
+      "caption": "Eight neural candidates; circle marks the validation-selected first seed"
+    },
+    {
+      "path": "05_learning_curves.png",
+      "sha256": "b68ba3293d127faf8a970beb660748880ba619f23ed580ebb4c900752d538633",
+      "caption": "Validation histories of the selected configuration, including reference-only step zero"
+    },
+    {
+      "path": "05_learning_curves.pdf",
+      "sha256": "a8fa7d8eec940b17bab9471725f51b674d91d0ca422c25c406295264feb0e115",
+      "caption": "Validation histories of the selected configuration, including reference-only step zero"
+    },
+    {
+      "path": "06_channel_differences.png",
+      "sha256": "979515ca5178190050a21bf4300626421a3d10c5091952fcd22543556ea22c0c",
+      "caption": "Per-channel baseline error minus full-model error; positive favors full model"
+    },
+    {
+      "path": "06_channel_differences.pdf",
+      "sha256": "44e4f1daf7c1343b3cee609d451fe397899ecbeea3e1f1f5043ff91aab20eae1",
+      "caption": "Per-channel baseline error minus full-model error; positive favors full model"
+    },
+    {
+      "path": "07_error_over_time.png",
+      "sha256": "be7558026fcfbf126a5e7f7d05aebb7a7bca02cf29e4f477dabaa12bbc628701",
+      "caption": "Chronological error, averaged across seeds and trailing windows"
+    },
+    {
+      "path": "07_error_over_time.pdf",
+      "sha256": "2758d02cc2ab7e7c8e8e0b3231795568b1231e1c506f07c0b05d9b246f36df45",
+      "caption": "Chronological error, averaged across seeds and trailing windows"
+    },
+    {
+      "path": "08_forecast_examples.png",
+      "sha256": "97d26df3d041182e91d00d8c6b2bf9e183e5016ba9e8971eb6503a2a5e10eb11",
+      "caption": "Fixed examples: no channel, period or seed chosen by test performance"
+    },
+    {
+      "path": "08_forecast_examples.pdf",
+      "sha256": "1d0b29882a51536924edafc53d32a2dbc8005df9448fdb57944c1e7e5e990fc7",
+      "caption": "Fixed examples: no channel, period or seed chosen by test performance"
+    },
+    {
+      "path": "09_memory_ablation.png",
+      "sha256": "59c9af4e35a5844970c10d62f15d2293385198aafac67c20bdc51f9b53d22c5f",
+      "caption": "Full model error reduction vs same-checkpoint ablations; negative results retained"
+    },
+    {
+      "path": "09_memory_ablation.pdf",
+      "sha256": "f5b52fbe95d79015d55a0b65a87bba20b49b37956965fa77193cb892f7e2af07",
+      "caption": "Full model error reduction vs same-checkpoint ablations; negative results retained"
+    },
+    {
+      "path": "10_search_progress.png",
+      "sha256": "c7e8bd856f9bcf22139bf01d5c92344e3fc59bd8f568b3df7b9f42345a311bfe",
+      "caption": "Recorded candidate budget and best-so-far validation score (lower is better)"
+    },
+    {
+      "path": "10_search_progress.pdf",
+      "sha256": "19defd23751bbc748800e1e5129369be318b881c163ccd8cc0aa21bd29976be4",
+      "caption": "Recorded candidate budget and best-so-far validation score (lower is better)"
+    },
+    {
+      "path": "11_reference_diagnostic.png",
+      "sha256": "6d950daed12d44a60ba3cd777b812cadf9c17c3cc329a4c204085d5421eea952",
+      "caption": "Validation grid: F=full MSE, D=diagonal MSE, H=diagonal Huber; suffix=ridge"
+    },
+    {
+      "path": "11_reference_diagnostic.pdf",
+      "sha256": "f816dcf5e71448fba70ec53b517c183185d607fe152d3a621c5fa779c5118fce",
+      "caption": "Validation grid: F=full MSE, D=diagonal MSE, H=diagonal Huber; suffix=ridge"
+    },
+    {
+      "path": "12_joint_metrics.png",
+      "sha256": "4ae713b27d98c2d019a7ff93fcba5c5ddebf9e08702ae7ca5cb7b1c39fcd1f13",
+      "caption": "MSE/MAE tradeoff with three-seed sample SD; lower-left is better"
+    },
+    {
+      "path": "12_joint_metrics.pdf",
+      "sha256": "387b9fc0e14cc1c7beb77e6c43c5a572b4d6171d004bd676341991075ae93025",
+      "caption": "MSE/MAE tradeoff with three-seed sample SD; lower-left is better"
+    },
+    {
+      "path": "13_replay_sensitivity.png",
+      "sha256": "2844a92d028163514dacdc128734d67af7c4e37a25e54972561fd407844a9adb",
+      "caption": "Validation replay checks: maxima across seeds/origins; exact zeros shown at 1e-16"
+    },
+    {
+      "path": "13_replay_sensitivity.pdf",
+      "sha256": "9934d4998464740b6d3cf018e39dc110cb24e0743e16ecd1ad6b45740e8bebd4",
+      "caption": "Validation replay checks: maxima across seeds/origins; exact zeros shown at 1e-16"
+    }
+  ],
+  "source_sha256": "6952b84b7570cc31a12af2a66e0709d2730f43d9049f0fef75b83a24df48dbaa",
+  "evaluation_plan_sha256": "2b0e68f004dc6112a18c235baa2032ae3241c1559e849d43820bbc04b4ccdbaa",
+  "scope": "Descriptive development results, not theorem proofs"
+}

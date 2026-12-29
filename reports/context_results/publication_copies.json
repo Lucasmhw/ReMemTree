@@ -1,0 +1,559 @@
+{
+  "copies": [
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/aggregate.csv",
+      "destination": "reports/context_results/aggregate.csv",
+      "sha256": "e3dff31afb0013e53b26f1229b9798307d3acf3002ffc7fe03036dd45b4dab39",
+      "bytes": 3234
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/aggregate.json",
+      "destination": "reports/context_results/aggregate.json",
+      "sha256": "1fcdcf39bf9564d9e3060a66061d90201d5ccce7c14051771b0e9a4b5418983d",
+      "bytes": 6301
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/comparisons.csv",
+      "destination": "reports/context_results/comparisons.csv",
+      "sha256": "464566f58ebc7e8410da33a04d9a5e63e22fcf37568cdc9366dbf60ddee1a57d",
+      "bytes": 1366
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/comparisons.json",
+      "destination": "reports/context_results/comparisons.json",
+      "sha256": "1cfcb980914e04dbaca52c7c57fb5175ece9fb84be8abbe19742192e3c4cb971",
+      "bytes": 3926
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/per_seed.csv",
+      "destination": "reports/context_results/per_seed.csv",
+      "sha256": "dfd7cca5f4590cbe73002fa25d9c324ff1c8014ced62d3a795dc6fe0681f45ca",
+      "bytes": 12903
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/per_seed.json",
+      "destination": "reports/context_results/per_seed.json",
+      "sha256": "33f3b9fef92cdeb701052cb23548623481382ce21d958b07001dbf4cca816117",
+      "bytes": 23035
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/boundary_diagnostics.csv",
+      "destination": "reports/context_results/boundary_diagnostics.csv",
+      "sha256": "fb8f11195f6c1ad4a2a6a88b391a171d2e2d4ab987c0c12860ef5ca4d97874b6",
+      "bytes": 17306
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/boundary_diagnostics.json",
+      "destination": "reports/context_results/boundary_diagnostics.json",
+      "sha256": "3eb7db9a6868c4ab9adea5311f7f2a08407b3ee06ac497863f9aea99ab9340a5",
+      "bytes": 38577
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/historical_comparison.csv",
+      "destination": "reports/context_results/historical_comparison.csv",
+      "sha256": "7c8106174f499b2c24002bed710b96097e19481a6c9ca0e22b1a1fbf5e766729",
+      "bytes": 5216
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/historical_comparison.json",
+      "destination": "reports/context_results/historical_comparison.json",
+      "sha256": "804de127741c69b065335375fcb475e1106ef66fa4c2399b2b2a4f2fa5a95b96",
+      "bytes": 13195
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/plan.json",
+      "destination": "reports/context_results/training_plan.json",
+      "sha256": "64002e468eb1b4372385f2c2065f4d7fe944a34bc83ae7404241cefed63903d9",
+      "bytes": 58227
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/plan.json",
+      "destination": "reports/context_results/evaluation_plan.json",
+      "sha256": "2b0e68f004dc6112a18c235baa2032ae3241c1559e849d43820bbc04b4ccdbaa",
+      "bytes": 168501
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/evaluation/complete.json",
+      "destination": "reports/context_results/evaluation_complete.json",
+      "sha256": "cfef55e8358a9359241d59d6c864d639fa87ffedb50a9e35d370b987d473819f",
+      "bytes": 12478
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/native_verification.json",
+      "destination": "reports/context_results/independent_verification.json",
+      "sha256": "ae9bebcda5c6249574cb1c559ff502537f3822d3df56bfa56ac5f2bd1b8e30bd",
+      "bytes": 646
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_etth1.json",
+      "destination": "reports/context_results/selections/DLinear_etth1.json",
+      "sha256": "56cb0daa84e7eeb95a6d4bcb998ea6fd61e34c5482d6a616d7c28cfd98e8eb13",
+      "bytes": 17772
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_etth1_choice.json",
+      "destination": "reports/context_results/selections/DLinear_etth1_choice.json",
+      "sha256": "4e5ce067d53895bb7f0b019bb8cc530557dfd3b6333a763586c72f68b361c41d",
+      "bytes": 11826
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_exchange_rate.json",
+      "destination": "reports/context_results/selections/DLinear_exchange_rate.json",
+      "sha256": "8040c0dffe64a585320d8a2b3ade3fda879831ea324cb49ccfa965658bad7a93",
+      "bytes": 17899
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_exchange_rate_choice.json",
+      "destination": "reports/context_results/selections/DLinear_exchange_rate_choice.json",
+      "sha256": "ee7c80047f7ebe4de30dfa9477159a8e06a27746fcd2929f3f0c65cf7c2fc204",
+      "bytes": 11903
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_illness.json",
+      "destination": "reports/context_results/selections/DLinear_illness.json",
+      "sha256": "086693bd29c8da964c4f661fb7ca780caabcf7b6ba23c183dd6d22e197ddf28a",
+      "bytes": 17785
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_illness_choice.json",
+      "destination": "reports/context_results/selections/DLinear_illness_choice.json",
+      "sha256": "b64cd739601f166d4b1e4f5b49cc63e0e92b52a7363f3eb50a3e77d90eceec5b",
+      "bytes": 11832
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_weather_clean.json",
+      "destination": "reports/context_results/selections/DLinear_weather_clean.json",
+      "sha256": "d530c94e31beec5c0823d301eb76440b18d292e1019cb9a83682d08a7526a6c9",
+      "bytes": 22203
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/DLinear_weather_clean_choice.json",
+      "destination": "reports/context_results/selections/DLinear_weather_clean_choice.json",
+      "sha256": "c1b7cdbe9abad9a00c3a66e86897c90cc42331bdae643c38e79f420c0f5b9730",
+      "bytes": 14958
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_etth1.json",
+      "destination": "reports/context_results/selections/PatchTST_etth1.json",
+      "sha256": "8e46386907718b872226e0b79d2b4cb887ec445aa251dbdcc25a029a1d932766",
+      "bytes": 17812
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_etth1_choice.json",
+      "destination": "reports/context_results/selections/PatchTST_etth1_choice.json",
+      "sha256": "1052915868388ab12dcc2398b0b394d654d38f05191a682097bb276eb9416005",
+      "bytes": 11850
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_exchange_rate.json",
+      "destination": "reports/context_results/selections/PatchTST_exchange_rate.json",
+      "sha256": "9af790ef22715a403d1deb07255c88d5142066e3626e88031d6ee1e23e4a0702",
+      "bytes": 17951
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_exchange_rate_choice.json",
+      "destination": "reports/context_results/selections/PatchTST_exchange_rate_choice.json",
+      "sha256": "3ca8f3307a54470b980ae3ec2fc16600ee02cb82ad398484c794c74692d10afa",
+      "bytes": 11944
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_illness.json",
+      "destination": "reports/context_results/selections/PatchTST_illness.json",
+      "sha256": "421363ca85adc710c89be1f7106fede47558c862a39e4adf41fd47c6922e5b9f",
+      "bytes": 17826
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_illness_choice.json",
+      "destination": "reports/context_results/selections/PatchTST_illness_choice.json",
+      "sha256": "b43cf24d40db9433565b1956a4512f4ca87b6e9c3509d0caad0ff10f9c1d29be",
+      "bytes": 11860
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_weather_clean.json",
+      "destination": "reports/context_results/selections/PatchTST_weather_clean.json",
+      "sha256": "812fe363011018efd9362993e13f108799211e7696427282a312c4903b3d85f6",
+      "bytes": 22231
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/PatchTST_weather_clean_choice.json",
+      "destination": "reports/context_results/selections/PatchTST_weather_clean_choice.json",
+      "sha256": "1d37e11ad06e698ba0996101409f49ba3e6cdebe89987aaa41a2e60294c29b86",
+      "bytes": 14981
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_etth1.json",
+      "destination": "reports/context_results/selections/TSMixer_etth1.json",
+      "sha256": "a78cad1e5b9b96c9aa491d1a2c37ca10470cab47dd50c9e7f993140eec0c9038",
+      "bytes": 17789
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_etth1_choice.json",
+      "destination": "reports/context_results/selections/TSMixer_etth1_choice.json",
+      "sha256": "5c8e2442e6ca353449e83917fc59d949f01496c41d66e5a5e56376c4c9f50654",
+      "bytes": 11838
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_exchange_rate.json",
+      "destination": "reports/context_results/selections/TSMixer_exchange_rate.json",
+      "sha256": "31e2e5c1fb446c5e1eb3a0c8ea8b8d4982e398c2b0ee04e7ea72bd5f18a0c44b",
+      "bytes": 17918
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_exchange_rate_choice.json",
+      "destination": "reports/context_results/selections/TSMixer_exchange_rate_choice.json",
+      "sha256": "69fcec902ef88638d7249756b2ba0538ce3025639a00157a3feae56e2f99b845",
+      "bytes": 11922
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_illness.json",
+      "destination": "reports/context_results/selections/TSMixer_illness.json",
+      "sha256": "281f39b42ac877bc58df1e20bad793cd425337c1aac04c4fab4a8016875af540",
+      "bytes": 17802
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_illness_choice.json",
+      "destination": "reports/context_results/selections/TSMixer_illness_choice.json",
+      "sha256": "7f07f8aba4bf430644fb7d0453bcd14c43f8f4ab8404ebde762ecd0e5e6a42e7",
+      "bytes": 11845
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_weather_clean.json",
+      "destination": "reports/context_results/selections/TSMixer_weather_clean.json",
+      "sha256": "f5f7d6451da37045c82cb99f31b4b03a763ad8606a84ac5a1813f89a6b8b6c36",
+      "bytes": 22228
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TSMixer_weather_clean_choice.json",
+      "destination": "reports/context_results/selections/TSMixer_weather_clean_choice.json",
+      "sha256": "23942ac797fadf157ed05d793a83c20bda3b5c3c427fce371f8acedacc467589",
+      "bytes": 14981
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_etth1.json",
+      "destination": "reports/context_results/selections/TimeMixer_etth1.json",
+      "sha256": "6835e896a837bdde2308458599937ce64b9c468cff317fe74883c5e797ae9c71",
+      "bytes": 17828
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_etth1_choice.json",
+      "destination": "reports/context_results/selections/TimeMixer_etth1_choice.json",
+      "sha256": "7a5e3ffdc82b9135258242c0f478e3f66a65c73171daddfdd9201f61e010073d",
+      "bytes": 11863
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_exchange_rate.json",
+      "destination": "reports/context_results/selections/TimeMixer_exchange_rate.json",
+      "sha256": "b131daeb2d70a857750e207627fdcbaa2f4a786373a57ec896efb98d2b6da17d",
+      "bytes": 17967
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_exchange_rate_choice.json",
+      "destination": "reports/context_results/selections/TimeMixer_exchange_rate_choice.json",
+      "sha256": "68b6650c53c0bdd24bd5e2e113f52884552fea5e0740c4cf63759b236538328d",
+      "bytes": 11959
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_illness.json",
+      "destination": "reports/context_results/selections/TimeMixer_illness.json",
+      "sha256": "78282868ed168e4c7dcadb89ed3a6ea36d3f9023d271d81da8b794904de01d19",
+      "bytes": 17834
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_illness_choice.json",
+      "destination": "reports/context_results/selections/TimeMixer_illness_choice.json",
+      "sha256": "3bcb0f56de39ab70b230787250417d63d1e5a960445d48c397d8b7b611b6c1f3",
+      "bytes": 11865
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_weather_clean.json",
+      "destination": "reports/context_results/selections/TimeMixer_weather_clean.json",
+      "sha256": "d18dd28c7479c5482be8610e0b74edf2f539a608c4a960c1e487d046247631f7",
+      "bytes": 22258
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/TimeMixer_weather_clean_choice.json",
+      "destination": "reports/context_results/selections/TimeMixer_weather_clean_choice.json",
+      "sha256": "a0e5518f4d6c22d88149e2f587bbe8073e67069d52633ee5de2f736ada54aa4f",
+      "bytes": 14998
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_etth1.json",
+      "destination": "reports/context_results/selections/iTransformer_etth1.json",
+      "sha256": "940e3135f71e1749eb6099c949c5dea797aab4864a7ec87b0ff945fb5bed5fa4",
+      "bytes": 17866
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_etth1_choice.json",
+      "destination": "reports/context_results/selections/iTransformer_etth1_choice.json",
+      "sha256": "63450d83876b06744d9490796b609ddfdd688e57e93c03e157f1e2d9a94f7739",
+      "bytes": 11886
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_exchange_rate.json",
+      "destination": "reports/context_results/selections/iTransformer_exchange_rate.json",
+      "sha256": "acb500c5baf710b70caae0bab4cfbe14a286b915f3503c4b5081ed457a54b320",
+      "bytes": 18006
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_exchange_rate_choice.json",
+      "destination": "reports/context_results/selections/iTransformer_exchange_rate_choice.json",
+      "sha256": "f848ae701853bf023d0ce96463c467e70653f6011214d0fe73b4084e6a1b1dc1",
+      "bytes": 11977
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_illness.json",
+      "destination": "reports/context_results/selections/iTransformer_illness.json",
+      "sha256": "45ed50de08bf1fec8f96c82dfdfc2f95bb53a5330e983b46c1dfe0ed7d7c0a5f",
+      "bytes": 17888
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_illness_choice.json",
+      "destination": "reports/context_results/selections/iTransformer_illness_choice.json",
+      "sha256": "cde9bcb24e95c10a660a838e04c6c5e55c3ad86d1a467767324ea312cdd9800c",
+      "bytes": 11902
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_weather_clean.json",
+      "destination": "reports/context_results/selections/iTransformer_weather_clean.json",
+      "sha256": "70dbc97132c5f1d54c352885dd60cfc65e3c427f93174c6afe97fd7f01cf22a5",
+      "bytes": 22300
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/iTransformer_weather_clean_choice.json",
+      "destination": "reports/context_results/selections/iTransformer_weather_clean_choice.json",
+      "sha256": "4e010a851f154c3951303e51dad80ac9fd8bad0e81f4bc9f5eee897e968acc01",
+      "bytes": 15028
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_etth1.json",
+      "destination": "reports/context_results/selections/own_etth1.json",
+      "sha256": "e5809768319d76cad648f3cb76b31bea0e70158eeec4619862991b7c7be8f2e2",
+      "bytes": 19530
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_etth1_choice.json",
+      "destination": "reports/context_results/selections/own_etth1_choice.json",
+      "sha256": "a56d4dca7db33a874102d75c15785bc343bb1729c68633e163be9e3388714d65",
+      "bytes": 16005
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_exchange_rate.json",
+      "destination": "reports/context_results/selections/own_exchange_rate.json",
+      "sha256": "a1e8c60b714db37ca953af4dc9029c742a53c85aeca2028821cddf2a97eebada",
+      "bytes": 19640
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_exchange_rate_choice.json",
+      "destination": "reports/context_results/selections/own_exchange_rate_choice.json",
+      "sha256": "40d47b9ff58e758d1c36f00816ff37a5f9b323ed5b29c0632ea811f215aff9b5",
+      "bytes": 16098
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_illness.json",
+      "destination": "reports/context_results/selections/own_illness.json",
+      "sha256": "688f8fc4269f4ae597e0d5c107dfb67b3406032d774ba28a57ddb12b7aa2799b",
+      "bytes": 19585
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_illness_choice.json",
+      "destination": "reports/context_results/selections/own_illness_choice.json",
+      "sha256": "b5cffff94e2e809513393715087bbfb938434b8791dae9b45a1e3a3c45b40544",
+      "bytes": 16050
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_weather_clean.json",
+      "destination": "reports/context_results/selections/own_weather_clean.json",
+      "sha256": "c3bd9ab044d33d4f36c45bd1c763d464db09b4e69f44961edf9ed9ff053a0543",
+      "bytes": 19660
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/study/selection/own_weather_clean_choice.json",
+      "destination": "reports/context_results/selections/own_weather_clean_choice.json",
+      "sha256": "51f48411691180925b1671d17607493141cd6a0b3ce0864b8b728aa350cfc2e4",
+      "bytes": 16117
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/recovery/plan.json",
+      "destination": "reports/context_results/recovery/plan.json",
+      "sha256": "830ee9254df0759d3aa0c5657faea2a50da4e3ae93542f16a1b8ec4f6b90918b",
+      "bytes": 583
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/recovery/checks.csv",
+      "destination": "reports/context_results/recovery/checks.csv",
+      "sha256": "dc5fdb7ad70cbd351634a9582f453c285520993aec211af5ac0997ed5851a955",
+      "bytes": 45556
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/results/phase5/recovery/complete.json",
+      "destination": "reports/context_results/recovery/complete.json",
+      "sha256": "176d27ef5c605b2fbccd517890177a0afa972c999ddfee6db4170b93f297cd2c",
+      "bytes": 180799
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/01_metric_comparison.png",
+      "destination": "docs/assets/phase5/01_metric_comparison.png",
+      "sha256": "550f04eb09166daa166f2ba96604b4a5f2e6caaf23b4a7cea63dcf76822920f1",
+      "bytes": 230625
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/01_metric_comparison.pdf",
+      "destination": "docs/assets/phase5/01_metric_comparison.pdf",
+      "sha256": "c0474bb8cc072647adc968f162f30743be22c6d22c93bec254a80bbdb029ef50",
+      "bytes": 22136
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/02_baseline_improvement.png",
+      "destination": "docs/assets/phase5/02_baseline_improvement.png",
+      "sha256": "f11500162c4ecf6fcd4dcc6f300d2051f3bd1a6028a920d36bb51dd4cb61c6f5",
+      "bytes": 140081
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/02_baseline_improvement.pdf",
+      "destination": "docs/assets/phase5/02_baseline_improvement.pdf",
+      "sha256": "baa5f5f1a8d47197a5623975ff1838811b677dd96b1e3ca56e84e57eff0e91d3",
+      "bytes": 31016
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/03_seed_variability.png",
+      "destination": "docs/assets/phase5/03_seed_variability.png",
+      "sha256": "1b60d264b3012e05603f7b8a03c428ed03772bfb4b9a0575a9d5da59172902b8",
+      "bytes": 245892
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/03_seed_variability.pdf",
+      "destination": "docs/assets/phase5/03_seed_variability.pdf",
+      "sha256": "8fd015cf62a97a633eb4e0d6468af0be942adf39225681e38bf82b214b927f74",
+      "bytes": 35676
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/04_candidate_tradeoffs.png",
+      "destination": "docs/assets/phase5/04_candidate_tradeoffs.png",
+      "sha256": "add076f8f5caad0a002106c0cc0372c295f1930e33a8c81255a1cd91bf53b594",
+      "bytes": 145178
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/04_candidate_tradeoffs.pdf",
+      "destination": "docs/assets/phase5/04_candidate_tradeoffs.pdf",
+      "sha256": "5848b309e8c972c42501d3a286b2138fcfb9dc32002bce9a45d492b339e16597",
+      "bytes": 23660
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/05_learning_curves.png",
+      "destination": "docs/assets/phase5/05_learning_curves.png",
+      "sha256": "b68ba3293d127faf8a970beb660748880ba619f23ed580ebb4c900752d538633",
+      "bytes": 464740
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/05_learning_curves.pdf",
+      "destination": "docs/assets/phase5/05_learning_curves.pdf",
+      "sha256": "a8fa7d8eec940b17bab9471725f51b674d91d0ca422c25c406295264feb0e115",
+      "bytes": 22985
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/06_channel_differences.png",
+      "destination": "docs/assets/phase5/06_channel_differences.png",
+      "sha256": "979515ca5178190050a21bf4300626421a3d10c5091952fcd22543556ea22c0c",
+      "bytes": 189190
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/06_channel_differences.pdf",
+      "destination": "docs/assets/phase5/06_channel_differences.pdf",
+      "sha256": "44e4f1daf7c1343b3cee609d451fe397899ecbeea3e1f1f5043ff91aab20eae1",
+      "bytes": 25362
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/07_error_over_time.png",
+      "destination": "docs/assets/phase5/07_error_over_time.png",
+      "sha256": "be7558026fcfbf126a5e7f7d05aebb7a7bca02cf29e4f477dabaa12bbc628701",
+      "bytes": 616543
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/07_error_over_time.pdf",
+      "destination": "docs/assets/phase5/07_error_over_time.pdf",
+      "sha256": "2758d02cc2ab7e7c8e8e0b3231795568b1231e1c506f07c0b05d9b246f36df45",
+      "bytes": 344037
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/08_forecast_examples.png",
+      "destination": "docs/assets/phase5/08_forecast_examples.png",
+      "sha256": "97d26df3d041182e91d00d8c6b2bf9e183e5016ba9e8971eb6503a2a5e10eb11",
+      "bytes": 587590
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/08_forecast_examples.pdf",
+      "destination": "docs/assets/phase5/08_forecast_examples.pdf",
+      "sha256": "1d0b29882a51536924edafc53d32a2dbc8005df9448fdb57944c1e7e5e990fc7",
+      "bytes": 44345
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/09_memory_ablation.png",
+      "destination": "docs/assets/phase5/09_memory_ablation.png",
+      "sha256": "59c9af4e35a5844970c10d62f15d2293385198aafac67c20bdc51f9b53d22c5f",
+      "bytes": 87861
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/09_memory_ablation.pdf",
+      "destination": "docs/assets/phase5/09_memory_ablation.pdf",
+      "sha256": "f5b52fbe95d79015d55a0b65a87bba20b49b37956965fa77193cb892f7e2af07",
+      "bytes": 26088
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/10_search_progress.png",
+      "destination": "docs/assets/phase5/10_search_progress.png",
+      "sha256": "c7e8bd856f9bcf22139bf01d5c92344e3fc59bd8f568b3df7b9f42345a311bfe",
+      "bytes": 152139
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/10_search_progress.pdf",
+      "destination": "docs/assets/phase5/10_search_progress.pdf",
+      "sha256": "19defd23751bbc748800e1e5129369be318b881c163ccd8cc0aa21bd29976be4",
+      "bytes": 20165
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/11_reference_diagnostic.png",
+      "destination": "docs/assets/phase5/11_reference_diagnostic.png",
+      "sha256": "6d950daed12d44a60ba3cd777b812cadf9c17c3cc329a4c204085d5421eea952",
+      "bytes": 128708
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/11_reference_diagnostic.pdf",
+      "destination": "docs/assets/phase5/11_reference_diagnostic.pdf",
+      "sha256": "f816dcf5e71448fba70ec53b517c183185d607fe152d3a621c5fa779c5118fce",
+      "bytes": 37377
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/12_joint_metrics.png",
+      "destination": "docs/assets/phase5/12_joint_metrics.png",
+      "sha256": "4ae713b27d98c2d019a7ff93fcba5c5ddebf9e08702ae7ca5cb7b1c39fcd1f13",
+      "bytes": 134192
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/12_joint_metrics.pdf",
+      "destination": "docs/assets/phase5/12_joint_metrics.pdf",
+      "sha256": "387b9fc0e14cc1c7beb77e6c43c5a572b4d6171d004bd676341991075ae93025",
+      "bytes": 27000
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/13_replay_sensitivity.png",
+      "destination": "docs/assets/phase5/13_replay_sensitivity.png",
+      "sha256": "2844a92d028163514dacdc128734d67af7c4e37a25e54972561fd407844a9adb",
+      "bytes": 223216
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/13_replay_sensitivity.pdf",
+      "destination": "docs/assets/phase5/13_replay_sensitivity.pdf",
+      "sha256": "9934d4998464740b6d3cf018e39dc110cb24e0743e16ecd1ad6b45740e8bebd4",
+      "bytes": 24413
+    },
+    {
+      "source": "/workspace/ReMemTree-forecast/figures/phase5_final/manifest.json",
+      "destination": "docs/assets/phase5/manifest.json",
+      "sha256": "b260efb41bb85b35991f521f45e4132bd7e4b4c56173d3f22d3699e1542dd54f",
+      "bytes": 6260
+    }
+  ],
+  "report_sha256": "8b6ec46a99df86c3332b4d27fdf10d7d34ff9afdc9c076b8abe76a70d465f164",
+  "generator_sha256": "628c7f96535505ef08562de5541f7379c664ae305da012d44ce577a5b0cf889a",
+  "evaluation_plan_sha256": "2b0e68f004dc6112a18c235baa2032ae3241c1559e849d43820bbc04b4ccdbaa"
+}

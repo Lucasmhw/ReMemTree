@@ -4,7 +4,7 @@
 
 ## 检查范围与证据
 
-本轮检查本地恢复的最终 [figure_manifest.json](../figures/figure_manifest.json)、[图库](../figures/gallery.html) 与 [目录](../figures/INDEX.md)，没有修改图文件、manifest、模型源码、预测或控制器。机器检查结果及全部 PNG/PDF 的 SHA256 保存在 [figure_qa_checks.json](figure_qa_checks.json)。检查完成前再次核对这些文件的哈希，内容保持不变。
+本轮检查本地恢复的最终 `figures/figure_manifest.json`、`figures/gallery.html` 与 `figures/INDEX.md`，没有修改图文件、manifest、模型源码、预测或控制器。机器检查结果及全部 PNG/PDF 的 SHA256 保存在 [figure_qa_checks.json](figure_qa_checks.json)。检查完成前再次核对这些文件的哈希，内容保持不变。
 
 - 清单实际结果：**50 generated、0 skipped、0 error**，编号覆盖 F01–F50。
 - 清单源运行目录 455 个；按明确的 Weather 修订排除 38 个原 `weather` 档案，绘图保留 417 个目录。目录数不是独立训练次数或独立统计样本数。

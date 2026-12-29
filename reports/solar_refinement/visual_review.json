@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "figure_families": 12,
+  "review": "Visually inspected all PNG families in a contact sheet: readable labels, complete seeds/plants, retained unfavorable parent comparison, physical regimes and fixed forecast windows. Original PNG/PDF files unchanged.",
+  "manifest_sha256": "329b848cd6dc503513d9416a7554ccacaca03af5b8be6f120e2cd7814205f74c",
+  "contact_sheet_sha256": "8d8c21455731d2b193f504ce0287d1088e1df58595deb1d7b597c96024e64201"
+}

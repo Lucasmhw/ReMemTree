@@ -1,0 +1,1730 @@
+[
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.1536650630461636,
+    "mae": 0.22973178565639632
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.355572701316627,
+    "mae": 0.7342607515615537
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.15558627417323695,
+    "mae": 0.2464559781341179
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.4586335348152875,
+    "mae": 0.788409775942088
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.1548463164020019,
+    "mae": 0.23331912908471433
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3852589922619098,
+    "mae": 0.7641128449441831
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.1597253346223735,
+    "mae": 0.24555722231907082
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3465050318275955,
+    "mae": 0.7216827500808974
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.15558627417323695,
+    "mae": 0.2464559781341179
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.4586335348152875,
+    "mae": 0.788409775942088
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.1654001633429566,
+    "mae": 0.251787650857482
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3789225029218208,
+    "mae": 0.7389256223082027
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.14095629937900686,
+    "mae": 0.2413929371116324
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.387141702169013,
+    "mae": 0.721169515488908
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.15558627417323695,
+    "mae": 0.2464559781341179
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.4586335348152875,
+    "mae": 0.788409775942088
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.17895634186055204,
+    "mae": 0.2645379840681697
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3531085212984384,
+    "mae": 0.7222454571461346
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.3596303841089281,
+    "mae": 0.4058441400703976
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.2151969077741789,
+    "mae": 0.6377808474223439
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.5013196169020834,
+    "mae": 0.48464388891706606
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3984422136204302,
+    "mae": 0.6739192333716203
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.4233900763974911,
+    "mae": 0.4565711311961556
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.147559661704374,
+    "mae": 0.6329197466678013
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.315901534105354,
+    "mae": 0.39336394193148855
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3705614703511992,
+    "mae": 0.7013880098823069
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.33051163598617767,
+    "mae": 0.4004326365880133
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3319638602980373,
+    "mae": 0.6889122308212734
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.34863132484074366,
+    "mae": 0.43013409062697466
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.3144061542339722,
+    "mae": 0.6759349133039217
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.30713263767254945,
+    "mae": 0.36819726824875904
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.6159841840526823,
+    "mae": 0.8074672114037688
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.3269430716092353,
+    "mae": 0.3870361390756407
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.6411334855453041,
+    "mae": 0.8266942882788197
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.31093679272560504,
+    "mae": 0.3753757191371675
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.565228335626668,
+    "mae": 0.7853405131912989
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.5743880320358712,
+    "mae": 0.5374545150677003
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.8106560653821784,
+    "mae": 0.7245811381940842
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.3970384551758086,
+    "mae": 0.4592030302967675
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 2.0052759954445407,
+    "mae": 0.773163038366747
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.456045688547347,
+    "mae": 0.4780892439509932
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 1.660779485736044,
+    "mae": 0.7194464234944272
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.15409443914815393,
+    "mae": 0.2579998926079798
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 3.1999490177569174,
+    "mae": 1.1947146330716696
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.17908301400076135,
+    "mae": 0.3007456135105332
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 2.2581725422390484,
+    "mae": 0.9783734184663122
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 15,
+    "mse": 0.18602227293722107,
+    "mae": 0.3070474431682529
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 175,
+    "mse": 2.4318615688819643,
+    "mae": 1.019797784530243
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06218578173861026,
+    "mae": 0.08832972368385245
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.0761561709942428,
+    "mae": 0.09531145757499158
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06359211060641999,
+    "mae": 0.08836845620137074
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07818713431874486,
+    "mae": 0.0958591503726445
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06300874537255884,
+    "mae": 0.08880611107539375
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07645533035536539,
+    "mae": 0.09495938967063201
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06283156250900904,
+    "mae": 0.08877121194598164
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07618285704064261,
+    "mae": 0.0948993657794431
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06359211060641999,
+    "mae": 0.08836845620137074
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07818713431874486,
+    "mae": 0.0958591503726445
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0633275623234359,
+    "mae": 0.08885227431014892
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07654195529678032,
+    "mae": 0.09468521709572636
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0631669481799825,
+    "mae": 0.0885342058992887
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07594919221105273,
+    "mae": 0.0950537234034035
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06359211060641999,
+    "mae": 0.08836845620137074
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07818713431874486,
+    "mae": 0.0958591503726445
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06314459821284382,
+    "mae": 0.08825303458113928
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07619421532290481,
+    "mae": 0.09471732630253285
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.08130393330957618,
+    "mae": 0.12432675008430133
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08085805290541741,
+    "mae": 0.10071717478797589
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.08203879254469797,
+    "mae": 0.1280073111876967
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08043476527451743,
+    "mae": 0.10121269761493634
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0768324536597737,
+    "mae": 0.1212559457810957
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08084521175244444,
+    "mae": 0.10129672681824037
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0675950968838062,
+    "mae": 0.11323619288670322
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07697352385202917,
+    "mae": 0.09958863786492657
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06814983382450296,
+    "mae": 0.11082939305200361
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07595049145311811,
+    "mae": 0.09884283312909556
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06764976203360006,
+    "mae": 0.11731045465081923
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07625199539868996,
+    "mae": 0.09857689657718435
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.07669961589404815,
+    "mae": 0.1342919604946454
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08500602680110216,
+    "mae": 0.12738213270655335
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0783148975841068,
+    "mae": 0.1399501144016048
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08455521518597257,
+    "mae": 0.12570037254251587
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.07776509928643668,
+    "mae": 0.13412003660643967
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.085766476200383,
+    "mae": 0.13054463284041634
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.08500824770376397,
+    "mae": 0.1329055059328035
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08064019272857241,
+    "mae": 0.10050256526212599
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.09111112657765406,
+    "mae": 0.13251316013487086
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08120568735051877,
+    "mae": 0.1001253274318775
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.08693369549827909,
+    "mae": 0.13937413197641696
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.08062944292492119,
+    "mae": 0.10091909733465544
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.07146754750779365,
+    "mae": 0.1296727351754271
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07764728888503034,
+    "mae": 0.11898023671169439
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.07252943483571501,
+    "mae": 0.12876579720896428
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.07552602152421276,
+    "mae": 0.11443003269370568
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06385194311853898,
+    "mae": 0.1162110350285815
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 10505,
+    "mse": 0.077044722476221,
+    "mae": 0.11782343242393693
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.40722751029191134,
+    "mae": 0.38281712937628437
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3073974820675043,
+    "mae": 0.3635081690428585
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.40945439509748816,
+    "mae": 0.37606736664565255
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3046652735004857,
+    "mae": 0.35317258217875097
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.39964178228264996,
+    "mae": 0.3731621315511593
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.312345369849787,
+    "mae": 0.36527809673640127
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.4182012826700192,
+    "mae": 0.38831515299424085
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3089114722599846,
+    "mae": 0.3600254758124859
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.40945439509748816,
+    "mae": 0.37606736664565255
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3046652735004857,
+    "mae": 0.35317258217875097
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.41418512173324307,
+    "mae": 0.38539172524748755
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.308663760031166,
+    "mae": 0.3594822663350952
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.40392879695211653,
+    "mae": 0.38125201413630255
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3065412431765246,
+    "mae": 0.3617038602486873
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.40945439509748816,
+    "mae": 0.37606736664565255
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3046652735004857,
+    "mae": 0.35317258217875097
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.40762973384904777,
+    "mae": 0.38444915171334665
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.30900768597508393,
+    "mae": 0.3620555759616757
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.43921925431820513,
+    "mae": 0.42132111978921366
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.28085937014028156,
+    "mae": 0.3472370425617947
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.4370617766787141,
+    "mae": 0.42731457851278676
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2766489180326486,
+    "mae": 0.34321133086837025
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.45460722234407713,
+    "mae": 0.42714666113699296
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2848931622388453,
+    "mae": 0.3503515800210853
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.39527399615732994,
+    "mae": 0.4048419329847429
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2769811038595213,
+    "mae": 0.3469411289858063
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.38252540032048965,
+    "mae": 0.38196315775388096
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2838792404035489,
+    "mae": 0.3463532370961783
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.4130645872599269,
+    "mae": 0.39116165020918214
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2760582288605818,
+    "mae": 0.34493063364729803
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.3924805124316514,
+    "mae": 0.4190626537822282
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3122645557549042,
+    "mae": 0.3668615438772977
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.4056726327899703,
+    "mae": 0.43034606346200627
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3136918915265481,
+    "mae": 0.36843209778776637
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.3979484167891577,
+    "mae": 0.42339037701343973
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.3126998201968193,
+    "mae": 0.3678848574022025
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.3956476197015434,
+    "mae": 0.40979644049127895
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2896332612133367,
+    "mae": 0.35493411866311464
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.4059921002990961,
+    "mae": 0.40494841568847567
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2944562206902538,
+    "mae": 0.3573687932475129
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.46223757905822555,
+    "mae": 0.43658183576510967
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.29199897091621113,
+    "mae": 0.35659377494662486
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.39420692648208067,
+    "mae": 0.3993686896309526
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.28654956999201336,
+    "mae": 0.3589883944094722
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.4035355216699641,
+    "mae": 0.4068190413907946
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.28595195913879995,
+    "mae": 0.3584282056511308
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 63,
+    "mse": 0.41865235377660737,
+    "mae": 0.43032299551890585
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 3417,
+    "mse": 0.2965573438554548,
+    "mae": 0.36622447930617
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.00420379601185763,
+    "mae": 0.049011530679758955
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009553458152642885,
+    "mae": 0.06010965188198982
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004371218335934695,
+    "mae": 0.0501564260889093
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009548548802240828,
+    "mae": 0.06015896212309079
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004280519605968248,
+    "mae": 0.04956706497795354
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009557783539044113,
+    "mae": 0.060131040821928126
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004339694686810912,
+    "mae": 0.049886151966293764
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009553065028868104,
+    "mae": 0.0601328046874495
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004371218335934695,
+    "mae": 0.0501564260889093
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009548548802240828,
+    "mae": 0.06015896212309079
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004364692158297547,
+    "mae": 0.05007470516560494
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009550441086439479,
+    "mae": 0.060145398141458244
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0043645352869471936,
+    "mae": 0.04980052418780319
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009541550003093216,
+    "mae": 0.06017291026608691
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004371218335934695,
+    "mae": 0.0501564260889093
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009548548802240828,
+    "mae": 0.06015896212309079
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.004401616401271297,
+    "mae": 0.049877003610884436
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009560873344404457,
+    "mae": 0.06025064626922934
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.03494128002064465,
+    "mae": 0.10280887191903017
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009060533172618512,
+    "mae": 0.0599790281166304
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.03476950030956957,
+    "mae": 0.10112840572018042
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009171814222698598,
+    "mae": 0.06089705452264821
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.034808332138243206,
+    "mae": 0.11199994048223255
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.008932866706072073,
+    "mae": 0.05944685854546882
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.02991379801697009,
+    "mae": 0.1234525341507776
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009507019497596012,
+    "mae": 0.060623938720108246
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.0353680156869613,
+    "mae": 0.1509227240445926
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009457927200495889,
+    "mae": 0.06088872334484603
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.02975939285828543,
+    "mae": 0.12308354266825922
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009243332513520677,
+    "mae": 0.06019897915229633
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.011371293347278821,
+    "mae": 0.06847467034069013
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009142152187328768,
+    "mae": 0.05915192297211693
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.008691684579393922,
+    "mae": 0.06586127928791476
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009287095013582063,
+    "mae": 0.05964305336912451
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.012081657226605376,
+    "mae": 0.07145376604481404
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009160014883847045,
+    "mae": 0.059192432438186206
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06921189330129252,
+    "mae": 0.173604919277016
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009126512069495005,
+    "mae": 0.06062644636659192
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06538083937890006,
+    "mae": 0.17676342687371582
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009145874216888538,
+    "mae": 0.060753436467205754
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.06364889324096946,
+    "mae": 0.16185728142581254
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.009252233583107077,
+    "mae": 0.061107001713859896
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.22834739364217435,
+    "mae": 0.2633081246042571
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.042524566619317375,
+    "mae": 0.16561199653813705
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.6708739430369106,
+    "mae": 0.5117582376462214
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.05991625693297713,
+    "mae": 0.1957296119944596
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "initial_padding",
+    "origins": 31,
+    "mse": 0.32221222215779094,
+    "mae": 0.35166791050619217
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "region": "after_window_fill",
+    "origins": 1483,
+    "mse": 0.04319313706139427,
+    "mae": 0.15845584959626105
+  }
+]

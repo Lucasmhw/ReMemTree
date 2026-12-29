@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "tests_passed": 667,
+  "tests_skipped": 3,
+  "subtests_passed": 24,
+  "seconds": 408.79,
+  "command": "python -m pytest -q",
+  "platform": "Windows",
+  "skip_reasons": [
+    "Host cannot create directory symlink",
+    "Two genuine foundation smoke artifacts unavailable"
+  ],
+  "log_sha256": "87c55b3e106c57427f43191498e7ff1ab445e405dff09f631a2c9bde74fc74b9",
+  "source_sha256": {
+    "src/rememtree/feedback_gate.py": "ad0b367b18bf0eabae549086c12bb56c85defdd9515d9fe9db1c7c4529e5cfa2",
+    "src/rememtree/innovation.py": "de320de43ea58bd6f65f96e98cf2479c6e5c141135f82c3618d6ef593804ed68",
+    "src/rememtree/solar_refinement.py": "7e53c3e8381941dd081f08574d95cf5e33fe69a217e7579b05615b210e4bb4f7",
+    "src/rememtree/train_solar_refinement.py": "323beacde9a6fdaee930ccd4353237c3cf0fe4c394bf5d8eca601dc2c93e8ff1",
+    "tests/test_feedback_gate.py": "c592796a593f2fd3c828a4e35aaae94f75a157f7277a34422688672f9b05c83e",
+    "tests/test_innovation.py": "4a50fa020fbbb8c689eafa94c54b6c4401264e6300b28e6e7f92dc6363d113d8",
+    "tests/test_solar_refinement.py": "be96779e28fd94011bd687c9f5a14c5235b3ce0cb3cf134cf70cc117641e3d06"
+  },
+  "base_commit": "snapshot-039"
+}

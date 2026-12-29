@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "name": "phase5_artifact_receipt.json",
+      "size": 3260,
+      "digest": "sha256:0a5265d7cad78b135ab72dddb41c4f009914e5a71e0750b87e53b2a6f33f76f7"
+    },
+    {
+      "name": "ReMemTree-forecast-artifacts.tar.gz",
+      "size": 379449797,
+      "digest": "sha256:b2ea202336a43f5ba2783ff8d0ac1d0b7ca3023e08d4975ad7415e1a8cab445a"
+    }
+  ],
+  "download_bytes": 379449797,
+  "archive_sha256": "b2ea202336a43f5ba2783ff8d0ac1d0b7ca3023e08d4975ad7415e1a8cab445a"
+}

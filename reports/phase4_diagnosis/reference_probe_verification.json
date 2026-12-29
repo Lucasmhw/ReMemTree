@@ -1,0 +1,202 @@
+{
+  "passed": true,
+  "synthetic_direct_equation_cases": 24,
+  "actual_candidates": 72,
+  "complete_sha256": "ab3d775b409241964a37145b20f952bdcae0d280ae23fe2758cfc5ec1a60ba35",
+  "all_original_source_hashes_unchanged": true,
+  "all_six_current_checkpoint_base_weights_and_predictions_exact": true,
+  "cases": [
+    {
+      "masked": false,
+      "ridge": 0.01,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 2.220446049250313e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 0.01,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 7.216449660063518e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 0.01,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 1.3600232051658168e-15,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 0.1,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 1.6653345369377348e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 0.1,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 3.885780586188048e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 0.1,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 7.216449660063518e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 1.0,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 1.3877787807814457e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 1.0,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 7.216449660063518e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 1.0,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 1.3877787807814457e-15,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 10.0,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 1.1102230246251565e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 10.0,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 3.3306690738754696e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": false,
+      "ridge": 10.0,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 9.992007221626409e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 0.01,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 1.1102230246251565e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 0.01,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 8.326672684688674e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 0.01,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 1.6375789613221059e-15,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 0.1,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 5.551115123125783e-17,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 0.1,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 5.707240235963695e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 0.1,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 1.2021633688519273e-15,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 1.0,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 1.1102230246251565e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 1.0,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 5.551115123125783e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 1.0,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 1.1657341758564144e-15,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 10.0,
+      "prior_strength": 0.0,
+      "direct_normal_equation_max_abs_error_float64": 5.551115123125783e-17,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 10.0,
+      "prior_strength": 0.5,
+      "direct_normal_equation_max_abs_error_float64": 2.498001805406602e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    },
+    {
+      "masked": true,
+      "ridge": 10.0,
+      "prior_strength": 1.0,
+      "direct_normal_equation_max_abs_error_float64": 4.996003610813204e-16,
+      "max_abs_weight_error_after_float32": 0.0,
+      "projected_norm_bound_passed": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "candidates": 148,
+  "seed_candidate_artifacts": 444,
+  "winner": {
+    "candidate": 75,
+    "config": {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    "mean_validation": {
+      "mse": 0.012118667554781234,
+      "mae": 0.07661124196172252
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.9992607081597921,
+      0.999432731963889
+    ],
+    "score": 0.999432731963889,
+    "eligible": true
+  },
+  "selected": [
+    {
+      "seed": 20261130,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase15/study/selected/seed_20261130/checkpoint.pt",
+      "checkpoint_sha256": "0b6bf63c07260d21e2345ba3a204404e94cdb3d31f346ae7b694ca2c3d230f4e",
+      "validation": {
+        "mse": 0.012108940538069414,
+        "mae": 0.0765708811359556
+      }
+    },
+    {
+      "seed": 20261201,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase15/study/selected/seed_20261201/checkpoint.pt",
+      "checkpoint_sha256": "6a6cfe123aa6e18ca1033334c720926219427ab3f8c12c7f8c58627f2841670d",
+      "validation": {
+        "mse": 0.012131134272290109,
+        "mae": 0.07661946158882844
+      }
+    },
+    {
+      "seed": 20261202,
+      "checkpoint": "/workspace/ReMemTree-robust/results/phase15/study/selected/seed_20261202/checkpoint.pt",
+      "checkpoint_sha256": "3e3e284348ce772fdd8d9ae8f69452687dd4a435bd90d7c7c20123188a90c06c",
+      "validation": {
+        "mse": 0.012115927853984182,
+        "mae": 0.0766433831603835
+      }
+    }
+  ],
+  "plan_sha256": "d5287a0ca9a88b5c0c9d739a1d52e222383607d820defd983ccdd16d5c40b5e5",
+  "test_predictions": false
+}

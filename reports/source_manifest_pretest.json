@@ -77,7 +77,7 @@
     "torch_cuda": null,
     "cuda_available": false,
     "gpu": null,
-    "git_commit": "30274bad401bcb4643ed910b8b43ddb03760d134",
+    "git_commit": "snapshot-010",
     "cuda_launch_blocking": null,
     "cublas_workspace_config": null,
     "blas_thread_environment": {

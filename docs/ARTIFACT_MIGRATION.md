@@ -1,6 +1,6 @@
 # Read-only path mapping after downloading server results
 
-Server artifacts may contain absolute Linux paths, such as `/root/autodl-tmp/ReMemTree/results/.../checkpoint.pt`. After downloading complete results to Windows, retain those provenance paths. Directly rewriting `metrics.json`, checkpoint descriptors, or reload records would change their hashes and source evidence.
+Server artifacts may contain absolute Linux paths, such as `/workspace/ReMemTree/results/.../checkpoint.pt`. After downloading complete results to Windows, retain those provenance paths. Directly rewriting `metrics.json`, checkpoint descriptors, or reload records would change their hashes and source evidence.
 
 `verify_artifacts.py` supports explicit, optional path-prefix mappings. Mapping changes where the auditor reads checkpoints and source CSVs; it does not rewrite those input artifacts. Checkpoint SHA256, source CSV SHA256, original test labels, dates, prediction metrics, and independent reload evidence are still verified under the original rules. Audit reports record the original path, the actual read location, and the mapping prefix used. **The CLI writes `artifact_verification.json` in the results root and can overwrite an existing report. Do not run that CLI directly on a sealed phase 2 or phase 3 archive whose completion record binds the report hash.**
 
@@ -10,8 +10,8 @@ For the CLI commands below, first make a working copy of the downloaded archive 
 
 ```json
 {
-  "/root/autodl-tmp/ReMemTree": "C:/Users/homa0245/Documents/Research/ReMemTree",
-  "data": "C:/Users/homa0245/Documents/Research/ReMemTree/data"
+  "/workspace/ReMemTree": "C:/workspace/ReMemTree",
+  "data": "C:/workspace/ReMemTree/data"
 }
 ```
 

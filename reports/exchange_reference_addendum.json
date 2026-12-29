@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "metric_variants": {
+    "raw_persistence": {
+      "mse": 0.009243677343989586,
+      "mae": 0.05880135415380839
+    },
+    "bounded_local_persistence": {
+      "mse": 0.008917007068400637,
+      "mae": 0.058733720643913155
+    },
+    "fitted_reference": {
+      "mse": 0.008916876087319345,
+      "mae": 0.05873311978287434
+    },
+    "full_three_seed_mean": {
+      "mse": 0.008920543039404214,
+      "mae": 0.058752587670582945
+    }
+  },
+  "input_defined_strata": [
+    {
+      "name": "changed_by_local_bound",
+      "cells": 2,
+      "metrics": {
+        "raw_persistence": {
+          "mse": 5.280108839989784,
+          "mae": 2.164219944379556
+        },
+        "bounded_local_persistence": {
+          "mse": 3.3017936510231105,
+          "mae": 1.7546314084539705
+        },
+        "fitted_reference": {
+          "mse": 3.301729815535355,
+          "mae": 1.7546152528743824
+        }
+      }
+    },
+    {
+      "name": "unchanged_by_local_bound",
+      "cells": 12110,
+      "metrics": {
+        "raw_persistence": {
+          "mse": 0.008373179381537761,
+          "mae": 0.05845363844939455
+        },
+        "bounded_local_persistence": {
+          "mse": 0.008373179381537761,
+          "mae": 0.05845363844939455
+        },
+        "fitted_reference": {
+          "mse": 0.008373058921431973,
+          "mae": 0.05845304015726055
+        }
+      }
+    }
+  ],
+  "total_cells": 12112,
+  "changed_cells": 2,
+  "changed_origins": 2,
+  "fitted_vs_bounded_max_abs_difference": 5.6639666967228663e-05,
+  "checkpoint_sha256": "0a4eea7738b287b91f862e2149a3877c989c7700485a4eb68f5fa1c27539a90e",
+  "data_sha256": "48b4d9d3d508f5104162e85b9a6042e3557fde11aa9f2944eba8c0d0efc89842",
+  "source_sha256": "df323ad36fc33f5b90adecf6523c870e4465b427671597781537e569799bab60",
+  "interpretation": "Fixed-checkpoint diagnostics; the local-bound rule uses only the current observed window, retains all targets and is not a separately trained model. No new hyperparameter choices are made on these results."
+}

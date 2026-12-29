@@ -1,6 +1,6 @@
 # 已完成运行结果（不代表整个预设套件已经完成）
 
-展示排除：['weather']；共 38 个运行目录，其中 33 个 benchmark 仍完成审计。理由：User-requested -9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.
+展示排除：['weather']；共 38 个运行目录，其中 33 个 benchmark 仍完成审计。理由：-9999 missing-value correction; original Weather retained only as audit evidence, replaced by weather_clean in primary results.
 这只是最终展示范围，未修改或删除原指标。完整排除源路径与哈希见 evidence_manifest.json。
 
 本表自动读取真实运行产物。MSE/MAE 对训练集尺度标准化、但未裁剪的测试真值计算。

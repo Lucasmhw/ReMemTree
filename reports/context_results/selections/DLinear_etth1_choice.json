@@ -1,0 +1,244 @@
+{
+  "winner": {
+    "candidate": 3,
+    "lr": 0.003,
+    "score": 0.6384046040122928,
+    "key": "baseline/etth1/DLinear/candidate_03",
+    "summary": {
+      "model": "DLinear",
+      "best_val_mse_model_scale": 0.035663721568898334,
+      "best_step": 450,
+      "total_steps": 600,
+      "training_seconds": 9.48687905818224,
+      "checkpoint_sha256": "ac7e4bf871ae2c548002c33f239cc8e4b92cb2b6d7ee5a7dbc00472b370ca637",
+      "parameters": 130,
+      "training_examples_presented": 153600,
+      "training_input_values_presented": 68812800,
+      "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+      "baseline_l2": 0.0,
+      "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+      "evaluation_batch_size": 128,
+      "protocol": {
+        "name": "shared_direct_horizon_v1",
+        "upstream_pred_len": 1,
+        "label": "y[t+horizon], within the same chronological split",
+        "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+        "calendar_markers": "none; no future markers or future decoder values",
+        "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+        "paper_equivalence": false,
+        "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+        "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+        "selection_metric": "validation_minimax_mse_mae",
+        "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        }
+      },
+      "selection_metric": "validation_minimax_mse_mae",
+      "best_val_selection_mse": 0.2496460509822884,
+      "val_standardized_mse": 0.2496460509822884,
+      "val_standardized_mae": 0.3297197811014161,
+      "val_selection_score": 0.6384046040122928,
+      "best_val_selection_score": 0.6384046040122928,
+      "selection_normalizers": {
+        "mse": 0.7372825990867855,
+        "mae": 0.5164746291445403
+      }
+    }
+  },
+  "candidates": [
+    {
+      "candidate": 0,
+      "lr": 0.0001,
+      "score": 0.7131078648853607,
+      "key": "baseline/etth1/DLinear/candidate_00",
+      "summary": {
+        "model": "DLinear",
+        "best_val_mse_model_scale": 0.04219625218441035,
+        "best_step": 600,
+        "total_steps": 600,
+        "training_seconds": 5.967732056975365,
+        "checkpoint_sha256": "ffaa4a5f49e4277b428430d4344730ae947cf2b2e47bb291edc6646a20a33f26",
+        "parameters": 130,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 68812800,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.7372825990867855,
+            "mae": 0.5164746291445403
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.29537376529087245,
+        "val_standardized_mse": 0.29537376529087245,
+        "val_standardized_mae": 0.36830212005672164,
+        "val_selection_score": 0.7131078648853607,
+        "best_val_selection_score": 0.7131078648853607,
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        }
+      }
+    },
+    {
+      "candidate": 1,
+      "lr": 0.0003,
+      "score": 0.6724926733857863,
+      "key": "baseline/etth1/DLinear/candidate_01",
+      "summary": {
+        "model": "DLinear",
+        "best_val_mse_model_scale": 0.03763472214663988,
+        "best_step": 600,
+        "total_steps": 600,
+        "training_seconds": 3.8153392747044563,
+        "checkpoint_sha256": "001ccf7d50eb16fc855da85038b545288bd278ef162ef05b20ab483146823151",
+        "parameters": 130,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 68812800,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.7372825990867855,
+            "mae": 0.5164746291445403
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.2634430550264792,
+        "val_standardized_mse": 0.2634430550264792,
+        "val_standardized_mae": 0.3473254040893445,
+        "val_selection_score": 0.6724926733857863,
+        "best_val_selection_score": 0.6724926733857863,
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        }
+      }
+    },
+    {
+      "candidate": 2,
+      "lr": 0.001,
+      "score": 0.6430327478217026,
+      "key": "baseline/etth1/DLinear/candidate_02",
+      "summary": {
+        "model": "DLinear",
+        "best_val_mse_model_scale": 0.03572684807402649,
+        "best_step": 550,
+        "total_steps": 600,
+        "training_seconds": 7.022673025727272,
+        "checkpoint_sha256": "a330e5d7f64460897f8baa91bac5637e589bc331b610ef1741f75696273e4ef9",
+        "parameters": 130,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 68812800,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.7372825990867855,
+            "mae": 0.5164746291445403
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.25008793651818545,
+        "val_standardized_mse": 0.25008793651818545,
+        "val_standardized_mae": 0.3321100999590086,
+        "val_selection_score": 0.6430327478217026,
+        "best_val_selection_score": 0.6430327478217026,
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        }
+      }
+    },
+    {
+      "candidate": 3,
+      "lr": 0.003,
+      "score": 0.6384046040122928,
+      "key": "baseline/etth1/DLinear/candidate_03",
+      "summary": {
+        "model": "DLinear",
+        "best_val_mse_model_scale": 0.035663721568898334,
+        "best_step": 450,
+        "total_steps": 600,
+        "training_seconds": 9.48687905818224,
+        "checkpoint_sha256": "ac7e4bf871ae2c548002c33f239cc8e4b92cb2b6d7ee5a7dbc00472b370ca637",
+        "parameters": 130,
+        "training_examples_presented": 153600,
+        "training_input_values_presented": 68812800,
+        "criterion": "per-coordinate MSE + explicit baseline_l2 * parameter square sum",
+        "baseline_l2": 0.0,
+        "upstream_commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+        "evaluation_batch_size": 128,
+        "protocol": {
+          "name": "shared_direct_horizon_v1",
+          "upstream_pred_len": 1,
+          "label": "y[t+horizon], within the same chronological split",
+          "inputs": "oldest-to-current window; same train-only scaling and clipping as ReMemTree",
+          "calendar_markers": "none; no future markers or future decoder values",
+          "validation_selection": "lowest max(UNCLIPPED standardized validation MSE / fixed source MSE, MAE / fixed source MAE); earliest strict minimum",
+          "paper_equivalence": false,
+          "implementation_attribution": "official TSLib repository implementation; TSMixer is the TSLib variant",
+          "timesnet_evaluation": "one origin per batch; upstream FFT selection otherwise depends on other batch windows",
+          "selection_metric": "validation_minimax_mse_mae",
+          "validation_target_scale": "(raw validation target - training mean) / training std; predictions multiplied by sqrt(p); no target clipping",
+          "selection_normalizers": {
+            "mse": 0.7372825990867855,
+            "mae": 0.5164746291445403
+          }
+        },
+        "selection_metric": "validation_minimax_mse_mae",
+        "best_val_selection_mse": 0.2496460509822884,
+        "val_standardized_mse": 0.2496460509822884,
+        "val_standardized_mae": 0.3297197811014161,
+        "val_selection_score": 0.6384046040122928,
+        "best_val_selection_score": 0.6384046040122928,
+        "selection_normalizers": {
+          "mse": 0.7372825990867855,
+          "mae": 0.5164746291445403
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "evaluations": 12,
+  "plan_sha256": "83fb62682ad4b017a88edd14415a79900e66dccd75c8ec89853b787778688d8f",
+  "aggregate_sha256": "b24eb96900ee80de403ecf71d6540a5640d42eb405c1931c9fe7825a7fd5e6c8",
+  "comparisons": [
+    {
+      "comparator": "DLinear-historical",
+      "own_mse": 0.008920543039404214,
+      "own_mae": 0.058752587670582945,
+      "comparator_mse": 0.009227511968614608,
+      "comparator_mae": 0.05951889220734637,
+      "mse_improvement_percent": 3.326670615594783,
+      "mae_improvement_percent": 1.287497983151043,
+      "both_lower": true
+    },
+    {
+      "comparator": "DLinear-fresh",
+      "own_mse": 0.008920543039404214,
+      "own_mae": 0.058752587670582945,
+      "comparator_mse": 0.009330277184643892,
+      "comparator_mae": 0.06024021148828828,
+      "mse_improvement_percent": 4.391446654061182,
+      "mae_improvement_percent": 2.469486379533302,
+      "both_lower": true
+    },
+    {
+      "comparator": "Spectrum-previous",
+      "own_mse": 0.008920543039404214,
+      "own_mae": 0.058752587670582945,
+      "comparator_mse": 0.009426292213225973,
+      "comparator_mae": 0.059888598199120506,
+      "mse_improvement_percent": 5.365303370419021,
+      "mae_improvement_percent": 1.896872798325481,
+      "both_lower": true
+    }
+  ]
+}

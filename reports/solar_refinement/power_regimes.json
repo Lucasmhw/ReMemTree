@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "model": "Spectrum-refined",
+      "metric": "MSE",
+      "zero_power": 0.0013030227791332347,
+      "positive_power": 0.09756698660278448
+    },
+    {
+      "model": "TSMixer",
+      "metric": "MSE",
+      "zero_power": 0.003491626388876186,
+      "positive_power": 0.09452522222674112
+    },
+    {
+      "model": "Spectrum-refined",
+      "metric": "MAE",
+      "zero_power": 0.01408505133236016,
+      "positive_power": 0.21866143646937783
+    },
+    {
+      "model": "TSMixer",
+      "metric": "MAE",
+      "zero_power": 0.024822951285779982,
+      "positive_power": 0.22060109818862603
+    }
+  ],
+  "zero_cells": 893048,
+  "positive_cells": 546548
+}

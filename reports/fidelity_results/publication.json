@@ -1,0 +1,7 @@
+{
+  "test_evaluations": 54,
+  "training_jobs": 84,
+  "baseline_pair_both_metric_wins": 5,
+  "scope": "continued development; all outcomes retained",
+  "report_sha256": "4c3aaf98e1e822f73bf62c5a0161f546ec6a6b11717c02afd33611d2b4e4fd93"
+}

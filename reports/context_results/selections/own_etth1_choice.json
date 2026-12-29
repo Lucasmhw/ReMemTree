@@ -1,0 +1,342 @@
+{
+  "winner": {
+    "candidate": 7,
+    "score": 0.6027791376964756,
+    "key": "own/etth1/candidate_07",
+    "summary": {
+      "model": "ReMemTree-Context",
+      "best_step": 600,
+      "total_steps": 600,
+      "best_val_selection_score": 0.6027791376964756,
+      "validation": {
+        "mse": 0.22704426980773962,
+        "mae": 0.31132013159785304
+      },
+      "training_seconds": 104.31656742095947,
+      "reference_fit_seconds": 0.7335206791758537,
+      "checkpoint_sha256": "e2d131cfa0df6d92fe46a9e277a8d78d6cf2d2f4cf31d14edeedb6d404e2af97",
+      "source_sha256": {
+        "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+        "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+        "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+        "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+        "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+        "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+        "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+      },
+      "parameters": 32589,
+      "sampled_missing_target_coordinates": 0,
+      "scored_training_origins": 153600,
+      "training_input_values_presented": 137625600,
+      "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+      "reference_only_selected": false
+    }
+  },
+  "config": {
+    "dataset": "etth1",
+    "data_root": "/workspace/ReMemTree/data",
+    "horizon": 4,
+    "lookback": 64,
+    "split": "ratio",
+    "clip": 1000.0,
+    "context": {
+      "mode": "revin",
+      "feature_clip": 6.0,
+      "input_clip": 1000.0,
+      "scale_floor": 0.1,
+      "scale_ceiling": 10.0,
+      "base_radius": 6.0
+    },
+    "reference": {
+      "ridge": 0.1,
+      "coupling": "diagonal",
+      "loss": "huber"
+    },
+    "feature_dim": 64,
+    "state_dim": 32,
+    "r_c": 2.0,
+    "training_loss": "balanced",
+    "selection_normalizers": {
+      "mse": 0.7372825990867855,
+      "mae": 0.5164746291445403
+    },
+    "seed": 20261130,
+    "steps": 600,
+    "validate_every": 50,
+    "burn_in": 32,
+    "score_length": 32,
+    "batch_size": 8,
+    "lr": 0.001,
+    "l2": 1e-06,
+    "device": "cpu",
+    "threads": 1,
+    "debug": true,
+    "suite_role": "continued_development"
+  },
+  "candidates": [
+    {
+      "candidate": 0,
+      "score": 0.6121807817007672,
+      "key": "own/etth1/candidate_00",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6121807817007672,
+        "validation": {
+          "mse": 0.2339243157665996,
+          "mae": 0.3161758421983185
+        },
+        "training_seconds": 96.22816894948483,
+        "reference_fit_seconds": 0.7430911362171173,
+        "checkpoint_sha256": "c2459474ad1026773cdd117a52dcb7351a1f930854cc16281eddb23a82b1b10a",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 9165,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 1,
+      "score": 0.6121807817007672,
+      "key": "own/etth1/candidate_01",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6121807817007672,
+        "validation": {
+          "mse": 0.2339243157665996,
+          "mae": 0.3161758421983185
+        },
+        "training_seconds": 94.16300571709871,
+        "reference_fit_seconds": 0.7259033024311066,
+        "checkpoint_sha256": "0f16d03c8a7a0450739d019cc5498a51995a8a28b38ff1cb09434658deb19fc4",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 9165,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 2,
+      "score": 0.6121807817007672,
+      "key": "own/etth1/candidate_02",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6121807817007672,
+        "validation": {
+          "mse": 0.2339243157665996,
+          "mae": 0.3161758421983185
+        },
+        "training_seconds": 102.52965638041496,
+        "reference_fit_seconds": 0.8082375228404999,
+        "checkpoint_sha256": "dfbb31a143b07b995960141e816ba4a9a7c37c59f71645dc2efce6dd9009909a",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 32589,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 3,
+      "score": 0.6121807817007672,
+      "key": "own/etth1/candidate_03",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 0,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6121807817007672,
+        "validation": {
+          "mse": 0.2339243157665996,
+          "mae": 0.3161758421983185
+        },
+        "training_seconds": 105.93387968838215,
+        "reference_fit_seconds": 0.8106826841831207,
+        "checkpoint_sha256": "7753155127d0640709e1105571d0a3cf3e71e79975896d1677e6ff6abe7e9188",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 32589,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": true
+      }
+    },
+    {
+      "candidate": 4,
+      "score": 0.6135880478720778,
+      "key": "own/etth1/candidate_04",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 1,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6135880478720778,
+        "validation": {
+          "mse": 0.23980489944907313,
+          "mae": 0.3169026594722538
+        },
+        "training_seconds": 95.59252171963453,
+        "reference_fit_seconds": 0.7153685167431831,
+        "checkpoint_sha256": "58a4e41ccf6b1b24d46c6ba4ef7a73d3a14c86377df193b790eb66ce8293a412",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 9165,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 5,
+      "score": 0.6099089658521918,
+      "key": "own/etth1/candidate_05",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 600,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6099089658521918,
+        "validation": {
+          "mse": 0.23504557543365412,
+          "mae": 0.31500250695044085
+        },
+        "training_seconds": 96.7293119430542,
+        "reference_fit_seconds": 0.7958920747041702,
+        "checkpoint_sha256": "55ee5cff55645719520375df54d06ee094375b2d7b14f5b516a2a5c851864db0",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 9165,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 6,
+      "score": 0.6093676921217068,
+      "key": "own/etth1/candidate_06",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 550,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6093676921217068,
+        "validation": {
+          "mse": 0.22839809015587564,
+          "mae": 0.314722952801223
+        },
+        "training_seconds": 107.33242301642895,
+        "reference_fit_seconds": 0.8393997848033905,
+        "checkpoint_sha256": "1e073e59be095db2e46c4f7601045ca096afe7e5ee208461f7ff8046f08b2226",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 32589,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    },
+    {
+      "candidate": 7,
+      "score": 0.6027791376964756,
+      "key": "own/etth1/candidate_07",
+      "summary": {
+        "model": "ReMemTree-Context",
+        "best_step": 600,
+        "total_steps": 600,
+        "best_val_selection_score": 0.6027791376964756,
+        "validation": {
+          "mse": 0.22704426980773962,
+          "mae": 0.31132013159785304
+        },
+        "training_seconds": 104.31656742095947,
+        "reference_fit_seconds": 0.7335206791758537,
+        "checkpoint_sha256": "e2d131cfa0df6d92fe46a9e277a8d78d6cf2d2f4cf31d14edeedb6d404e2af97",
+        "source_sha256": {
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/model.py": "57343ea433d548eafa4fdd50f3a2ea7639f7654c5700de38b22ed8a5957f8dbd",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "parameters": 32589,
+        "sampled_missing_target_coordinates": 0,
+        "scored_training_origins": 153600,
+        "training_input_values_presented": 137625600,
+        "scope": "Full-retention forecasting extension; not a controller or new-theorem verification",
+        "reference_only_selected": false
+      }
+    }
+  ]
+}

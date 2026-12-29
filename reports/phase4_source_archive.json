@@ -1,0 +1,11 @@
+{
+  "archive_filename": "phase4_source_exact.tar.gz",
+  "archive_bytes": 28514832,
+  "archive_sha256": "6a9c5bfd4a7e51120550aa70f0a3b7898bf4ae9511180034f5718b5c1210d7cb",
+  "manifest_filename": "phase4_source_exact.tar.gz.manifest.json",
+  "manifest_sha256": "0d2368d9dff14e76994605dc166712a3d6a3ee3f8b14716e161cf8cc5055300a",
+  "file_count": 371,
+  "source_capture_commit": "snapshot-044",
+  "diagnostic_npz_companions": 30,
+  "scope": "Exact raw source/evidence snapshot at the capture commit; this identity supplement was created afterward and is not inside its own archive."
+}

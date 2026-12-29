@@ -5,48 +5,48 @@
       "snapshot": "reports/source_sidecars/ecb_fx8.source.json",
       "sha256": "22882a8177107035d13cfb9a9dce97aad7d0febebbfe6d8877e8c4522c14d784",
       "source_paths": [
-        "/root/autodl-tmp/ReMemTree-dataset/data/ecb_fx8.source.json",
-        "/root/autodl-tmp/ReMemTree/data/ecb_fx8.source.json"
+        "/workspace/ReMemTree-dataset/data/ecb_fx8.source.json",
+        "/workspace/ReMemTree/data/ecb_fx8.source.json"
       ]
     },
     {
       "snapshot": "reports/source_sidecars/etth1.source.json",
       "sha256": "fcc682af4dc99223f8f4ab78349f1bfe93c103f140b79297641c58403f0d4800",
       "source_paths": [
-        "/root/autodl-tmp/ReMemTree-dataset/data/etth1.source.json",
-        "/root/autodl-tmp/ReMemTree/data/etth1.source.json"
+        "/workspace/ReMemTree-dataset/data/etth1.source.json",
+        "/workspace/ReMemTree/data/etth1.source.json"
       ]
     },
     {
       "snapshot": "reports/source_sidecars/etth2.source.json",
       "sha256": "1c347472891c2cf8fec8c25ca665cabccdd8de09de45493df8e3e7b2aafd1459",
       "source_paths": [
-        "/root/autodl-tmp/ReMemTree-dataset/data/etth2.source.json",
-        "/root/autodl-tmp/ReMemTree/data/etth2.source.json"
+        "/workspace/ReMemTree-dataset/data/etth2.source.json",
+        "/workspace/ReMemTree/data/etth2.source.json"
       ]
     },
     {
       "snapshot": "reports/source_sidecars/exchange_rate.source.json",
       "sha256": "69503f0891f90c9e04a700596afc31aa559c57151ee71681628e2b575f1344dc",
       "source_paths": [
-        "/root/autodl-tmp/ReMemTree-dataset/data/exchange_rate.source.json",
-        "/root/autodl-tmp/ReMemTree/data/exchange_rate.source.json"
+        "/workspace/ReMemTree-dataset/data/exchange_rate.source.json",
+        "/workspace/ReMemTree/data/exchange_rate.source.json"
       ]
     },
     {
       "snapshot": "reports/source_sidecars/illness.source.json",
       "sha256": "14d9ef3787104dd2578c3adbbb6100d3c2342bd3b9d0325ba9d43a18c806af87",
       "source_paths": [
-        "/root/autodl-tmp/ReMemTree-dataset/data/illness.source.json",
-        "/root/autodl-tmp/ReMemTree/data/illness.source.json"
+        "/workspace/ReMemTree-dataset/data/illness.source.json",
+        "/workspace/ReMemTree/data/illness.source.json"
       ]
     },
     {
       "snapshot": "reports/source_sidecars/weather_clean.source.json",
       "sha256": "8ad7066bbac918d3401e3a4253ac9b3d3460e36fb2432e16df9cd8aa6f67e437",
       "source_paths": [
-        "/root/autodl-tmp/ReMemTree-dataset/data/weather_clean.source.json",
-        "/root/autodl-tmp/ReMemTree/data/weather_clean.source.json"
+        "/workspace/ReMemTree-dataset/data/weather_clean.source.json",
+        "/workspace/ReMemTree/data/weather_clean.source.json"
       ]
     }
   ]

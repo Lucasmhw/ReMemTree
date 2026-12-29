@@ -1,0 +1,92 @@
+{
+  "scope": "Exact Git-visible copies of verified phase-four figures and tables; original frozen outputs remain archived.",
+  "pretest_freeze_sha256": "5e2b2a5e8cbdebc9881074ef1b4da230c748bebbd248f4d9c7a4bababc4c87a9",
+  "source_figure_manifest_sha256": "50e1faf3b38d28dcb0ab17f246cdb95174ee750e82b42e97c903ff4ecd69a953",
+  "copies": {
+    "docs/assets/phase4/T01_primary_baseline_heatmap.png": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\T01_primary_baseline_heatmap.png",
+      "sha256": "eb75355025ed1a8ef851ceffde3fe85e8ad76c03567fe0f4885528189402fa7d",
+      "bytes": 130749
+    },
+    "docs/assets/phase4/T02_paired_memory_contribution.png": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\T02_paired_memory_contribution.png",
+      "sha256": "9f7e268f0ef4e028c77ccc7b7e537f1a91c454d429a2e4d31d457bf25f8287bc",
+      "bytes": 470693
+    },
+    "docs/assets/phase4/T03_gain_transfer_scatter.png": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\T03_gain_transfer_scatter.png",
+      "sha256": "a21bf7e55cdcfe04d713e65ac7098b525a85c6f9b4b4854d4dbad723c41af282",
+      "bytes": 156507
+    },
+    "docs/assets/phase4/T04_direction_gain_depth.png": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\T04_direction_gain_depth.png",
+      "sha256": "59d506ceeed39aedad609559e2037cb4c7a914cbe6733b904b443ceccea8cb80",
+      "bytes": 139106
+    },
+    "docs/assets/phase4/T05_baseline_validation_landscape.png": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\T05_baseline_validation_landscape.png",
+      "sha256": "a2b079a6908a3ca1151988892867adbae5c0c8295316a481eb70411ebaf6e286",
+      "bytes": 323119
+    },
+    "docs/assets/phase4/T06_full_temporal_loss_difference.png": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\T06_full_temporal_loss_difference.png",
+      "sha256": "a908abae935b7a9bacc53d69690f1f30d09fcdeb616d6ce7a7a6c1bd491916f5",
+      "bytes": 1077308
+    },
+    "reports/calibration_results/all_method_summary.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\all_method_summary.csv",
+      "sha256": "3b7d7c9c314f1e86a4ac3c6408d05ebb970a335b54fcd0fe9c80549a18a6ca34",
+      "bytes": 4898
+    },
+    "reports/calibration_results/baseline_validation_trials.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\baseline_validation_trials.csv",
+      "sha256": "6812e8a8a4fed0b9e2bb4ffeb6e3c1453af6c092d42a6f533114543705a8e354",
+      "bytes": 13032
+    },
+    "reports/calibration_results/cost_gain_stats.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\cost_gain_stats.csv",
+      "sha256": "b6febf8e22fd29bb3344b69b987391c60d425804d750bedf3db0fa6fe9926c45",
+      "bytes": 5475
+    },
+    "reports/calibration_results/direction_gains.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\direction_gains.csv",
+      "sha256": "f7ae76be00627bfaf6fcd03dffe89c1e7aeb4eb0b96aad60fd323d331cb25818",
+      "bytes": 4982
+    },
+    "reports/calibration_results/gain_transfer.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\gain_transfer.csv",
+      "sha256": "bda8183dc842a03e7d8eecf1b00c96c34c86514911b9ed341776e629f38226c6",
+      "bytes": 7106
+    },
+    "reports/calibration_results/own_contributions.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\own_contributions.csv",
+      "sha256": "b1ca5bbf32eb442ef7b61ae65fa572fbeb91c9c8850d05788e3bccdf34306404",
+      "bytes": 14759
+    },
+    "reports/calibration_results/primary_table.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\primary_table.csv",
+      "sha256": "fb5c89a46d781f4ebb2131819bfd3c30d9f504bc387471fdd8ab276d38fc1353",
+      "bytes": 1378
+    },
+    "reports/calibration_results/seed_metrics.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\seed_metrics.csv",
+      "sha256": "9c62de08ce06b839572da935d880d12e209027a0e332a9b92800852cd59fbdc2",
+      "bytes": 78225
+    },
+    "reports/calibration_results/temporal_loss_difference.csv": {
+      "source": "C:\\workspace\\work\\phase4_review\\figures\\calibration\\temporal_loss_difference.csv",
+      "sha256": "25395800d978b5c9faa13d23c6affaeb9fdb60aeb5722cdff512d0ea141f6148",
+      "bytes": 9614489
+    },
+    "reports/PHASE4_FIGURE_QA.txt": {
+      "source": "work\\phase4_plot_qa\\VISUAL_QA.txt",
+      "sha256": "f48770b2a60af05d33da7b87defc249ca74f8da13ff763da3b589f4d8514e32d",
+      "bytes": 6329
+    },
+    "reports/phase4_figure_qa.json": {
+      "source": "work\\phase4_plot_qa\\actual_plot_data_qa.json",
+      "sha256": "b982bfa1f675f67fb47b734b2f6d43924006656e72c99910371d9aed19346e56",
+      "bytes": 15161
+    }
+  }
+}

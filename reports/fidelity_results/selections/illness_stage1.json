@@ -1,0 +1,323 @@
+{
+  "candidates": [
+    {
+      "candidate": 0,
+      "key": "illness/stage1/candidate_00",
+      "score": 1.5150610504641815,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.5150610504641815,
+        "validation": {
+          "mse": 0.5081847217676981,
+          "mae": 0.48454224335673685
+        },
+        "deployment_validation": {
+          "mse": 0.5081847059938349,
+          "mae": 0.48454223225678533
+        },
+        "total_steps": 128,
+        "training_seconds": 3.7759168669581413,
+        "reference_fit_seconds": 0.00086202472448349,
+        "feature_cache_seconds": 0.005726419389247894,
+        "feature_cache_bytes": 427840,
+        "parameters": 5959,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "bd14d3efb197fc6722a10983bf937515957b5e49cbc1d789b59af3dd1fb8ad3e",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    },
+    {
+      "candidate": 1,
+      "key": "illness/stage1/candidate_01",
+      "score": 1.5134396350919144,
+      "summary": {
+        "best_step": 32,
+        "best_val_selection_score": 1.5134396350919144,
+        "validation": {
+          "mse": 0.5076408634726327,
+          "mae": 0.48497261301064676
+        },
+        "deployment_validation": {
+          "mse": 0.5076408490667403,
+          "mae": 0.48497260216237176
+        },
+        "total_steps": 128,
+        "training_seconds": 3.0616749823093414,
+        "reference_fit_seconds": 0.0008879676461219788,
+        "feature_cache_seconds": 0.005766846239566803,
+        "feature_cache_bytes": 427840,
+        "parameters": 1959,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "06c2fbab0bca293a8faae0d9dfb6516a3837285bb6c9a3278abc0adc623a98a2",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    },
+    {
+      "candidate": 2,
+      "key": "illness/stage1/candidate_02",
+      "score": 1.5144997491931327,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.5144997491931327,
+        "validation": {
+          "mse": 0.5079964490045851,
+          "mae": 0.4843724627719229
+        },
+        "deployment_validation": {
+          "mse": 0.5079964347946146,
+          "mae": 0.4843724509812846
+        },
+        "total_steps": 128,
+        "training_seconds": 4.405716150999069,
+        "reference_fit_seconds": 0.0008155852556228638,
+        "feature_cache_seconds": 0.005259297788143158,
+        "feature_cache_bytes": 427840,
+        "parameters": 20103,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "8b9b951f3f1a85d149c3b3bf464cc99a27180e48a6f52df364cfefe1bc518828",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    },
+    {
+      "candidate": 3,
+      "key": "illness/stage1/candidate_03",
+      "score": 1.516960014939312,
+      "summary": {
+        "best_step": 32,
+        "best_val_selection_score": 1.516960014939312,
+        "validation": {
+          "mse": 0.5088216761222076,
+          "mae": 0.4854913493009042
+        },
+        "deployment_validation": {
+          "mse": 0.5088216499956966,
+          "mae": 0.485491332808159
+        },
+        "total_steps": 128,
+        "training_seconds": 3.521917462348938,
+        "reference_fit_seconds": 0.0007320120930671692,
+        "feature_cache_seconds": 0.005015350878238678,
+        "feature_cache_bytes": 427840,
+        "parameters": 5959,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "27b008bdce8e4dbdc3bbb802b4b9eb24f75fa578246d25de0e76a854b97e1b6e",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    },
+    {
+      "candidate": 4,
+      "key": "illness/stage1/candidate_04",
+      "score": 1.506909743411316,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.506909743411316,
+        "validation": {
+          "mse": 0.5054505945155755,
+          "mae": 0.48308265382818877
+        },
+        "deployment_validation": {
+          "mse": 0.5054505743751959,
+          "mae": 0.4830826408791356
+        },
+        "total_steps": 128,
+        "training_seconds": 3.4015408009290695,
+        "reference_fit_seconds": 0.0007845237851142883,
+        "feature_cache_seconds": 0.0050970762968063354,
+        "feature_cache_bytes": 427840,
+        "parameters": 5959,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "fe3b709b2dda04b98e32e46141d20c664a23387b2ca41dff1d1850bbd6a30ce5",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    },
+    {
+      "candidate": 5,
+      "key": "illness/stage1/candidate_05",
+      "score": 1.5105977767167225,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.5105977767167225,
+        "validation": {
+          "mse": 0.5066876418138371,
+          "mae": 0.48386177417705467
+        },
+        "deployment_validation": {
+          "mse": 0.5066876166666142,
+          "mae": 0.48386175975044615
+        },
+        "total_steps": 128,
+        "training_seconds": 2.949577473104,
+        "reference_fit_seconds": 0.0007942914962768555,
+        "feature_cache_seconds": 0.008890897035598755,
+        "feature_cache_bytes": 427840,
+        "parameters": 5959,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "6a3a35235f3630cbe8565cc9a8aac6c75fca6d9a30477cafff60a6203c97b00d",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    },
+    {
+      "candidate": 6,
+      "key": "illness/stage1/candidate_06",
+      "score": 1.515658648035282,
+      "summary": {
+        "best_step": 1,
+        "best_val_selection_score": 1.515658648035282,
+        "validation": {
+          "mse": 0.5083851691063092,
+          "mae": 0.4846774840015288
+        },
+        "deployment_validation": {
+          "mse": 0.5083851494307615,
+          "mae": 0.4846774699754099
+        },
+        "total_steps": 128,
+        "training_seconds": 3.725081719458103,
+        "reference_fit_seconds": 0.0007957220077514648,
+        "feature_cache_seconds": 0.0052405670285224915,
+        "feature_cache_bytes": 449232,
+        "parameters": 6023,
+        "sampled_missing_targets": 0,
+        "checkpoint_sha256": "70927033983b67fdb3fd4d323d1d00de1e89f701bf5a0503a2167fe9699c24a8",
+        "source_sha256": {
+          "src/rememtree/spectrum.py": "76f6771b4faa30dd584b31dd1a677e3b3a7d7febb8c17fd8762ca33bd30d6da2",
+          "src/rememtree/train_fidelity.py": "cfa1f1d78571030ee891b516c5552e315bd59ccae490c637c77f1bb64a34dd7a",
+          "src/rememtree/sampling.py": "f161c9a7ad02c40dc045d202674e215e49c114993cb73c4613f69a2574eb2212",
+          "src/rememtree/context.py": "7ebd26a13016f4638cb32a6b3116081b58e648c7050b44a6f3e3721b5ffcaeb3",
+          "src/rememtree/train_context.py": "8bc3402ad3dc88a51d9f3ff87846ac92a30e415e9437691cf03bc5e4daa821a9",
+          "src/rememtree/data.py": "f6456a8eeee0f1aa670d7001453d10e27f828128b033493b1ca0d687b589c61d",
+          "src/rememtree/tree.py": "d407eea2643855af63104b4639b00c623b0bf920275b29a53febc2a70457bb72",
+          "src/rememtree/train.py": "0a5babbb78ea169d18ac52ba982c76db7408988eaf2d4f5b2507eaae5cb5628f",
+          "src/rememtree/utils.py": "7fc9af0dec0c3aa1e8568f000ca8ce1dbb31a9f3a1f2eedcc726ec88ec3d8f2d"
+        },
+        "test_predictions": false,
+        "sample_count": 88,
+        "sample_fraction": 0.125,
+        "reference_spec_used": {
+          "ridge": 0.013095238095238096,
+          "coupling": "full",
+          "loss": "mse"
+        },
+        "pool_sha256": "f36e73cc2637de70db1edab8432669f2528b221bc6c2a56e5cd4d6d46815a8bf"
+      }
+    }
+  ],
+  "survivors": [
+    4,
+    5
+  ]
+}

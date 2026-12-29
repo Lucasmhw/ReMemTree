@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "dataset": "solar_energy",
+  "seed": 20261130,
+  "forecast_vectors": 10508,
+  "channels": 137,
+  "max_abs_difference": 5.329070518200751e-15,
+  "tolerance": {
+    "rtol": 1e-06,
+    "atol": 1e-07
+  },
+  "checkpoint_sha256": "f82afc9949491acb7fe26438ec9dc1c97bf6d8a41b9c85fc6386f18e6b1a4e75",
+  "server_predictions_sha256": "a4eb52842666d2e097658b891be4e2ac4a33662bc93deabab42d3a7884a0809f",
+  "local_predictions_sha256": "52ef5b39db9762477ee57bd7338b0fc3322796e233cd2c6fa40939dc58f3094c",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "einops": "0.8.2"
+    },
+    "torch_cuda": null,
+    "cuda_available": false,
+    "gpu": null,
+    "git_commit": "snapshot-039",
+    "cuda_launch_blocking": "1",
+    "cublas_workspace_config": ":4096:8",
+    "blas_thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "threads": 1
+  },
+  "source_sha256": "dcfd2ca1f456e8acc6993da77d672170acea883888e22afcd5d9142dd81da51e",
+  "scope": "First prespecified own seed, complete fresh local test inference; not a new training run"
+}

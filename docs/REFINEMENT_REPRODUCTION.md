@@ -1,6 +1,6 @@
 # Phase 2 reproduction: representation refinement and ETTh2 confirmation
 
-Phase 2 uses the separate branch `research/validation-refinement`. Its local directory is `ReMemTree-next`, and its server directory is `/root/autodl-tmp/ReMemTree-next`; the phase 1 `ReMemTree` directory and results are not overwritten. The formal settings are specified in the frozen [REFINEMENT_PROTOCOL.md](REFINEMENT_PROTOCOL.md). This document provides operating instructions and does not modify that protocol.
+Phase 2 used a separate source snapshot. Its local directory is `ReMemTree-next`, and its server directory is `/workspace/ReMemTree-next`; the phase 1 `ReMemTree` directory and results are not overwritten. The formal settings are specified in the frozen [REFINEMENT_PROTOCOL.md](REFINEMENT_PROTOCOL.md). This document provides operating instructions and does not modify that protocol.
 
 ## 1. Environment and inputs
 
@@ -77,7 +77,7 @@ The completion marker is results/confirmation/confirmation_complete.json. It req
 ```bash
 python scripts/plot_refinement.py --results results/confirmation --studies results/representation_study --output figures/refinement
 python -m pytest -q
-python scripts/package_results.py --output /root/autodl-tmp/ReMemTree-refinement-artifacts.tar.gz
+python scripts/package_results.py --output /workspace/ReMemTree-refinement-artifacts.tar.gz
 ```
 
 Figure output must use a new empty directory without overwriting existing figures. R01/R02 show validation results for all four mechanisms on all five tasks; R03 shows test MSE/MAE and three-seed standard deviations in a fixed method order; R04 shows prediction error and complete costs for same-checkpoint execution strategies; R05 shows every learning-rate validation curve for all seven supervised methods; R06 shows test MAE for all seven variables. Each has PNG/PDF versions, with source and figure hashes in the manifest. Three-seed standard deviation is not a time-independent confidence interval; single-seed Chronos and fixed persistence do not receive fabricated seed variance.

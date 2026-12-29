@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "training_start_commit": "snapshot-023",
+  "delivery_tools_commit": "snapshot-040",
+  "test_runs": [
+    {
+      "log": "logs/phase4_preflight_tests.log",
+      "sha256": "feef24b4d821122eea08e95e5d9e2008a38fb4b6fdfbe71c4ff6cedf7f4730f7",
+      "passed": 569,
+      "skipped": 2,
+      "subtests_passed": 24,
+      "seconds": 83.91,
+      "host": "Linux server"
+    },
+    {
+      "log": "logs/phase4_delivery_tests.log",
+      "sha256": "30eddf88e405b218473d32f0d9c0ed521ffe28ca65de275909a4097ded44a427",
+      "passed": 24,
+      "skipped": 0,
+      "subtests_passed": 0,
+      "seconds": 30.39,
+      "host": "Linux server"
+    },
+    {
+      "log": "logs/phase4_final_local_tests.log",
+      "sha256": "ce497692330f9dcf3bb2aca5be8814660ef3d301e9bcea53a73d6cd1c0db8206",
+      "passed": 592,
+      "skipped": 3,
+      "subtests_passed": 24,
+      "seconds": 375.39,
+      "host": "Windows local"
+    }
+  ],
+  "github_actions": [
+    {
+      "conclusion": "success"
+    },
+    {
+      "conclusion": "success"
+    },
+    {
+      "conclusion": "success"
+    }
+  ],
+  "training_model_source_unchanged_during_delivery_tool_updates": true,
+  "scientific_test_results_included": false
+}

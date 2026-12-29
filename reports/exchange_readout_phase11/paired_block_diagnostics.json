@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "comparator": "reference",
+      "metric": "mse",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": -2.2317352138040205e-06,
+      "lower": -2.762222807772065e-05,
+      "upper": 1.687869425208032e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mse",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": -2.2317352138040205e-06,
+      "lower": -2.6993249648878007e-05,
+      "upper": 1.547831744323568e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mae",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 3.2852149562679925e-05,
+      "lower": -4.652595891462175e-05,
+      "upper": 9.869312381385297e-05
+    },
+    {
+      "comparator": "reference",
+      "metric": "mae",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 3.2852149562679925e-05,
+      "lower": -4.797399959795368e-05,
+      "upper": 9.659077771981324e-05
+    },
+    {
+      "comparator": "instant",
+      "metric": "mse",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": -9.96783558530885e-07,
+      "lower": -8.97476028701651e-06,
+      "upper": 6.59697093152893e-06
+    },
+    {
+      "comparator": "instant",
+      "metric": "mse",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": -9.96783558530885e-07,
+      "lower": -9.376499960779123e-06,
+      "upper": 7.5480661785609e-06
+    },
+    {
+      "comparator": "instant",
+      "metric": "mae",
+      "block_length": 32,
+      "replicates": 2000,
+      "mean": 1.2073629933191728e-05,
+      "lower": -7.38274302023106e-06,
+      "upper": 3.3207570584653685e-05
+    },
+    {
+      "comparator": "instant",
+      "metric": "mae",
+      "block_length": 64,
+      "replicates": 2000,
+      "mean": 1.2073629933191728e-05,
+      "lower": -8.866856225274087e-06,
+      "upper": 3.8157102380661594e-05
+    }
+  ],
+  "scope": "Descriptive conditional circular-block bootstrap on this observed test; not independent confirmation. Training uncertainty and repeated research selection are not covered."
+}

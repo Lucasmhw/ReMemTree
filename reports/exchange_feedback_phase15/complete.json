@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "evaluations": 9,
+  "plan_sha256": "9834401eee157535f85b0c1f85456e1d2fe408406f37070fb15810a9a3bcb890",
+  "aggregate_sha256": "7fd55234c066df7c408cd5cbbe41d51f58db357da1b3e2955fee384d7a159da8",
+  "comparisons": [
+    {
+      "comparator": "Fixed-reference",
+      "own_mse": 0.008915853526942602,
+      "own_mae": 0.05870709602100491,
+      "comparator_mse": 0.008916876087319345,
+      "comparator_mae": 0.05873311978287434,
+      "mse_improvement_percent": 0.01146769750672301,
+      "mae_improvement_percent": 0.04430849572717027,
+      "both_lower": true
+    },
+    {
+      "comparator": "DLinear-historical",
+      "own_mse": 0.008915853526942602,
+      "own_mae": 0.05870709602100491,
+      "comparator_mse": 0.009227511968614608,
+      "comparator_mae": 0.05951889220734637,
+      "mse_improvement_percent": 3.377491600466568,
+      "mae_improvement_percent": 1.3639302685832924,
+      "both_lower": true
+    },
+    {
+      "comparator": "DLinear-fresh",
+      "own_mse": 0.008915853526942602,
+      "own_mae": 0.05870709602100491,
+      "comparator_mse": 0.009330277184643892,
+      "comparator_mae": 0.06024021148828828,
+      "mse_improvement_percent": 4.441707888200399,
+      "mae_improvement_percent": 2.5450034609878984,
+      "both_lower": true
+    },
+    {
+      "comparator": "Unchanged-parent-full",
+      "own_mse": 0.008915853526942602,
+      "own_mae": 0.05870709602100491,
+      "comparator_mse": 0.008920543039404214,
+      "comparator_mae": 0.058752587670582945,
+      "mse_improvement_percent": 0.052569809269425075,
+      "mae_improvement_percent": 0.0774291846226363,
+      "both_lower": true
+    }
+  ],
+  "reference_identical_to_parent": true
+}

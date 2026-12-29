@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "candidates": 76,
+  "seed_candidate_artifacts": 228,
+  "winner": {
+    "candidate": 3,
+    "config": {
+      "kind": "phase12",
+      "half_lives": [
+        1.0,
+        4.0,
+        16.0,
+        64.0
+      ]
+    },
+    "mean_validation": {
+      "mse": 0.012111548150564073,
+      "mae": 0.07653809807700629
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.996160437144222,
+      1.0003636676359338
+    ],
+    "score": 0.9988772154292399,
+    "both_validation_lower": true
+  },
+  "validation_prediction_max_abs_difference": 0.0,
+  "fixed_parent_weights_unchanged": true,
+  "training_plan_sha256": "cb56a06fcd2115b7f1ed7803bc076ccad755e74a2c81d0dda06b2e04e925749b",
+  "test_predictions": false
+}

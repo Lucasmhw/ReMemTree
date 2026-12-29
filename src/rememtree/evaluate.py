@@ -49,10 +49,15 @@ def _readout_accounting(cfg):
     """
     ds,df=cfg.state_dim,cfg.feature_dim
     directional=cfg.readout_mode=='directional'
+    gained=cfg.readout_gain_mode=='directional'
     temporary_words=max(2*ds,df+2,4)+1 if directional else 5
+    if gained:
+        # One original coefficient, one gathered gain, one product and the
+        # already-live node ID. This stage follows the original readout.
+        temporary_words=max(temporary_words,4)
     shared_scratch_words=5*ds
     return {
-        'billed_readout_gather_units':ds+df+1 if directional else 0,
+        'billed_readout_gather_units':(ds+df+1 if directional else 0)+int(gained),
         'readout_temporary_words_upper':temporary_words,
         'existing_reusable_shared_scratch_words':shared_scratch_words,
         'additional_readout_workspace_words':max(0,temporary_words-shared_scratch_words),
@@ -152,11 +157,12 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     cfg=dict(payload['training_config'])
     if overrides and 'basis' in overrides and overrides['basis'] != model.cfg.basis:
         raise ValueError('Override changes the trained model basis')
-    for field in ('encoder_init','readout_mode','base_mode'):
+    for field in ('encoder_init','readout_mode','base_mode','readout_gain_mode'):
         if overrides and field in overrides and overrides[field] != getattr(model.cfg,field):
             raise ValueError(f'Override changes the trained model mechanism: {field}')
     provenance_defaults={'training_loss':'mse','selection_metric':'model_scale'}
-    for field in ('training_loss','selection_metric','selection_mse_normalizer','selection_mae_normalizer'):
+    for field in ('training_loss','selection_metric','selection_mse_normalizer','selection_mae_normalizer',
+                  'reference_prior_strength'):
         if overrides and field in overrides and overrides[field] != cfg.get(field,provenance_defaults.get(field)):
             raise ValueError(f'Override changes the recorded training/selection provenance: {field}')
     # Resource controls can be selected on validation. Changing the supervised
@@ -178,6 +184,7 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     freezing_started=time.perf_counter()
     frozen=model.export_numpy()
     shared_freezing_seconds=time.perf_counter()-freezing_started
+    deployment_calibration=payload.get('deployment_calibration')
     del model,payload
     N,p=frozen.tree.N,frozen.cfg.p
     D,H=segment.horizon,max(segment.horizon,int(cfg.get('H',16)))
@@ -204,7 +211,8 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
     # Loading/deserializing this research checkpoint is reported separately.
     if executor is not None:
         shared_init_ops=(2*ds**3+4*ds**2+int(cost['readout_normalization_units'])+6*len(frozen.alpha)+4*N
-                         +80*p+8*sum(a.size for a in frozen.weights.values()))
+                         +80*p+8*sum(a.size for a in frozen.weights.values())
+                         +int(cost.get('gain_initialization_units',0)))
     elif variant=='base':
         shared_init_ops=4*frozen.base_weight.size+2*p
     else:
@@ -228,7 +236,9 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         kappa=frozen.cfg.kappa,d_s=frozen.cfg.state_dim,variant=variant,
         requested_config_W=W,effective_buffer_W=effective_buffer_W,
         basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,
-        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,base_mode=frozen.cfg.base_mode)
+        encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,base_mode=frozen.cfg.base_mode,
+        **({'readout_gain_mode':frozen.cfg.readout_gain_mode,'deployment_calibration':deployment_calibration}
+           if frozen.cfg.readout_gain_mode!='none' else {}))
     save_json(output/'config.json',cfg)
     save_json(output/'data_manifest.json',current_data)
     save_json(output/'environment.json',environment())
@@ -443,6 +453,8 @@ def evaluate(checkpoint,output,variant='adaptive',split_name='test',overrides=No
         seed=cfg['seed'],horizon=D,split=split_name,
         basis=frozen.cfg.basis,predictor_name=frozen.cfg.model_name,model_family=frozen.cfg.model_name,
         encoder_init=frozen.cfg.encoder_init,readout_mode=frozen.cfg.readout_mode,base_mode=frozen.cfg.base_mode,
+        **({'readout_gain_mode':frozen.cfg.readout_gain_mode,'deployment_calibration':deployment_calibration}
+           if frozen.cfg.readout_gain_mode!='none' else {}),
         model_variant=f'{frozen.cfg.model_name}/{variant}',
         config=cfg,suite_role=cfg.get('suite_role','unspecified'),n_origins=T,resource_cost=resources,node_resource_cost=sum(r['node_resource_cost'] for r in records),
         requested_config_W=W,effective_buffer_W=effective_buffer_W,

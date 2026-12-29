@@ -92,7 +92,7 @@
     "torch_cuda": "12.8",
     "cuda_available": true,
     "gpu": "NVIDIA GeForce RTX 4090",
-    "git_commit": "e8c86ec548d7a6fe22e80a48453abd67b8f33aa5",
+    "git_commit": "snapshot-055",
     "cuda_launch_blocking": "1",
     "cublas_workspace_config": ":4096:8",
     "blas_thread_environment": {

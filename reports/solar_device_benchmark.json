@@ -1,0 +1,137 @@
+{
+  "scope": "Synthetic debug workload, one process, no accuracy experiment",
+  "rows": [
+    {
+      "model": "Spectrum",
+      "device": "cpu",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.3209017634391785,
+      "debug": true
+    },
+    {
+      "model": "Spectrum",
+      "device": "cuda",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.3803744986653328,
+      "debug": true
+    },
+    {
+      "model": "DLinear",
+      "device": "cpu",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.006429600715637207,
+      "debug": true
+    },
+    {
+      "model": "DLinear",
+      "device": "cuda",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.004082019627094269,
+      "debug": true
+    },
+    {
+      "model": "PatchTST",
+      "device": "cpu",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 3.0098671481013297,
+      "debug": true
+    },
+    {
+      "model": "PatchTST",
+      "device": "cuda",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.050216400623321535,
+      "debug": true
+    },
+    {
+      "model": "iTransformer",
+      "device": "cpu",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.6789411768317223,
+      "debug": true
+    },
+    {
+      "model": "iTransformer",
+      "device": "cuda",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.03762675523757934,
+      "debug": true
+    },
+    {
+      "model": "TSMixer",
+      "device": "cpu",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.10513160973787308,
+      "debug": true
+    },
+    {
+      "model": "TSMixer",
+      "device": "cuda",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.014779965579509734,
+      "debug": true
+    },
+    {
+      "model": "TimeMixer",
+      "device": "cpu",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 37.98324899822474,
+      "debug": true
+    },
+    {
+      "model": "TimeMixer",
+      "device": "cuda",
+      "batch_size": 64,
+      "lookback": 64,
+      "channels": 137,
+      "measured_steps": 5,
+      "warmup_steps": 2,
+      "mean_step_seconds": 0.2902325466275215,
+      "debug": true
+    }
+  ]
+}

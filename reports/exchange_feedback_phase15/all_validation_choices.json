@@ -1,0 +1,3714 @@
+{
+  "rows": [
+    {
+      "candidate": 0,
+      "config": {
+        "kind": "reference",
+        "provider": 0
+      },
+      "mean_validation": {
+        "mse": 0.012141260465467643,
+        "mae": 0.07666089592773043
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0,
+        1.0
+      ],
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "candidate": 1,
+      "config": {
+        "kind": "static",
+        "provider": 0
+      },
+      "mean_validation": {
+        "mse": 0.012136043474258633,
+        "mae": 0.07662734621375149
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9993303369749078,
+        1.0004005567357945
+      ],
+      "score": 1.0004005567357945,
+      "eligible": false
+    },
+    {
+      "candidate": 2,
+      "config": {
+        "kind": "static",
+        "provider": 1
+      },
+      "mean_validation": {
+        "mse": 0.012117975736020392,
+        "mae": 0.07659116061570866
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9987082338724477,
+        0.9994259618324208
+      ],
+      "score": 0.9994259618324208,
+      "eligible": false
+    },
+    {
+      "candidate": 3,
+      "config": {
+        "kind": "static",
+        "provider": 2
+      },
+      "mean_validation": {
+        "mse": 0.012111548150564073,
+        "mae": 0.07653809807700629
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.996160437144222,
+        1.0003636676359338
+      ],
+      "score": 1.0003636676359338,
+      "eligible": false
+    },
+    {
+      "candidate": 4,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141350132757264,
+        "mae": 0.07666123651814212
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000010343732939,
+        1.000005974825719
+      ],
+      "score": 1.000010343732939,
+      "eligible": false
+    },
+    {
+      "candidate": 5,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012141140982506932,
+        "mae": 0.0766610952109616
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000193649495337,
+        1.0000014134728843
+      ],
+      "score": 1.0000193649495337,
+      "eligible": false
+    },
+    {
+      "candidate": 6,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141395157248136,
+        "mae": 0.07666136782158917
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000119849997948,
+        1.0000105515045266
+      ],
+      "score": 1.0000119849997948,
+      "eligible": false
+    },
+    {
+      "candidate": 7,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01214098513418399,
+        "mae": 0.07666119523962223
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000220243125006,
+        1.0000027035342967
+      ],
+      "score": 1.0000220243125006,
+      "eligible": false
+    },
+    {
+      "candidate": 8,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012142165215533069,
+        "mae": 0.07666439675624852
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001039229816744,
+        1.0000607148127698
+      ],
+      "score": 1.0001039229816744,
+      "eligible": false
+    },
+    {
+      "candidate": 9,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01214008503427596,
+        "mae": 0.07666374122806131
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001974223841381,
+        1.0000333623953155
+      ],
+      "score": 1.0001974223841381,
+      "eligible": false
+    },
+    {
+      "candidate": 10,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012142624255424278,
+        "mae": 0.07666573686123779
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001201475748642,
+        1.0001075690769723
+      ],
+      "score": 1.0001201475748642,
+      "eligible": false
+    },
+    {
+      "candidate": 11,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012138959080282544,
+        "mae": 0.07666466966961982
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0002266047437043,
+        1.0000438915520409
+      ],
+      "score": 1.0002266047437043,
+      "eligible": false
+    },
+    {
+      "candidate": 12,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012152299382886103,
+        "mae": 0.07670379809427187
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0012507128466062,
+        1.0007319499070664
+      ],
+      "score": 1.0012507128466062,
+      "eligible": false
+    },
+    {
+      "candidate": 13,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012144537790343322,
+        "mae": 0.07667975443356548
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0018976398223125,
+        1.0001574639816986
+      ],
+      "score": 1.0018976398223125,
+      "eligible": false
+    },
+    {
+      "candidate": 14,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012154583035022676,
+        "mae": 0.07671105468953332
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.001405975596893,
+        1.0009095089450701
+      ],
+      "score": 1.001405975596893,
+      "eligible": false
+    },
+    {
+      "candidate": 15,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012142739852600953,
+        "mae": 0.07667677484103397
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0017990308776998,
+        1.000138028440703
+      ],
+      "score": 1.0017990308776998,
+      "eligible": false
+    },
+    {
+      "candidate": 16,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141383562402882,
+        "mae": 0.0766613276855903
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000145717565714,
+        1.0000079411169287
+      ],
+      "score": 1.0000145717565714,
+      "eligible": false
+    },
+    {
+      "candidate": 17,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140843634260755,
+        "mae": 0.07665996902833952
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000304212676048,
+        0.9999738586544911
+      ],
+      "score": 1.0000304212676048,
+      "eligible": false
+    },
+    {
+      "candidate": 18,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141456551904212,
+        "mae": 0.07666153999866394
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000171457900948,
+        1.0000155448726158
+      ],
+      "score": 1.0000171457900948,
+      "eligible": false
+    },
+    {
+      "candidate": 19,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140455216511215,
+        "mae": 0.07665959403196748
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000348776684287,
+        0.9999627040265118
+      ],
+      "score": 1.0000348776684287,
+      "eligible": false
+    },
+    {
+      "candidate": 20,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.01214251147822823,
+        "mae": 0.076665402881329
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001474097853313,
+        1.0000811160389953
+      ],
+      "score": 1.0001474097853313,
+      "eligible": false
+    },
+    {
+      "candidate": 21,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137068109942292,
+        "mae": 0.07665213316381686
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0003151034237208,
+        0.9997477133041335
+      ],
+      "score": 1.0003151034237208,
+      "eligible": false
+    },
+    {
+      "candidate": 22,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143283717852268,
+        "mae": 0.07666769036664876
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001720346853744,
+        1.000163362418363
+      ],
+      "score": 1.0001720346853744,
+      "eligible": false
+    },
+    {
+      "candidate": 23,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012132638117565592,
+        "mae": 0.0766443624492133
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0003627235658599,
+        0.9995370510924856
+      ],
+      "score": 1.0003627235658599,
+      "eligible": false
+    },
+    {
+      "candidate": 24,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012151609340876555,
+        "mae": 0.07669717837717653
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0013089834277917,
+        1.000694455900747
+      ],
+      "score": 1.0013089834277917,
+      "eligible": false
+    },
+    {
+      "candidate": 25,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012138787921001976,
+        "mae": 0.07663586463246931
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0023436757460973,
+        0.999108217826989
+      ],
+      "score": 1.0023436757460973,
+      "eligible": false
+    },
+    {
+      "candidate": 26,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012153986599428008,
+        "mae": 0.07670308191631788
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0015165994823387,
+        1.0007631993823787
+      ],
+      "score": 1.0015165994823387,
+      "eligible": false
+    },
+    {
+      "candidate": 27,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012136143669080389,
+        "mae": 0.07663267077993467
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0024036148275155,
+        0.99901441834621
+      ],
+      "score": 1.0024036148275155,
+      "eligible": false
+    },
+    {
+      "candidate": 28,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141402928982636,
+        "mae": 0.07666144823442393
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000156529295747,
+        1.0000125207167057
+      ],
+      "score": 1.0000156529295747,
+      "eligible": false
+    },
+    {
+      "candidate": 29,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01214046692110215,
+        "mae": 0.07665806636211842
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000349580870485,
+        0.9999290886486547
+      ],
+      "score": 1.0000349580870485,
+      "eligible": false
+    },
+    {
+      "candidate": 30,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141515387653984,
+        "mae": 0.07666179008651798
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000187548163417,
+        1.0000223600170108
+      ],
+      "score": 1.0000223600170108,
+      "eligible": false
+    },
+    {
+      "candidate": 31,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012139823313195394,
+        "mae": 0.07665687269254623
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000417821124552,
+        0.9998967026584752
+      ],
+      "score": 1.0000417821124552,
+      "eligible": false
+    },
+    {
+      "candidate": 32,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012142767780924678,
+        "mae": 0.07666678706279528
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001620953212627,
+        1.000128911415393
+      ],
+      "score": 1.0001620953212627,
+      "eligible": false
+    },
+    {
+      "candidate": 33,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012133004061158479,
+        "mae": 0.0766323892837455
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000369764950962,
+        0.9992796035712225
+      ],
+      "score": 1.000369764950962,
+      "eligible": false
+    },
+    {
+      "candidate": 34,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143962158201502,
+        "mae": 0.07667037504379559
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000189810191328,
+        1.0002424219650696
+      ],
+      "score": 1.0002424219650696,
+      "eligible": false
+    },
+    {
+      "candidate": 35,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012128249997826837,
+        "mae": 0.0766231714868051
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0004391757585194,
+        0.9990228808160021
+      ],
+      "score": 1.0004391757585194,
+      "eligible": false
+    },
+    {
+      "candidate": 36,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012146476530096232,
+        "mae": 0.07667508175264759
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000981136430987,
+        1.0004524915682897
+      ],
+      "score": 1.000981136430987,
+      "eligible": false
+    },
+    {
+      "candidate": 37,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012139219251425443,
+        "mae": 0.07661444384681491
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0023224720821178,
+        0.9986807131691241
+      ],
+      "score": 1.0023224720821178,
+      "eligible": false
+    },
+    {
+      "candidate": 38,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012149791821282079,
+        "mae": 0.0766875054186152
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0012730211539491,
+        1.0005778367604485
+      ],
+      "score": 1.0012730211539491,
+      "eligible": false
+    },
+    {
+      "candidate": 39,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012135597878381818,
+        "mae": 0.07660779637808969
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.002372207975849,
+        0.9985194217703532
+      ],
+      "score": 1.002372207975849,
+      "eligible": false
+    },
+    {
+      "candidate": 40,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141430415761005,
+        "mae": 0.07666168011446828
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000163813644773,
+        1.0000194687362856
+      ],
+      "score": 1.0000194687362856,
+      "eligible": false
+    },
+    {
+      "candidate": 41,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140259222865843,
+        "mae": 0.07665668840662225
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000351480195073,
+        0.999897197007381
+      ],
+      "score": 1.0000351480195073,
+      "eligible": false
+    },
+    {
+      "candidate": 42,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.01214156486114079,
+        "mae": 0.07666208229153317
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000195996778152,
+        1.0000283998241297
+      ],
+      "score": 1.0000283998241297,
+      "eligible": false
+    },
+    {
+      "candidate": 43,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012139459133770661,
+        "mae": 0.07665487781470617
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000433443229746,
+        0.9998488923289238
+      ],
+      "score": 1.0000433443229746,
+      "eligible": false
+    },
+    {
+      "candidate": 44,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143218455761674,
+        "mae": 0.07666947613529
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0001748708497185,
+        1.000205098075031
+      ],
+      "score": 1.000205098075031,
+      "eligible": false
+    },
+    {
+      "candidate": 45,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012132480284267463,
+        "mae": 0.0766235552064048
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000378216479493,
+        0.9990817864639713
+      ],
+      "score": 1.000378216479493,
+      "eligible": false
+    },
+    {
+      "candidate": 46,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012144650556436072,
+        "mae": 0.0766736227238299
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000201005578502,
+        1.0003268037308384
+      ],
+      "score": 1.0003268037308384,
+      "eligible": false
+    },
+    {
+      "candidate": 47,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012128541104426975,
+        "mae": 0.07661723160260608
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000461419161986,
+        0.9988865521986786
+      ],
+      "score": 1.000461419161986,
+      "eligible": false
+    },
+    {
+      "candidate": 48,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012144536947001877,
+        "mae": 0.07667345625350719
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0007603364198057,
+        1.0005717851720672
+      ],
+      "score": 1.0007603364198057,
+      "eligible": false
+    },
+    {
+      "candidate": 49,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140499291177748,
+        "mae": 0.0766163992201302
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0021879769630402,
+        0.9987851240761603
+      ],
+      "score": 1.0021879769630402,
+      "eligible": false
+    },
+    {
+      "candidate": 50,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012148016770627046,
+        "mae": 0.07668757675087866
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0011029045238022,
+        1.0007160450860393
+      ],
+      "score": 1.0011029045238022,
+      "eligible": false
+    },
+    {
+      "candidate": 51,
+      "config": {
+        "kind": "gate",
+        "provider": 0,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012138393267305913,
+        "mae": 0.0766083180918325
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0022639546713976,
+        0.9985750539141824
+      ],
+      "score": 1.0022639546713976,
+      "eligible": false
+    },
+    {
+      "candidate": 52,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141281905992072,
+        "mae": 0.07666124024601804
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000001873760342,
+        1.000009420221379
+      ],
+      "score": 1.000009420221379,
+      "eligible": false
+    },
+    {
+      "candidate": 53,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140071464413668,
+        "mae": 0.07666055283956635
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999987363925936,
+        0.9999940194706576
+      ],
+      "score": 0.9999987363925936,
+      "eligible": true
+    },
+    {
+      "candidate": 54,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141322120616272,
+        "mae": 0.0766614259238551
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000016648940904,
+        1.0000143228385976
+      ],
+      "score": 1.0000143228385976,
+      "eligible": false
+    },
+    {
+      "candidate": 55,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012139213185213377,
+        "mae": 0.07666018749828414
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999933345402077,
+        0.9999884966383055
+      ],
+      "score": 0.9999933345402077,
+      "eligible": true
+    },
+    {
+      "candidate": 56,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141505733111011,
+        "mae": 0.07666451634881861
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000019183774517,
+        1.000095536489479
+      ],
+      "score": 1.000095536489479,
+      "eligible": false
+    },
+    {
+      "candidate": 57,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012129519430808177,
+        "mae": 0.07665732776962132
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999972478622678,
+        0.9999332699005263
+      ],
+      "score": 0.9999972478622678,
+      "eligible": true
+    },
+    {
+      "candidate": 58,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141967309691101,
+        "mae": 0.07666651945064323
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000172070557882,
+        1.0001482145601728
+      ],
+      "score": 1.0001482145601728,
+      "eligible": false
+    },
+    {
+      "candidate": 59,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01212514260636248,
+        "mae": 0.0766517006080924
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999478260607305,
+        0.9998234482164154
+      ],
+      "score": 0.9999478260607305,
+      "eligible": true
+    },
+    {
+      "candidate": 60,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012145911451189645,
+        "mae": 0.07669594397821995
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0002831983075229,
+        1.0009036535499063
+      ],
+      "score": 1.0009036535499063,
+      "eligible": false
+    },
+    {
+      "candidate": 61,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01211925765917943,
+        "mae": 0.0766480159130829
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000856140351757,
+        0.9998790005474877
+      ],
+      "score": 1.0000856140351757,
+      "eligible": false
+    },
+    {
+      "candidate": 62,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012148804312822859,
+        "mae": 0.076702088855617
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000270013981946,
+        1.0010831808613376
+      ],
+      "score": 1.0010831808613376,
+      "eligible": false
+    },
+    {
+      "candidate": 63,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012117998038221589,
+        "mae": 0.0766418383463171
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.999695360135318,
+        0.9999560138615076
+      ],
+      "score": 0.9999560138615076,
+      "eligible": true
+    },
+    {
+      "candidate": 64,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141316564441835,
+        "mae": 0.07666124327696422
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000002663341263,
+        1.0000112304330713
+      ],
+      "score": 1.0000112304330713,
+      "eligible": false
+    },
+    {
+      "candidate": 65,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140126615510283,
+        "mae": 0.07666042155941884
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999933818003544,
+        0.9999941900917464
+      ],
+      "score": 0.9999941900917464,
+      "eligible": true
+    },
+    {
+      "candidate": 66,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141420365139226,
+        "mae": 0.07666148576589975
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000004481901774,
+        1.0000209093626027
+      ],
+      "score": 1.0000209093626027,
+      "eligible": false
+    },
+    {
+      "candidate": 67,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012139030139983992,
+        "mae": 0.07665975024510496
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999874031871435,
+        0.9999829928366971
+      ],
+      "score": 0.9999874031871435,
+      "eligible": true
+    },
+    {
+      "candidate": 68,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141976635347912,
+        "mae": 0.07666481814381024
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000057038615695,
+        1.000118259109362
+      ],
+      "score": 1.000118259109362,
+      "eligible": false
+    },
+    {
+      "candidate": 69,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012131766727950506,
+        "mae": 0.07665593278388505
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999656350170635,
+        0.9999245477282275
+      ],
+      "score": 0.9999656350170635,
+      "eligible": true
+    },
+    {
+      "candidate": 70,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143362610944322,
+        "mae": 0.07666809775479927
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000007690871487,
+        1.000273793889868
+      ],
+      "score": 1.000273793889868,
+      "eligible": false
+    },
+    {
+      "candidate": 71,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01212880623119389,
+        "mae": 0.076651704910373
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998929227090878,
+        0.9998688525324049
+      ],
+      "score": 0.9998929227090878,
+      "eligible": true
+    },
+    {
+      "candidate": 72,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012142949660750399,
+        "mae": 0.07667656344258462
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000825547890266,
+        1.0005778178927345
+      ],
+      "score": 1.0005778178927345,
+      "eligible": false
+    },
+    {
+      "candidate": 73,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012125973121306616,
+        "mae": 0.07663293541839164
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9995564312447266,
+        0.9997491044530719
+      ],
+      "score": 0.9997491044530719,
+      "eligible": true
+    },
+    {
+      "candidate": 74,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143283213497023,
+        "mae": 0.07667231328054401
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000021739079757,
+        1.0005414698364243
+      ],
+      "score": 1.0005414698364243,
+      "eligible": false
+    },
+    {
+      "candidate": 75,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012118667554781234,
+        "mae": 0.07661124196172252
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9992607081597921,
+        0.999432731963889
+      ],
+      "score": 0.999432731963889,
+      "eligible": true
+    },
+    {
+      "candidate": 76,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141200157422658,
+        "mae": 0.07666081050701111
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999976869498657,
+        1.0000035919699048
+      ],
+      "score": 1.0000035919699048,
+      "eligible": false
+    },
+    {
+      "candidate": 77,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140800556821084,
+        "mae": 0.07666008693390775
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999812358665567,
+        0.9999966594164555
+      ],
+      "score": 0.9999966594164555,
+      "eligible": true
+    },
+    {
+      "candidate": 78,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.01214134787147494,
+        "mae": 0.07666105564585339
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999984920384973,
+        1.000012496122215
+      ],
+      "score": 1.000012496122215,
+      "eligible": false
+    },
+    {
+      "candidate": 79,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012139808979680776,
+        "mae": 0.07665916463587326
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999744968719138,
+        0.9999799804371868
+      ],
+      "score": 0.9999799804371868,
+      "eligible": true
+    },
+    {
+      "candidate": 80,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141312508814492,
+        "mae": 0.07666177011992949
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.999987654756173,
+        1.0000681735271464
+      ],
+      "score": 1.0000681735271464,
+      "eligible": false
+    },
+    {
+      "candidate": 81,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01213760743179644,
+        "mae": 0.07665363847198355
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998317739925687,
+        0.9999699382945982
+      ],
+      "score": 0.9999699382945982,
+      "eligible": true
+    },
+    {
+      "candidate": 82,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143330974026442,
+        "mae": 0.0766655321189923
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999952542468153,
+        1.0002771688881302
+      ],
+      "score": 1.0002771688881302,
+      "eligible": false
+    },
+    {
+      "candidate": 83,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01213377382161726,
+        "mae": 0.07664770489683678
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9997530711791798,
+        0.9998936820796267
+      ],
+      "score": 0.9998936820796267,
+      "eligible": true
+    },
+    {
+      "candidate": 84,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.01213364811708719,
+        "mae": 0.07664458208454344
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998032196168504,
+        1.0000052061241673
+      ],
+      "score": 1.0000052061241673,
+      "eligible": false
+    },
+    {
+      "candidate": 85,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012142767849052305,
+        "mae": 0.07664027670511037
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9991343708639552,
+        1.001135629753873
+      ],
+      "score": 1.001135629753873,
+      "eligible": false
+    },
+    {
+      "candidate": 86,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.01213373641776802,
+        "mae": 0.07664043444391594
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9997511521780909,
+        0.9999584674463899
+      ],
+      "score": 0.9999584674463899,
+      "eligible": true
+    },
+    {
+      "candidate": 87,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137417072899101,
+        "mae": 0.07662589517927905
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9990721644795566,
+        1.0004587006905161
+      ],
+      "score": 1.0004587006905161,
+      "eligible": false
+    },
+    {
+      "candidate": 88,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141041775139456,
+        "mae": 0.07666027783483763
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.999996588019854,
+        0.9999925827701073
+      ],
+      "score": 0.999996588019854,
+      "eligible": true
+    },
+    {
+      "candidate": 89,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012141811779259474,
+        "mae": 0.07666021031341196
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999688743833948,
+        1.000109688808202
+      ],
+      "score": 1.000109688808202,
+      "eligible": false
+    },
+    {
+      "candidate": 90,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141212466745044,
+        "mae": 0.07666050567700868
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999978338135472,
+        0.9999981700815145
+      ],
+      "score": 0.9999981700815145,
+      "eligible": true
+    },
+    {
+      "candidate": 91,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012141015968196932,
+        "mae": 0.07665932674969365
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999617033458348,
+        1.0000144792480272
+      ],
+      "score": 1.0000144792480272,
+      "eligible": false
+    },
+    {
+      "candidate": 92,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012140606749378474,
+        "mae": 0.07665946804323746
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999858854376409,
+        1.0000236824827828
+      ],
+      "score": 1.0000236824827828,
+      "eligible": false
+    },
+    {
+      "candidate": 93,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012147048883097415,
+        "mae": 0.07665875220613072
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9997113486260334,
+        1.0010933830796134
+      ],
+      "score": 1.0010933830796134,
+      "eligible": false
+    },
+    {
+      "candidate": 94,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012142768381835325,
+        "mae": 0.07666333020026654
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999968125375671,
+        1.0002016938927547
+      ],
+      "score": 1.0002016938927547,
+      "eligible": false
+    },
+    {
+      "candidate": 95,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012143658071401026,
+        "mae": 0.07665230960353327
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9996155710679987,
+        1.0007546837685573
+      ],
+      "score": 1.0007546837685573,
+      "eligible": false
+    },
+    {
+      "candidate": 96,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012125400075266926,
+        "mae": 0.07662190778289985
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9996229035062104,
+        0.9995351997045896
+      ],
+      "score": 0.9996229035062104,
+      "eligible": true
+    },
+    {
+      "candidate": 97,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012153763053347184,
+        "mae": 0.07664195042280093
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.998836339685221,
+        1.0030271400737278
+      ],
+      "score": 1.0030271400737278,
+      "eligible": false
+    },
+    {
+      "candidate": 98,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012126554112953734,
+        "mae": 0.07662203064534888
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9996234126423466,
+        0.9995617588270858
+      ],
+      "score": 0.9996234126423466,
+      "eligible": true
+    },
+    {
+      "candidate": 99,
+      "config": {
+        "kind": "gate",
+        "provider": 1,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01214571083269042,
+        "mae": 0.07662479340934801
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9987821229003746,
+        1.0019779705258285
+      ],
+      "score": 1.0019779705258285,
+      "eligible": false
+    },
+    {
+      "candidate": 100,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141604954464424,
+        "mae": 0.07666218377942598
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000106390789718,
+        1.0000419284331592
+      ],
+      "score": 1.0000419284331592,
+      "eligible": false
+    },
+    {
+      "candidate": 101,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137923354487655,
+        "mae": 0.07665941372353575
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000163346970343,
+        0.999975067432925
+      ],
+      "score": 1.0000163346970343,
+      "eligible": false
+    },
+    {
+      "candidate": 102,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141823112984862,
+        "mae": 0.07666294318182433
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000013496784157,
+        1.0000663233967066
+      ],
+      "score": 1.0000663233967066,
+      "eligible": false
+    },
+    {
+      "candidate": 103,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01213532012708327,
+        "mae": 0.0766575008626269
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000081001086023,
+        0.9999377437441541
+      ],
+      "score": 1.0000081001086023,
+      "eligible": false
+    },
+    {
+      "candidate": 104,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012144956567655865,
+        "mae": 0.07667431298850842
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000127260801685,
+        1.0004212659265348
+      ],
+      "score": 1.0004212659265348,
+      "eligible": false
+    },
+    {
+      "candidate": 105,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01211493382738689,
+        "mae": 0.0766492170793641
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.00031688391656,
+        0.9997899353624906
+      ],
+      "score": 1.00031688391656,
+      "eligible": false
+    },
+    {
+      "candidate": 106,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012147554524997524,
+        "mae": 0.07668263855705361
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.000159695025792,
+        1.0007366262794521
+      ],
+      "score": 1.0007366262794521,
+      "eligible": false
+    },
+    {
+      "candidate": 107,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012108537770065037,
+        "mae": 0.07664030099872904
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0003404838346408,
+        0.9996446631986321
+      ],
+      "score": 1.0003404838346408,
+      "eligible": false
+    },
+    {
+      "candidate": 108,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012173179260505719,
+        "mae": 0.07676176464634103
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0008573342167615,
+        1.0037067365660226
+      ],
+      "score": 1.0037067365660226,
+      "eligible": false
+    },
+    {
+      "candidate": 109,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137033796092619,
+        "mae": 0.07673898910766792
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0031688533597096,
+        1.00186464182731
+      ],
+      "score": 1.0031688533597096,
+      "eligible": false
+    },
+    {
+      "candidate": 110,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012179243750714691,
+        "mae": 0.07678454193879634
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0007401812803405,
+        1.0045813752707298
+      ],
+      "score": 1.0045813752707298,
+      "eligible": false
+    },
+    {
+      "candidate": 111,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 16.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012132129716620142,
+        "mae": 0.07672359612746268
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0026324489586598,
+        1.00192281651819
+      ],
+      "score": 1.0026324489586598,
+      "eligible": false
+    },
+    {
+      "candidate": 112,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141535093403358,
+        "mae": 0.07666113781911972
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999816610812606,
+        1.0000475368516017
+      ],
+      "score": 1.0000475368516017,
+      "eligible": false
+    },
+    {
+      "candidate": 113,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137912323513236,
+        "mae": 0.07665636995310789
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999480154846059,
+        0.9999383825862642
+      ],
+      "score": 0.9999480154846059,
+      "eligible": true
+    },
+    {
+      "candidate": 114,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141918231962423,
+        "mae": 0.07666211470969125
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999876172782413,
+        1.0000946679706255
+      ],
+      "score": 1.0000946679706255,
+      "eligible": false
+    },
+    {
+      "candidate": 115,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012134399924104755,
+        "mae": 0.07665252136966873
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999344366560339,
+        0.9998561068521714
+      ],
+      "score": 0.9999344366560339,
+      "eligible": true
+    },
+    {
+      "candidate": 116,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012145232420495882,
+        "mae": 0.0766671691461535
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999785737737739,
+        1.0005392026238744
+      ],
+      "score": 1.0005392026238744,
+      "eligible": false
+    },
+    {
+      "candidate": 117,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012125731890116969,
+        "mae": 0.07664175843142944
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999567354524865,
+        0.9999463104942795
+      ],
+      "score": 0.9999567354524865,
+      "eligible": true
+    },
+    {
+      "candidate": 118,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012149560647781677,
+        "mae": 0.07667804431676613
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        1.0000403310226837,
+        1.0010749952667604
+      ],
+      "score": 1.0010749952667604,
+      "eligible": false
+    },
+    {
+      "candidate": 119,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012119964278200413,
+        "mae": 0.07663626913895046
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9997725991199644,
+        0.9999785237257869
+      ],
+      "score": 0.9999785237257869,
+      "eligible": true
+    },
+    {
+      "candidate": 120,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012152954797526703,
+        "mae": 0.07667108417991163
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9988207620064625,
+        1.0022665595393794
+      ],
+      "score": 1.0022665595393794,
+      "eligible": false
+    },
+    {
+      "candidate": 121,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012132321944167601,
+        "mae": 0.07662944127937657
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9986969560336366,
+        1.0009994040690722
+      ],
+      "score": 1.0009994040690722,
+      "eligible": false
+    },
+    {
+      "candidate": 122,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.01216001004631819,
+        "mae": 0.07668289161938632
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9985328491246694,
+        1.0033763285187938
+      ],
+      "score": 1.0033763285187938,
+      "eligible": false
+    },
+    {
+      "candidate": 123,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 64.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012118323198492506,
+        "mae": 0.07659503572563402
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9987829074119887,
+        1.000303659845138
+      ],
+      "score": 1.000303659845138,
+      "eligible": false
+    },
+    {
+      "candidate": 124,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012140868652032519,
+        "mae": 0.07665824103779649
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999396167974478,
+        1.0000122056166334
+      ],
+      "score": 1.0000122056166334,
+      "eligible": false
+    },
+    {
+      "candidate": 125,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012140487135810498,
+        "mae": 0.07665457155631224
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998601405031147,
+        1.0000195792883446
+      ],
+      "score": 1.0000195792883446,
+      "eligible": false
+    },
+    {
+      "candidate": 126,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012141350095578679,
+        "mae": 0.07665934276836163
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999483536283269,
+        1.0000432930285967
+      ],
+      "score": 1.0000432930285967,
+      "eligible": false
+    },
+    {
+      "candidate": 127,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137492081040776,
+        "mae": 0.07665083079478457
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998489911629304,
+        0.9998860219991227
+      ],
+      "score": 0.9998860219991227,
+      "eligible": true
+    },
+    {
+      "candidate": 128,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012144029113994953,
+        "mae": 0.07665780363533982
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998682991008395,
+        1.000446886612151
+      ],
+      "score": 1.000446886612151,
+      "eligible": false
+    },
+    {
+      "candidate": 129,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01214428631118048,
+        "mae": 0.07662055837886421
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9987457256784289,
+        1.0012365080403591
+      ],
+      "score": 1.0012365080403591,
+      "eligible": false
+    },
+    {
+      "candidate": 130,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012148827201002332,
+        "mae": 0.07666878123489151
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999214214181794,
+        1.001050175069355
+      ],
+      "score": 1.001050175069355,
+      "eligible": false
+    },
+    {
+      "candidate": 131,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137091124645444,
+        "mae": 0.07661508135890505
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9985814671730225,
+        1.0003985265074302
+      ],
+      "score": 1.0003985265074302,
+      "eligible": false
+    },
+    {
+      "candidate": 132,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012136597243271862,
+        "mae": 0.07661659568603642
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9979677222321927,
+        1.0013647671130106
+      ],
+      "score": 1.0013647671130106,
+      "eligible": false
+    },
+    {
+      "candidate": 133,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012149690637994615,
+        "mae": 0.07658892888456979
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9966012657834351,
+        1.0035907316260348
+      ],
+      "score": 1.0035907316260348,
+      "eligible": false
+    },
+    {
+      "candidate": 134,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012143139369209905,
+        "mae": 0.07662029303082817
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9977078203755604,
+        1.001643373531737
+      ],
+      "score": 1.001643373531737,
+      "eligible": false
+    },
+    {
+      "candidate": 135,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": 256.0,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012137850103720179,
+        "mae": 0.07657167818869443
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9968539201208065,
+        1.0016420726228144
+      ],
+      "score": 1.0016420726228144,
+      "eligible": false
+    },
+    {
+      "candidate": 136,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012140191987969687,
+        "mae": 0.07665563737540942
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999166498040761,
+        0.9999758897002482
+      ],
+      "score": 0.9999758897002482,
+      "eligible": true
+    },
+    {
+      "candidate": 137,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012144332624525975,
+        "mae": 0.07665631200273794
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9997906610656108,
+        1.0006038417952112
+      ],
+      "score": 1.0006038417952112,
+      "eligible": false
+    },
+    {
+      "candidate": 138,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012140722208853432,
+        "mae": 0.07665682556342623
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.999926777720176,
+        1.0000035801911293
+      ],
+      "score": 1.0000035801911293,
+      "eligible": false
+    },
+    {
+      "candidate": 139,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 0.1,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012141988573323834,
+        "mae": 0.0766533666930074
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9997810754281692,
+        1.0003044788701114
+      ],
+      "score": 1.0003044788701114,
+      "eligible": false
+    },
+    {
+      "candidate": 140,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012144255142851716,
+        "mae": 0.07666660149930915
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9998973881560956,
+        1.0007762612363778
+      ],
+      "score": 1.0007762612363778,
+      "eligible": false
+    },
+    {
+      "candidate": 141,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012170134257184767,
+        "mae": 0.0766316867678475
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9982034607700215,
+        1.0052751155044573
+      ],
+      "score": 1.0052751155044573,
+      "eligible": false
+    },
+    {
+      "candidate": 142,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012147877095561066,
+        "mae": 0.07667474022971732
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9999133614208979,
+        1.0010228435541213
+      ],
+      "score": 1.0010228435541213,
+      "eligible": false
+    },
+    {
+      "candidate": 143,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 1.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012152393722797075,
+        "mae": 0.0766078037602599
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9980895685310031,
+        1.0030073462161775
+      ],
+      "score": 1.0030073462161775,
+      "eligible": false
+    },
+    {
+      "candidate": 144,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012120218314093363,
+        "mae": 0.0765757829562622
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9978680270712613,
+        1.0003660792397595
+      ],
+      "score": 1.0003660792397595,
+      "eligible": false
+    },
+    {
+      "candidate": 145,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 0.5,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.012168130384657532,
+        "mae": 0.07658987538232932
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9961588804940658,
+        1.006673956597071
+      ],
+      "score": 1.006673956597071,
+      "eligible": false
+    },
+    {
+      "candidate": 146,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "global"
+      },
+      "mean_validation": {
+        "mse": 0.012121436490721433,
+        "mae": 0.07657776416157536
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9979344844857216,
+        1.00042433756527
+      ],
+      "score": 1.00042433756527,
+      "eligible": false
+    },
+    {
+      "candidate": 147,
+      "config": {
+        "kind": "gate",
+        "provider": 2,
+        "half_life": null,
+        "learning_rate": 10.0,
+        "mse_weight": 1.0,
+        "scope": "channel"
+      },
+      "mean_validation": {
+        "mse": 0.01215526829308384,
+        "mae": 0.07657715088846216
+      },
+      "reference_validation": {
+        "mse": 0.012141260465467641,
+        "mae": 0.07666089592773043
+      },
+      "validation_half_ratios": [
+        0.9964306819227441,
+        1.0046039981578232
+      ],
+      "score": 1.0046039981578232,
+      "eligible": false
+    }
+  ],
+  "selected": {
+    "candidate": 75,
+    "config": {
+      "kind": "gate",
+      "provider": 1,
+      "half_life": 64.0,
+      "learning_rate": 10.0,
+      "mse_weight": 1.0,
+      "scope": "channel"
+    },
+    "mean_validation": {
+      "mse": 0.012118667554781234,
+      "mae": 0.07661124196172252
+    },
+    "reference_validation": {
+      "mse": 0.012141260465467641,
+      "mae": 0.07666089592773043
+    },
+    "validation_half_ratios": [
+      0.9992607081597921,
+      0.999432731963889
+    ],
+    "score": 0.999432731963889,
+    "eligible": true
+  },
+  "test_predictions": false
+}

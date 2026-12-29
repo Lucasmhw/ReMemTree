@@ -44,7 +44,24 @@ def fit_ridge(x, y, regularization, label_mask=None):
     return np.linalg.solve(gram,design.T@y).T
 
 
-def fit_reference(x, y, regularization, label_mask=None, *, base_mode='level', lookback=32):
+def reference_prior_strength(base_mode, strength=None):
+    """Resolve an offline regularization center without changing legacy modes."""
+    if base_mode not in {'level','persistence_delta','persistence_prior'}:
+        raise ValueError('Unknown base_mode')
+    if base_mode=='persistence_prior':
+        if (isinstance(strength,bool) or not isinstance(strength,(int,float))
+                or not math.isfinite(strength) or not 0<=strength<=1):
+            raise ValueError('persistence_prior requires a finite reference_prior_strength in [0,1]')
+        return float(strength)
+    expected=0. if base_mode=='level' else 1.
+    if strength is not None and (isinstance(strength,bool) or not isinstance(strength,(int,float))
+                                or not math.isfinite(strength) or strength!=expected):
+        raise ValueError('Legacy base_mode has a fixed prior strength')
+    return expected
+
+
+def fit_reference(x, y, regularization, label_mask=None, *, base_mode='level', lookback=32,
+                  prior_strength=None):
     """Ridge around zero or the fixed causal persistence matrix.
 
     x stores [current, previous, ...] bounded values divided by sqrt(lookback).
@@ -54,20 +71,23 @@ def fit_reference(x, y, regularization, label_mask=None, *, base_mode='level', l
     Target missingness is always the mask at origin+horizon. A causally filled
     current input is a legal input anchor, never substituted as a target.
     """
+    strength=reference_prior_strength(base_mode,prior_strength)
     if base_mode=='level':
         return fit_ridge(x,y,regularization,label_mask)
-    if base_mode!='persistence_delta':
-        raise ValueError('Unknown base_mode')
     if isinstance(lookback,bool) or not isinstance(lookback,int) or lookback<1:
         raise ValueError('lookback must be a positive integer')
     if x.ndim!=2 or y.ndim!=2 or len(x)!=len(y) or x.shape[1]!=lookback*y.shape[1]:
         raise ValueError('Reference data must have [time,p*lookback] inputs and [time,p] targets')
+    if strength==0:
+        return fit_ridge(x,y,regularization,label_mask)
     p=y.shape[1]
     persistence_scale=math.sqrt(lookback)
     current=x[:,:p]*persistence_scale
+    if strength!=1:
+        current=current*strength
     weight=fit_ridge(x,y-current,regularization,label_mask)
     rows=np.arange(p)
-    weight[rows,rows]+=persistence_scale
+    weight[rows,rows]+=persistence_scale if strength==1 else persistence_scale*strength
     return weight
 
 
@@ -163,6 +183,8 @@ def dense_predict(model, segment):
 def checkpoint_load(path, device='cpu'):
     # Only self-produced weights/primitive metadata, with the restricted loader.
     payload=torch.load(path,map_location='cpu',weights_only=True)
+    if payload.get('model_type')=='rememtree_context_full_retention':
+        raise ValueError('Use checkpoint_load_context: this checkpoint requires causal coordinate restoration')
     model=ReMemTree(ModelConfig(**payload['model_config']))
     model.load_state_dict(payload['state_dict'],strict=True)
     model.to(device).eval()
@@ -176,6 +198,8 @@ def train(config, output):
         raise FileExistsError(f'Refusing to overwrite trained checkpoint: {output}')
     save_json(output/'config.json',config)
     training_loss=config.get('training_loss','mse')
+    prior_strength=reference_prior_strength(config.get('base_mode','level'),
+                                           config.get('reference_prior_strength'))
     if training_loss not in {'mse','mixed_mse_mae'}:
         raise ValueError('training_loss must be mse or mixed_mse_mae')
     selection_metric=config.get('selection_metric','model_scale')
@@ -216,11 +240,12 @@ def train(config, output):
     label_mask=training_label_mask(train_seg)
     reference_start=time.perf_counter()
     model.set_base(fit_reference(x,y,config.get('ridge',1e-3),label_mask,
-                                base_mode=model_cfg.base_mode,lookback=model_cfg.lookback))
+                                base_mode=model_cfg.base_mode,lookback=model_cfg.lookback,
+                                prior_strength=config.get('reference_prior_strength')))
     reference_seconds=time.perf_counter()-reference_start
     reference_info={}
     if minimax or model_cfg.base_mode!='level' or training_loss!='mse':
-        anchor=model_cfg.base_mode=='persistence_delta';T,p=y.shape
+        anchor=prior_strength!=0;T,p=y.shape
         reference_info={'base_mode':model_cfg.base_mode,'training_loss':training_loss,
             'smooth_mae_epsilon_model_units':.01 if training_loss=='mixed_mse_mae' else None,
             'training_loss_weights':{'mse':.8,'smooth_mae':.2} if training_loss=='mixed_mse_mae' else {'mse':1.},
@@ -231,6 +256,13 @@ def train(config, output):
                 'additional_inference_operations':0,'additional_inference_parameter_bytes':0,
                 'scope':'Conservative delta-versus-level arithmetic/copy and array-payload proxy only; Gram/solve and framework overhead excluded here, not hardware FLOPs/RSS. No extra frozen inference operation or array.',
                 'definition':'Residual target = future bounded observation minus causal current input; fixed sqrt(L)*I folded once into current columns of saved base_weight.' if anchor else 'Original level ridge.'}}
+        if model_cfg.base_mode=='persistence_prior':
+            reference_info['reference_prior_strength']=prior_strength
+            fractional=0<prior_strength<1
+            accounting=reference_info['reference_fit_accounting']
+            accounting['additional_training_operation_units_upper']+=(T*p+1 if fractional else 0)
+            accounting['additional_training_numeric_payload_words_upper']+=(T*p if fractional else 0)
+            accounting['definition']='Fit future - a*current, then fold a*sqrt(L)*I into the matrix; a is a validation-selected offline prior strength. No live inference scalar or extra inference branch.'
     tx=torch.as_tensor(x,dtype=torch.float32,device=device)
     ty=torch.as_tensor(y,dtype=torch.float32,device=device)
     target_mask=None if label_mask is None else torch.as_tensor(label_mask,dtype=torch.bool,device=device)

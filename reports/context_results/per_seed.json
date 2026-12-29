@@ -1,0 +1,770 @@
+[
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261130,
+    "mse": 1.2606852561900115,
+    "mae": 0.6944295174111466,
+    "checkpoint_sha256": "4a9b533d22cc5450e2ad92034c12916612de1a49ca3ef2ea2f4ed020d3f87b2f"
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261130,
+    "mse": 1.355761382659336,
+    "mae": 0.7456239497993536,
+    "checkpoint_sha256": "4a9b533d22cc5450e2ad92034c12916612de1a49ca3ef2ea2f4ed020d3f87b2f"
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261130,
+    "mse": 1.2881211494308644,
+    "mae": 0.7222080779026461,
+    "checkpoint_sha256": "4a9b533d22cc5450e2ad92034c12916612de1a49ca3ef2ea2f4ed020d3f87b2f"
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261201,
+    "mse": 1.2528118978377096,
+    "mae": 0.6840938926260163,
+    "checkpoint_sha256": "de83030b63d9cec8ed5ecce0b8dd147836163ce04a1b75d5856c44cf1cd8a486"
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261201,
+    "mse": 1.355761382659336,
+    "mae": 0.7456239497993536,
+    "checkpoint_sha256": "de83030b63d9cec8ed5ecce0b8dd147836163ce04a1b75d5856c44cf1cd8a486"
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261201,
+    "mse": 1.2831181076919103,
+    "mae": 0.7004673614041984,
+    "checkpoint_sha256": "de83030b63d9cec8ed5ecce0b8dd147836163ce04a1b75d5856c44cf1cd8a486"
+  },
+  {
+    "dataset": "illness",
+    "model": "full",
+    "seed": 20261202,
+    "mse": 1.2887586440540126,
+    "mae": 0.6832924171959651,
+    "checkpoint_sha256": "0649ed50c69f9ddf61869f4e3f3c697b36ad73050387fa99e7e2e1eb51d61a09"
+  },
+  {
+    "dataset": "illness",
+    "model": "reference",
+    "seed": 20261202,
+    "mse": 1.355761382659336,
+    "mae": 0.7456239497993536,
+    "checkpoint_sha256": "0649ed50c69f9ddf61869f4e3f3c697b36ad73050387fa99e7e2e1eb51d61a09"
+  },
+  {
+    "dataset": "illness",
+    "model": "stateless",
+    "seed": 20261202,
+    "mse": 1.2604122966059736,
+    "mae": 0.6861106566399795,
+    "checkpoint_sha256": "0649ed50c69f9ddf61869f4e3f3c697b36ad73050387fa99e7e2e1eb51d61a09"
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "mse": 1.147652182221659,
+    "mae": 0.6194700547366638,
+    "checkpoint_sha256": "6afe306641417643f0b89fda9b1a2c9bdc9adc569ab301ce85e0aaf24a4283a6"
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "mse": 1.3276167454584555,
+    "mae": 0.6589764430199451,
+    "checkpoint_sha256": "afbaa50214ae699d4b04a805cb473c50ab3e87f06cae0be6c61f9e0cc152430d"
+  },
+  {
+    "dataset": "illness",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "mse": 1.0903883786538306,
+    "mae": 0.6189974875516188,
+    "checkpoint_sha256": "bfa7f208d94c263f3be0490f9ee72fbc9784b0ff5d8de3462c7a4981bd6ffb12"
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "mse": 1.2872988438054747,
+    "mae": 0.6770703203072421,
+    "checkpoint_sha256": "865199a03b0764fdafd900ad770b97e6ba960b9dbd48691a6cdf400b78fff1a4"
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "mse": 1.2529018425892062,
+    "mae": 0.6661375260133844,
+    "checkpoint_sha256": "2018bb53a88d27b2b219a2f17baaac0cbd5519d2d67a8ce99ac32af3f288cc8f"
+  },
+  {
+    "dataset": "illness",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "mse": 1.2381607729660857,
+    "mae": 0.656529585197847,
+    "checkpoint_sha256": "848e80fc7b2aec549888359a029c9c21b855fbb215498075f72c75deada89292"
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261130,
+    "mse": 1.5126537988121456,
+    "mae": 0.7727880053652155,
+    "checkpoint_sha256": "9f3d5cae6ba097dca28e80325f6aa3ddcb52c5273d23f9fefc8008b0f5f376fe"
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261201,
+    "mse": 1.5373816107608778,
+    "mae": 0.7919844343943582,
+    "checkpoint_sha256": "dc28355d5a6e8281d21b9fb0bc0ebb753a8a7fe6030859af9eda75f1ceb15387"
+  },
+  {
+    "dataset": "illness",
+    "model": "DLinear",
+    "seed": 20261202,
+    "mse": 1.466205319081847,
+    "mae": 0.7529748715554465,
+    "checkpoint_sha256": "f8e3d4b047b4e3d4afeb9e4611efdd6ad44795e0ecbdcc324065882a7d2dd876"
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "mse": 1.7130559574864177,
+    "mae": 0.709807983736738,
+    "checkpoint_sha256": "b64b25131f9c8a41021b75228b02bdaf4cf7fa0bcd323e2f38be1b8e079d54ba"
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "mse": 1.8783098738443778,
+    "mae": 0.7483767219401697,
+    "checkpoint_sha256": "0f9be9b488309d6ecf2b6c22bacebb776b3de9e75886ee6e5c9a923010f97999"
+  },
+  {
+    "dataset": "illness",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "mse": 1.565668922800094,
+    "mae": 0.7003919093199457,
+    "checkpoint_sha256": "547e6e3ad55e8e801f49dc7302517066861321b568efa6bfd31e98df90b30f27"
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "mse": 2.959486814182541,
+    "mae": 1.1207634693508517,
+    "checkpoint_sha256": "ebc8943b71518326bc2ce219d50620186e0790d2fc4ffd09b84d85c8fbcfc6e7"
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "mse": 2.094033895272868,
+    "mae": 0.924876486496119,
+    "checkpoint_sha256": "4eb6ed97a3854969599070b0fb19f178079411b2b3a7d8d1b2f800feafb1a951"
+  },
+  {
+    "dataset": "illness",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "mse": 2.254558466570537,
+    "mae": 0.963528020738507,
+    "checkpoint_sha256": "0b4c5ffce2f0375bea7412351cbafd1d416542037c2256e82c6ee63af2248d22"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261130,
+    "mse": 0.07611506601446635,
+    "mae": 0.09529091526760496,
+    "checkpoint_sha256": "02ca06f55c789df13473d4ab8fa788ff1d5ee4f3ca4e7a4ec8c57a283915f328"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261130,
+    "mse": 0.07814419148132248,
+    "mae": 0.09583711055494237,
+    "checkpoint_sha256": "02ca06f55c789df13473d4ab8fa788ff1d5ee4f3ca4e7a4ec8c57a283915f328"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261130,
+    "mse": 0.07641576656128159,
+    "mae": 0.09494128492153821,
+    "checkpoint_sha256": "02ca06f55c789df13473d4ab8fa788ff1d5ee4f3ca4e7a4ec8c57a283915f328"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261201,
+    "mse": 0.07614357361899488,
+    "mae": 0.09488133495476227,
+    "checkpoint_sha256": "5117c62106e052a687993ac7ba3a56956759833e7a337a2241e93bc6b96de387"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261201,
+    "mse": 0.07814419148132248,
+    "mae": 0.09583711055494237,
+    "checkpoint_sha256": "5117c62106e052a687993ac7ba3a56956759833e7a337a2241e93bc6b96de387"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261201,
+    "mse": 0.07650307467964157,
+    "mae": 0.09466805486847192,
+    "checkpoint_sha256": "5117c62106e052a687993ac7ba3a56956759833e7a337a2241e93bc6b96de387"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "full",
+    "seed": 20261202,
+    "mse": 0.07591158310276086,
+    "mae": 0.09503454107209869,
+    "checkpoint_sha256": "40a03d8fb8b45940880c25dbeaad4d07662c11196a94f207115b87b192195916"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "reference",
+    "seed": 20261202,
+    "mse": 0.07814419148132248,
+    "mae": 0.09583711055494237,
+    "checkpoint_sha256": "40a03d8fb8b45940880c25dbeaad4d07662c11196a94f207115b87b192195916"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "stateless",
+    "seed": 20261202,
+    "mse": 0.07615581952465007,
+    "mae": 0.09469830646166692,
+    "checkpoint_sha256": "40a03d8fb8b45940880c25dbeaad4d07662c11196a94f207115b87b192195916"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "mse": 0.0808593648162497,
+    "mae": 0.10078664107823654,
+    "checkpoint_sha256": "35911e1b416e86bea6b6c418c00848c050d7b2d22fa8878406abcf7a5829818f"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "mse": 0.08043948479287123,
+    "mae": 0.10129153522131028,
+    "checkpoint_sha256": "0ea223e5dcf9621eb4f792b0203a396fea0fc45d6a23a1da7523a238a4026251"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "mse": 0.0808334050420351,
+    "mae": 0.10135545269028368,
+    "checkpoint_sha256": "24de35339f198a549fe65451e4a74251de62942d0c54ebe84d4426978506e8eb"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "mse": 0.07694592977116216,
+    "mae": 0.09962879297176742,
+    "checkpoint_sha256": "a4327ce0502b1a5473931e44c534a200e8a28bd0d54be890f3d6d899a4059420"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "mse": 0.07592753963207718,
+    "mae": 0.09887810110153389,
+    "checkpoint_sha256": "4e1a7eb2b67c7d6f46882392261973e5d00161f990a99b7de587bcde640dfc6a"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "mse": 0.07622668510689823,
+    "mae": 0.0986320161956622,
+    "checkpoint_sha256": "7a008165594af4a830d0c25930ab400ad9234d9e962dcf81492399f05d6712b4"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261130,
+    "mse": 0.08498158690568465,
+    "mae": 0.1274024634451098,
+    "checkpoint_sha256": "3f018b88874a12da66b3b054efae188fcc4288e5b0ef5bea6917b4bc95d0c7c2"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261201,
+    "mse": 0.08453685434261096,
+    "mae": 0.12574229945952725,
+    "checkpoint_sha256": "91f9d469e3ff6f92f0bac883a0eadcb06849884ad59709e00063bccf7533132b"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "DLinear",
+    "seed": 20261202,
+    "mse": 0.08574293380437577,
+    "mae": 0.13055515272621232,
+    "checkpoint_sha256": "c2f654f86aff8418360bfb37b8dd33ee62eb7835ac9aee2da4ceb1f0b0e1a1e7"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "mse": 0.08065304482654422,
+    "mae": 0.10059790421056855,
+    "checkpoint_sha256": "6e6664d6c7b1391cbc004dfc5f9e57c81e93ec2352cca1e74760f0b4d4fc532a"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "mse": 0.08123483205591371,
+    "mae": 0.10022062192825115,
+    "checkpoint_sha256": "1703691ac9f1c2032b6f82faec1544e298bfb4ebef53934510f8a910b0337cc5"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "mse": 0.08064799188370764,
+    "mae": 0.10103224331737133,
+    "checkpoint_sha256": "13e1114c6ca4d2435a5c2d1176c64c47f4aeb0f7c7672281777b4b3ea644770d"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "mse": 0.07762910627467591,
+    "mae": 0.11901169717604286,
+    "checkpoint_sha256": "708a98c79bcdad8e9d7de253b2cd65de1743090f1a6e632aef94cacec47a44ed"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "mse": 0.07551720468790453,
+    "mae": 0.11447221271458391,
+    "checkpoint_sha256": "9a6bdc00b471c0ceec916997e7bdd6163f74d133c9376a9aa3bad6474c0fdf10"
+  },
+  {
+    "dataset": "weather_clean",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "mse": 0.0770059054526743,
+    "mae": 0.11781868827822167,
+    "checkpoint_sha256": "d7e107a9ed414fc81bf6c03c13f2eced5fa8c8d7e76baae84c49513ce2399779"
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261130,
+    "mse": 0.3092047498198427,
+    "mae": 0.3638577278075153,
+    "checkpoint_sha256": "e2d131cfa0df6d92fe46a9e277a8d78d6cf2d2f4cf31d14edeedb6d404e2af97"
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261130,
+    "mse": 0.30656231794319005,
+    "mae": 0.3535870567251345,
+    "checkpoint_sha256": "e2d131cfa0df6d92fe46a9e277a8d78d6cf2d2f4cf31d14edeedb6d404e2af97"
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261130,
+    "mse": 0.3139257359369337,
+    "mae": 0.36542082495287537,
+    "checkpoint_sha256": "e2d131cfa0df6d92fe46a9e277a8d78d6cf2d2f4cf31d14edeedb6d404e2af97"
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261201,
+    "mse": 0.31088999468982137,
+    "mae": 0.36053761652008653,
+    "checkpoint_sha256": "a41b2a75ca55f126af99f1b8697e865cbcda777f3f0297a407aae27616f84852"
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261201,
+    "mse": 0.30656231794319005,
+    "mae": 0.3535870567251345,
+    "checkpoint_sha256": "a41b2a75ca55f126af99f1b8697e865cbcda777f3f0297a407aae27616f84852"
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261201,
+    "mse": 0.3105740605447382,
+    "mae": 0.35995131688437126,
+    "checkpoint_sha256": "a41b2a75ca55f126af99f1b8697e865cbcda777f3f0297a407aae27616f84852"
+  },
+  {
+    "dataset": "etth1",
+    "model": "full",
+    "seed": 20261202,
+    "mse": 0.3083042937190138,
+    "mae": 0.36205774924148026,
+    "checkpoint_sha256": "da13d4fd19429dac29adbd1fcf7cee8dbaf20f5dd4ba66a8bbb66b9e8a348497"
+  },
+  {
+    "dataset": "etth1",
+    "model": "reference",
+    "seed": 20261202,
+    "mse": 0.30656231794319005,
+    "mae": 0.3535870567251345,
+    "checkpoint_sha256": "da13d4fd19429dac29adbd1fcf7cee8dbaf20f5dd4ba66a8bbb66b9e8a348497"
+  },
+  {
+    "dataset": "etth1",
+    "model": "stateless",
+    "seed": 20261202,
+    "mse": 0.31079308511762993,
+    "mae": 0.3624609769020077,
+    "checkpoint_sha256": "da13d4fd19429dac29adbd1fcf7cee8dbaf20f5dd4ba66a8bbb66b9e8a348497"
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "mse": 0.28372623011246806,
+    "mae": 0.34857821982194626,
+    "checkpoint_sha256": "4005dea030e7023a553f9ed1824d0d1cc5fbae052bc00369d80357f9e751507c"
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "mse": 0.2795529439219308,
+    "mae": 0.3447338896619329,
+    "checkpoint_sha256": "e0e2bf145ab380f41e3e35e86d4a7047dc06f7217bdb6a81138c4cff3eca7215"
+  },
+  {
+    "dataset": "etth1",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "mse": 0.28796557194764694,
+    "mae": 0.3517418357999077,
+    "checkpoint_sha256": "a42682efeb0543a378057ea76ac8f455073cf92f0fc2e15bcab40f4b6e27be95"
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "mse": 0.2791226131166368,
+    "mae": 0.34798933319613196,
+    "checkpoint_sha256": "2d182eb17b7c6141845882041af21ef666d545c8d1521c41ee92d49c680907f1"
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "mse": 0.28566507605721764,
+    "mae": 0.34699789945291254,
+    "checkpoint_sha256": "d03506e8b6a55eedf146cec204db93560e814f4a30c10f9fa9bccd843f069562"
+  },
+  {
+    "dataset": "etth1",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "mse": 0.2785385163833286,
+    "mae": 0.34576757446436657,
+    "checkpoint_sha256": "01dfd6518865169f9154972785b12aa43dd51801d44cdbe110249bd7549fa222"
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261130,
+    "mse": 0.3137167411775005,
+    "mae": 0.36780656397040423,
+    "checkpoint_sha256": "ac7e4bf871ae2c548002c33f239cc8e4b92cb2b6d7ee5a7dbc00472b370ca637"
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261201,
+    "mse": 0.3153570601183859,
+    "mae": 0.36955295406290345,
+    "checkpoint_sha256": "5edfbe6ef91b3115a5b6653b3f43b5b0ff3fa10c9d39ebf89dbe49c0447026d4"
+  },
+  {
+    "dataset": "etth1",
+    "model": "DLinear",
+    "seed": 20261202,
+    "mse": 0.31424311375581854,
+    "mae": 0.36888969870550936,
+    "checkpoint_sha256": "d2f3b3ebf4bdcd54600f08f9c6268e883d27e2759d4f2b1fc3a6bfbdaafc5b56"
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "mse": 0.29155248666872663,
+    "mae": 0.3559273158686245,
+    "checkpoint_sha256": "fcdc4c28e6c1f5235aa307729b77a050ea49a3f8e9fd80a5f43b4f44daa44c9e"
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "mse": 0.2964754047176552,
+    "mae": 0.35823014848135787,
+    "checkpoint_sha256": "2e181cd480069c94d440df7f4057130e3fbb30c4aa3d296978d8676487215aa8"
+  },
+  {
+    "dataset": "etth1",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "mse": 0.2950808767532649,
+    "mae": 0.35804183466833883,
+    "checkpoint_sha256": "6c9591cfb6a343b2f29bca04333717a8672faa992987b2fbfa8edcf5bf8f527c"
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "mse": 0.28849853937674735,
+    "mae": 0.35971941699537835,
+    "checkpoint_sha256": "380c3d3d7e81a38b8bc9837d996e5e22e6bc55bc5cfbbecf360b9d60afbadb77"
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "mse": 0.28808062708117443,
+    "mae": 0.3593042466429695,
+    "checkpoint_sha256": "9975cbafa2c6e52e6c87dfd478238619ffdffd66a4afdb196d8f084118652020"
+  },
+  {
+    "dataset": "etth1",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "mse": 0.29876768455230324,
+    "mae": 0.3673848834789868,
+    "checkpoint_sha256": "68c2ca1d116866d8cc594289c37eedc08f3cd795516a65e51b54d943741ba0be"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261130,
+    "mse": 0.00944392081686723,
+    "mae": 0.05988241161959276,
+    "checkpoint_sha256": "498c6dc29b0e32ab5e195686f39f0ecfe570e21ee3862d76f60a007c85cef98d"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261130,
+    "mse": 0.009442540054251734,
+    "mae": 0.05995415458210028,
+    "checkpoint_sha256": "498c6dc29b0e32ab5e195686f39f0ecfe570e21ee3862d76f60a007c85cef98d"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261130,
+    "mse": 0.009449728597217594,
+    "mae": 0.059914737485624814,
+    "checkpoint_sha256": "498c6dc29b0e32ab5e195686f39f0ecfe570e21ee3862d76f60a007c85cef98d"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261201,
+    "mse": 0.009446318344189257,
+    "mae": 0.05992299872023958,
+    "checkpoint_sha256": "d7267c11b240632a42e670b0d6d4ece724308fe64a69827de29186de7e5434d8"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261201,
+    "mse": 0.009442540054251734,
+    "mae": 0.05995415458210028,
+    "checkpoint_sha256": "d7267c11b240632a42e670b0d6d4ece724308fe64a69827de29186de7e5434d8"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261201,
+    "mse": 0.009444259965717948,
+    "mae": 0.059939195048821885,
+    "checkpoint_sha256": "d7267c11b240632a42e670b0d6d4ece724308fe64a69827de29186de7e5434d8"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "full",
+    "seed": 20261202,
+    "mse": 0.00943554772026592,
+    "mae": 0.05996052983779973,
+    "checkpoint_sha256": "fdf615f56e72703836af52b50d9486d8d625fb5ddacc564fb72a9cf16b636266"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "reference",
+    "seed": 20261202,
+    "mse": 0.009442540054251734,
+    "mae": 0.05995415458210028,
+    "checkpoint_sha256": "fdf615f56e72703836af52b50d9486d8d625fb5ddacc564fb72a9cf16b636266"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "stateless",
+    "seed": 20261202,
+    "mse": 0.009455234661949287,
+    "mae": 0.060038240111759913,
+    "checkpoint_sha256": "fdf615f56e72703836af52b50d9486d8d625fb5ddacc564fb72a9cf16b636266"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261130,
+    "mse": 0.009590455994473737,
+    "mae": 0.060855993214301726,
+    "checkpoint_sha256": "6d1e154d19277cace6b7456cf4fded1c928969e2a7bfbc5467fb88166f1bf522"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261201,
+    "mse": 0.009695941216551306,
+    "mae": 0.06172081402537179,
+    "checkpoint_sha256": "08e414456cdbeb8ca8e5e0bf08bb2090c4212a376b66d13c729199bae25fd971"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "PatchTST",
+    "seed": 20261202,
+    "mse": 0.009462681387972538,
+    "mae": 0.0605229124028266,
+    "checkpoint_sha256": "80e99c59310864b2fdc5e827336517954260b4fbb27f3ce26d9c9d7dd876f5c0"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261130,
+    "mse": 0.009924859744690198,
+    "mae": 0.061910389485201216,
+    "checkpoint_sha256": "66c2e1d5811105cc1b243535ca36ebc022da9d311df16b39567c99738b8d1cbc"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261201,
+    "mse": 0.009988450808871337,
+    "mae": 0.06273222005666382,
+    "checkpoint_sha256": "727e4d77600ed12a04af483f57b5635ab446da81f85e610637d76a8cbf5269e1"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TimeMixer",
+    "seed": 20261202,
+    "mse": 0.009663410367343469,
+    "mae": 0.06148657589535765,
+    "checkpoint_sha256": "cf92c0e316f0061ec7f68fdaca5897dbe31faedf64626ee2a597fc9a9a2ca3b2"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261130,
+    "mse": 0.009187795104078075,
+    "mae": 0.05934281145852761,
+    "checkpoint_sha256": "3021b879baaa7e1033bd9c898dc8219c2ebe131bc688bb50db14cec5835399b0"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261201,
+    "mse": 0.009274903650662754,
+    "mae": 0.05977037503588971,
+    "checkpoint_sha256": "bde56186300d5981f17d03258dabc2aeac07255a2082197469f5230a0ab2dadb"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "DLinear",
+    "seed": 20261202,
+    "mse": 0.009219837151102993,
+    "mae": 0.059443490127621776,
+    "checkpoint_sha256": "9f809f7d0fb4f3cd7287c9b06d1b534e6d40acef4148945af754e9dca51c552d"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261130,
+    "mse": 0.010356793983752418,
+    "mae": 0.0629397440285623,
+    "checkpoint_sha256": "f30d1903086c041a394eb655ff7fbb6778fc91c534c4bf2e3df8d07ee7626968"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261201,
+    "mse": 0.010297316700390753,
+    "mae": 0.06312880615188331,
+    "checkpoint_sha256": "2c61bf362f73d606cf9069ac838dc0e47a08f240553152d26a25e0f541b03097"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "iTransformer",
+    "seed": 20261202,
+    "mse": 0.010366035729338075,
+    "mae": 0.0631699202548576,
+    "checkpoint_sha256": "cd3b6ad2fb4f197b4fd66a31cd6162b7e7aab1a15130c8482e5923de86a8bdc5"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261130,
+    "mse": 0.04632939332850401,
+    "mae": 0.1676123796095041,
+    "checkpoint_sha256": "c84c189eb88e0477c17674524e331f7dd3a6159a05f8739fc095a0a62b5708f6"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261201,
+    "mse": 0.0724259585639031,
+    "mae": 0.20220047553158285,
+    "checkpoint_sha256": "12bbba529cc95e266edd187129398a478c2fbb830e78138fd2a16f7af3b2d93b"
+  },
+  {
+    "dataset": "exchange_rate",
+    "model": "TSMixer",
+    "seed": 20261202,
+    "mse": 0.048906209477502786,
+    "mae": 0.1624119750177986,
+    "checkpoint_sha256": "bd95798cf6f76f54da09afe0ced415be378bfbec3b2ea78146ea4e54be2a831c"
+  }
+]

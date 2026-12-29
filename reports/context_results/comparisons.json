@@ -1,0 +1,142 @@
+[
+  {
+    "dataset": "illness",
+    "baseline": "PatchTST",
+    "mse_improvement_percent": -6.635480401537763,
+    "mae_improvement_percent": -8.662803392227602,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "illness",
+    "baseline": "TimeMixer",
+    "mse_improvement_percent": -0.6323994932186716,
+    "mae_improvement_percent": -3.104327334989976,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "illness",
+    "baseline": "DLinear",
+    "mse_improvement_percent": 15.809275312606985,
+    "mae_improvement_percent": 11.042251363315547,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "illness",
+    "baseline": "iTransformer",
+    "mse_improvement_percent": 26.270502733454528,
+    "mae_improvement_percent": 4.482620032639739,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "illness",
+    "baseline": "TSMixer",
+    "mse_improvement_percent": 47.97188554613664,
+    "mae_improvement_percent": 31.482195634266873,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "weather_clean",
+    "baseline": "PatchTST",
+    "mse_improvement_percent": 5.7662833623918885,
+    "mae_improvement_percent": 6.0068614530446425,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "weather_clean",
+    "baseline": "TimeMixer",
+    "mse_improvement_percent": 0.40590621857233833,
+    "mae_improvement_percent": 4.015670301710705,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "weather_clean",
+    "baseline": "DLinear",
+    "mse_improvement_percent": 10.61310286793653,
+    "mae_improvement_percent": 25.669310918259857,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "weather_clean",
+    "baseline": "iTransformer",
+    "mse_improvement_percent": 5.923101643903128,
+    "mae_improvement_percent": 5.5139757277116175,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "weather_clean",
+    "baseline": "TSMixer",
+    "mse_improvement_percent": 0.8611664531862018,
+    "mae_improvement_percent": 18.81449417650324,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "etth1",
+    "baseline": "PatchTST",
+    "mse_improvement_percent": -9.063702608539725,
+    "mae_improvement_percent": -3.961436485850789,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "etth1",
+    "baseline": "TimeMixer",
+    "mse_improvement_percent": -10.087772929490257,
+    "mae_improvement_percent": -4.39087921029333,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "etth1",
+    "baseline": "DLinear",
+    "mse_improvement_percent": 1.5814278939553672,
+    "mae_improvement_percent": 1.7894813275523225,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "etth1",
+    "baseline": "iTransformer",
+    "mse_improvement_percent": -5.128504180118076,
+    "mae_improvement_percent": -1.3293978613688084,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "etth1",
+    "baseline": "TSMixer",
+    "mse_improvement_percent": -6.060704640363546,
+    "mae_improvement_percent": -0.004100340692803073,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "exchange_rate",
+    "baseline": "PatchTST",
+    "mse_improvement_percent": 1.472366205468334,
+    "mae_improvement_percent": 1.8207452591282869,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "exchange_rate",
+    "baseline": "TimeMixer",
+    "mse_improvement_percent": 4.229454789555209,
+    "mae_improvement_percent": 3.4187251422409415,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "exchange_rate",
+    "baseline": "DLinear",
+    "mse_improvement_percent": -2.3236706986183187,
+    "mae_improvement_percent": -0.6772435388415543,
+    "both_lower_mean": false
+  },
+  {
+    "dataset": "exchange_rate",
+    "baseline": "iTransformer",
+    "mse_improvement_percent": 8.68583757228133,
+    "mae_improvement_percent": 5.005604957534038,
+    "both_lower_mean": true
+  },
+  {
+    "dataset": "exchange_rate",
+    "baseline": "TSMixer",
+    "mse_improvement_percent": 83.10537809031402,
+    "mae_improvement_percent": 66.22368405398026,
+    "both_lower_mean": true
+  }
+]
